@@ -1,0 +1,1 @@
+Sitemaps: serve the index at `sitemap.xml` too, and `sitemap.xml` and `sitemap-index.xml` inline instead of as a download. In a folder, such as a language folder, the sitemap lists only that folder and links to its own batches. On a multilingual site the site root, which redirects to a language, is left out. A folder that does not exist gives a 404. @jladage
