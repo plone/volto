@@ -122,6 +122,15 @@ export class App extends Component {
     const language =
       this.props.content?.language?.token ?? this.props.intl?.locale;
 
+    const localrolesExpander = this.props.content?.['@components']?.localroles;
+    let rolesBodyClasses;
+    if (localrolesExpander) {
+      rolesBodyClasses = (localrolesExpander.length &&
+        localrolesExpander.map(
+          (role) => `userrole-${role.replaceAll(' ', '-').toLowerCase()}`,
+        )) || ['userrole-anonymous'];
+    }
+
     return (
       <PluggablesProvider>
         {language && (
@@ -138,6 +147,11 @@ export class App extends Component {
               .replaceAll(' ', '-')
               .toLowerCase()}`}
           />
+        )}
+
+        {/* Body classes depending on roles */}
+        {rolesBodyClasses && (
+          <BodyClass className={rolesBodyClasses.join(' ')} />
         )}
 
         {/* Body class depending on sections */}

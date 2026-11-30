@@ -81,6 +81,7 @@ let config = {
       //     'actions',
       //     'types',
       //     'navroot',
+      //     'localroles',
       //   ],
       // },
     ],
@@ -212,7 +213,14 @@ config.settings.apiExpanders = [
   ...config.settings.apiExpanders,
   {
     match: '',
-    GET_CONTENT: ['breadcrumbs', 'actions', 'types', 'navroot', 'translations'],
+    GET_CONTENT: [
+      'breadcrumbs',
+      'actions',
+      'types',
+      'navroot',
+      'translations',
+      'localroles',
+    ],
     // Note: translations is removed in the API middleware if the site is not multilingual.
   },
   {
