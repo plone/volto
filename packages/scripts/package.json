@@ -50,7 +50,7 @@
     "find-parent-dir": "^0.3.1",
     "fs-extra": "10.1.0",
     "git-url-parse": "^13.1.0",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "lodash": "catalog:",
     "mrs-developer": "^2.3.3",
     "pofile": "1.0.10",
