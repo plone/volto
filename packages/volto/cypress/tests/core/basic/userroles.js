@@ -1,4 +1,4 @@
-describe('Local Roles Bodyclass Test', () => {
+describe('User Roles Bodyclass Test', () => {
   beforeEach(() => {
     cy.intercept('GET', `/**/*?expand*`).as('content');
     // give a logged in editor and the site root

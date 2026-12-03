@@ -81,7 +81,7 @@ let config = {
       //     'actions',
       //     'types',
       //     'navroot',
-      //     'localroles',
+      //     'userroles',
       //   ],
       // },
     ],
@@ -219,7 +219,7 @@ config.settings.apiExpanders = [
       'types',
       'navroot',
       'translations',
-      'localroles',
+      'userroles',
     ],
     // Note: translations is removed in the API middleware if the site is not multilingual.
   },

@@ -122,13 +122,12 @@ export class App extends Component {
     const language =
       this.props.content?.language?.token ?? this.props.intl?.locale;
 
-    const localrolesExpander = this.props.content?.['@components']?.localroles;
+    const userrolesExpander = this.props.content?.['@components']?.userroles;
     let rolesBodyClasses;
-    if (localrolesExpander) {
-      rolesBodyClasses = (localrolesExpander.length &&
-        localrolesExpander.map(
-          (role) => `userrole-${role.replaceAll(' ', '-').toLowerCase()}`,
-        )) || ['userrole-anonymous'];
+    if (userrolesExpander) {
+      rolesBodyClasses = userrolesExpander['items'].map(
+        (role) => `userrole-${role.replaceAll(' ', '-').toLowerCase()}`,
+      );
     }
 
     return (
