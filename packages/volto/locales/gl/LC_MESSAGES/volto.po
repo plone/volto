@@ -3,15 +3,15 @@ msgstr ""
 "Project-Id-Version: Plone\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-24T14:38:32.534Z\n"
-"PO-Revision-Date: 2026-05-10 15:56+0000\n"
-"Last-Translator: xulioxesus <xulioxesus@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 13:51+0000\n"
+"Last-Translator: xulioxesus <xulioxesus@users.noreply.hosted.weblate.org>\n"
 "Language: gl\n"
 "Language-Team: Galician <https://hosted.weblate.org/projects/plone/volto-main/gl/>\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
-"X-Generator: Weblate 2026.5-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "Language-Code: en\n"
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8\n"
@@ -65,7 +65,7 @@ msgstr "Accións"
 #. Default: "Actions for item"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Actions for item"
-msgstr ""
+msgstr "Accións para o elemento"
 
 #. Default: "Activate and deactivate add-ons in the lists below."
 #: components/manage/Controlpanels/AddonsControlpanel
@@ -1291,7 +1291,7 @@ msgstr "Execución simulada seleccionada, transacción abortada."
 #. Default: "Duplicate"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. Default: "E-mail"
 #: components/theme/Register/Register
@@ -1375,7 +1375,7 @@ msgstr "Código de error incrustado, por favor, siga as instruccións e inténte
 #. Default: "Embedded map"
 #: components/manage/Blocks/Maps/Body
 msgid "Embedded map"
-msgstr ""
+msgstr "Mapa incrustado"
 
 #. Default: "Empty object list"
 #: components/manage/Widgets/ObjectListWidget
@@ -1698,7 +1698,7 @@ msgstr "Celas de táboa de ancho fixo"
 #. Default: "Focus on"
 #: components/manage/Toolbar/Toolbar
 msgid "Focus on"
-msgstr ""
+msgstr "Foco en"
 
 #. Default: "Fold"
 #: components/manage/BlockChooser/BlockChooser
@@ -2383,12 +2383,12 @@ msgstr "Subscrición actualizada"
 #. Default: "Menu closed"
 #: components/manage/Toolbar/Toolbar
 msgid "Menu closed"
-msgstr ""
+msgstr "Menú pechado"
 
 #. Default: "Menu opened"
 #: components/manage/Toolbar/Toolbar
 msgid "Menu opened"
-msgstr ""
+msgstr "Menú aberto"
 
 #. Default: "Message"
 #: components/theme/ContactForm/ContactForm
@@ -2711,7 +2711,7 @@ msgstr "Ocurrencias"
 #. Default: "Offset"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Offset"
-msgstr ""
+msgstr "Desprazamento"
 
 #. Default: "Ok"
 #: components/manage/Delete/Delete
@@ -2721,7 +2721,7 @@ msgstr "Ok"
 #. Default: "One or more items have errors."
 #: helpers/FormValidation/FormValidation
 msgid "One or more items have errors."
-msgstr ""
+msgstr "Un ou máis elementos teñen erros."
 
 #. Default: "Only 7-bit bytes characters are allowed. Cannot contain uppercase letters, special characters: <, >, &, #, /, ?, or others that are illegal in URLs. Cannot start with: _, aq_, @@, ++. Cannot end with __. Cannot be: request,contributors, ., .., \"\". Cannot contain new lines."
 #: components/manage/Widgets/IdWidget
@@ -2939,7 +2939,7 @@ msgstr "Preferencias"
 #. Default: "File upload area. Press Enter or click to open the file browser."
 #: components/manage/Widgets/FileWidget
 msgid "Press Enter to browse files from your computer."
-msgstr "Área de carga de ficheiros. Prima Intro ou faga clic para abrir o explorador de ficheiros"
+msgstr "Área de carga de ficheiros. Prima Intro ou faga clic para abrir o explorador de ficheiros."
 
 #. Default: "Prettify your code"
 #: components/manage/Blocks/HTML/Edit
@@ -3135,7 +3135,7 @@ msgstr "Eliminar termo"
 #. Default: "Remove this item?"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Remove this item?"
-msgstr ""
+msgstr "Eliminar este elemento?"
 
 #. Default: "Remove users from group"
 #: helpers/MessageLabels/MessageLabels
@@ -5046,7 +5046,7 @@ msgstr "Introduza unha URL a unha imaxe"
 #. Default: "This page lists all content that links to this item, either with a hyperlink in its text or through a relation field such as related items. Check it before you delete this item to avoid breaking these links."
 #: components/manage/LinksToItem/LinksToItem
 msgid "linkstoitem.description"
-msgstr ""
+msgstr "Esta páxina lista todo o contido que enlaza con este elemento, xa sexa mediante unha hiperligazón no seu texto ou a través dun campo de relación, como o de elementos relacionados. Compróbao antes de eliminar este elemento para evitar romper estas ligazóns."
 
 #. Default: "Listing"
 #: config/Blocks
