@@ -204,7 +204,25 @@ export class BlocksToolbarComponent extends React.Component {
       },
     };
 
-    if (!(e.ctrlKey || e.metaKey)) this.props.resetBlocksClipboard();
+    if (!(e.ctrlKey || e.metaKey)) {
+      // Cut blocks are already gone from the form, so keep the ones
+      // that could not be pasted here in the clipboard
+      const pastedIds = cloneWithIds.map(([id]) => id);
+      const notPasted =
+        mode === 'cut'
+          ? blocksData.filter(
+              ([blockId, blockData]) =>
+                blockId &&
+                !!blockData?.['@type'] &&
+                !pastedIds.includes(blockId),
+            )
+          : [];
+      if (notPasted.length > 0) {
+        this.props.setBlocksClipboard({ cut: notPasted });
+      } else {
+        this.props.resetBlocksClipboard();
+      }
+    }
     this.props.onChangeBlocks(newBlockData);
   }
 

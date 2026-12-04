@@ -96,4 +96,38 @@ describe('BlocksToolbar pasteBlocks', () => {
     });
     expect(pastedIds(onChangeBlocks)).toEqual(['a', 'b']);
   });
+
+  it('keeps cut blocks that were not pasted in the clipboard', () => {
+    const setBlocksClipboard = vi.fn();
+    const resetBlocksClipboard = vi.fn();
+    paste({
+      formData: formData({ a: { '@type': 'text' } }),
+      maxLength: 2,
+      setBlocksClipboard,
+      resetBlocksClipboard,
+      blocksClipboard: {
+        cut: [
+          ['b', { '@type': 'text' }],
+          ['c', { '@type': 'text' }],
+        ],
+      },
+    });
+    expect(resetBlocksClipboard).not.toHaveBeenCalled();
+    expect(setBlocksClipboard).toHaveBeenCalledWith({
+      cut: [['c', { '@type': 'text' }]],
+    });
+  });
+
+  it('clears the clipboard when all cut blocks were pasted', () => {
+    const setBlocksClipboard = vi.fn();
+    const resetBlocksClipboard = vi.fn();
+    paste({
+      formData: formData({ a: { '@type': 'text' } }),
+      setBlocksClipboard,
+      resetBlocksClipboard,
+      blocksClipboard: { cut: [['b', { '@type': 'text' }]] },
+    });
+    expect(resetBlocksClipboard).toHaveBeenCalled();
+    expect(setBlocksClipboard).not.toHaveBeenCalled();
+  });
 });
