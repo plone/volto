@@ -1,4 +1,6 @@
 describe('Search tags in a multilingual site', () => {
+  const subpathPrefix = Cypress.env('subpathPrefix') || '';
+
   beforeEach(() => {
     cy.intercept(
       'GET',
@@ -33,6 +35,6 @@ describe('Search tags in a multilingual site', () => {
     // and a tag searches in the same language
     cy.get('#page-search')
       .findByText('Colori')
-      .should('have.attr', 'href', '/it/search?Subject=Colori');
+      .should('have.attr', 'href', `${subpathPrefix}/it/search?Subject=Colori`);
   });
 });
