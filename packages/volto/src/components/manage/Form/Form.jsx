@@ -821,6 +821,10 @@ export class Form extends Component {
                   this.props.setUIState({ multiSelected: blockIds })
                 }
                 onSelectBlock={this.onSelectBlock}
+                allowedBlocks={this.props.allowedBlocks}
+                showRestricted={this.props.showRestricted}
+                navRoot={navRoot}
+                contentType={this.props.content?.['@type']}
               />
               <UndoToolbar
                 state={{

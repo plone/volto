@@ -178,6 +178,8 @@ const ContainerBlockEdit = (props) => {
       {selected && (
         <BlocksToolbar
           formData={properties}
+          allowedBlocks={allowedBlocks}
+          maxLength={maxLength}
           selectedBlock={selectedBlock}
           selectedBlocks={multiSelected}
           onSetSelectedBlocks={(blockIds) => {

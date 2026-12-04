@@ -1,0 +1,1 @@
+Pasting blocks now respects the same restrictions as adding a block: it does nothing after a block with "Disable new blocks", and it skips block types that are not allowed, are restricted, or exceed a container's maximum number of blocks. @FrustratedBoy420
