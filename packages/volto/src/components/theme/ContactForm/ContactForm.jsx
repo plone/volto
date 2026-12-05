@@ -15,6 +15,7 @@ import { getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
 import { usePrevious } from '@plone/volto/helpers/Utils/usePrevious';
 import { useClient } from '@plone/volto/hooks/client/useClient';
+import config from '@plone/volto/registry';
 
 import backSVG from '@plone/volto/icons/back.svg';
 
@@ -38,6 +39,10 @@ const messages = defineMessages({
   from: {
     id: 'From',
     defaultMessage: 'From',
+  },
+  website: {
+    id: 'Website',
+    defaultMessage: 'Website',
   },
   subject: {
     id: 'Subject',
@@ -96,9 +101,17 @@ const ContactFormComponent = () => {
     }
   }, [intl, loaded, prevloading]);
 
+  // A field for spam bots only, hidden with CSS, see the honeypotField setting.
+  const { honeypotField } = config.settings;
+
   const onSubmit = (data) => {
     const { from, message, name, subject } = data;
-    dispatch(emailNotification(from, message, name, subject));
+    // Always send the honeypot field, also when it is empty: collective.honeypot
+    // can require it, and JSON leaves out a field that is undefined.
+    const extraData = honeypotField
+      ? { [honeypotField]: data[honeypotField] ?? '' }
+      : {};
+    dispatch(emailNotification(from, message, name, subject, extraData));
   };
 
   const onCancel = useCallback(() => {
@@ -129,7 +142,13 @@ const ContactFormComponent = () => {
           schema={{
             fieldsets: [
               {
-                fields: ['name', 'from', 'subject', 'message'],
+                fields: [
+                  'name',
+                  'from',
+                  ...(honeypotField ? [honeypotField] : []),
+                  'subject',
+                  'message',
+                ],
                 id: 'default',
                 title: intl.formatMessage(messages.default),
               },
@@ -143,6 +162,13 @@ const ContactFormComponent = () => {
                 title: intl.formatMessage(messages.from),
                 type: 'email',
               },
+              ...(honeypotField && {
+                [honeypotField]: {
+                  title: intl.formatMessage(messages.website),
+                  type: 'string',
+                  widget: 'honeypot',
+                },
+              }),
               subject: {
                 title: intl.formatMessage(messages.subject),
                 type: 'string',
