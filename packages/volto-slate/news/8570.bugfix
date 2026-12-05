@@ -1,0 +1,1 @@
+Removed headings from the Tab order: linked headings get `tabindex="-1"` instead of `"0"`, so they can still receive focus from a table of contents link. @jladage

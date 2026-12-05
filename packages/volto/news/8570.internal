@@ -1,0 +1,1 @@
+Added an acceptance test that headings are out of the Tab order and still receive focus from table of contents links. @jladage
