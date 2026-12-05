@@ -33,7 +33,7 @@ exports[`Contact form > renders a contact form 1`] = `
       "fields": [
         "name",
         "from",
-        "website",
+        "protected_1",
         "subject",
         "message"
       ],
@@ -50,7 +50,7 @@ exports[`Contact form > renders a contact form 1`] = `
       "title": "From",
       "type": "email"
     },
-    "website": {
+    "protected_1": {
       "title": "Website",
       "type": "string",
       "widget": "honeypot"
@@ -120,7 +120,7 @@ exports[`Contact form > renders a contact form with error message 1`] = `
       "fields": [
         "name",
         "from",
-        "website",
+        "protected_1",
         "subject",
         "message"
       ],
@@ -137,7 +137,7 @@ exports[`Contact form > renders a contact form with error message 1`] = `
       "title": "From",
       "type": "email"
     },
-    "website": {
+    "protected_1": {
       "title": "Website",
       "type": "string",
       "widget": "honeypot"

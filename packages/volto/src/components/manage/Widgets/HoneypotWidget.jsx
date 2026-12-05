@@ -7,8 +7,8 @@ import PropTypes from 'prop-types';
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
 
 /**
- * A text field for spam bots only: hide it with CSS, not in the HTML, so bots
- * that read the HTML fill it in.  Browsers and password managers can fill in
+ * A text field for spam bots only.  The theme hides it with CSS, through the
+ * class honeypot, not in the HTML, so bots that read the HTML fill it in.  Browsers and password managers can fill in
  * hidden fields as well, which would send personal data of visitors without
  * them knowing, so this field asks them not to.
  * @function HoneypotWidget
@@ -18,7 +18,7 @@ const HoneypotWidget = (props) => {
   const { id, value, onChange } = props;
 
   return (
-    <FormFieldWrapper {...props} className="text">
+    <FormFieldWrapper {...props} className="honeypot">
       <input
         type="text"
         id={`field-${id}`}

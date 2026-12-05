@@ -14,20 +14,21 @@ describe('Send email notification', () => {
         message: undefined,
         name: undefined,
         subject: undefined,
-        website: undefined,
       });
     });
 
-    it('should send the honeypot field', () => {
-      const action = emailNotification(
-        'john@doe.com',
-        'Hi',
-        'John',
-        'Hello',
-        'https://spam.example.org',
-      );
+    it('should send extra fields, such as a honeypot field', () => {
+      const action = emailNotification('john@doe.com', 'Hi', 'John', 'Hello', {
+        protected_1: 'https://spam.example.org',
+      });
 
-      expect(action.request.data.website).toEqual('https://spam.example.org');
+      expect(action.request.data).toEqual({
+        from: 'john@doe.com',
+        message: 'Hi',
+        name: 'John',
+        subject: 'Hello',
+        protected_1: 'https://spam.example.org',
+      });
     });
   });
 });

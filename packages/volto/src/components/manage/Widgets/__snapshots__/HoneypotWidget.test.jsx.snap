@@ -2,7 +2,7 @@
 
 exports[`renders a honeypot widget component 1`] = `
 <div
-  className="inline field text field-wrapper-website"
+  className="inline field honeypot field-wrapper-website"
 >
   <div
     className="ui grid"

@@ -321,6 +321,23 @@ For Plone sites using a Volto version prior to 18.8.0, the `hasWorkingCopySuppor
 See {doc}`workingcopy` for configuration.
 ```
 
+### `honeypotField`
+
+The name of the honeypot field of the contact form, a field for spam bots only.
+The default is `protected_1`.
+The theme hides the field with CSS, so visitors don't see it, but bots that read the HTML fill it in.
+Browsers and password managers are asked not to fill it in.
+
+Volto only sends the field.
+To reject messages in which it is filled in, install [`collective.honeypot`](https://github.com/collective/collective.honeypot) in the backend, and set its `HONEYPOT_FIELD` to the same name.
+With `EXTRA_PROTECTED_ACTIONS=email-notification`, it also rejects messages that don't have the field at all, such as those that bots post directly to the `@email-notification` endpoint.
+
+```js
+config.settings.honeypotField = 'company_website';
+```
+
+To leave the field out, set `honeypotField` to an empty string.
+
 ### `initialReducersBlacklist`
 
 The initial state passed from server to browser needs to be minimal to optimize the resultant generated HTML.

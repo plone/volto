@@ -12,10 +12,16 @@ import { EMAIL_NOTIFICATION } from '@plone/volto/constants/ActionTypes';
  * @param {string} message Old password.
  * @param {string} name New password.
  * @param {string} subject New password.
- * @param {string} website Honeypot field, which only bots fill in.
+ * @param {Object} extraData More fields to send, for example a honeypot field.
  * @returns {Object} Edit password action.
  */
-export function emailNotification(from, message, name, subject, website) {
+export function emailNotification(
+  from,
+  message,
+  name,
+  subject,
+  extraData = {},
+) {
   return {
     type: EMAIL_NOTIFICATION,
     request: {
@@ -26,7 +32,7 @@ export function emailNotification(from, message, name, subject, website) {
         message,
         name,
         subject,
-        website,
+        ...extraData,
       },
     },
   };

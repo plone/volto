@@ -447,3 +447,9 @@ body.babel-view .field.language-independent-field {
     }
   }
 }
+
+// A honeypot field is for spam bots only: hide it with CSS, not in the HTML.
+// display: none also keeps it from screen readers and the tab order.
+.field.honeypot {
+  display: none;
+}
