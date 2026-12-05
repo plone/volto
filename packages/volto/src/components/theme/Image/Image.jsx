@@ -28,7 +28,9 @@ export default function Image({
   ...imageProps
 }) {
   const site = useSelector((state) => state.site?.data);
-  const siteImageScales = site?.['plone.image_scales'] || {};
+  // The `@site` endpoint lists the site's scales as strings such as
+  // `"preview 400:65536"`.
+  const siteImageScales = site?.['plone.allowed_sizes'] || [];
 
   if (!item && !src) return null;
 
@@ -74,7 +76,7 @@ export default function Image({
       const sortedScales = Object.values({
         ...image.scales,
         ...(!fullSizeScale &&
-        Object.keys(siteImageScales).length > Object.keys(image.scales).length
+        siteImageScales.length > Object.keys(image.scales).length
           ? {
               original: {
                 download: `${image.download}`,

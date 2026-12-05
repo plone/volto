@@ -8,7 +8,7 @@ import Image from './Image';
 const mockStore = configureStore();
 
 const defaultSiteData = {
-  'plone.image_scales': { preview: {}, listing: {} },
+  'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'],
 };
 
 const itemWithImage = {
@@ -169,7 +169,11 @@ describe('Image', () => {
         imageField: 'preview_image_link',
         alt: 'alt text',
       },
-      { siteData: { 'plone.image_scales': { preview: {}, listing: {} } } },
+      {
+        siteData: {
+          'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'],
+        },
+      },
     );
 
     const img = screen.getByAltText('alt text');
@@ -187,7 +191,7 @@ describe('Image', () => {
         imageField: 'preview_image_link',
         alt: 'alt text',
       },
-      { siteData: { 'plone.image_scales': { preview: {} } } },
+      { siteData: { 'plone.allowed_sizes': ['preview 400:65536'] } },
     );
 
     const img = screen.getByAltText('alt text');
@@ -230,7 +234,11 @@ describe('Image', () => {
       },
       {
         siteData: {
-          'plone.image_scales': { preview: {}, huge: {}, qhd: {} },
+          'plone.allowed_sizes': [
+            'preview 400:65536',
+            'huge 1600:65536',
+            'qhd 2560:65536',
+          ],
         },
       },
     );
