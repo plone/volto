@@ -73,6 +73,18 @@
       "extends": ["react-app", "prettier", "plugin:jsx-a11y/recommended"],
       "plugins": ["prettier", "react-hooks", "jsx-a11y"],
       "parser": "@typescript-eslint/parser",
+      "rules": {
+        // "react-app" sets its own no-restricted-syntax, which would drop the
+        // top-level <img> rule for TypeScript files, so restate both here.
+        "no-restricted-syntax": [
+          "error",
+          "WithStatement",
+          {
+            "selector": "JSXElement[openingElement.name.name='img']",
+            "message": "Use the Image component from '@plone/volto/components/theme/Image/Image' instead of <img> tag.",
+          },
+        ],
+      },
     },
     {
       "files": [
@@ -100,8 +112,12 @@
         "**/Image/Image.js",
         "**/*.stories.js",
         "**/*.stories.jsx",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
         "**/*.test.js",
         "**/*.test.jsx",
+        "**/*.test.ts",
+        "**/*.test.tsx",
       ],
       "rules": {
         "no-restricted-syntax": "off",

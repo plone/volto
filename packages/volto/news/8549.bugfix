@@ -1,0 +1,1 @@
+Apply the ESLint rule that requires the `Image` component instead of `<img>` to TypeScript files too. @ANIRUDDH-001
