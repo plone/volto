@@ -1,0 +1,1 @@
+Cancelled superseded CI runs of a pull request, and gave each Cypress failure artifact a unique name, so the screenshots and videos of every failing acceptance job get uploaded. @sneridagh
