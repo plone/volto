@@ -30,6 +30,44 @@ describe('api middleware helpers', () => {
     );
     expect(result).toEqual('/de/mypage?expand=translations,mycustomexpander');
   });
+  it('addExpandersToPath - translations expander removed when the site is not multilingual', () => {
+    config.settings.apiExpanders = [
+      {
+        match: '/',
+        GET_CONTENT: ['breadcrumbs', 'translations'],
+      },
+    ];
+
+    const result = addExpandersToPath('/de/mypage', GET_CONTENT, true, false);
+    expect(result).toEqual('/de/mypage?expand=breadcrumbs');
+  });
+  it('addExpandersToPath - translations expander kept when the site is multilingual', () => {
+    config.settings.apiExpanders = [
+      {
+        match: '/',
+        GET_CONTENT: ['breadcrumbs', 'translations'],
+      },
+    ];
+
+    const result = addExpandersToPath('/de/mypage', GET_CONTENT, true, true);
+    expect(result).toEqual('/de/mypage?expand=breadcrumbs,translations');
+  });
+  it('addExpandersToPath - translations expander kept while the site data is not loaded', () => {
+    config.settings.apiExpanders = [
+      {
+        match: '/',
+        GET_CONTENT: ['breadcrumbs', 'translations'],
+      },
+    ];
+
+    const result = addExpandersToPath(
+      '/de/mypage',
+      GET_CONTENT,
+      true,
+      undefined,
+    );
+    expect(result).toEqual('/de/mypage?expand=breadcrumbs,translations');
+  });
   it('addExpandersToPath - Path not matching', () => {
     config.settings.apiExpanders = [
       {
