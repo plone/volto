@@ -9,6 +9,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   PYTHON_VERSION: "3.13"
 
@@ -94,11 +100,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos

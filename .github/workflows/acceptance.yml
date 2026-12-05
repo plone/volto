@@ -8,6 +8,12 @@ on:
       - '[0-9]+.x.x'
   pull_request:
   workflow_dispatch:
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   core:
     runs-on: ubuntu-latest
@@ -47,13 +53,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corecontent:
@@ -94,13 +100,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corecontrolpanels:
@@ -141,13 +147,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coreblocks:
@@ -188,13 +194,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coreblockslisting:
@@ -235,13 +241,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corevoltoslate:
@@ -282,13 +288,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coresandbox:
@@ -329,13 +335,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   multilingual:
@@ -376,13 +382,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   workingcopy:
@@ -424,13 +430,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   deployment:
@@ -473,13 +479,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-seamless
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   multilingual-deployment:
@@ -522,13 +528,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-core:
@@ -572,13 +578,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-core
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-core
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corecontent:
@@ -622,13 +628,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corecontent
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corecontent
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corecontrolpanels:
@@ -672,13 +678,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corecontrolpanels
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corecontrolpanels
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-coreblocks:
@@ -722,13 +728,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-coreblocks
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-coreblocks
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-coreblockslisting:
@@ -772,13 +778,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-coreblockslisting
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-coreblockslisting
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corevoltoslate:
@@ -822,13 +828,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corevoltoslate
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corevoltoslate
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-multilingual:
@@ -872,13 +878,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-multilingual
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-multilingual
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-workingcopy:
@@ -922,11 +928,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-workingcopy
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-workingcopy
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos

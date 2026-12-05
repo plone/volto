@@ -10,6 +10,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   volto-light-theme:
     runs-on: ubuntu-latest

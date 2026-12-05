@@ -33,6 +33,12 @@ on:
       - 'packages/volto-razzle*/**'
       - 'packages/volto-babel-preset-razzle/**'
 
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   CYPRESS_INSTALL_BINARY: 0
   node-version: 26.x
