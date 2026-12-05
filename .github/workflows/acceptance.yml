@@ -1,8 +1,15 @@
 name: Acceptance Tests
-on: [push, pull_request]
+on:
+  # Pull requests run on the pull_request event only, so each check reports once
+  # per pull request, from this repository or a fork, and can be required.
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  pull_request:
+  workflow_dispatch:
 jobs:
   core:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Basic
     timeout-minutes: 45
@@ -50,7 +57,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   corecontent:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Content
     timeout-minutes: 45
@@ -98,7 +104,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   corecontrolpanels:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Control Panels
     timeout-minutes: 45
@@ -146,7 +151,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   coreblocks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks
     timeout-minutes: 35
@@ -194,7 +198,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   coreblockslisting:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks - Listing
     timeout-minutes: 35
@@ -242,7 +245,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   corevoltoslate:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Volto Slate
     timeout-minutes: 45
@@ -290,7 +292,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   coresandbox:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Coresandbox
     timeout-minutes: 35
@@ -338,7 +339,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   multilingual:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -386,7 +386,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   workingcopy:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Working Copy
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -435,7 +434,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   deployment:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Deployment Mode
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -485,7 +483,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   multilingual-deployment:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual in Deployment Mode
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -535,7 +532,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-core:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Basic Subpath Site
     timeout-minutes: 45
@@ -586,7 +582,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-corecontent:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Content Subpath Site
     timeout-minutes: 45
@@ -637,7 +632,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-corecontrolpanels:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Control Panels Subpath Site
     timeout-minutes: 45
@@ -688,7 +682,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-coreblocks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks Subpath Site
     timeout-minutes: 35
@@ -739,7 +732,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-coreblockslisting:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks - Listing Subpath Site
     timeout-minutes: 35
@@ -790,7 +782,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-corevoltoslate:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Volto Slate Subpath Site
     timeout-minutes: 45
@@ -841,7 +832,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-multilingual:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual Subpath Site
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -892,7 +882,6 @@ jobs:
           path: packages/volto/cypress/videos
 
   subpath-workingcopy:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Working Copy Subpath Site
     runs-on: ubuntu-latest
     timeout-minutes: 35

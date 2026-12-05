@@ -1,12 +1,19 @@
 name: Unit Tests
-on: [push, pull_request]
+on:
+  # Pull requests run on the pull_request event only, so each check reports once
+  # per pull request, from this repository or a fork, and can be required.
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  pull_request:
+  workflow_dispatch:
 
 env:
   node-version: 26.x
 
 jobs:
   volto:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/volto'
     runs-on: ubuntu-latest
     strategy:
@@ -28,7 +35,6 @@ jobs:
         run: pnpm --filter @plone/volto test
 
   registry:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/registry'
     runs-on: ubuntu-latest
     strategy:
@@ -58,7 +64,6 @@ jobs:
         run: pnpm --filter @plone/registry test
 
   components:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/components'
     runs-on: ubuntu-latest
     strategy:
@@ -83,7 +88,6 @@ jobs:
         run: pnpm --filter @plone/components test
 
   volto-razzle:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/volto-razzle'
     runs-on: ubuntu-latest
     strategy:

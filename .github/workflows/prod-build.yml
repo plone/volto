@@ -1,7 +1,12 @@
 name: Check Production Build (--prod)
 
 on:
+  # Pull requests run on the pull_request event only, so the check reports once
+  # per pull request, from this repository or a fork.
   push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
     paths:
       - '.github/workflows/prod-build.yml'
       - 'package.json'
@@ -34,7 +39,6 @@ env:
 
 jobs:
   volto-prod-build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/volto --prod build'
     runs-on: ubuntu-latest
     steps:
