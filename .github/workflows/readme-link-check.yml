@@ -64,14 +64,28 @@ jobs:
           number=$(gh issue list --repo "${{ github.repository }}" --label link-check --state open --json number --jq '.[0].number // empty')
           echo "number=$number" >> "$GITHUB_OUTPUT"
 
+      - name: Prepare the issue
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          # Create the label if it doesn't exist yet. --force updates it otherwise.
+          gh label create link-check --repo "${{ github.repository }}" --force \
+            --color d93f0b --description "Broken links found by the weekly link check"
+          # An issue can't be assigned to a team, so mention the team to notify it.
+          { echo "cc @plone/volto-team"; echo; cat ./lychee/out.md; } > ./lychee/issue.md
+
       - name: Report broken links
+        id: report
         if: steps.lychee.outputs.exit_code != 0
         uses: peter-evans/create-issue-from-file@v6
         with:
           title: Broken links in README files
-          content-filepath: ./lychee/out.md
+          content-filepath: ./lychee/issue.md
           labels: link-check
           issue-number: ${{ steps.issue.outputs.number }}
+
+      - name: Set the issue type to Task
+        if: steps.lychee.outputs.exit_code != 0
+        run: gh api --method PATCH "repos/${{ github.repository }}/issues/${{ steps.report.outputs.issue-number }}" -f type=Task --silent
 
       - name: Close the issue when all links work again
         if: steps.lychee.outputs.exit_code == 0 && steps.issue.outputs.number != ''
