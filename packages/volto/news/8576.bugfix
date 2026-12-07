@@ -1,1 +1,0 @@
-Fixed the `Image` component reading the site's image scales from `plone.image_scales`, a key the `@site` endpoint does not return, instead of `plone.allowed_sizes`, so it never added the original image to the `srcset` when the image lacked some scales. @sneridagh
