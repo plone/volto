@@ -17,6 +17,46 @@ myst:
 
 <!-- towncrier release notes start -->
 
+## 19.8.3 (2026-12-07)
+
+### Bugfix
+
+- Reset actions and navigation on logout so authenticated actions and private navigation items do not remain visible when anonymous users cannot access the landing page. @Somilg11 [#8380](https://github.com/plone/volto/issues/8380)
+- Added correct padding to "Links and references". @TimoBroeskamp [#8465](https://github.com/plone/volto/issues/8465)
+- Fix download and display-file links not keeping the subpath prefix when Volto is deployed under a subpath. @wesleybl [#8550](https://github.com/plone/volto/issues/8550)
+- Fixed the `Image` component reading the site's image scales from `plone.image_scales`, a key the `@site` endpoint does not return, instead of `plone.allowed_sizes`, so it never added the original image to the `srcset` when the image lacked some scales. @sneridagh [#8576](https://github.com/plone/volto/issues/8576)
+
+### Internal
+
+- Added an acceptance test that headings are out of the Tab order and still receive focus from table of contents links. @jladage [#8570](https://github.com/plone/volto/issues/8570)
+- Cancelled superseded CI runs of a pull request, and gave each Cypress failure artifact a unique name, so the screenshots and videos of every failing acceptance job get uploaded. @sneridagh 
+- Fixed the flaky acceptance tests that use the external `volto-colorful.png` image from GitHub (image block, teaser, video, and image widget tests) by adding the `cy.interceptExternalImage` command, which serves it from a local fixture and removes their dependency on network availability. @wesleybl 
+- Ran the CI workflows once per pull request, from this repository or a fork, so their checks can be required. @sneridagh 
+- Split the README link check: pull requests now only check links inside the repository, and external URLs are checked weekly and reported in an issue instead of failing unrelated builds. @sneridagh 
+- Update devDependency: `cypress` 15.21.2, which fixes `cypress run` aborting with `* is not a valid URL` when opening the second spec in Chrome 158 and later. @nileshgulia1 
+
+### Documentation
+
+- Remove www.comune.modena.it from README.md. @wesleybl [#8553](https://github.com/plone/volto/issues/8553)
+
+## 19.8.2 (2026-11-24)
+
+### Bugfix
+
+- Fixed the content type layout editor so it uses the `page-edit` id, like the regular edit form. @iFlameing 
+
+### Internal
+
+- Fixed the flaky `QuerystringWidget` snapshot test. @iFlameing 
+
+## 19.8.1 (2026-11-20)
+
+### Bugfix
+
+- Fixed multi-selection of blocks within container blocks (grid, group, columns) and ensured the copy/paste toolbar works reliably across nested forms. @nileshgulia1 [#8417](https://github.com/plone/volto/issues/8417)
+- Fixed the Add page showing a blank view or the add form to users who can't add that content type. @iFlameing 
+- Fixed the login redirect from the Unauthorized page so it returns to the page's full URL, including its query string. @iFlameing 
+
 ## 19.8.0 (2026-11-18)
 
 ### Feature
