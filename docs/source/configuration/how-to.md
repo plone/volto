@@ -110,6 +110,32 @@ The `blocks` registry holds the information of all the registered blocks in Volt
 
 See {doc}`../blocks/settings` for more information.
 
+(set-content-type)=
+## Configuring a content type with `setContentType`
+
+A content type is configured in several places of the registry: its view in `views.contentTypesViews`, its icon in `settings.contentIcons`, its initial blocks in `blocks.initialBlocks` and `blocks.initialBlocksFocus`, and whether its links download the file or open it in the browser in `settings.downloadableObjects` and `settings.viewableInBrowserObjects`. The `config.setContentType` method configures all of them with one call, from an add-on or a project configuration:
+
+```js
+config.setContentType({
+  type: 'Video',
+  view: VideoView,
+  icon: videoSVG,
+  initialBlocks: ['title', 'slate'],
+  initialBlocksFocus: 'title',
+  downloadable: false,
+  viewableInBrowser: true,
+});
+```
+
+The method is a facade over those keys: they stay the source of truth, and code that reads or writes them directly keeps working.
+
+- A field that is not given leaves its current value alone, so a second call changes only the fields it names.
+- `downloadable` and `viewableInBrowser` add the type to their list when `true`, and remove it when `false`. Setting one of them to `true` removes the type from the other list, so a type is never in both. Setting both to `true` in one call raises an error.
+- `initialBlocks` takes the block types, or the block data with `@type`, that a new item starts with. See {doc}`../blocks/settings`.
+- `initialBlocksFocus` takes the block type selected when the form opens. Setting the whole `blocks.initialBlocksFocus` to `null`, so that no block is selected, is not done by this method. When it is `null`, the `initialBlocksFocus` given to this method is not written.
+
+The options are typed as `SetContentTypeOptions` in `@plone/types`.
+
 ## addonReducers
 
 In the `addonReducers` you can register and potentially override (by name) any
