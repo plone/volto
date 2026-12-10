@@ -167,6 +167,9 @@ let config = {
       // },
     ],
     showSelfRegistration: false,
+    // Name of the honeypot field of the contact form, the HONEYPOT_FIELD of
+    // collective.honeypot in the backend.  Empty: no honeypot field.
+    honeypotField: 'protected_1',
     contentMetadataTagsImageField: 'image',
     contentPropertiesSchemaEnhancer: null,
     maxUndoLevels: 200, // undo history size for the main form
