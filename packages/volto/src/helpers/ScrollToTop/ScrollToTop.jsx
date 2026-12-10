@@ -20,6 +20,8 @@ const STORAGE_KEY = 'volto-scroll-positions';
 const MAX_ENTRIES = 50;
 // How long to wait for the page to become tall enough for the saved position.
 const RESTORE_TIMEOUT = 3000;
+// How long to keep the position once reached, while the page settles.
+const RESTORE_SETTLE = 1000;
 // Input that means the user scrolls by themselves: restoring then stops.
 const USER_SCROLL_EVENTS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
 
@@ -147,8 +149,14 @@ class ScrollToTop extends React.Component {
   /**
    * Scrolls to `top`. On a client-side navigation, content that loads after
    * the page, such as listings, leaves the page too short for it at first:
-   * then it scrolls again each time the page grows, until it reaches `top`,
-   * the user scrolls, or the timeout ends.
+   * then it scrolls again each time the page changes, until it has reached
+   * `top` and the page has settled, the user scrolls, or the timeout ends.
+   * The page can also shrink after reaching `top`: after a server render, a
+   * listing empties while it fetches its results again.
+   *
+   * Themes such as Pastanaga give `html`, `body` and `#main` the height of
+   * the window and let the content overflow them, so no element's size
+   * tells that the page grew: DOM changes are watched as well.
    */
   restore(top) {
     this.cancelRestore();
@@ -160,16 +168,24 @@ class ScrollToTop extends React.Component {
     const attempt = () => {
       const maxScroll = root.scrollHeight - window.innerHeight;
       window.scrollTo(0, Math.min(top, Math.max(maxScroll, 0)));
-      if (maxScroll >= top) this.cancelRestore();
+      if (maxScroll >= top && this.restoring && !this.restoring.settle) {
+        this.restoring.settle = setTimeout(stop, RESTORE_SETTLE);
+      }
     };
     const stop = () => this.cancelRestore();
-    this.restoring = { stop, observer: null, timeout: null };
+    this.restoring = { stop, observers: [], timeout: null, settle: null };
     USER_SCROLL_EVENTS.forEach((type) =>
       window.addEventListener(type, stop, { passive: true }),
     );
     if (typeof ResizeObserver !== 'undefined') {
-      this.restoring.observer = new ResizeObserver(attempt);
-      this.restoring.observer.observe(document.body);
+      const observer = new ResizeObserver(attempt);
+      observer.observe(document.body);
+      this.restoring.observers.push(observer);
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      const observer = new MutationObserver(attempt);
+      observer.observe(document.body, { childList: true, subtree: true });
+      this.restoring.observers.push(observer);
     }
     this.restoring.timeout = setTimeout(stop, RESTORE_TIMEOUT);
     attempt();
@@ -177,10 +193,11 @@ class ScrollToTop extends React.Component {
 
   cancelRestore() {
     if (!this.restoring) return;
-    const { stop, observer, timeout } = this.restoring;
+    const { stop, observers, timeout, settle } = this.restoring;
     this.restoring = null;
-    observer?.disconnect();
+    observers.forEach((observer) => observer.disconnect());
     clearTimeout(timeout);
+    clearTimeout(settle);
     USER_SCROLL_EVENTS.forEach((type) =>
       window.removeEventListener(type, stop),
     );

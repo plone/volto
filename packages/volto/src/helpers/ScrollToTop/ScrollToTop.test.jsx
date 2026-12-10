@@ -128,6 +128,43 @@ describe('ScrollToTop', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 3000);
   });
 
+  it('waits for the page to grow when only the DOM tells', async () => {
+    // As in themes where `body` keeps the height of the window.
+    delete window.ResizeObserver;
+    const { navigate } = setup();
+    setScrollY(3000);
+    navigate((history) => history.push('/page'));
+
+    pageHeight = 1000;
+    navigate((history) => history.goBack());
+    expect(window.scrollTo).toHaveBeenLastCalledWith(
+      0,
+      pageHeight - window.innerHeight,
+    );
+
+    pageHeight = 6000;
+    await act(async () => {
+      document.body.appendChild(document.createElement('div'));
+    });
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 3000);
+  });
+
+  it('keeps the position while the page settles', () => {
+    const { navigate } = setup();
+    setScrollY(3000);
+    navigate((history) => history.push('/page'));
+
+    navigate((history) => history.goBack());
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 3000);
+
+    // The listing empties while it fetches its results again, then fills.
+    pageHeight = 1000;
+    act(() => resizeObserverCallbacks.forEach((callback) => callback()));
+    pageHeight = 6000;
+    act(() => resizeObserverCallbacks.forEach((callback) => callback()));
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 3000);
+  });
+
   it('stops restoring when the user scrolls', () => {
     const { navigate } = setup();
     setScrollY(3000);
