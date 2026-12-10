@@ -1,0 +1,1 @@
+Fix `apiPath` and `publicURL` of a concurrent request ending up in the server-rendered page when `RAZZLE_API_PATH` is not set. @jensens
