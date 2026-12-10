@@ -28,17 +28,14 @@ vi.mock('@plone/volto/helpers/Html/Html', () => ({
   ),
 }));
 
-function get(port, host, path) {
+function get(port, path, headers) {
   return new Promise((resolve, reject) => {
     http
-      .get(
-        { host: '127.0.0.1', port, path, headers: { Host: host } },
-        (res) => {
-          let body = '';
-          res.on('data', (chunk) => (body += chunk));
-          res.on('end', () => resolve({ status: res.statusCode, body }));
-        },
-      )
+      .get({ host: '127.0.0.1', port, path, headers }, (res) => {
+        let body = '';
+        res.on('data', (chunk) => (body += chunk));
+        res.on('end', () => resolve({ status: res.statusCode, body }));
+      })
       .on('error', reject);
   });
 }
@@ -73,25 +70,46 @@ describe('server-side rendering without RAZZLE_API_PATH', () => {
     global.__SERVER__ = false;
   });
 
-  it('keeps the host of its own request while another request comes in', async () => {
+  // Renders a page and, while it waits for its data, sends a health check
+  // with the pod IP as host.
+  async function renderDuringHealthCheck(headers) {
+    let dataRequested;
     let finishLoading;
-    loadOnServer.mockReturnValue(
-      new Promise((resolve) => {
+    const loading = new Promise((resolve) => {
+      dataRequested = resolve;
+    });
+    loadOnServer.mockImplementationOnce(() => {
+      dataRequested();
+      return new Promise((resolve) => {
         finishLoading = resolve;
-      }),
-    );
+      });
+    });
 
-    const page = get(port, 'alpha.test', '/');
-    await vi.waitFor(() => expect(loadOnServer).toHaveBeenCalled());
-
-    // A health check with the pod IP as host, while the page waits for its data.
-    await get(port, '10.9.9.9', '/ok');
+    const page = get(port, '/', headers);
+    await loading;
+    await get(port, '/ok', { Host: '10.9.9.9' });
     finishLoading();
+    return page;
+  }
 
-    const { status, body } = await page;
+  it('keeps the host of its own request while another request comes in', async () => {
+    const { status, body } = await renderDuringHealthCheck({
+      Host: 'alpha.test',
+    });
     expect(status).toBe(200);
     expect(body).toContain('data-api-path="http://alpha.test"');
     expect(body).toContain('data-public-url="http://alpha.test"');
     expect(body).toContain('<link rel="canonical" href="http://alpha.test"/>');
+  });
+
+  it('keeps the protocol from X-Forwarded-Proto', async () => {
+    const { status, body } = await renderDuringHealthCheck({
+      Host: 'alpha.test',
+      'X-Forwarded-Proto': 'https',
+    });
+    expect(status).toBe(200);
+    expect(body).toContain('data-api-path="https://alpha.test"');
+    expect(body).toContain('data-public-url="https://alpha.test"');
+    expect(body).toContain('<link rel="canonical" href="https://alpha.test"/>');
   });
 });
