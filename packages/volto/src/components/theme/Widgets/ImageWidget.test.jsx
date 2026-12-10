@@ -9,7 +9,9 @@ const mockStore = configureStore();
 describe('ImageWidget', () => {
   const store = mockStore({
     intl: { locale: 'en', messages: {} },
-    site: { data: { 'plone.image_scales': { preview: {}, listing: {} } } },
+    site: {
+      data: { 'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'] },
+    },
   });
 
   it('renders an empty image view widget component', () => {

@@ -17,6 +17,73 @@ myst:
 
 <!-- towncrier release notes start -->
 
+## 19.8.3 (2026-12-07)
+
+### Bugfix
+
+- Reset actions and navigation on logout so authenticated actions and private navigation items do not remain visible when anonymous users cannot access the landing page. @Somilg11 [#8380](https://github.com/plone/volto/issues/8380)
+- Added correct padding to "Links and references". @TimoBroeskamp [#8465](https://github.com/plone/volto/issues/8465)
+- Fix download and display-file links not keeping the subpath prefix when Volto is deployed under a subpath. @wesleybl [#8550](https://github.com/plone/volto/issues/8550)
+- Fixed the `Image` component reading the site's image scales from `plone.image_scales`, a key the `@site` endpoint does not return, instead of `plone.allowed_sizes`, so it never added the original image to the `srcset` when the image lacked some scales. @sneridagh [#8576](https://github.com/plone/volto/issues/8576)
+
+### Internal
+
+- Added an acceptance test that headings are out of the Tab order and still receive focus from table of contents links. @jladage [#8570](https://github.com/plone/volto/issues/8570)
+- Cancelled superseded CI runs of a pull request, and gave each Cypress failure artifact a unique name, so the screenshots and videos of every failing acceptance job get uploaded. @sneridagh 
+- Fixed the flaky acceptance tests that use the external `volto-colorful.png` image from GitHub (image block, teaser, video, and image widget tests) by adding the `cy.interceptExternalImage` command, which serves it from a local fixture and removes their dependency on network availability. @wesleybl 
+- Ran the CI workflows once per pull request, from this repository or a fork, so their checks can be required. @sneridagh 
+- Split the README link check: pull requests now only check links inside the repository, and external URLs are checked weekly and reported in an issue instead of failing unrelated builds. @sneridagh 
+- Update devDependency: `cypress` 15.21.2, which fixes `cypress run` aborting with `* is not a valid URL` when opening the second spec in Chrome 158 and later. @nileshgulia1 
+
+### Documentation
+
+- Remove www.comune.modena.it from README.md. @wesleybl [#8553](https://github.com/plone/volto/issues/8553)
+
+## 19.8.2 (2026-11-24)
+
+### Bugfix
+
+- Fixed the content type layout editor so it uses the `page-edit` id, like the regular edit form. @iFlameing 
+
+### Internal
+
+- Fixed the flaky `QuerystringWidget` snapshot test. @iFlameing 
+
+## 19.8.1 (2026-11-20)
+
+### Bugfix
+
+- Fixed multi-selection of blocks within container blocks (grid, group, columns) and ensured the copy/paste toolbar works reliably across nested forms. @nileshgulia1 [#8417](https://github.com/plone/volto/issues/8417)
+- Fixed the Add page showing a blank view or the add form to users who can't add that content type. @iFlameing 
+- Fixed the login redirect from the Unauthorized page so it returns to the page's full URL, including its query string. @iFlameing 
+
+## 19.8.0 (2026-11-18)
+
+### Feature
+
+- Added a `table` layout to `ObjectListWidget`, with `columns`, `cells`, `itemTitle` and `maxItems`, where each item is edited in a dialog that writes back only on Save and has a menu with Move up, Move down, Duplicate and a confirmed Remove. Added `fixedItems`, which hides Add, Duplicate and Remove so that the items of a list cannot be added or removed. Nested validation of `object` and `object_list` fields now runs on submit and opens the first item with errors (fixes #7077). Added `validateItem` and `itemIds: false`, and schema functions now receive `intl`. Based on the work in #7078 and #7169. @alexandreIFB [#8538](https://github.com/plone/volto/issues/8538)
+- Added `document_model`, `document` and `kind` to the `@blocks-schema` endpoint, so clients know how content stores its blocks, with `documentModel` utilities for add-ons and the `type` parameter. @sneridagh 
+
+### Bugfix
+
+- Fix select dropdown options being clipped inside modals. @iRohitSingh 
+
+## 19.7.1 (2026-11-16)
+
+### Feature
+
+- Documented the Lead Image block (`leadimage`) in a `docs.block.md` file, so that the `/@blocks-schema` endpoint and the reference docs describe it. The docs say that the image comes from the content item's lead image field, and that the block stores only its alignment and optional link. @ericof [#8531](https://github.com/plone/volto/issues/8531)
+
+### Bugfix
+
+- Fixed the toolbar Add button showing on non-multilingual sites for users who cannot add content. @iFlameing [#8537](https://github.com/plone/volto/issues/8537)
+
+### Internal
+
+- Added a CI workflow that runs the Volto Light Theme frontend test suite against the Volto branch from the push, replacing the `core` folder with the pushed Volto branch. @wesleybl 
+- Update devDependency: release-it 21.1.2. @davisagli 
+- Update to Plone 6.2.3 @sneridagh 
+
 ## 19.7.0 (2026-11-06)
 
 ### Feature
