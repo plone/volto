@@ -5,6 +5,7 @@ import type {
   ComponentsConfig,
   ExperimentalConfig,
   SettingsConfig,
+  SetContentTypeOptions,
   GetSlotArgs,
   GetSlotReturn,
   SlotComponent,
@@ -52,6 +53,31 @@ type MappableWidgetKeys = {
     ? K
     : never;
 }[keyof WidgetsConfig];
+
+/**
+ * Adds or removes a content type in one of the settings lists, without
+ * duplicates. A list that does not exist yet is created when adding.
+ *
+ * :param settings: the settings object that holds the list
+ * :param key: the name of the list, such as ``downloadableObjects``
+ * :param type: the content type
+ * :param present: ``true`` to add the type, ``false`` to remove it
+ */
+function setContentTypeListMember(
+  settings: Record<string, any>,
+  key: string,
+  type: string,
+  present: boolean,
+) {
+  const list: string[] = settings[key] || [];
+  if (present) {
+    if (!list.includes(type)) {
+      settings[key] = [...list, type];
+    }
+  } else if (list.includes(type)) {
+    settings[key] = list.filter((item) => item !== type);
+  }
+}
 
 class Config {
   public _data: ConfigData | Record<string, never>;
@@ -227,6 +253,90 @@ class Config {
       } catch (error) {
         // eslint-disable-next-line no-console
         console.warn(`Not setting the component displayName because ${error}`);
+      }
+    }
+  }
+
+  /**
+   * Configures a content type with one call. It is a facade: it writes to the
+   * registry keys that hold each part of a content type, and those keys stay
+   * the source of truth. A field that is not given leaves its current value
+   * alone.
+   *
+   * :param options: the content type and the fields to set; see
+   *   ``SetContentTypeOptions``
+   * :raises Error: when no ``type`` is given, or when ``downloadable`` and
+   *   ``viewableInBrowser`` are both ``true``
+   */
+  setContentType(options: SetContentTypeOptions) {
+    const {
+      type,
+      view,
+      icon,
+      initialBlocks,
+      initialBlocksFocus,
+      downloadable,
+      viewableInBrowser,
+    } = options;
+    if (!type) {
+      throw new Error('No content type provided');
+    }
+    if (downloadable === true && viewableInBrowser === true) {
+      throw new Error(
+        `${type} cannot be both downloadable and viewable in the browser`,
+      );
+    }
+
+    const views = this._data.views as Record<string, any>;
+    const settings = this._data.settings as Record<string, any>;
+    const blocks = this._data.blocks as Record<string, any>;
+
+    if (view !== undefined) {
+      views.contentTypesViews = views.contentTypesViews || {};
+      views.contentTypesViews[type] = view;
+    }
+    if (icon !== undefined) {
+      settings.contentIcons = settings.contentIcons || {};
+      settings.contentIcons[type] = icon;
+    }
+    if (initialBlocks !== undefined) {
+      blocks.initialBlocks = blocks.initialBlocks || {};
+      blocks.initialBlocks[type] = initialBlocks;
+    }
+    // A null initialBlocksFocus means that no block is focused at all, which
+    // is a choice for the whole registry, so it is not replaced here.
+    if (
+      initialBlocksFocus !== undefined &&
+      blocks.initialBlocksFocus !== null
+    ) {
+      blocks.initialBlocksFocus = blocks.initialBlocksFocus || {};
+      blocks.initialBlocksFocus[type] = initialBlocksFocus;
+    }
+    if (downloadable !== undefined) {
+      setContentTypeListMember(
+        settings,
+        'downloadableObjects',
+        type,
+        downloadable,
+      );
+      if (downloadable) {
+        setContentTypeListMember(
+          settings,
+          'viewableInBrowserObjects',
+          type,
+          false,
+        );
+      }
+    }
+    if (viewableInBrowser !== undefined) {
+      setContentTypeListMember(
+        settings,
+        'viewableInBrowserObjects',
+        type,
+        viewableInBrowser,
+      );
+      if (viewableInBrowser) {
+        setContentTypeListMember(settings, 'downloadableObjects', type, false);
       }
     }
   }
