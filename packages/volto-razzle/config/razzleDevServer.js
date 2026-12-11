@@ -11,9 +11,9 @@ class razzleDevServer extends devServer {
     this.verbose = verbose;
   }
 
-  showStatus() {
+  async logStatus() {
     if (this.verbose) {
-      super.showStatus();
+      await super.logStatus();
     }
   }
 }
