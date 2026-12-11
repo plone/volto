@@ -855,8 +855,8 @@ importers:
         specifier: 5.2.2
         version: 5.2.2(webpack@5.105.4(esbuild@0.25.12))
       css-loader:
-        specifier: 5.2.7
-        version: 5.2.7(webpack@5.105.4(esbuild@0.25.12))
+        specifier: 7.1.5
+        version: 7.1.5(webpack@5.105.4(esbuild@0.25.12))
       cypress:
         specifier: 'catalog:'
         version: 15.21.2
@@ -1114,8 +1114,8 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0(webpack@5.105.4(esbuild@0.25.12))
       css-loader:
-        specifier: ^5.0.0
-        version: 5.2.7(webpack@5.105.4(esbuild@0.25.12))
+        specifier: ^7.1.5
+        version: 7.1.5(webpack@5.105.4(esbuild@0.25.12))
       css-minimizer-webpack-plugin:
         specifier: ^8.0.0
         version: 8.0.0(clean-css@5.3.3)(esbuild@0.25.12)(lightningcss@1.33.0)(webpack@5.105.4(esbuild@0.25.12))
@@ -5448,18 +5448,24 @@ packages:
     resolution: {integrity: sha512-8HFEBPKhOpJPEPu70wJJetjKta86Gw9+CCyCnB3sui2qQfOvRyqBy4IKLKKAwdMpWb2lHXWk9Wb4Z6AmaUT1Pg==}
     engines: {node: '>=12'}
 
-  css-loader@5.2.7:
-    resolution: {integrity: sha512-Q7mOvpBNBG7YrVGMxRxcBJZFL75o+cH2abNASdibkj/fffYD8qWbInZrD0S9ccI6vZclF3DsHE7njGlLtaHbhg==}
-    engines: {node: '>= 10.13.0'}
-    peerDependencies:
-      webpack: ^4.27.0 || ^5.0.0
-
   css-loader@6.11.0:
     resolution: {integrity: sha512-CTJ+AEQJjq5NzLga5pE39qdiSV56F8ywCIsqNIRF0r7BDgWsN25aazToqAFg7ZrtA/U016xudB3ffgweORxX7g==}
     engines: {node: '>= 12.13.0'}
     peerDependencies:
       '@rspack/core': 0.x || 1.x
       webpack: ^5.0.0
+    peerDependenciesMeta:
+      '@rspack/core':
+        optional: true
+      webpack:
+        optional: true
+
+  css-loader@7.1.5:
+    resolution: {integrity: sha512-Q7iAfQkU2twNBryKX/vGAlE+GAmkF7quhSzAGNK8fBimxk3+tqg245rH52UPb9dioBolBc8rP0ihmHBaDTJQBA==}
+    engines: {node: '>= 18.12.0'}
+    peerDependencies:
+      '@rspack/core': 0.x || ^1.0.0 || ^2.0.0-0
+      webpack: ^5.27.0
     peerDependenciesMeta:
       '@rspack/core':
         optional: true
@@ -15329,21 +15335,20 @@ snapshots:
 
   css-functions-list@3.3.3: {}
 
-  css-loader@5.2.7(webpack@5.105.4(esbuild@0.25.12)):
+  css-loader@6.11.0(webpack@5.105.4(esbuild@0.25.12)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.30)
-      loader-utils: 2.0.4
       postcss: 8.5.30
       postcss-modules-extract-imports: 3.1.0(postcss@8.5.30)
       postcss-modules-local-by-default: 4.2.0(postcss@8.5.30)
       postcss-modules-scope: 3.2.1(postcss@8.5.30)
       postcss-modules-values: 4.0.0(postcss@8.5.30)
       postcss-value-parser: 4.2.0
-      schema-utils: 3.3.0
       semver: 7.8.5
+    optionalDependencies:
       webpack: 5.105.4(esbuild@0.25.12)
 
-  css-loader@6.11.0(webpack@5.105.4(esbuild@0.25.12)):
+  css-loader@7.1.5(webpack@5.105.4(esbuild@0.25.12)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.30)
       postcss: 8.5.30
