@@ -35,7 +35,7 @@ It is usually better and quicker to move your items into new locations and copy 
 (upgrade-guide-vitest-4-label)=
 
 ### Vitest has been upgraded to version 4
-```{versionchanged} Volto 19.8.3
+```{versionchanged} Volto 19.9.0
 ```
 
 Volto now uses {term}`Vitest` 4 for its unit tests, instead of Vitest 3.
