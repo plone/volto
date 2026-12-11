@@ -35,7 +35,7 @@ It is usually better and quicker to move your items into new locations and copy 
 (pnpm-plugin-volto-label)=
 
 ### Optional: upgrade to `pnpm` 12 and get the shared `pnpm` settings from `@plone/pnpm-plugin-volto`
-```{versionadded} Volto 19.8.0
+```{versionadded} Volto 19.9.0
 ```
 
 Volto now publishes `@plone/pnpm-plugin-volto`, a `pnpm` [config dependency](https://pnpm.io/config-dependencies) with the `pnpm` settings that every Volto project needs: `overrides`, `allowBuilds`, and `publicHoistPattern`.

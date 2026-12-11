@@ -1,8 +1,7 @@
 {
   "overrides": {
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
-    "react-refresh": "^0.14.2",
-    "tinypool": "^2.1.2"
+    "react-refresh": "^0.14.2"
   },
   "allowBuilds": {
     "@parcel/watcher": false,

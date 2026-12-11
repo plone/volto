@@ -12,12 +12,15 @@ test('adds the shared settings to an empty config', () => {
 
 test("keeps the project's own values over the shared ones", () => {
   const config = hooks.updateConfig({
-    overrides: { tinypool: '2.2.0', 'left-pad': '1.3.0' },
+    overrides: { 'react-refresh': '^0.14.0', 'left-pad': '1.3.0' },
     allowBuilds: { cypress: false },
   });
-  assert.equal(config.overrides.tinypool, '2.2.0');
+  assert.equal(config.overrides['react-refresh'], '^0.14.0');
   assert.equal(config.overrides['left-pad'], '1.3.0');
-  assert.equal(config.overrides['react-refresh'], '^0.14.2');
+  assert.equal(
+    config.overrides['@pmmmwh/react-refresh-webpack-plugin'],
+    '^0.5.15',
+  );
   assert.equal(config.allowBuilds.cypress, false);
   assert.equal(config.allowBuilds.esbuild, true);
 });
