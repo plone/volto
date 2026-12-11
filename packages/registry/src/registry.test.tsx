@@ -1425,3 +1425,173 @@ describe('Widgets registry: getWidget', () => {
     expect(Widget).not.toBe(config.widgets.default);
   });
 });
+
+describe('Content type configuration: setContentType', () => {
+  const MockView = () => <div data-testid="video-view">Video</div>;
+
+  beforeEach(() => {
+    config.set('views', { contentTypesViews: {} });
+    config.set('settings', {
+      contentIcons: {},
+      downloadableObjects: [],
+      viewableInBrowserObjects: [],
+    });
+    config.set('blocks', {
+      initialBlocks: {},
+      initialBlocksFocus: {},
+    });
+  });
+
+  it('sets the view of the content type', () => {
+    config.setContentType({ type: 'Video', view: MockView });
+    expect(config.views.contentTypesViews.Video).toBe(MockView);
+  });
+
+  it('sets the icon of the content type', () => {
+    config.setContentType({ type: 'Video', icon: 'video.svg' });
+    expect(config.settings.contentIcons.Video).toBe('video.svg');
+  });
+
+  it('sets the initial blocks as block types', () => {
+    config.setContentType({
+      type: 'Video',
+      initialBlocks: ['title', 'slate'],
+    });
+    expect(config.blocks.initialBlocks.Video).toEqual(['title', 'slate']);
+  });
+
+  it('sets the initial blocks as block data with @type', () => {
+    const initialBlocks = [{ '@type': 'title' }, { '@type': 'slate' }];
+    config.setContentType({ type: 'Video', initialBlocks });
+    expect(config.blocks.initialBlocks.Video).toEqual(initialBlocks);
+  });
+
+  it('sets the block focused when the form opens', () => {
+    config.setContentType({ type: 'Video', initialBlocksFocus: 'title' });
+    expect(config.blocks.initialBlocksFocus.Video).toBe('title');
+  });
+
+  it('adds the type to downloadableObjects on true', () => {
+    config.setContentType({ type: 'Video', downloadable: true });
+    expect(config.settings.downloadableObjects).toEqual(['Video']);
+  });
+
+  it('adds the type to viewableInBrowserObjects on true', () => {
+    config.setContentType({ type: 'Video', viewableInBrowser: true });
+    expect(config.settings.viewableInBrowserObjects).toEqual(['Video']);
+  });
+
+  it('does not duplicate the type in a list', () => {
+    config.setContentType({ type: 'Video', downloadable: true });
+    config.setContentType({ type: 'Video', downloadable: true });
+    expect(config.settings.downloadableObjects).toEqual(['Video']);
+  });
+
+  it('removes the type from downloadableObjects on false', () => {
+    config.set('settings', {
+      ...config.settings,
+      downloadableObjects: ['File', 'Video'],
+    });
+    config.setContentType({ type: 'Video', downloadable: false });
+    expect(config.settings.downloadableObjects).toEqual(['File']);
+  });
+
+  it('removes the type from viewableInBrowserObjects on false', () => {
+    config.set('settings', {
+      ...config.settings,
+      viewableInBrowserObjects: ['Video', 'File'],
+    });
+    config.setContentType({ type: 'Video', viewableInBrowser: false });
+    expect(config.settings.viewableInBrowserObjects).toEqual(['File']);
+  });
+
+  it('keeps the lists as they are on false for a type not in them', () => {
+    config.set('settings', {
+      ...config.settings,
+      downloadableObjects: ['File'],
+      viewableInBrowserObjects: ['Image'],
+    });
+    config.setContentType({
+      type: 'Video',
+      downloadable: false,
+      viewableInBrowser: false,
+    });
+    expect(config.settings.downloadableObjects).toEqual(['File']);
+    expect(config.settings.viewableInBrowserObjects).toEqual(['Image']);
+  });
+
+  it('removes the type from viewableInBrowserObjects when downloadable is true', () => {
+    config.setContentType({ type: 'Video', viewableInBrowser: true });
+    config.setContentType({ type: 'Video', downloadable: true });
+    expect(config.settings.downloadableObjects).toEqual(['Video']);
+    expect(config.settings.viewableInBrowserObjects).toEqual([]);
+  });
+
+  it('removes the type from downloadableObjects when viewableInBrowser is true', () => {
+    config.setContentType({ type: 'Video', downloadable: true });
+    config.setContentType({ type: 'Video', viewableInBrowser: true });
+    expect(config.settings.viewableInBrowserObjects).toEqual(['Video']);
+    expect(config.settings.downloadableObjects).toEqual([]);
+  });
+
+  it('refuses to set downloadable and viewableInBrowser both to true', () => {
+    expect(() =>
+      config.setContentType({
+        type: 'Video',
+        downloadable: true,
+        viewableInBrowser: true,
+      }),
+    ).toThrow(/cannot be both downloadable and viewable in the browser/);
+    expect(config.settings.downloadableObjects).toEqual([]);
+    expect(config.settings.viewableInBrowserObjects).toEqual([]);
+  });
+
+  it('creates the registry keys when they are missing', () => {
+    config.set('views', {});
+    config.set('settings', {});
+    config.set('blocks', {});
+    config.setContentType({
+      type: 'Video',
+      view: MockView,
+      icon: 'video.svg',
+      initialBlocks: ['title'],
+      initialBlocksFocus: 'title',
+      downloadable: true,
+    });
+    expect(config.views.contentTypesViews.Video).toBe(MockView);
+    expect(config.settings.contentIcons.Video).toBe('video.svg');
+    expect(config.blocks.initialBlocks.Video).toEqual(['title']);
+    expect(config.blocks.initialBlocksFocus.Video).toBe('title');
+    expect(config.settings.downloadableObjects).toEqual(['Video']);
+  });
+
+  it('leaves the fields that are not given alone on a second call', () => {
+    config.setContentType({
+      type: 'Video',
+      view: MockView,
+      icon: 'video.svg',
+      initialBlocks: ['title', 'slate'],
+      initialBlocksFocus: 'title',
+      downloadable: true,
+    });
+    config.setContentType({ type: 'Video', icon: 'new-video.svg' });
+    expect(config.settings.contentIcons.Video).toBe('new-video.svg');
+    expect(config.views.contentTypesViews.Video).toBe(MockView);
+    expect(config.blocks.initialBlocks.Video).toEqual(['title', 'slate']);
+    expect(config.blocks.initialBlocksFocus.Video).toBe('title');
+    expect(config.settings.downloadableObjects).toEqual(['Video']);
+  });
+
+  it('leaves the other content types alone', () => {
+    config.setContentType({ type: 'File', downloadable: true });
+    config.setContentType({ type: 'Video', downloadable: true });
+    config.setContentType({ type: 'Video', downloadable: false });
+    expect(config.settings.downloadableObjects).toEqual(['File']);
+  });
+
+  it('keeps the initialBlocksFocus of the whole registry when it is null', () => {
+    config.set('blocks', { initialBlocks: {}, initialBlocksFocus: null });
+    config.setContentType({ type: 'Video', initialBlocksFocus: 'title' });
+    expect(config.blocks.initialBlocksFocus).toBeNull();
+  });
+});
