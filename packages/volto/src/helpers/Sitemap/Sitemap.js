@@ -39,12 +39,12 @@ const getRequestURLs = (req) => {
 /**
  * Same as toPublicURL in helpers/Url/Url, with the apiPath and publicURL of
  * the request instead of the shared settings.
- * @function toPublicURL
+ * @function toRequestPublicURL
  * @param {string} url URL of the object
  * @param {Object} urls apiPath and publicURL from getRequestURLs
  * @return {string} Public URL
  */
-const toPublicURL = (url, { apiPath, publicURL }) =>
+const toRequestPublicURL = (url, { apiPath, publicURL }) =>
   publicURL.concat(
     url &&
       url
@@ -63,8 +63,8 @@ export const generateSitemap = (_req, start = 0, size = undefined) =>
   new Promise((resolve) => {
     const { settings } = config;
     const apiSuffix = getApiSuffix();
-    const apiPath = settings.internalApiPath ?? settings.apiPath;
     const urls = getRequestURLs(_req);
+    const apiPath = settings.internalApiPath ?? urls.apiPath;
     const request = superagent.get(
       `${apiPath}${apiSuffix}/@search?metadata_fields=modified&b_start=${start}&b_size=${
         size !== undefined ? size : 100000000
@@ -83,7 +83,7 @@ export const generateSitemap = (_req, start = 0, size = undefined) =>
         const items = map(
           body.items,
           (item) =>
-            `  <url>\n    <loc>${toPublicURL(item['@id'], urls)}</loc>\n
+            `  <url>\n    <loc>${toRequestPublicURL(item['@id'], urls)}</loc>\n
             <lastmod>${item.modified}</lastmod>\n  </url>`,
         );
         const result = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">\n${items.join(
@@ -106,8 +106,8 @@ export const generateSitemapIndex = (_req, gzip = false) =>
   new Promise((resolve) => {
     const { settings } = config;
     const apiSuffix = getApiSuffix();
-    const apiPath = settings.internalApiPath ?? settings.apiPath;
     const urls = getRequestURLs(_req);
+    const apiPath = settings.internalApiPath ?? urls.apiPath;
     const request = superagent.get(
       `${apiPath}${apiSuffix}/@search?metadata_fields=modified&b_size=0&use_site_search_settings=1`,
     );
@@ -124,7 +124,7 @@ export const generateSitemapIndex = (_req, gzip = false) =>
           { length: Math.ceil(body.items_total / SITEMAP_BATCH_SIZE) },
           (_, i) =>
             `  <sitemap>
-    <loc>${toPublicURL('/sitemap' + (i + 1) + '.xml.gz', urls)}</loc>
+    <loc>${toRequestPublicURL('/sitemap' + (i + 1) + '.xml.gz', urls)}</loc>
   </sitemap>`,
         );
         const result = `<?xml version="1.0" encoding="UTF-8"?>
