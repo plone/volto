@@ -1,0 +1,1 @@
+Fix the literal `[local]` in the class names of a `*.module.less` file in production builds. The custom `getLocalIdent` function of the LESS plugin is gone, `css-loader` 7 does not need it. @jensens

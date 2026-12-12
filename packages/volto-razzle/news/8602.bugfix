@@ -1,0 +1,1 @@
+Update `css-loader` from 5 to 7.1.5. A CSS module in a `.css` file now gets the same class names in the client build and in the server build. The `.css` rule sets `esModule: false` and `exportLocalsConvention: 'as-is'`, so that `url()`, the default import of a CSS module, and class names with a dash work as before. @jensens

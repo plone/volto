@@ -554,6 +554,12 @@ module.exports = (
           // In production, we use a plugin to extract that CSS to a file, but
           // in development "style" loader enables hot editing of CSS.
           //
+          // "css" loader writes CommonJS (`esModule: false`). Only then a
+          // `url()` becomes a `require()` that the "file" and "url" loaders
+          // above handle, and a CSS module keeps its default export. Without
+          // `exportLocalsConvention` it would then export its class names in
+          // camel case only.
+          //
           // Note: this yields the exact same CSS config as create-react-app.
           {
             test: /\.css$/,
@@ -569,8 +575,10 @@ module.exports = (
                         loader: require.resolve('css-loader'),
                         options: {
                           importLoaders: 1,
+                          esModule: false,
                           modules: {
                             auto: true,
+                            exportLocalsConvention: 'as-is',
                             exportOnlyLocals: true,
                             localIdentName: '[name]__[local]___[hash:base64:5]',
                           },
@@ -593,8 +601,10 @@ module.exports = (
                       loader: require.resolve('css-loader'),
                       options: {
                         importLoaders: 1,
+                        esModule: false,
                         modules: {
                           auto: true,
+                          exportLocalsConvention: 'as-is',
                           localIdentName: '[name]__[local]___[hash:base64:5]',
                         },
                       },
@@ -616,8 +626,10 @@ module.exports = (
                       options: {
                         sourceMap: razzleOptions.enableSourceMaps,
                         importLoaders: 1,
+                        esModule: false,
                         modules: {
                           auto: true,
+                          exportLocalsConvention: 'as-is',
                           localIdentName: '[name]__[local]___[hash:base64:5]',
                         },
                       },
