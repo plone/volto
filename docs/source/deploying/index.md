@@ -18,5 +18,6 @@ seamless-mode
 apache
 sentry
 performance
+cache-groups
 subpath
 ```

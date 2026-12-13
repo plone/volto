@@ -377,6 +377,10 @@ server.get('/*', (req, res) => {
           config,
         );
       } else {
+        // A page for a logged-in user is not for a shared cache
+        if (!authToken && !res.get('Cache-Control')) {
+          res.set(api.cacheGroups.getHeaders());
+        }
         sendHtmlResponse(res, 200, extractor, markup, store, req, config);
       }
     }, errorHandler)

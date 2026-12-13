@@ -1,0 +1,1 @@
+Send the `Cache-Groups` of the API responses with the server-rendered page, so that a caching proxy can expire it when something on it changes. Do not request `@workflow` for anonymous visitors. @jladage

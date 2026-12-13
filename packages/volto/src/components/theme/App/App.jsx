@@ -320,8 +320,11 @@ export function connectAppComponent(AppComponent) {
       },
       {
         key: 'workflow',
-        promise: ({ location, store: { dispatch } }) =>
-          __SERVER__ && dispatch(getWorkflow(getBaseUrl(location.pathname))),
+        // Only the toolbar shows this
+        promise: ({ location, store: { dispatch, getState } }) =>
+          __SERVER__ &&
+          getState().userSession.token &&
+          dispatch(getWorkflow(getBaseUrl(location.pathname))),
       },
     ]),
     injectIntl,

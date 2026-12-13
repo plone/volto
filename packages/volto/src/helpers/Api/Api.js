@@ -6,6 +6,7 @@
 import superagent from 'superagent';
 import Cookies from 'universal-cookie';
 import config from '@plone/volto/registry';
+import CacheGroups from '@plone/volto/helpers/Api/CacheGroups';
 import { addHeadersFactory } from '@plone/volto/helpers/Proxy/Proxy';
 import {
   getApiSuffix,
@@ -50,6 +51,11 @@ class Api {
    */
   constructor(req) {
     const cookies = new Cookies();
+
+    if (req) {
+      // We are in SSR
+      this.cacheGroups = new CacheGroups();
+    }
 
     methods.forEach((method) => {
       this[method] = (
@@ -104,6 +110,8 @@ class Api {
           });
 
           request.end((err, response = {}) => {
+            this.cacheGroups?.add(response);
+
             if (
               checkUrl &&
               request.url &&

@@ -427,6 +427,8 @@ config.settings.okRoute = '/site-is-ok'
 
 `persistentReducers` is a list of reducer names that should use the browser's local storage to persist their data.
 
+(settings-reference-querystringsearchget-label)=
+
 ### `querystringSearchGet`
 
 Volto uses `HTTP POST` requests to query the `@querystring-search` endpoint.
