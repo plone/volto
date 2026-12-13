@@ -3,9 +3,9 @@
  * @module helpers/Api/CacheGroups
  */
 
-export const MAX_GROUPS = 5;
-// The API expires this group after every change. Its responses
-// don't have it: it is for a page that has too many groups.
+export const MAX_GROUPS = 32;
+// The API expires this group after every change. A page or an API response
+// has it instead of its own groups when there are too many.
 export const ANY_CHANGE = '"any"';
 
 /**

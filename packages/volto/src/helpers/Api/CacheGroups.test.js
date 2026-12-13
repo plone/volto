@@ -1,3 +1,4 @@
+import range from 'lodash/range';
 import CacheGroups from './CacheGroups';
 
 const response = (groups, cacheControl) => ({
@@ -43,15 +44,18 @@ describe('CacheGroups', () => {
     expect(headers).not.toHaveProperty('Cache-Control');
   });
 
-  it('has at most five groups, or the one for any change', () => {
+  it('has at most 32 groups, or the one for any change', () => {
     const groupsFor = (...groups) =>
       headersFor(...groups.map((group) => response(group, 's-maxage=60')))[
         'Cache-Groups'
       ];
 
-    expect(groupsFor('"a", "b", "c"', '"c", "d", "e"')).toEqual(
-      '"a", "b", "c", "d", "e"',
-    );
-    expect(groupsFor('"a", "b", "c"', '"d", "e", "f"')).toEqual('"any"');
+    const names = (start, end) =>
+      range(start, end)
+        .map((number) => `"${number}"`)
+        .join(', ');
+
+    expect(groupsFor(names(0, 20), names(10, 32))).toEqual(names(0, 32));
+    expect(groupsFor(names(0, 20), names(10, 33))).toEqual('"any"');
   });
 });
