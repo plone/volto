@@ -9,7 +9,7 @@
     }
   ],
   "license": "MIT",
-  "version": "19.8.2",
+  "version": "19.8.3",
   "repository": {
     "type": "git",
     "url": "git@github.com:plone/volto.git"
@@ -261,7 +261,7 @@
     "babel-plugin-lodash": "3.3.4",
     "babel-plugin-react-intl": "5.1.17",
     "circular-dependency-plugin": "5.2.2",
-    "css-loader": "5.2.7",
+    "css-loader": "7.1.5",
     "cypress": "catalog:",
     "cypress-axe": "1.7.0",
     "cypress-file-upload": "5.0.8",
