@@ -83,6 +83,39 @@ describe('BlocksToolbar pasteBlocks', () => {
     expect(onChangeBlocks).not.toHaveBeenCalled();
   });
 
+  it('pastes only one of two copied blocks restricted to one per page', () => {
+    const onChangeBlocks = paste({
+      formData: formData({ a: { '@type': 'text' } }),
+      blocksClipboard: {
+        copy: [
+          ['b', { '@type': 'once' }],
+          ['c', { '@type': 'once' }],
+        ],
+      },
+    });
+    const { blocks, blocks_layout } = onChangeBlocks.mock.calls[0][0];
+    expect(
+      blocks_layout.items.filter((id) => blocks[id]['@type'] === 'once'),
+    ).toHaveLength(1);
+  });
+
+  it('does not paste copied blocks of an unknown type', () => {
+    const onChangeBlocks = paste({
+      formData: formData({ a: { '@type': 'text' } }),
+      blocksClipboard: {
+        copy: [
+          ['b', { '@type': 'removed' }],
+          ['c', { '@type': 'text' }],
+        ],
+      },
+    });
+    const { blocks, blocks_layout } = onChangeBlocks.mock.calls[0][0];
+    expect(blocks_layout.items.map((id) => blocks[id]['@type'])).toEqual([
+      'text',
+      'text',
+    ]);
+  });
+
   it('does not paste more blocks than maxLength allows', () => {
     const onChangeBlocks = paste({
       formData: formData({ a: { '@type': 'text' } }),

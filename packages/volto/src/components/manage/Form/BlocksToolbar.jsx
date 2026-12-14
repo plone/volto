@@ -120,33 +120,29 @@ export class BlocksToolbarComponent extends React.Component {
   }
 
   // Same rules as the BlockChooser, so paste cannot add a block
-  // that the editor could not add by hand
-  canPasteBlock(blockData) {
-    const {
-      formData,
-      allowedBlocks,
-      showRestricted,
-      navRoot,
-      contentType,
-      user,
-    } = this.props;
+  // that the editor could not add by hand. `properties` is the form
+  // data with the blocks pasted so far, so a block allowed once per
+  // page is not pasted twice
+  canPasteBlock(blockData, properties) {
+    const { allowedBlocks, showRestricted, navRoot, contentType, user } =
+      this.props;
     const blockType = blockData['@type'];
+    const blockConfig = config.blocks.blocksConfig[blockType];
+    if (!blockConfig) {
+      return false;
+    }
     if (!isEmpty(allowedBlocks)) {
       return allowedBlocks.includes(blockType);
     }
     if (showRestricted) {
       return true;
     }
-    const blockConfig = config.blocks.blocksConfig[blockType];
-    return (
-      !blockConfig ||
-      !isBlockRestricted(blockConfig, {
-        properties: formData,
-        navRoot,
-        contentType,
-        user,
-      })
-    );
+    return !isBlockRestricted(blockConfig, {
+      properties,
+      navRoot,
+      contentType,
+      user,
+    });
   }
 
   pasteBlocks(e) {
@@ -166,19 +162,39 @@ export class BlocksToolbarComponent extends React.Component {
     const freeSlots = maxLength
       ? Math.max(maxLength - formData[blocksLayoutFieldname].items.length, 0)
       : blocksData.length;
-    const cloneWithIds = blocksData
-      .filter(([blockId, blockData]) => blockId && !!blockData['@type']) // Removes null blocks
-      .filter(([, blockData]) => this.canPasteBlock(blockData))
-      .map(([blockId, blockData]) => {
-        const blockConfig = config.blocks.blocksConfig[blockData['@type']];
-        return mode === 'copy'
+    const cloneWithIds = [];
+    let properties = formData;
+    for (const [blockId, blockData] of blocksData) {
+      if (cloneWithIds.length >= freeSlots) {
+        break;
+      }
+      if (!blockId || !blockData?.['@type']) {
+        continue; // Removes null blocks
+      }
+      if (!this.canPasteBlock(blockData, properties)) {
+        continue;
+      }
+      const blockConfig = config.blocks.blocksConfig[blockData['@type']];
+      const info =
+        mode === 'copy'
           ? blockConfig.cloneData
             ? blockConfig.cloneData(blockData)
             : [uuid(), cloneBlocks(blockData)]
           : [blockId, blockData]; // if cut/pasting blocks, we don't clone
-      })
-      .filter((info) => !!info) // some blocks may refuse to be copied
-      .slice(0, freeSlots);
+      if (!info) {
+        continue; // some blocks may refuse to be copied
+      }
+      cloneWithIds.push(info);
+      const [id, data] = info;
+      properties = {
+        ...properties,
+        [blocksFieldname]: { ...properties[blocksFieldname], [id]: data },
+        [blocksLayoutFieldname]: {
+          ...properties[blocksLayoutFieldname],
+          items: [...properties[blocksLayoutFieldname].items, id],
+        },
+      };
+    }
     if (cloneWithIds.length === 0) {
       // Keep the clipboard, so cut blocks are not lost
       return;
