@@ -301,7 +301,7 @@
     "resolve-url-loader": "^5.0.0",
     "sass": "1.58.0",
     "sass-loader": "^10.0.3",
-    "semver": "^7.5.4",
+    "semver": "^7.8.6",
     "start-server-and-test": "2.1.5",
     "storybook": "^8.6.15",
     "style-loader": "3.3.1",
