@@ -46,32 +46,30 @@ export settings = {
   appExtras: [
     ...defaultSettings.appExtras,
     {
-      match: '',
-      component: GoogleAnalyticsPing
+      match: "",
+      component: GoogleAnalyticsPing,
       props: {
-        'google-tag': '123456'
-      }
+        "google-tag": "123456",
+      },
     },
     {
       match: {
-        path: '/blogs',
+        path: "/blogs",
         exact: true,
       },
-      component: WordClouds
+      component: WordClouds,
     },
     {
-      path: '/blog/**/edit',
+      match: "/blog/**/edit",
       component: ExtraToolbarButton,
     },
-     {
-      match: {
-       match: '/frontpage',
-       ignore: '/frontpage/images',
-      },
-      component: FrontPage
+    {
+      match: "/frontpage",
+      ignore: "/frontpage/images",
+      component: FrontPage,
     },
-  ]
-}
+  ],
+};
 ```
 
 The above example will apply the rules to their respective routes.
