@@ -277,6 +277,9 @@ class Config {
       initialBlocksFocus,
       downloadable,
       viewableInBrowser,
+      addForm,
+      editForm,
+      translateForm,
     } = options;
     if (!type) {
       throw new Error('No content type provided');
@@ -337,6 +340,22 @@ class Config {
       );
       if (viewableInBrowser) {
         setContentTypeListMember(settings, 'downloadableObjects', type, false);
+      }
+    }
+    // The forms are components of the registry, looked up by name with the
+    // type as their dependency.
+    const forms = {
+      AddForm: addForm,
+      EditForm: editForm,
+      TranslateForm: translateForm,
+    };
+    for (const [name, component] of Object.entries(forms)) {
+      if (component) {
+        this.registerComponent({
+          name,
+          dependencies: [type],
+          component: component as React.ComponentType,
+        });
       }
     }
   }

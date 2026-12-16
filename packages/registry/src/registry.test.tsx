@@ -1594,4 +1594,47 @@ describe('Content type configuration: setContentType', () => {
     config.setContentType({ type: 'Video', initialBlocksFocus: 'title' });
     expect(config.blocks.initialBlocksFocus).toBeNull();
   });
+
+  describe('forms', () => {
+    const AddForm = () => <form>Add</form>;
+    const EditForm = () => <form>Edit</form>;
+    const TranslateForm = () => <form>Translate</form>;
+    const form = (name: string, type: string) =>
+      config.getComponent({ name, dependencies: [type] }).component;
+
+    beforeEach(() => {
+      config.set('components', {});
+    });
+
+    it('registers the add, edit and translate forms for the type', () => {
+      config.setContentType({
+        type: 'Video',
+        addForm: AddForm,
+        editForm: EditForm,
+        translateForm: TranslateForm,
+      });
+      expect(form('AddForm', 'Video')).toBe(AddForm);
+      expect(form('EditForm', 'Video')).toBe(EditForm);
+      expect(form('TranslateForm', 'Video')).toBe(TranslateForm);
+    });
+
+    it('registers only the forms that are given', () => {
+      config.setContentType({ type: 'Video', editForm: EditForm });
+      expect(form('EditForm', 'Video')).toBe(EditForm);
+      expect(form('AddForm', 'Video')).toBeUndefined();
+      expect(form('TranslateForm', 'Video')).toBeUndefined();
+    });
+
+    it('keeps the forms on a second call without them', () => {
+      config.setContentType({ type: 'Video', addForm: AddForm });
+      config.setContentType({ type: 'Video', icon: 'video.svg' });
+      expect(form('AddForm', 'Video')).toBe(AddForm);
+    });
+
+    it('registers the forms for the given type only', () => {
+      config.setContentType({ type: 'Video', addForm: AddForm });
+      expect(form('AddForm', 'Document')).toBeUndefined();
+      expect(config.getComponent('AddForm').component).toBeUndefined();
+    });
+  });
 });

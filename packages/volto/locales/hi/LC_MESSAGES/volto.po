@@ -235,6 +235,7 @@ msgstr "शब्दावली में शब्द जोड़ें"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "{type} जोड़ें"
 
@@ -1354,6 +1355,7 @@ msgstr "मान संपादित करें"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "संपादित करें {title}"
 
@@ -4190,7 +4192,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr "लेन-देन क्रमबद्ध नहीं किए गए हैं"
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "{lang} में अनुवाद करें"
