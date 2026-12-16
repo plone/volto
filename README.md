@@ -172,8 +172,8 @@ You should check the dependencies in their `package.json` for more details.
 - [2024.ploneconf.org](https://github.com/plone/2024.ploneconf.org) - Volto project for [Plone Conference 2024 site](https://2024.ploneconf.org/en)
 - [2025.ploneconf.org](https://github.com/plone/2025.ploneconf.org) - Volto project for [Plone Conference 2025 site](https://2025.ploneconf.org)
 - [Biodiversity Information System for Europe](https://github.com/eea/bise-frontend) - Volto project for Biodiversity Information System for Europe website
-- [Copernicus In-Situ](https://github.com/eea/insitu-frontend) - Volto project for [Copernicus In-Situ website](https://insitu.copernicus.eu)
-- [Copernicus Land Monitoring Service](https://github.com/eea/clms-frontend) - Volto project for [Copernicus Land Monitoring Service website](https://land.copernicus.eu/en)
+- [Copernicus In-Situ](https://github.com/eea/insitu-frontend) - Volto project for Copernicus In-Situ website
+- [Copernicus Land Monitoring Service](https://github.com/eea/clms-frontend) - Volto project for Copernicus Land Monitoring Service website
 - [design-volto-theme](https://github.com/RedTurtle/design-volto-theme) Volto theme for Italian Public Administration
 - [EEA Main Website frontend](https://github.com/eea/eea-website-frontend) - Plone 6 Volto frontend for [European Environment Agency](https://www.eea.europa.eu/en)
 - [European Industrial Emissions Portal](https://github.com/eea/industry-frontend ) - Volto project for European Industrial Emissions Portal website
@@ -183,4 +183,4 @@ You should check the dependencies in their `package.json` for more details.
 - [nsw-design-system-plone6-kit](https://github.com/pretagov/nsw-design-system-plone6-kit) - NSW Design System Plone 6 Kit Volto project for [NSW.gov.au sites](https://digitalnsw.pretagov.com.au/)
 - [plone.org.br](https://github.com/plonegovbr/plone.org.br) - Volto project for the [Brazilian Plone Community](https://plone.org.br)
 - [volto-zeeuwsmuseum-theme](https://github.com/intk/volto-zeeuwsmuseum-theme) - Volto project for the [Zeeuws Museum](https://www.zeeuwsmuseum.nl/en) made for [INTK](https://www.intk.com/en).
-- [WISE-Marine](https://github.com/eea/marine-frontend) - Volto project for [WISE-Marine website](https://water.europa.eu/marine)
+- [WISE-Marine](https://github.com/eea/marine-frontend) - Volto project for WISE-Marine website
