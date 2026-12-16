@@ -4,24 +4,6 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const PostCssFlexBugFixes = require('postcss-flexbugs-fixes');
 const postcssLoadConfig = require('postcss-load-config');
 
-const interpolateName = require('loader-utils').interpolateName;
-
-function normalizePath(file) {
-  return path.sep === '\\' ? file.replace(/\\/g, '/') : file;
-}
-
-// Custom function to not use 'loaderContext._module.matchResource' in hashing CSS class name.
-function getLocalIdent(loaderContext, localIdentName, localName, options) {
-  const relativeResourcePath = normalizePath(
-    path.relative(options.context, loaderContext.resourcePath),
-  );
-
-  // eslint-disable-next-line no-param-reassign
-  options.content = `${options.hashPrefix}${relativeResourcePath}\x00${localName}`;
-
-  return interpolateName(loaderContext, localIdentName, options);
-}
-
 const hasPostCssConfig = () => {
   try {
     return !!postcssLoadConfig.sync();
@@ -55,22 +37,29 @@ const defaultOptions = {
       sourceMap: true,
     },
   },
+  // `esModule: false`: css-loader writes CommonJS. Only then a `url()` becomes
+  // a `require()` that file-loader and url-loader handle, and a CSS module
+  // keeps its default export. Without `exportLocalsConvention` it would then
+  // export its class names in camel case only.
   css: {
     dev: {
       sourceMap: true,
       importLoaders: 2,
+      esModule: false,
       modules: {
         auto: true,
+        exportLocalsConvention: 'as-is',
         localIdentName: '[name]__[local]___[hash:base64:5]',
       },
     },
     prod: {
       sourceMap: false,
       importLoaders: 1,
+      esModule: false,
       modules: {
         auto: true,
+        exportLocalsConvention: 'as-is',
         localIdentName: '[name]__[local]___[hash:base64:5]',
-        getLocalIdent: getLocalIdent,
       },
     },
   },
