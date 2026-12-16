@@ -77,20 +77,28 @@ module.exports = {
           },
         },
       },
+      // `esModule: false`: css-loader writes CommonJS. Only then a `url()`
+      // becomes a `require()` that file-loader and url-loader handle, and a
+      // CSS module keeps its default export. Without `exportLocalsConvention`
+      // it would then export its class names in camel case only.
       css: {
         dev: {
           sourceMap: true,
           importLoaders: 1,
+          esModule: false,
           modules: {
             auto: true,
+            exportLocalsConvention: 'as-is',
             localIdentName: '[name]__[local]___[hash:base64:5]',
           },
         },
         prod: {
           sourceMap: razzleOptions.enableSourceMaps,
           importLoaders: 1,
+          esModule: false,
           modules: {
             auto: true,
+            exportLocalsConvention: 'as-is',
             localIdentName: '[name]__[local]___[hash:base64:5]',
           },
         },

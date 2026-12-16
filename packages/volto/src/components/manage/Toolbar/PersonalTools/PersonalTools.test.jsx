@@ -25,7 +25,7 @@ describe('Toolbar Personal Tools component', () => {
       },
       site: {
         data: {
-          'plone.image_scales': { preview: {}, listing: {} },
+          'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'],
         },
       },
       content: {
@@ -81,7 +81,7 @@ describe('Toolbar Personal Tools component', () => {
       },
       site: {
         data: {
-          'plone.image_scales': { preview: {}, listing: {} },
+          'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'],
         },
       },
       content: {
@@ -138,7 +138,7 @@ describe('Toolbar Personal Tools component', () => {
       },
       site: {
         data: {
-          'plone.image_scales': { preview: {}, listing: {} },
+          'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'],
         },
       },
       content: {
