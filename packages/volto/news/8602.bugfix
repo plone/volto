@@ -1,0 +1,1 @@
+Fix CSS modules that lost their styles after a full page load. A `*.module.css` or `*.module.scss` file got different class names in the client build and in the server build. Update `css-loader` from 5.2.7 to 7.1.5, which names them alike. @jensens
