@@ -1,7 +1,12 @@
 name: Check Production Build (--prod)
 
 on:
+  # Pull requests run on the pull_request event only, so the check reports once
+  # per pull request, from this repository or a fork.
   push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
     paths:
       - '.github/workflows/prod-build.yml'
       - 'package.json'
@@ -28,13 +33,18 @@ on:
       - 'packages/volto-razzle*/**'
       - 'packages/volto-babel-preset-razzle/**'
 
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   CYPRESS_INSTALL_BINARY: 0
   node-version: 26.x
 
 jobs:
   volto-prod-build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: '@plone/volto --prod build'
     runs-on: ubuntu-latest
     steps:

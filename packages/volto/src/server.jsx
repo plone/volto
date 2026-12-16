@@ -127,6 +127,19 @@ server.use(function (err, req, res, next) {
   }
 });
 
+// Without RAZZLE_API_PATH, apiPath and publicURL follow the host of each
+// request. They live in `config.settings`, which all requests share, so a
+// request that comes in while another one waits for its data overwrites
+// them. Call this again right before the synchronous rendering.
+function applyDetectedHost(res) {
+  if (res.locals.detectedHost) {
+    config.settings.apiPath =
+      res.locals.detectedHost + config.settings.subpathPrefix;
+    config.settings.publicURL =
+      res.locals.detectedHost + config.settings.subpathPrefix;
+  }
+}
+
 function setupServer(req, res, next) {
   const api = new Api(req);
 
@@ -153,6 +166,7 @@ function setupServer(req, res, next) {
   const store = configureStore(initialState, history, api);
 
   function errorHandler(error) {
+    applyDetectedHost(res);
     const errorPage = (
       <Provider store={store} onError={reactIntlErrorHandler}>
         <StaticRouter context={{}} location={req.url}>
@@ -181,10 +195,7 @@ function setupServer(req, res, next) {
     res.locals.detectedHost = `${
       req.headers['x-forwarded-proto'] || req.protocol
     }://${req.headers.host}`;
-    config.settings.apiPath =
-      res.locals.detectedHost + config.settings.subpathPrefix;
-    config.settings.publicURL =
-      res.locals.detectedHost + config.settings.subpathPrefix;
+    applyDetectedHost(res);
   }
 
   res.locals = {
@@ -260,6 +271,8 @@ server.get('/*', (req, res) => {
 
   loadOnServer({ store, location, routes, api })
     .then(() => {
+      // From here on everything runs synchronously until the response is sent.
+      applyDetectedHost(res);
       const state = store.getState();
       const initialLang =
         req.universalCookies.get('I18N_LANGUAGE') ||
