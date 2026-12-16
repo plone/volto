@@ -112,7 +112,7 @@
     "deepmerge": "^4.3.1",
     "dependency-graph": "0.10.0",
     "glob": "catalog:",
-    "tmp": "0.2.6"
+    "tmp": "0.2.7"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.16.4",
