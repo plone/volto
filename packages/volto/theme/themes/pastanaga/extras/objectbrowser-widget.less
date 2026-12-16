@@ -65,13 +65,22 @@
 
   ul.object-listing {
     padding: 0;
+
+    &:has(> .image-wrapper) {
+      display: grid;
+      align-content: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+    }
+
+    > .image-wrapper {
+      display: block;
+      padding: 0;
+      margin: 16px 0;
+    }
   }
 
   .image-wrapper {
-    display: block;
-    margin: 16px;
-    float: left;
-
     img,
     .icon-wrapper {
       background-color: #edf1f2;
