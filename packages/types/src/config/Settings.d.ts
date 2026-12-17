@@ -85,8 +85,24 @@ export interface SettingsConfig {
     [key: string]: string[];
   };
   appExtras: {
-    match: string | { path: string; exact: boolean; strict: boolean };
-    ignore?: string | { path: string; exact: boolean; strict: boolean };
+    match:
+      | string
+      | string[]
+      | {
+          path: string | string[];
+          exact?: boolean;
+          strict?: boolean;
+          sensitive?: boolean;
+        };
+    ignore?:
+      | string
+      | string[]
+      | {
+          path: string | string[];
+          exact?: boolean;
+          strict?: boolean;
+          sensitive?: boolean;
+        };
     component: React.ComponentType;
     props?: {
       [key: string]: unknown;
