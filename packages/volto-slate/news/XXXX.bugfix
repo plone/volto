@@ -1,0 +1,1 @@
+Fixed the Markdown list shortcuts (`- `, `* `, `+ `, `1. `, `1) `) in Slate editors that hold several paragraphs, such as rich text fields: they merged the text of every paragraph into one list item and left the old paragraphs below it. Now only the paragraphs in the selection change, the same way the list buttons of the toolbar work. @deodorhunter

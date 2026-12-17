@@ -1,18 +1,17 @@
-import { toggleList } from './utils';
-import { isBlockActive } from '@plone/volto-slate/utils/blocks';
-import { UL, OL, LI, H2, H3, BLOCKQUOTE } from '@plone/volto-slate/constants';
+import { toggleBlock } from '@plone/volto-slate/utils/blocks';
+import { LI, H2, H3, BLOCKQUOTE } from '@plone/volto-slate/constants';
 
 /**
- * Uses the old toggleList function to toggle lists on or off or from a type to another.
+ * Toggles a list on the blocks in the selection, the same way the list
+ * buttons of the toolbar do: a paragraph becomes a list item, a list item of
+ * the other list type switches type, a list item of the same type goes back
+ * to a paragraph. Only the blocks in the selection change, so in an editor
+ * with several paragraphs the other paragraphs are kept as they are.
  * @param {Editor} editor The editor to which to apply the change.
  * @param {string} format A list type.
  */
 export const localToggleList = (editor, format) => {
-  toggleList(editor, {
-    typeList: format,
-    isBulletedActive: !!isBlockActive(editor, UL),
-    isNumberedActive: !!isBlockActive(editor, OL),
-  });
+  toggleBlock(editor, format);
 };
 
 /**
