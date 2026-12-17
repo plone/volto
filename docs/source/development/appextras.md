@@ -46,26 +46,26 @@ export settings = {
   appExtras: [
     ...defaultSettings.appExtras,
     {
-      match: "",
+      match: '',
       component: GoogleAnalyticsPing,
       props: {
-        "google-tag": "123456",
+        'google-tag': '123456',
       },
     },
     {
       match: {
-        path: "/blogs",
+        path: '/blogs',
         exact: true,
       },
       component: WordClouds,
     },
     {
-      match: "/blog/**/edit",
+      match: '/blog/**/edit',
       component: ExtraToolbarButton,
     },
     {
-      match: "/frontpage",
-      ignore: "/frontpage/images",
+      match: '/frontpage',
+      ignore: '/frontpage/images',
       component: FrontPage,
     },
   ],
