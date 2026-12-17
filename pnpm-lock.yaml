@@ -1048,8 +1048,8 @@ importers:
         specifier: ^20.0.1
         version: 20.0.1(@types/node@22.19.18)(magicast@0.3.5)
       semver:
-        specifier: ^7.5.4
-        version: 7.8.0
+        specifier: ^7.8.6
+        version: 7.8.6
       start-server-and-test:
         specifier: 2.1.5
         version: 2.1.5
@@ -7867,6 +7867,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immer@10.2.0:
@@ -11674,6 +11675,11 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   send@0.19.2:
     resolution: {integrity: sha512-VMbMxbDeehAxpOtWJXlcUS5E8iXh6QmN+BkRX1GARS3wRaXEEgzCcB10gTQazO42tpNIya8xIyNx8fll1OFPrg==}
     engines: {node: '>= 0.8.0'}
@@ -13577,7 +13583,7 @@ snapshots:
       cjs-module-lexer: 1.4.3
       fflate: 0.8.2
       lru-cache: 10.4.3
-      semver: 7.8.0
+      semver: 7.8.6
       typescript: 5.6.1-rc
       validate-npm-package-name: 5.0.1
 
@@ -15537,7 +15543,7 @@ snapshots:
       read-package-json-fast: 2.0.3
       readdir-scoped-modules: 1.1.0
       rimraf: 3.0.2
-      semver: 7.8.0
+      semver: 7.8.6
       ssri: 8.0.1
       treeverse: 1.0.4
       walk-up-path: 1.0.0
@@ -15548,16 +15554,16 @@ snapshots:
   '@npmcli/fs@1.1.1':
     dependencies:
       '@gar/promisify': 1.1.3
-      semver: 7.8.0
+      semver: 7.8.6
 
   '@npmcli/fs@2.1.2':
     dependencies:
       '@gar/promisify': 1.1.3
-      semver: 7.8.0
+      semver: 7.8.6
 
   '@npmcli/fs@3.1.1':
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   '@npmcli/git@2.1.0':
     dependencies:
@@ -15567,7 +15573,7 @@ snapshots:
       npm-pick-manifest: 6.1.1
       promise-inflight: 1.0.1
       promise-retry: 2.0.1
-      semver: 7.8.0
+      semver: 7.8.6
       which: 2.0.2
     transitivePeerDependencies:
       - bluebird
@@ -15580,7 +15586,7 @@ snapshots:
       proc-log: 3.0.0
       promise-inflight: 1.0.1
       promise-retry: 2.0.1
-      semver: 7.8.0
+      semver: 7.8.6
       which: 3.0.1
     transitivePeerDependencies:
       - bluebird
@@ -15607,7 +15613,7 @@ snapshots:
       cacache: 15.3.0
       json-parse-even-better-errors: 2.3.1
       pacote: 12.0.3
-      semver: 7.8.0
+      semver: 7.8.6
     transitivePeerDependencies:
       - bluebird
       - supports-color
@@ -16317,7 +16323,7 @@ snapshots:
       magic-string: 0.30.21
       path-browserify: 1.0.1
       process: 0.11.10
-      semver: 7.8.0
+      semver: 7.8.6
       storybook: 8.6.18(prettier@3.2.5)
       style-loader: 3.3.1(webpack@5.105.4)
       terser-webpack-plugin: 5.4.0(webpack@5.105.4)
@@ -16357,7 +16363,7 @@ snapshots:
       jsdoc-type-pratt-parser: 4.8.0
       process: 0.11.10
       recast: 0.23.11
-      semver: 7.8.0
+      semver: 7.8.6
       util: 0.12.5
       ws: 8.20.0
     optionalDependencies:
@@ -16421,7 +16427,7 @@ snapshots:
       react-docgen: 7.1.1
       react-dom: 18.2.0(react@18.2.0)
       resolve: 1.22.12
-      semver: 7.8.0
+      semver: 7.8.6
       storybook: 8.6.18(prettier@3.2.5)
       tsconfig-paths: 4.2.0
       webpack: 5.105.4
@@ -17006,7 +17012,7 @@ snapshots:
       graphemer: 1.4.0
       ignore: 5.3.2
       natural-compare-lite: 1.4.0
-      semver: 7.8.0
+      semver: 7.8.6
       tsutils: 3.21.0(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
@@ -17129,7 +17135,7 @@ snapshots:
       debug: 4.3.4(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      semver: 7.8.0
+      semver: 7.8.6
       tsutils: 3.21.0(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
@@ -17144,7 +17150,7 @@ snapshots:
       globby: 11.1.0
       is-glob: 4.0.3
       minimatch: 9.0.9
-      semver: 7.8.0
+      semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
@@ -17159,7 +17165,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.59.2
       debug: 4.4.3
       minimatch: 10.2.5
-      semver: 7.8.0
+      semver: 7.8.6
       tinyglobby: 0.2.16
       ts-api-utils: 2.5.0(typescript@5.9.3)
       typescript: 5.9.3
@@ -17176,7 +17182,7 @@ snapshots:
       '@typescript-eslint/typescript-estree': 5.62.0(typescript@5.9.3)
       eslint: 8.57.1
       eslint-scope: 5.1.1
-      semver: 7.8.0
+      semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
       - typescript
@@ -19164,7 +19170,7 @@ snapshots:
       postcss-modules-values: 4.0.0(postcss@8.5.15)
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
-      semver: 7.8.0
+      semver: 7.8.6
       webpack: 5.105.4
 
   css-loader@6.11.0(webpack@5.105.4):
@@ -19176,7 +19182,7 @@ snapshots:
       postcss-modules-scope: 3.2.1(postcss@8.5.15)
       postcss-modules-values: 4.0.0(postcss@8.5.15)
       postcss-value-parser: 4.2.0
-      semver: 7.8.0
+      semver: 7.8.6
     optionalDependencies:
       webpack: 5.105.4
 
@@ -19385,7 +19391,7 @@ snapshots:
       process: 0.11.10
       proxy-from-env: 1.0.0
       request-progress: 3.0.0
-      semver: 7.8.0
+      semver: 7.8.6
       supports-color: 8.1.1
       tmp: 0.2.5
       tree-kill: 1.2.2
@@ -20890,7 +20896,7 @@ snapshots:
       minimatch: 3.1.5
       node-abort-controller: 3.1.1
       schema-utils: 3.3.0
-      semver: 7.8.0
+      semver: 7.8.6
       tapable: 2.3.3
       typescript: 5.9.3
       webpack: 5.105.4
@@ -21752,7 +21758,7 @@ snapshots:
 
   is-bun-module@2.0.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   is-callable@1.2.7: {}
 
@@ -22434,7 +22440,7 @@ snapshots:
       jest-resolve: 26.6.2(patch_hash=tmr5fnfjpir3crfu6ze44v7tue)
       natural-compare: 1.4.0
       pretty-format: 26.6.2
-      semver: 7.8.0
+      semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
 
@@ -22459,7 +22465,7 @@ snapshots:
       jest-util: 29.7.0
       natural-compare: 1.4.0
       pretty-format: 29.7.0
-      semver: 7.8.0
+      semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
 
@@ -22683,7 +22689,7 @@ snapshots:
       acorn: 8.16.0
       eslint-visitor-keys: 3.4.3
       espree: 9.6.1
-      semver: 7.8.0
+      semver: 7.8.6
 
   jsonfile@3.0.1:
     optionalDependencies:
@@ -22706,7 +22712,7 @@ snapshots:
       jws: 3.2.3
       lodash: 4.18.1
       ms: 2.1.3
-      semver: 7.8.0
+      semver: 7.8.6
 
   jsprim@1.4.2:
     dependencies:
@@ -23152,7 +23158,7 @@ snapshots:
 
   make-dir@4.0.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   make-error@1.3.6: {}
 
@@ -23952,7 +23958,7 @@ snapshots:
       nopt: 5.0.0
       npmlog: 6.0.2
       rimraf: 3.0.2
-      semver: 7.8.0
+      semver: 7.8.6
       tar: 6.2.1
       which: 2.0.2
     transitivePeerDependencies:
@@ -23969,7 +23975,7 @@ snapshots:
       nopt: 6.0.0
       npmlog: 6.0.2
       rimraf: 3.0.2
-      semver: 7.8.0
+      semver: 7.8.6
       tar: 6.2.1
       which: 2.0.2
     transitivePeerDependencies:
@@ -23982,7 +23988,7 @@ snapshots:
     dependencies:
       growly: 1.3.0
       is-wsl: 2.2.0
-      semver: 7.8.0
+      semver: 7.8.6
       shellwords: 0.1.1
       uuid: 8.3.2
       which: 2.0.2
@@ -24011,7 +24017,7 @@ snapshots:
     dependencies:
       hosted-git-info: 6.1.3
       is-core-module: 2.16.2
-      semver: 7.8.0
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
   normalize-path@2.1.1:
@@ -24036,11 +24042,11 @@ snapshots:
 
   npm-install-checks@4.0.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   npm-install-checks@6.3.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   npm-normalize-package-bin@1.0.1: {}
 
@@ -24052,13 +24058,13 @@ snapshots:
     dependencies:
       hosted-git-info: 6.1.3
       proc-log: 3.0.0
-      semver: 7.8.0
+      semver: 7.8.6
       validate-npm-package-name: 5.0.1
 
   npm-package-arg@8.1.5:
     dependencies:
       hosted-git-info: 4.1.0
-      semver: 7.8.0
+      semver: 7.8.6
       validate-npm-package-name: 3.0.0
 
   npm-packlist@3.0.0:
@@ -24077,14 +24083,14 @@ snapshots:
       npm-install-checks: 4.0.0
       npm-normalize-package-bin: 1.0.1
       npm-package-arg: 8.1.5
-      semver: 7.8.0
+      semver: 7.8.6
 
   npm-pick-manifest@8.0.2:
     dependencies:
       npm-install-checks: 6.3.0
       npm-normalize-package-bin: 3.0.1
       npm-package-arg: 10.1.0
-      semver: 7.8.0
+      semver: 7.8.6
 
   npm-registry-fetch@12.0.2:
     dependencies:
@@ -24717,7 +24723,7 @@ snapshots:
       loader-utils: 2.0.4
       postcss: 8.5.15
       schema-utils: 3.3.0
-      semver: 7.8.0
+      semver: 7.8.6
       webpack: 5.105.4
 
   postcss-loader@8.2.1(postcss@8.5.15)(typescript@5.9.3)(webpack@5.105.4):
@@ -24725,7 +24731,7 @@ snapshots:
       cosmiconfig: 9.0.1(typescript@5.9.3)
       jiti: 2.7.0
       postcss: 8.5.15
-      semver: 7.8.0
+      semver: 7.8.6
     optionalDependencies:
       webpack: 5.105.4
     transitivePeerDependencies:
@@ -26310,7 +26316,7 @@ snapshots:
       loader-utils: 2.0.4
       neo-async: 2.6.2
       schema-utils: 3.3.0
-      semver: 7.8.0
+      semver: 7.8.6
       webpack: 5.105.4
     optionalDependencies:
       sass: 1.99.0
@@ -26410,6 +26416,8 @@ snapshots:
   semver@7.7.4: {}
 
   semver@7.8.0: {}
+
+  semver@7.8.6: {}
 
   send@0.19.2:
     dependencies:
@@ -27493,7 +27501,7 @@ snapshots:
       lodash: 4.18.1
       make-error: 1.3.6
       mkdirp: 1.0.4
-      semver: 7.8.0
+      semver: 7.8.6
       typescript: 5.9.3
       yargs-parser: 20.2.9
 
@@ -27502,7 +27510,7 @@ snapshots:
       chalk: 4.1.2
       enhanced-resolve: 5.21.2
       micromatch: 4.0.8
-      semver: 7.8.0
+      semver: 7.8.6
       typescript: 5.9.3
       webpack: 5.105.4
 
@@ -28075,7 +28083,7 @@ snapshots:
     dependencies:
       '@volar/typescript': 1.11.1
       '@vue/language-core': 1.8.27(typescript@5.9.3)
-      semver: 7.8.0
+      semver: 7.8.6
       typescript: 5.9.3
 
   w3c-hr-time@1.0.2:
@@ -28589,7 +28597,7 @@ snapshots:
       preferred-pm: 3.1.4
       pretty-bytes: 5.3.0
       readable-stream: 4.7.0
-      semver: 7.8.0
+      semver: 7.8.6
       slash: 3.0.0
       strip-ansi: 6.0.1
       text-table: 0.2.0
