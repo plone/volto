@@ -92,7 +92,7 @@ const LinksToItem = (props) => {
     return <Unauthorized />;
   }
   return (
-    <Container id="linkstoitem">
+    <Container id="linkstoitem" className="linkstoitem">
       <Helmet title={intl.formatMessage(messages.linkstoitem)} />
       <Segment.Group raised>
         <Segment className="primary">
@@ -100,6 +100,12 @@ const LinksToItem = (props) => {
             id="Content that links to or references {title}"
             defaultMessage="Content that links to or references {title}"
             values={{ title: <q>{title}</q> }}
+          />
+        </Segment>
+        <Segment secondary>
+          <FormattedMessage
+            id="linkstoitem.description"
+            defaultMessage="This page lists all content that links to this item, either with a hyperlink in its text or through a relation field such as related items. Check it before you delete this item to avoid breaking these links."
           />
         </Segment>
         {relations_found ? (
