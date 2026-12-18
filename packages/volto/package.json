@@ -364,7 +364,7 @@
     "react-test-renderer": "18.2.0",
     "redux-mock-store": "1.5.4",
     "release-it": "^20.0.1",
-    "semver": "^7.5.4",
+    "semver": "^7.8.6",
     "start-server-and-test": "2.1.5",
     "storybook": "^8.6.15",
     "style-loader": "3.3.1",
