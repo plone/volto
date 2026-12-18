@@ -4,22 +4,9 @@ import express from 'express';
 import config from '@plone/volto/registry';
 import {
   createProxyMiddleware,
+  fixRequestBody,
   responseInterceptor,
 } from 'http-proxy-middleware';
-import querystring from 'querystring';
-
-const filter = function (pathname, req) {
-  // Check if pathname is defined, there are some corner cases that pathname is null
-  if (pathname) {
-    // This is the proxy to the API in case the accept header is 'application/json'
-    return (
-      config.settings.devProxyToApiPath &&
-      pathname.startsWith(`${config.settings.subpathPrefix}/++api++`)
-    );
-  } else {
-    return false;
-  }
-};
 
 let _env = null;
 
@@ -47,39 +34,22 @@ function getEnv() {
 
 export default function devProxyMiddleware() {
   const middleware = express.Router();
-  const devProxy = createProxyMiddleware(filter, {
+  const devProxy = createProxyMiddleware({
+    pathFilter: (pathname) =>
+      Boolean(
+        config.settings.devProxyToApiPath &&
+          pathname?.startsWith(`${config.settings.subpathPrefix}/++api++`),
+      ),
     selfHandleResponse: true,
-    onProxyRes: responseInterceptor(
-      async (responseBuffer, proxyRes, req, res) => {
-        return responseBuffer;
-      },
-    ),
-    onProxyReq: (proxyReq, req, res) => {
-      // Fixes https://github.com/chimurai/http-proxy-middleware/issues/320
-      if (!req.body || !Object.keys(req.body).length) {
-        return;
-      }
-
-      const contentType = proxyReq.getHeader('Content-Type');
-      const writeBody = (bodyData) => {
-        proxyReq.setHeader('Content-Length', Buffer.byteLength(bodyData));
-        proxyReq.write(bodyData);
-      };
-
-      if (contentType.includes('application/json')) {
-        writeBody(JSON.stringify(req.body));
-      }
-
-      if (contentType.includes('application/x-www-form-urlencoded')) {
-        writeBody(querystring.stringify(req.body));
-      }
+    on: {
+      proxyRes: responseInterceptor(async (responseBuffer) => responseBuffer),
+      proxyReq: fixRequestBody,
     },
-    // target: serverURL,
-    router: (req) => {
+    router: () => {
       const { serverURL } = getEnv();
       return serverURL;
     },
-    pathRewrite: (path, req) => {
+    pathRewrite: (path) => {
       const { apiPathURL, instancePath } = getEnv();
       const vhSubpath = config.settings.subpathPrefix
         ? config.settings.subpathPrefix
@@ -99,7 +69,7 @@ export default function devProxyMiddleware() {
       return `${target}${path.replace(`${config.settings.subpathPrefix}/++api++`, '')}`;
     },
     changeOrigin: true,
-    logLevel: process.env.DEBUG_HPM ? 'debug' : 'silent',
+    logger: process.env.DEBUG_HPM ? console : undefined,
     ...(process.env.RAZZLE_DEV_PROXY_INSECURE && {
       secure: false,
     }),
