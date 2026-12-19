@@ -1,4 +1,8 @@
-describe('createContent Tests', () => {
+const RESTORE = '.Toastify__toast button[aria-label="Restore"]';
+const DISCARD = '.Toastify__toast button[aria-label="Discard"]';
+const QUESTION = { timeout: 10000 };
+
+describe('Autosave Tests', () => {
   beforeEach(() => {
     cy.autologin();
     cy.createContent({
@@ -44,49 +48,29 @@ describe('createContent Tests', () => {
 
     cy.visit('/my-first-page');
     cy.navigate('/my-first-page/edit');
-    cy.wait(1000);
 
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
-    cy.wait(1000);
-
+    cy.contains('Autosaved content found', QUESTION);
+    cy.get(RESTORE, QUESTION).click();
     cy.getSlate().contains('My first text');
 
     cy.log('visit second page and start editing');
 
     cy.visit('/my-second-page');
     cy.navigate('/my-second-page/edit');
-    cy.wait(1000);
 
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
-    cy.wait(1000);
-
+    cy.get(RESTORE, QUESTION).click();
     cy.getSlate().contains('My second text');
-    cy.reload();
-
-    cy.log(
-      'test is cancel load data will delete from storage (toast does not show)',
-    );
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(1)
-      .click();
-
     cy.wait(1000);
     cy.reload();
 
-    cy.wait(1000);
+    cy.log('Discard removes the draft');
+    cy.get(DISCARD, QUESTION).click();
+    cy.contains('Autosaved content found').should('not.exist');
 
+    cy.wait(1000);
+    cy.reload();
+    cy.getSlate();
+    cy.wait(1000);
     cy.contains('Autosaved content found').should('not.exist');
   });
 
@@ -102,55 +86,32 @@ describe('createContent Tests', () => {
     cy.wait(1000);
     cy.reload();
 
-    cy.log('test if autosaved toast shows retrieved data and click OK to load');
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
-    cy.wait(1000);
+    cy.log('the question stays until it is answered');
+    cy.wait(6000);
+    cy.get(RESTORE, QUESTION).click();
 
     cy.log('test if autosaved data is loaded');
     cy.getSlateTitle().contains('Page 1 title');
     cy.getSlate().contains('Page 1 content');
 
-    cy.log(
-      'test if draft is autosaved after I cancel adding a new page content type',
-    );
-
+    cy.log('Cancel removes the draft');
     cy.get('button.button.cancel').click();
-
     cy.wait(1000);
-
     cy.get('#toolbar-add').click().get('#toolbar-add-document').click();
-
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
+    cy.getSlateTitle();
     cy.wait(1000);
-    cy.getSlateTitle().contains('Page 1 title');
-    cy.getSlate().contains('Page 1 content');
+    cy.contains('Autosaved content found').should('not.exist');
 
+    cy.log('Save removes the draft');
+    cy.getSlateTitle().type('Page 2 title');
     cy.wait(1000);
-
-    cy.log('test if page content type is added as new page after Toolbar Save');
-
     cy.get('#toolbar-save').focus().click();
-    cy.wait(2000);
-    cy.contains('Page 1 title');
-    cy.wait(1000);
-
-    cy.log('test draft is deleted from local storage after save');
+    cy.contains('Page 2 title');
 
     cy.visit('/');
     cy.get('#toolbar-add').click().get('#toolbar-add-document').click();
-
+    cy.getSlateTitle();
     cy.wait(1000);
-
     cy.contains('Autosaved content found').should('not.exist');
   });
 
@@ -163,29 +124,19 @@ describe('createContent Tests', () => {
 
     cy.log('test if comment is retrieved from local storage');
 
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
+    cy.get(RESTORE, QUESTION).click();
     cy.get('#field-comment').contains('This is a comment');
 
     cy.wait(1000);
     cy.reload();
 
-    cy.log(
-      'test if comment is deleted from local storage after selecting Cancel in the Autosave toast',
-    );
+    cy.log('test if comment is deleted from local storage after Discard');
 
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(1)
-      .click();
-
+    cy.get(DISCARD, QUESTION).click();
     cy.wait(1000);
     cy.reload();
+    cy.get('#field-comment');
+    cy.wait(1000);
     cy.contains('Autosaved content found').should('not.exist');
 
     cy.log('adding another comment and save it');
@@ -196,14 +147,7 @@ describe('createContent Tests', () => {
     cy.wait(1000);
     cy.reload();
 
-    cy.get('.toast-inner-content')
-      .contains('Autosaved content found')
-      .get('button.ui.icon.button.save.toast-box')
-      .eq(0)
-      .click();
-
-    cy.wait(1000);
-
+    cy.get(RESTORE, QUESTION).click();
     cy.get('button[type="submit"').click();
 
     cy.get('.comment').contains('This is a another comment');
@@ -212,6 +156,21 @@ describe('createContent Tests', () => {
 
     cy.wait(1000);
     cy.reload();
+    cy.get('#field-comment');
+    cy.wait(1000);
     cy.contains('Autosaved content found').should('not.exist');
+  });
+
+  it('Other forms, like change password, keep no drafts', function () {
+    cy.visit('/change-password');
+    cy.get('#field-oldPassword').type('my-old-secret');
+    cy.get('#field-newPassword').type('my-new-secret');
+    cy.wait(1000);
+    cy.window().then((win) => {
+      const values = Object.keys(win.localStorage).map((key) =>
+        win.localStorage.getItem(key),
+      );
+      expect(values.join(' ')).not.to.contain('secret');
+    });
   });
 });

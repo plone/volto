@@ -13,12 +13,11 @@ const errorMessage =
 vi.mock('@plone/volto/components/manage/Form');
 vi.mock('@plone/volto/helpers/Utils/withSaveAsDraft', async () => {
   const React = await import('react');
-  const { default: config } = await import('@plone/volto/registry');
 
   return {
     default: () => (WrappedComponent) =>
       React.forwardRef((props, ref) =>
-        config.experimental?.saveAsDraft?.enabled ? (
+        props.autosave ? (
           <div data-autosave-wrapper="true">
             <WrappedComponent
               {...props}
@@ -36,15 +35,6 @@ vi.mock('@plone/volto/helpers/Utils/withSaveAsDraft', async () => {
 });
 
 describe('Form', () => {
-  beforeEach(() => {
-    config.experimental = {
-      ...(config.experimental || {}),
-      saveAsDraft: {
-        enabled: false,
-      },
-    };
-  });
-
   it('validates blocks with a blockSchema on submit when there is no content', () => {
     // The content type layout editor renders the form without content
     const { initialBlocksFocus } = config.blocks;
@@ -156,7 +146,7 @@ describe('Form', () => {
     expect(json).toMatchSnapshot();
   });
 
-  it('does not wrap the form with autosave when the experimental flag is disabled', () => {
+  it('does not wrap the form with autosave without the autosave prop', () => {
     const store = mockStore({
       intl: {
         locale: 'en',
@@ -201,14 +191,7 @@ describe('Form', () => {
     ).toHaveLength(0);
   });
 
-  it('wraps the form with autosave when the experimental flag is enabled', () => {
-    config.experimental = {
-      ...config.experimental,
-      saveAsDraft: {
-        enabled: true,
-      },
-    };
-
+  it('wraps the form with autosave with the autosave prop', () => {
     const store = mockStore({
       intl: {
         locale: 'en',
@@ -227,6 +210,7 @@ describe('Form', () => {
       <Provider store={store}>
         <MemoryRouter initialEntries={['/some-route']}>
           <Form
+            autosave
             schema={{
               fieldsets: [
                 {
@@ -370,5 +354,84 @@ describe('Form top-level block selection', () => {
     ).toEqual(['b', 'c']);
 
     getSelection.mockRestore();
+  });
+});
+
+describe('Form autosave', () => {
+  const store = mockStore({
+    intl: { locale: 'en', messages: {} },
+    content: { data: {}, create: { loading: false, loaded: true } },
+  });
+  const schema = {
+    fieldsets: [{ id: 'default', title: 'Default', fields: ['title'] }],
+    properties: { title: {}, description: {} },
+    required: [],
+  };
+  const renderForm = (props) => {
+    const ref = React.createRef();
+    renderer.create(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={['/page/edit']}>
+          <FormComponent
+            ref={ref}
+            isEditForm
+            schema={schema}
+            formData={{ title: 'Page', description: 'Theirs', modified: 'M1' }}
+            onSubmit={() => {}}
+            onCancel={() => {}}
+            setMetadataFieldsets={() => {}}
+            setUIState={() => {}}
+            setFormData={() => {}}
+            intl={{ formatMessage: () => '' }}
+            {...props}
+          />
+        </MemoryRouter>
+      </Provider>,
+    );
+    return ref;
+  };
+
+  it('passes only the changed fields to the draft', () => {
+    const onSaveDraft = vi.fn();
+    const ref = renderForm({ onSaveDraft });
+    renderer.act(() => {
+      ref.current.onChangeField('title', 'Mine');
+    });
+    const [getChanges, modified] = onSaveDraft.mock.calls.at(-1);
+    expect(getChanges()).toEqual({ title: 'Mine' });
+    expect(modified).toBe('M1');
+  });
+
+  it('restores the draft on top of the current data', () => {
+    const setFormData = vi.fn();
+    const ref = renderForm({ global: true, setFormData });
+    renderer.act(() => {
+      ref.current.updateFormDataWithSaved({ title: 'Mine' });
+    });
+    const restored = {
+      title: 'Mine',
+      description: 'Theirs',
+      modified: 'M1',
+    };
+    expect(ref.current.state.formData).toEqual(restored);
+    expect(setFormData).toHaveBeenLastCalledWith(restored);
+  });
+
+  it('keeps no changes once the form is reset to empty', () => {
+    const onSaveDraft = vi.fn();
+    const ref = renderForm({ onSaveDraft });
+    renderer.act(() => {
+      ref.current.setState({ formData: null });
+    });
+    const [getChanges] = onSaveDraft.mock.calls.at(-1);
+    expect(getChanges()).toEqual({});
+  });
+
+  it('removes the draft on cancel', () => {
+    const onCancelDraft = vi.fn();
+    const ref = renderForm({ onCancelDraft });
+    ref.current.onCancel();
+    ref.current.discardDraft();
+    expect(onCancelDraft).toHaveBeenCalledTimes(2);
   });
 });

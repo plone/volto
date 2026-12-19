@@ -397,11 +397,6 @@ msgstr "La url alternativa debe comenzar con un carácter especial '/'."
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "Url alternativa → url destino (fecha y hora de creación, creado de forma manual si/no)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr "Otra persona editó este contenido, y se exhibe actualmente. ¿Quiere sustituirlo con su contenido auto‐guardado?"
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -452,6 +447,11 @@ msgstr "Tareas"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "Automáticamente"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr ""
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1195,6 +1195,11 @@ msgstr "Desactivado"
 msgid "Disabled apply to subfolders"
 msgstr "Desactivado aplicar a subcarpetas"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr ""
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1224,11 +1229,6 @@ msgstr "¿Esta seguro que quiere eliminar el usuario {username}?"
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "¿Usted realmente quiere eliminar este elemento?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr "¿Quieres restaurar tu contenido auto‐guardado?"
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3217,6 +3217,11 @@ msgstr "Limpiar el título del término"
 msgid "Reset the block"
 msgstr "Restablecer el bloque"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr ""
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3934,6 +3939,11 @@ msgstr "La base de datos responde pero las cabeceras CORS no están configuradas
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "La base de datos no responde, disculpe las molestias. Por favor, intente cargar la página otra vez. Si el problema continúa, por favor, póngase en contacto con el administrador del sitio."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr ""
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4727,6 +4737,16 @@ msgstr "Ha sido salido del sitio."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "No tiene el permiso requerido para este panel de control."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr ""
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr ""
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

@@ -315,6 +315,7 @@ class Add extends Component {
    * @returns {undefined}
    */
   onCancel() {
+    this.form.current?.discardDraft?.();
     this.props.setFormData({});
     if (this.props.location?.state?.translationOf) {
       const language = this.props.location.state.languageFrom;
@@ -532,6 +533,7 @@ class Add extends Component {
               }
             }
             requestError={this.state.error}
+            autosave
             onSubmit={this.onSubmit}
             hideActions
             pathname={this.props.pathname}

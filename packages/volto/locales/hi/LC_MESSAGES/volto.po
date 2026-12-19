@@ -396,11 +396,6 @@ msgstr "वैकल्पिक URL पथ को स्लैश के सा
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "वैकल्पिक URL पथ → लक्ष्य URL पथ (निर्माण की तारीख और समय, मैन्युअल रूप से बनाया गया है/नहीं)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr ""
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -450,6 +445,11 @@ msgstr "असाइनमेंट"
 #. Default: "Automatically"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
+msgstr ""
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
 msgstr ""
 
 #. Default: "Autosaved content found"
@@ -1194,6 +1194,11 @@ msgstr "अक्षम"
 msgid "Disabled apply to subfolders"
 msgstr "उपफोल्डर्स पर अक्षम करें"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr ""
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1223,11 +1228,6 @@ msgstr "क्या आप सच में उपयोगकर्ता {use
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "क्या आप वाकई इस आइटम को हटाना चाहते हैं?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr ""
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3216,6 +3216,11 @@ msgstr "शब्दकोष शीर्षक को रीसेट कर�
 msgid "Reset the block"
 msgstr "ब्लॉक को रीसेट करें"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr ""
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3933,6 +3938,11 @@ msgstr "बैकएंड प्रतिक्रिया दे रहा �
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "आपकी वेबसाइट के बैकएंड सर्वर की प्रतिक्रिया नहीं आ रही है, हम असुविधा के लिए खेद प्रकट करते हैं। कृपया पृष्ठ को फिर से लोड करने का प्रयास करें और पुनः प्रयास करें। यदि समस्या बनी रहती है तो कृपया साइट प्रशासकों से संपर्क करें।"
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr ""
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4726,6 +4736,16 @@ msgstr "आपको साइट से लॉगआउट किया गय�
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "आपके पास इस नियंत्रण पटल के लिए आवश्यक अनुमति नहीं है।"
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr ""
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr ""
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
