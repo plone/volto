@@ -2681,7 +2681,7 @@ msgstr "Cap"
 #. Default: "Not saved"
 #: helpers/Api/saveUnavailable
 msgid "Not saved"
-msgstr ""
+msgstr "No desat"
 
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
@@ -4014,7 +4014,7 @@ msgstr "El valor no coincideix amb el patró {pattern}"
 #. Default: "The website cannot be reached right now."
 #: helpers/Api/saveUnavailable
 msgid "The website cannot be reached right now."
-msgstr ""
+msgstr "Ara mateix no es pot accedir al lloc web."
 
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
@@ -4741,7 +4741,7 @@ msgstr "No tens el permís necessari per a aquest panell de control."
 #. Default: "Your changes are still here. Save again after {time}."
 #: helpers/Api/saveUnavailable
 msgid "Your changes are still here. Save again after {time}."
-msgstr ""
+msgstr "Els teus canvis encara hi són. Torna a desar després de les {time}."
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

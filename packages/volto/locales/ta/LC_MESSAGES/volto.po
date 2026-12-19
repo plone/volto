@@ -2680,7 +2680,7 @@ msgstr "கிடைக்கவில்லை"
 #. Default: "Not saved"
 #: helpers/Api/saveUnavailable
 msgid "Not saved"
-msgstr ""
+msgstr "சேமிக்கப்படவில்லை"
 
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
@@ -4013,7 +4013,7 @@ msgstr "மதிப்பு {pattern} வடிவத்துடன் பொ
 #. Default: "The website cannot be reached right now."
 #: helpers/Api/saveUnavailable
 msgid "The website cannot be reached right now."
-msgstr ""
+msgstr "இப்போது இணையதளத்தை அணுக முடியவில்லை."
 
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
@@ -4740,7 +4740,7 @@ msgstr "இந்த கட்டுப்பாட்டு குழுவு�
 #. Default: "Your changes are still here. Save again after {time}."
 #: helpers/Api/saveUnavailable
 msgid "Your changes are still here. Save again after {time}."
-msgstr ""
+msgstr "உங்கள் மாற்றங்கள் இன்னும் இங்கே உள்ளன. {time} க்குப் பிறகு மீண்டும் சேமிக்கவும்."
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
