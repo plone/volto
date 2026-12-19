@@ -451,7 +451,7 @@ msgstr "Automatiquement"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "Échec de l'enregistrement automatique"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1198,7 +1198,7 @@ msgstr "Désactivé pour les sous-dossiers"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Abandonner"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3220,7 +3220,7 @@ msgstr "Réinitialiser le bloc"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Restaurer"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3943,7 +3943,7 @@ msgstr "Le backend de votre site ne répond pas, nous sommes désolé pour l'inc
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "Le navigateur ne peut pas conserver vos modifications. Enregistrez-les avant de quitter cette page."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4741,12 +4741,12 @@ msgstr "Vous ne disposez pas des autorisations requises pour ce panneau de contr
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "Vous avez des modifications non enregistrées du {date}. Souhaitez-vous les restaurer ?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "Vous avez des modifications non enregistrées du {date}. Quelqu'un a enregistré ce contenu depuis. Souhaitez-vous restaurer vos modifications par-dessus les siennes ?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

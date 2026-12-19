@@ -450,7 +450,7 @@ msgstr "Automáticamente"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "Fallou o gardado automático"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1197,7 +1197,7 @@ msgstr "Desactivado aplicar a subcartafoles"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3219,7 +3219,7 @@ msgstr "Restablece o bloque"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Restaurar"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3942,7 +3942,7 @@ msgstr "O servidor de backend do teu sitio web non responde. Desculpa as molesti
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "O navegador non pode gardar os teus cambios. Gárdaos antes de saír desta páxina."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4740,12 +4740,12 @@ msgstr "Non tes os permisos necesarios para este panel de control."
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "Tes cambios sen gardar do {date}. Queres restauralos?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "Tes cambios sen gardar do {date}. Alguén gardou este contido despois. Queres restaurar os teus cambios sobre os seus?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

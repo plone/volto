@@ -450,7 +450,7 @@ msgstr "Automat"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "Salvarea automată a eșuat"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1197,7 +1197,7 @@ msgstr "Dezactivată aplicarea la subdirectoare"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Renunțați"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3219,7 +3219,7 @@ msgstr "Resetați blocul"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Restaurați"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3942,7 +3942,7 @@ msgstr "Serverul backend al site-ului dvs. nu răspunde, ne cerem scuze pentru i
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "Browserul nu vă poate păstra modificările. Salvați-le înainte de a părăsi această pagină."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4740,12 +4740,12 @@ msgstr "Nu aveți permisiunea necesară pentru acest panou de control."
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "Aveți modificări nesalvate din {date}. Doriți să le restaurați?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "Aveți modificări nesalvate din {date}. Cineva a salvat acest conținut după aceea. Doriți să restaurați modificările dvs. peste ale acelei persoane?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
