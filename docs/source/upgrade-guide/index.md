@@ -251,6 +251,33 @@ Version 19.9.0 of the plugin has the settings of Volto 19.9.0, and `^19.9.0` get
 {file}`pnpm-lock.yaml` pins the version you install, so your builds don't change by themselves.
 To get a new version, for example a new security override, run `pnpm update @plone/pnpm-plugin-volto` from the {file}`frontend` folder, and commit the updated {file}`pnpm-lock.yaml`.
 
+When you upgrade Volto, upgrade the plugin to the same version.
+Projects and add-ons generated with Cookieplone from Volto 19.9.0 on have a `make update-volto` command in {file}`frontend/Makefile` that does both.
+It sets the Volto version in {file}`mrs.developer.json`, updates the plugin to the same version, and reinstalls.
+
+```shell
+make update-volto VERSION=19.9.0
+```
+
+Without `VERSION`, it uses the latest Volto release.
+Commit the updated {file}`mrs.developer.json`, {file}`pnpm-workspace.yaml`, and {file}`pnpm-lock.yaml`.
+
+To add the command to an existing project, add the following target to {file}`frontend/Makefile`.
+Recipe lines must start with a tab.
+
+```makefile
+VERSION ?= latest
+
+.PHONY: update-volto
+update-volto: ## Update Volto to VERSION, the latest release by default, and @plone/pnpm-plugin-volto with it
+	version="$(VERSION)"; \
+	if [ "$$version" = "latest" ]; then version=$$(pnpm view @plone/volto version); fi; \
+	echo "==> Updating Volto to $$version"; \
+	node -e 'const fs = require("fs"); const file = "mrs.developer.json"; const data = JSON.parse(fs.readFileSync(file, "utf8")); data.core.tag = process.argv[1]; delete data.core.branch; fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");' "$$version" && \
+	pnpm add --config "@plone/pnpm-plugin-volto@^$$version"
+	make install
+```
+
 `pnpm` 12 doesn't install versions published less than a day ago, and this also applies to the plugin.
 If its latest version is newer than that, `pnpm add --config` fails with `ERR_PNPM_BAD_CONFIG_DEP`.
 Either wait a day, or allow the plugin in {file}`frontend/pnpm-workspace.yaml`:
