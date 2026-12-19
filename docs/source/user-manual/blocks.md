@@ -19,19 +19,14 @@ Blocks provide the user the ability to display content in a specific way, althou
 
 ## Autosave
 
-Volto provides an autosave mechanism that automatically captures your ongoing edits as you work on a page or content item.
+Volto keeps your unsaved changes in the edit and add forms of content and in the comment form, so they are not lost when you navigate away or the browser closes unexpectedly.
 
-This feature is marked as experimental and you can opt-in in your project add-on to enable it.
-If you want to enable it in your project, you can set the `config.experimental.saveAsDraft` setting to `true` in your add-on configuration:
+Autosave stores your changes in your browser using [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), for each user separately.
+It stores only the fields you changed, and never password fields.
+When you open the same form again, Volto asks whether you want to restore your changes, and shows when you made them.
+Click {guilabel}`Restore` to put them back in the form, where you can review them before you save, or {guilabel}`Discard` to remove them.
 
-```js
-config.experimental.saveAsDraft = true;
-```
-
-Changes made in the blocks editor are periodically saved in the background to prevent data loss, even if the user navigates away or the browser unexpectedly closes.
-
-Autosave stores changes locally in your browser using [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
-These changes remain available until you explicitly click the {guilabel}`Save` button <img alt="Save icon" src="../_static/user-manual/blocks/save.svg" class="inline">, at which point they are persisted to the server and the local storage is cleared.
+The stored changes are removed when you click the {guilabel}`Save` button <img alt="Save icon" src="../_static/user-manual/blocks/save.svg" class="inline"> or {guilabel}`Cancel`, and after seven days.
 
 Watch the video below for a quick demonstration.
 
@@ -43,19 +38,16 @@ Watch the video below for a quick demonstration.
 
 ### Autosave and edit conflicts
 
-If another user edits and saves the same page while you're still working on it, Volto detects the conflict between your autosaved version and the newer version saved on the server.
+If someone else saved the same content after you made your unsaved changes, Volto tells you so when it asks whether to restore them.
 
-In this case, when you return to the editor, Volto displays a message informing you that the page content has changed, but a previously autosaved version still exists.
-
-You will be prompted to choose whether you want to restore your autosaved version or continue with the newer version from the server.
-After making your choice, you can also undo that action.
+Restoring puts back only the fields you changed.
+The other fields keep the newer version from the server.
 
 ````{only} not text
 ```{video} ../_static/user-manual/blocks/autosave-remote.mp4
-```
-````
 :alt: Autosave conflicts
 ```
+````
 
 
 (manage-blocks-label)=

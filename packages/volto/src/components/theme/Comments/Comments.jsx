@@ -335,6 +335,7 @@ const Comments = (props) => {
       {permissions.can_reply && (
         <div id="comment-add-id">
           <Form
+            autosave
             onSubmit={onSubmit}
             onCancel={onEditCancel}
             submitLabel={intl.formatMessage(messages.comment)}

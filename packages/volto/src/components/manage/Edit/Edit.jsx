@@ -274,6 +274,7 @@ class Edit extends Component {
    * @returns {undefined}
    */
   onCancel() {
+    this.form.current?.discardDraft?.();
     this.props.setFormData({});
     this.props.history.push(
       this.props.returnUrl || getBaseUrl(this.props.pathname),
@@ -309,6 +310,7 @@ class Edit extends Component {
         type={this.props.content?.['@type']}
         formData={this.props.content}
         requestError={this.state.error}
+        autosave
         onSubmit={this.onSubmit}
         hideActions
         pathname={this.props.pathname}

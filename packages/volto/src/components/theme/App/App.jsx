@@ -46,6 +46,7 @@ import WorkingCopyToastsFactory from '@plone/volto/components/manage/WorkingCopy
 import LockingToastsFactory from '@plone/volto/components/manage/LockingToastsFactory/LockingToastsFactory';
 import RouteAnnouncer from '@plone/volto/components/theme/RouteAnnouncer/RouteAnnouncer';
 import SlotRenderer from '@plone/volto/components/theme/SlotRenderer/SlotRenderer';
+import { purgeDrafts } from '@plone/volto/helpers/Utils/draftStorage';
 
 /**
  * @export
@@ -71,6 +72,16 @@ export class App extends Component {
   constructor(props) {
     super(props);
     this.mainRef = React.createRef();
+  }
+
+  /**
+   * Component did mount
+   * @method componentDidMount
+   * @returns {undefined}
+   */
+  componentDidMount() {
+    // Remove expired autosave drafts from the browser.
+    purgeDrafts();
   }
 
   /**

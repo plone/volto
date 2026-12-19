@@ -119,6 +119,7 @@ export class Form extends Component {
     allowedBlocks: PropTypes.arrayOf(PropTypes.string),
     showRestricted: PropTypes.bool,
     global: PropTypes.bool,
+    autosave: PropTypes.bool,
     checkSavedDraft: PropTypes.func,
     onSaveDraft: PropTypes.func,
     onCancelDraft: PropTypes.func,
@@ -158,6 +159,7 @@ export class Form extends Component {
     requestError: null,
     allowedBlocks: null,
     global: false,
+    autosave: false,
     checkSavedDraft: noop,
     onSaveDraft: noop,
     onCancelDraft: noop,
@@ -275,17 +277,29 @@ export class Form extends Component {
     this.onClickInput = this.onClickInput.bind(this);
     this.onToggleMetadataFieldset = this.onToggleMetadataFieldset.bind(this);
     this.updateFormDataWithSaved = this.updateFormDataWithSaved.bind(this);
+    this.discardDraft = this.discardDraft.bind(this);
   }
 
   /**
    * Function sent as callback to saveAsDraft when user
    * choses to load local data
-   * @param {Object} savedFormData
+   * @param {Object} savedFormData The fields to restore.
    */
   updateFormDataWithSaved(savedFormData) {
     if (savedFormData) {
-      this.setState({ formData: savedFormData });
+      const formData = { ...this.state.formData, ...savedFormData };
+      this.setState({ formData });
+      if (this.props.global) {
+        this.props.setFormData(formData);
+      }
     }
+  }
+
+  /**
+   * Remove the autosaved draft, for example when the editor cancels.
+   */
+  discardDraft() {
+    this.props.onCancelDraft();
   }
 
   /**
@@ -330,9 +344,12 @@ export class Form extends Component {
         this.props.onChangeFormData(this.state.formData);
       }
     }
-    // on each formData update it will save the form to the localStorage
+    // on each formData update it will save the changes to the localStorage
     if (!isEqual(prevState?.formData, this.state.formData)) {
-      this.props.onSaveDraft(this.state.formData);
+      this.props.onSaveDraft(
+        this.getDraftChanges,
+        this.state.initialFormData?.modified,
+      );
     }
     if (
       this.props.global &&
@@ -556,6 +573,7 @@ export class Form extends Component {
         this.props.setFormData(this.props.formData);
       }
     }
+    this.props.onCancelDraft();
     this.props.onCancel(event);
   }
 
@@ -724,6 +742,14 @@ export class Form extends Component {
       }),
     };
   };
+
+  /**
+   * The changes to keep in the autosave draft: none once the form is reset
+   * to empty, as the comment form is after it is sent.
+   * @returns {Object} The changed fields.
+   */
+  getDraftChanges = () =>
+    this.state.formData ? this.getOnlyFormModifiedValues() : {};
 
   /**
    * Removed blocks and blocks_layout fields from the form.
