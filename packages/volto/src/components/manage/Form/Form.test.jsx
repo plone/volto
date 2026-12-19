@@ -372,3 +372,69 @@ describe('Form top-level block selection', () => {
     getSelection.mockRestore();
   });
 });
+
+describe('Form autosave draft', () => {
+  const store = mockStore({
+    intl: { locale: 'en', messages: {} },
+    content: { data: {}, create: { loading: false, loaded: true } },
+  });
+  const schema = {
+    fieldsets: [{ id: 'default', title: 'Default', fields: ['title'] }],
+    properties: { title: {} },
+    required: [],
+  };
+  const renderForm = (props) => (
+    <Provider store={store}>
+      <MemoryRouter initialEntries={['/page/edit']}>
+        <Form
+          schema={schema}
+          formData={{ title: 'Page' }}
+          onSubmit={() => {}}
+          onCancel={() => {}}
+          {...props}
+        />
+      </MemoryRouter>
+    </Provider>
+  );
+
+  beforeEach(() => {
+    config.experimental = {
+      ...(config.experimental || {}),
+      saveAsDraft: { enabled: false },
+    };
+  });
+
+  it('clears the draft on submit without a saveRequest', () => {
+    const onCancelDraft = vi.fn();
+    const ref = React.createRef();
+    renderer.create(renderForm({ ref, onCancelDraft }));
+    ref.current.onSubmit();
+    expect(onCancelDraft).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the draft with a saveRequest until the save succeeds', () => {
+    const onCancelDraft = vi.fn();
+    const ref = React.createRef();
+    const component = renderer.create(
+      renderForm({
+        ref,
+        onCancelDraft,
+        saveRequest: { loading: false, loaded: false },
+      }),
+    );
+    const rerender = (saveRequest) =>
+      renderer.act(() => {
+        component.update(renderForm({ ref, onCancelDraft, saveRequest }));
+      });
+
+    ref.current.onSubmit();
+    rerender({ loading: true, loaded: false });
+    rerender({ loading: false, loaded: false, error: { status: 503 } });
+    expect(onCancelDraft).not.toHaveBeenCalled();
+
+    ref.current.onSubmit();
+    rerender({ loading: true, loaded: false });
+    rerender({ loading: false, loaded: true, error: null });
+    expect(onCancelDraft).toHaveBeenCalledTimes(1);
+  });
+});

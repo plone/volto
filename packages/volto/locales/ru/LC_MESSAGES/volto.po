@@ -2677,6 +2677,11 @@ msgstr "Нет"
 msgid "Not available"
 msgstr "Нет"
 
+#. Default: "Not saved"
+#: helpers/Api/saveUnavailable
+msgid "Not saved"
+msgstr ""
+
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
 msgid "Note"
@@ -4005,6 +4010,11 @@ msgstr "Конфигурация сайта устарела и требует �
 msgid "The value does not match the pattern {pattern}"
 msgstr "Значение не соответствует шаблону {pattern}"
 
+#. Default: "The website cannot be reached right now."
+#: helpers/Api/saveUnavailable
+msgid "The website cannot be reached right now."
+msgstr ""
+
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
 msgid "The working copy was discarded"
@@ -4726,6 +4736,11 @@ msgstr "Вы вышли."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "У вас нет необходимых прав для доступа к панели управления."
+
+#. Default: "Your changes are still here. Save again after {time}."
+#: helpers/Api/saveUnavailable
+msgid "Your changes are still here. Save again after {time}."
+msgstr ""
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

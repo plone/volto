@@ -2678,6 +2678,11 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
+#. Default: "Not saved"
+#: helpers/Api/saveUnavailable
+msgid "Not saved"
+msgstr ""
+
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
 msgid "Note"
@@ -4006,6 +4011,11 @@ msgstr "网站配置已过时，需要升级。"
 msgid "The value does not match the pattern {pattern}"
 msgstr ""
 
+#. Default: "The website cannot be reached right now."
+#: helpers/Api/saveUnavailable
+msgid "The website cannot be reached right now."
+msgstr ""
+
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
 msgid "The working copy was discarded"
@@ -4726,6 +4736,11 @@ msgstr "您已被此站点注销。"
 #. Default: "You have not the required permission for this control panel."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
+msgstr ""
+
+#. Default: "Your changes are still here. Save again after {time}."
+#: helpers/Api/saveUnavailable
+msgid "Your changes are still here. Save again after {time}."
 msgstr ""
 
 #. Default: "Your email is required for reset your password."

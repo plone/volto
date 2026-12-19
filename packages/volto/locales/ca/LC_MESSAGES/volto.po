@@ -2678,6 +2678,11 @@ msgstr "Cap"
 msgid "Not available"
 msgstr "Cap"
 
+#. Default: "Not saved"
+#: helpers/Api/saveUnavailable
+msgid "Not saved"
+msgstr ""
+
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
 msgid "Note"
@@ -4006,6 +4011,11 @@ msgstr "La configuració del lloc està desactualitzada i necessita ser actualit
 msgid "The value does not match the pattern {pattern}"
 msgstr "El valor no coincideix amb el patró {pattern}"
 
+#. Default: "The website cannot be reached right now."
+#: helpers/Api/saveUnavailable
+msgid "The website cannot be reached right now."
+msgstr ""
+
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
 msgid "The working copy was discarded"
@@ -4727,6 +4737,11 @@ msgstr "Has tancat la sessió del lloc."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "No tens el permís necessari per a aquest panell de control."
+
+#. Default: "Your changes are still here. Save again after {time}."
+#: helpers/Api/saveUnavailable
+msgid "Your changes are still here. Save again after {time}."
+msgstr ""
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

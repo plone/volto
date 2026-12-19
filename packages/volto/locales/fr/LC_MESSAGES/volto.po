@@ -2678,6 +2678,11 @@ msgstr "Aucun"
 msgid "Not available"
 msgstr "Aucun"
 
+#. Default: "Not saved"
+#: helpers/Api/saveUnavailable
+msgid "Not saved"
+msgstr ""
+
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
 msgid "Note"
@@ -4006,6 +4011,11 @@ msgstr "La configuration du site nécessite une mise à niveau."
 msgid "The value does not match the pattern {pattern}"
 msgstr "La valeur ne correspond pas au modèle {pattern}"
 
+#. Default: "The website cannot be reached right now."
+#: helpers/Api/saveUnavailable
+msgid "The website cannot be reached right now."
+msgstr ""
+
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
 msgid "The working copy was discarded"
@@ -4727,6 +4737,11 @@ msgstr "Vous avez été déconnecté du site."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Vous ne disposez pas des autorisations requises pour ce panneau de contrôle."
+
+#. Default: "Your changes are still here. Save again after {time}."
+#: helpers/Api/saveUnavailable
+msgid "Your changes are still here. Save again after {time}."
+msgstr ""
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
