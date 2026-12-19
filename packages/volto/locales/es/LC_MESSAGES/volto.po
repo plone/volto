@@ -2681,7 +2681,7 @@ msgstr "Ninguno"
 #. Default: "Not saved"
 #: helpers/Api/saveUnavailable
 msgid "Not saved"
-msgstr ""
+msgstr "No guardado"
 
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
@@ -4014,7 +4014,7 @@ msgstr "El valor no coincide con el patrón {pattern}"
 #. Default: "The website cannot be reached right now."
 #: helpers/Api/saveUnavailable
 msgid "The website cannot be reached right now."
-msgstr ""
+msgstr "No se puede acceder al sitio web en este momento."
 
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
@@ -4741,7 +4741,7 @@ msgstr "No tiene el permiso requerido para este panel de control."
 #. Default: "Your changes are still here. Save again after {time}."
 #: helpers/Api/saveUnavailable
 msgid "Your changes are still here. Save again after {time}."
-msgstr ""
+msgstr "Tus cambios siguen aquí. Vuelve a guardar después de las {time}."
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

@@ -2681,7 +2681,7 @@ msgstr "Bat ere ez"
 #. Default: "Not saved"
 #: helpers/Api/saveUnavailable
 msgid "Not saved"
-msgstr ""
+msgstr "Ez da gorde"
 
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
@@ -4014,7 +4014,7 @@ msgstr "Balioa ez dator {pattern} patroiarekin bat"
 #. Default: "The website cannot be reached right now."
 #: helpers/Api/saveUnavailable
 msgid "The website cannot be reached right now."
-msgstr ""
+msgstr "Ezin da webgunera sartu une honetan."
 
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
@@ -4741,7 +4741,7 @@ msgstr "Ez duzu kontrol-panel hau ikusteko baimenik."
 #. Default: "Your changes are still here. Save again after {time}."
 #: helpers/Api/saveUnavailable
 msgid "Your changes are still here. Save again after {time}."
-msgstr ""
+msgstr "Zure aldaketak hemen daude oraindik. Gorde berriro {time} ondoren."
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
