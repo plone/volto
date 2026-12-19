@@ -2677,6 +2677,11 @@ msgstr "Niciuna"
 msgid "Not available"
 msgstr "Niciuna"
 
+#. Default: "Not saved"
+#: helpers/Api/saveUnavailable
+msgid "Not saved"
+msgstr "Nesalvat"
+
 #. Default: "Note"
 #: components/manage/Controlpanels/UndoControlpanel
 msgid "Note"
@@ -4005,6 +4010,11 @@ msgstr "Configurația site-ului este veche și trebuie actualizată."
 msgid "The value does not match the pattern {pattern}"
 msgstr "Valoarea nu se potrivește cu modelul {pattern}"
 
+#. Default: "The website cannot be reached right now."
+#: helpers/Api/saveUnavailable
+msgid "The website cannot be reached right now."
+msgstr "Site-ul nu poate fi accesat în acest moment."
+
 #. Default: "The working copy was discarded"
 #: components/manage/Toolbar/More
 msgid "The working copy was discarded"
@@ -4726,6 +4736,11 @@ msgstr "Ați fost deconectat de pe site."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Nu aveți permisiunea necesară pentru acest panou de control."
+
+#. Default: "Your changes are still here. Save again after {time}."
+#: helpers/Api/saveUnavailable
+msgid "Your changes are still here. Save again after {time}."
+msgstr "Modificările dvs. sunt încă aici. Salvați din nou după ora {time}."
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

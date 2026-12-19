@@ -1,0 +1,1 @@
+When a save fails because Plone or Volto is down (502, 503, 504 or no answer), the edit form stays open, the toast says when to save again (from `Retry-After`), and the autosave draft is kept until a save succeeds. @jladage

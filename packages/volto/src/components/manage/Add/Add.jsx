@@ -49,6 +49,8 @@ import {
   tryParseJSON,
   extractInvariantErrors,
 } from '@plone/volto/helpers/FormValidation/FormValidation';
+import { isBackendUnavailable } from '@plone/volto/helpers/Api/saveUnavailable';
+import { showSaveUnavailableToast } from '@plone/volto/helpers/Api/saveUnavailableToast';
 import BodyClass from '@plone/volto/helpers/BodyClass/BodyClass';
 import Api from '@plone/volto/helpers/Api/Api';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
@@ -247,13 +249,29 @@ class Add extends Component {
       nextProps.createRequest.loaded &&
       nextProps.content['@type'] === this.props.type
     ) {
+      if (this.saveUnavailableToast) {
+        toast.dismiss(this.saveUnavailableToast);
+      }
       this.props.setFormData({});
       this.props.history.push(
         this.props.returnUrl || flattenToAppURL(nextProps.content['@id']),
       );
     }
 
-    if (this.props.createRequest.loading && nextProps.createRequest.error) {
+    if (
+      this.props.createRequest.loading &&
+      isBackendUnavailable(nextProps.createRequest.error)
+    ) {
+      // Plone or Volto is down: keep the form, say when to save again.
+      this.saveUnavailableToast = showSaveUnavailableToast(
+        nextProps.createRequest.error,
+        this.props.intl,
+        this.saveUnavailableToast,
+      );
+    } else if (
+      this.props.createRequest.loading &&
+      nextProps.createRequest.error
+    ) {
       const message =
         nextProps.createRequest.error.response?.body?.message ||
         nextProps.createRequest.error.response?.text;
@@ -532,6 +550,7 @@ class Add extends Component {
               }
             }
             requestError={this.state.error}
+            saveRequest={this.props.createRequest}
             onSubmit={this.onSubmit}
             hideActions
             pathname={this.props.pathname}
