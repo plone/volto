@@ -24,14 +24,14 @@ pnpm 10 pins it to an exact version and integrity hash, so run the same command 
 
 ```yaml
 configDependencies:
-  '@plone/pnpm-plugin-volto': 19.0.0+sha512-...
+  '@plone/pnpm-plugin-volto': 19.9.0+sha512-...
 ```
 
 pnpm 11 and later accept a version range instead, and store the integrity hash in the lockfile.
 
 ```yaml
 configDependencies:
-  '@plone/pnpm-plugin-volto': ^19.0.0
+  '@plone/pnpm-plugin-volto': ^19.9.0
 ```
 
 pnpm loads the package's `pnpmfile.cjs` automatically, because its name matches `@*/pnpm-plugin-*`.
@@ -52,17 +52,11 @@ For `publicHoistPattern`, your patterns are added to the shared ones.
 
 ## Versioning
 
-The major version of this package matches the major version of Volto.
-Use the range for the Volto major version your project runs, such as `^19.0.0` for Volto 19.
+The version of this package matches the version of Volto.
+It's released together with each Volto release, starting with Volto 19.9.0, even when the shared settings don't change.
+Its version tells you which Volto release the settings come from: version 19.9.0 has the settings of Volto 19.9.0.
 
-The minor and patch versions don't follow Volto's.
-A new version is released only when the shared settings change, for example when Volto adds a security override.
-Within a major version:
-
-- A patch version changes or removes a value that was wrong.
-- A minor version adds settings, such as a new override.
-
-A change that needs action in projects, such as a setting that requires a newer Volto, waits for the next major version of Volto.
+Use a range for the Volto major version your project runs, starting at the Volto version it uses, such as `^19.9.0` for Volto 19.9.0.
 
 The lockfile pins the version that a project installs, so builds always use the same version.
 To get a new version within your range, run `pnpm update @plone/pnpm-plugin-volto`, and commit the updated lockfile.
