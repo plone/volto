@@ -8,6 +8,12 @@
 
 <!-- towncrier release notes start -->
 
+## 4.0.4 (2026-12-07)
+
+### Internal
+
+- Bump glob from 14.0.2 to 14.0.7. @wesleybl [#8568](https://github.com/plone/volto/issues/8568)
+
 ## 4.0.3 (2026-11-16)
 
 ### Internal
