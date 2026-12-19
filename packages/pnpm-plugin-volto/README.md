@@ -54,3 +54,16 @@ For `publicHoistPattern`, your patterns are added to the shared ones.
 
 The major version of this package matches the major version of Volto.
 Use the range for the Volto major version your project runs, such as `^19.0.0` for Volto 19.
+
+The minor and patch versions don't follow Volto's.
+A new version is released only when the shared settings change, for example when Volto adds a security override.
+Within a major version:
+
+- A patch version changes or removes a value that was wrong.
+- A minor version adds settings, such as a new override.
+
+A change that needs action in projects, such as a setting that requires a newer Volto, waits for the next major version of Volto.
+
+The lockfile pins the version that a project installs, so builds always use the same version.
+To get a new version within your range, run `pnpm update @plone/pnpm-plugin-volto`, and commit the updated lockfile.
+When you upgrade your project to a new major version of Volto, update the range too, for example to `^20.0.0` for Volto 20.

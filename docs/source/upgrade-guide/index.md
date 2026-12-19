@@ -246,6 +246,11 @@ configDependencies:
   '@plone/pnpm-plugin-volto': ^19.0.0
 ```
 
+The major version of the plugin matches the major version of Volto, so `^19.0.0` gets every plugin release for Volto 19.
+Its minor and patch versions don't follow Volto's, because a new version is released only when the shared settings change.
+{file}`pnpm-lock.yaml` pins the version you install, so your builds don't change by themselves.
+To get a new version, for example a new security override, run `pnpm update @plone/pnpm-plugin-volto` from the {file}`frontend` folder, and commit the updated {file}`pnpm-lock.yaml`.
+
 `pnpm` 12 doesn't install versions published less than a day ago, and this also applies to the plugin.
 If its latest version is newer than that, `pnpm add --config` fails with `ERR_PNPM_BAD_CONFIG_DEP`.
 Either wait a day, or allow the plugin in {file}`frontend/pnpm-workspace.yaml`:
