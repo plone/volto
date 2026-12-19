@@ -43,6 +43,9 @@
   },
   "packageManager": "pnpm@10.34.9",
   "pnpm": {
+    "overrides": {
+      "websocket-driver": "0.8.2"
+    },
     "ignoredBuiltDependencies": [
       "@parcel/watcher"
     ],
