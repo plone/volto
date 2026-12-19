@@ -58,6 +58,8 @@ const getFormId = (props, location) => {
   return id;
 };
 
+const getToastId = (id) => `autosave-${id}`;
+
 /**
  * Toast content that has OK and Cancel buttons
  * @param {function} onUpdate
@@ -147,16 +149,23 @@ const draftApi = (id, schema, timer, timerForDeletion, intl) => ({
         // successive calls are made
         mountTime && clearTimeout(mountTime);
         mountTime = setTimeout(() => {
+          // Stays until the editor answers or leaves the form.
+          const toastId = getToastId(id);
           toast.info(
             <Toast
               position="top-right"
               info
-              autoClose={false}
               title={intl.formatMessage(messages.autoSaveFound)}
               content={
                 <ConfirmAutoSave
-                  onUpdate={() => updateCallback(foundSavedSchemaData)}
-                  onClose={() => clearStorage(id, timerForDeletion)}
+                  onUpdate={() => {
+                    toast.dismiss(toastId);
+                    updateCallback(foundSavedSchemaData);
+                  }}
+                  onClose={() => {
+                    toast.dismiss(toastId);
+                    clearStorage(id, timerForDeletion);
+                  }}
                   userMessage={
                     autoSaveFoundIsStale(
                       state.modified,
@@ -168,6 +177,7 @@ const draftApi = (id, schema, timer, timerForDeletion, intl) => ({
                 />
               }
             />,
+            { autoClose: false, toastId },
           );
         }, 300);
       }
@@ -214,6 +224,7 @@ export default function withSaveAsDraft(options) {
         () => draftApi(id, schema, timmeRef, timmerForDeletionRef, intl),
         [id, schema, timmeRef, timmerForDeletionRef, intl],
       );
+      React.useEffect(() => () => toast.dismiss(getToastId(id)), [id]);
 
       return (
         <WrappedComponent
