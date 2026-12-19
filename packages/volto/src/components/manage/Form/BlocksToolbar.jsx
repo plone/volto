@@ -6,10 +6,12 @@ import { messages } from '@plone/volto/helpers/MessageLabels/MessageLabels';
 import {
   getBlocksFieldname,
   getBlocksLayoutFieldname,
+  isBlockRestricted,
 } from '@plone/volto/helpers/Blocks/Blocks';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import { Plug } from '@plone/volto/components/manage/Pluggable';
 import { v4 as uuid } from 'uuid';
+import isEmpty from 'lodash/isEmpty';
 import isEqual from 'lodash/isEqual';
 import omit from 'lodash/omit';
 import without from 'lodash/without';
@@ -38,6 +40,9 @@ export class BlocksToolbarComponent extends React.Component {
     this.deleteBlocks = this.deleteBlocks.bind(this);
     this.loadFromStorage = this.loadFromStorage.bind(this);
     this.pasteBlocks = this.pasteBlocks.bind(this);
+    this.canPasteAfterSelectedBlock =
+      this.canPasteAfterSelectedBlock.bind(this);
+    this.canPasteBlock = this.canPasteBlock.bind(this);
     this.setBlocksClipboard = this.setBlocksClipboard.bind(this);
   }
 
@@ -108,23 +113,92 @@ export class BlocksToolbarComponent extends React.Component {
     this.props.onSetSelectedBlocks([]);
   }
 
+  canPasteAfterSelectedBlock() {
+    const { formData, selectedBlock } = this.props;
+    const blocksFieldname = getBlocksFieldname(formData);
+    return !formData?.[blocksFieldname]?.[selectedBlock]?.disableNewBlocks;
+  }
+
+  // Same rules as the BlockChooser, so paste cannot add a block
+  // that the editor could not add by hand. `properties` is the form
+  // data with the blocks pasted so far, so a block allowed once per
+  // page is not pasted twice
+  canPasteBlock(blockData, properties) {
+    const { allowedBlocks, showRestricted, navRoot, contentType, user } =
+      this.props;
+    const blockType = blockData['@type'];
+    const blockConfig = config.blocks.blocksConfig[blockType];
+    if (!blockConfig) {
+      return false;
+    }
+    if (!isEmpty(allowedBlocks)) {
+      return allowedBlocks.includes(blockType);
+    }
+    if (showRestricted) {
+      return true;
+    }
+    return !isBlockRestricted(blockConfig, {
+      properties,
+      navRoot,
+      contentType,
+      user,
+    });
+  }
+
   pasteBlocks(e) {
-    const { formData, blocksClipboard = {}, selectedBlock } = this.props;
+    const {
+      formData,
+      blocksClipboard = {},
+      selectedBlock,
+      maxLength,
+    } = this.props;
+    if (!this.canPasteAfterSelectedBlock()) {
+      return;
+    }
     const mode = Object.keys(blocksClipboard).includes('cut') ? 'cut' : 'copy';
     const blocksData = blocksClipboard[mode] || [];
-    const cloneWithIds = blocksData
-      .filter(([blockId, blockData]) => blockId && !!blockData['@type']) // Removes null blocks
-      .map(([blockId, blockData]) => {
-        const blockConfig = config.blocks.blocksConfig[blockData['@type']];
-        return mode === 'copy'
+    const blocksFieldname = getBlocksFieldname(formData);
+    const blocksLayoutFieldname = getBlocksLayoutFieldname(formData);
+    const freeSlots = maxLength
+      ? Math.max(maxLength - formData[blocksLayoutFieldname].items.length, 0)
+      : blocksData.length;
+    const cloneWithIds = [];
+    let properties = formData;
+    for (const [blockId, blockData] of blocksData) {
+      if (cloneWithIds.length >= freeSlots) {
+        break;
+      }
+      if (!blockId || !blockData?.['@type']) {
+        continue; // Removes null blocks
+      }
+      if (!this.canPasteBlock(blockData, properties)) {
+        continue;
+      }
+      const blockConfig = config.blocks.blocksConfig[blockData['@type']];
+      const info =
+        mode === 'copy'
           ? blockConfig.cloneData
             ? blockConfig.cloneData(blockData)
             : [uuid(), cloneBlocks(blockData)]
           : [blockId, blockData]; // if cut/pasting blocks, we don't clone
-      })
-      .filter((info) => !!info); // some blocks may refuse to be copied
-    const blocksFieldname = getBlocksFieldname(formData);
-    const blocksLayoutFieldname = getBlocksLayoutFieldname(formData);
+      if (!info) {
+        continue; // some blocks may refuse to be copied
+      }
+      cloneWithIds.push(info);
+      const [id, data] = info;
+      properties = {
+        ...properties,
+        [blocksFieldname]: { ...properties[blocksFieldname], [id]: data },
+        [blocksLayoutFieldname]: {
+          ...properties[blocksLayoutFieldname],
+          items: [...properties[blocksLayoutFieldname].items, id],
+        },
+      };
+    }
+    if (cloneWithIds.length === 0) {
+      // Keep the clipboard, so cut blocks are not lost
+      return;
+    }
     const selectedIndex =
       formData[blocksLayoutFieldname].items.indexOf(selectedBlock) + 1;
 
@@ -146,7 +220,25 @@ export class BlocksToolbarComponent extends React.Component {
       },
     };
 
-    if (!(e.ctrlKey || e.metaKey)) this.props.resetBlocksClipboard();
+    if (!(e.ctrlKey || e.metaKey)) {
+      // Cut blocks are already gone from the form, so keep the ones
+      // that could not be pasted here in the clipboard
+      const pastedIds = cloneWithIds.map(([id]) => id);
+      const notPasted =
+        mode === 'cut'
+          ? blocksData.filter(
+              ([blockId, blockData]) =>
+                blockId &&
+                !!blockData?.['@type'] &&
+                !pastedIds.includes(blockId),
+            )
+          : [];
+      if (notPasted.length > 0) {
+        this.props.setBlocksClipboard({ cut: notPasted });
+      } else {
+        this.props.resetBlocksClipboard();
+      }
+    }
     this.props.onChangeBlocks(newBlockData);
   }
 
@@ -157,6 +249,10 @@ export class BlocksToolbarComponent extends React.Component {
       selectedBlocks,
       intl,
     } = this.props;
+    const showPasteButton =
+      selectedBlock &&
+      this.canPasteAfterSelectedBlock() &&
+      (blocksClipboard?.cut || blocksClipboard?.copy);
     return (
       <>
         {selectedBlocks?.length > 0 ? (
@@ -198,7 +294,7 @@ export class BlocksToolbarComponent extends React.Component {
         ) : (
           ''
         )}
-        {selectedBlock && (blocksClipboard?.cut || blocksClipboard?.copy) && (
+        {showPasteButton && (
           <Plug
             pluggable="main.toolbar.bottom"
             id="block-paste-btn"
@@ -229,6 +325,7 @@ export default compose(
     (state) => {
       return {
         blocksClipboard: state?.blocksClipboard || {},
+        user: state?.users?.user,
       };
     },
     { setBlocksClipboard, resetBlocksClipboard },
