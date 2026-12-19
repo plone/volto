@@ -450,7 +450,7 @@ msgstr "Automaticamente"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "A gravação automática falhou"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1197,7 +1197,7 @@ msgstr "Desativada a aplicação em subpastas"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3219,7 +3219,7 @@ msgstr "Redefinir o bloco"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Restaurar"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3942,7 +3942,7 @@ msgstr "O servidor de backend do seu site não responde, pedimos desculpas pelo 
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "O navegador não consegue guardar as suas alterações. Guarde-as antes de sair desta página."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4740,12 +4740,12 @@ msgstr "Não possui a permissão necessária para aceder este painel de controlo
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "Tem alterações por guardar de {date}. Pretende restaurá-las?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "Tem alterações por guardar de {date}. Alguém guardou este conteúdo depois disso. Pretende restaurar as suas alterações em vez das dessa pessoa?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

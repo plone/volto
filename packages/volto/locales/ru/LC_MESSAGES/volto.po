@@ -450,7 +450,7 @@ msgstr "Автоматически"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "Автосохранение не удалось"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1197,7 +1197,7 @@ msgstr "Применение к дочерним отключено"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Отбросить"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3219,7 +3219,7 @@ msgstr "Сбросить блок"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Восстановить"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3942,7 +3942,7 @@ msgstr "Сервер вашего сайта не отвечает, принос
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "Браузер не может сохранить ваши изменения. Сохраните их, прежде чем покинуть эту страницу."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4740,12 +4740,12 @@ msgstr "У вас нет необходимых прав для доступа �
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "У вас есть несохранённые изменения от {date}. Восстановить их?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "У вас есть несохранённые изменения от {date}. После этого кто-то сохранил этот контент. Восстановить ваши изменения вместо чужих?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

@@ -450,7 +450,7 @@ msgstr "Automaticamente"
 #. Default: "Autosave failed"
 #: helpers/Utils/withSaveAsDraft
 msgid "Autosave failed"
-msgstr ""
+msgstr "Salvataggio automatico non riuscito"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1197,7 +1197,7 @@ msgstr "Regole di contenuto disabilitate per le sottocartelle"
 #. Default: "Discard"
 #: helpers/Utils/withSaveAsDraft
 msgid "Discard"
-msgstr ""
+msgstr "Scarta"
 
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
@@ -3219,7 +3219,7 @@ msgstr "Reimposta il blocco"
 #. Default: "Restore"
 #: helpers/Utils/withSaveAsDraft
 msgid "Restore"
-msgstr ""
+msgstr "Ripristina"
 
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
@@ -3942,7 +3942,7 @@ msgstr "Il server di backend del tuo sito web non risponde, ci scusiamo per l'in
 #. Default: "The browser cannot store your changes. Save them before you leave this page."
 #: helpers/Utils/withSaveAsDraft
 msgid "The browser cannot store your changes. Save them before you leave this page."
-msgstr ""
+msgstr "Il browser non può conservare le tue modifiche. Salvale prima di lasciare questa pagina."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4740,12 +4740,12 @@ msgstr "Non hai i permessi necessari per accedere a questo pannello di controllo
 #. Default: "You have unsaved changes from {date}. Do you want to restore them?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Do you want to restore them?"
-msgstr ""
+msgstr "Hai modifiche non salvate del {date}. Vuoi ripristinarle?"
 
 #. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
 #: helpers/Utils/withSaveAsDraft
 msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
-msgstr ""
+msgstr "Hai modifiche non salvate del {date}. Qualcuno ha salvato questo contenuto dopo. Vuoi ripristinare le tue modifiche al posto delle sue?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
