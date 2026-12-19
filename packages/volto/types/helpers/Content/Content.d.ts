@@ -25,10 +25,10 @@ export function getContentIcon(type: string, isFolderish: boolean): any;
  * Get the language independent fields presents in a schema.
  * @description Configurable in config
  * @function getLanguageIndependentFields
- * @param {string} schema content type JSON Schema serialization
+ * @param {Object} schema content type JSON Schema serialization
  * @returns {array} List of language independent fields
  */
-export function getLanguageIndependentFields(schema: string): any[];
+export function getLanguageIndependentFields(schema: any): any[];
 /**
  * Flattens static behaviors into the parent object with dot-notation keys.
  * @function flattenStaticBehaviors
