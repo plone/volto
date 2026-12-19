@@ -34,18 +34,28 @@ It is usually better and quicker to move your items into new locations and copy 
 
 (pnpm-plugin-volto-label)=
 
-### Optional: upgrade to `pnpm` 12 and get the shared `pnpm` settings from `@plone/pnpm-plugin-volto`
+### Upgrade to `pnpm` 12 and get the shared `pnpm` settings from `@plone/pnpm-plugin-volto`
 ```{versionadded} Volto 19.9.0
 ```
+
+Starting with Volto 19.9.0, Volto projects use `pnpm` 12 and `@plone/pnpm-plugin-volto`.
+When you upgrade your project to Volto 19.9.0 or later, follow this section.
 
 Volto now publishes `@plone/pnpm-plugin-volto`, a `pnpm` [config dependency](https://pnpm.io/config-dependencies) with the `pnpm` settings that every Volto project needs: `overrides`, `allowBuilds`, and `publicHoistPattern`.
 When Volto changes one of these settings, for example to add a security override, you get the change by updating the plugin, instead of editing your project by hand.
 Your project's own settings always take precedence over the plugin's.
 
-This change is optional.
-Volto 19 projects generated with Cookieplone use `pnpm` 10.
+`pnpm` 12 also makes it easier to keep your project secure.
+`pnpm audit --fix=update` updates a vulnerable package wherever it sits in your dependency tree, including deep in the dependencies of your dependencies, without adding an override for each one.
+`pnpm` 10 could only add overrides.
+
+Volto 19 projects generated with Cookieplone before Volto 19.9.0 use `pnpm` 10.
 This section upgrades them to `pnpm` 12 and adds the plugin.
-The Cookieplone templates will be updated to match, so that new projects get this setup when they're generated.
+Projects that Cookieplone generates for Volto 19.9.0 or later already have this setup.
+
+The `plone/frontend-builder` and `plone/frontend-prod-config` Docker images for Volto 19.9.0 and later use `pnpm` 12.
+A project's {file}`frontend/Dockerfile` builds from the images of the Volto version that the project uses, so your Docker build doesn't change until you upgrade Volto.
+If you build from a tag that moves to new releases, such as `19` or `latest`, update your {file}`frontend/Dockerfile` as described in {ref}`pnpm-plugin-volto-docker-label` before your next build.
 
 Most of the changes come from `pnpm` 11, which changed where `pnpm` reads its settings, and some of its defaults:
 
@@ -95,7 +105,7 @@ The plugin provides the settings that Cookieplone generates, so for most project
 -    ]
 -  },
 -  "packageManager": "pnpm@10.20.0"
-+  "packageManager": "pnpm@12.18.0"
++  "packageManager": "pnpm@12.30.1"
 ```
 
 Projects generated with older versions of Cookieplone may have a shorter list.
@@ -162,41 +172,59 @@ If {file}`.npmrc` is then empty, delete it.
 If your CI workflows, {file}`Makefile`, or {file}`Dockerfile` set `npm_config_*` environment variables, rename them to `pnpm_config_*`.
 If they run `pnpm install --frozen-lockfile false`, use `pnpm install --no-frozen-lockfile` instead.
 
-The `plone/frontend-builder` image that {file}`frontend/Dockerfile` builds from has its own {file}`package.json`, which uses `pnpm` 10.
-The `builder` stage copies only your project's `dependencies` into it, so `pnpm install` would run with `pnpm` 10, and fail on the plugin.
-In the `builder` stage of {file}`frontend/Dockerfile`, replace the `python3 -c` line that merges {file}`package.json` with the following, so that the image also uses your project's `packageManager`.
+(pnpm-plugin-volto-docker-label)=
 
-```dockerfile
-    python3 <<'PYTHON'
-import json
+##### Update {file}`frontend/Dockerfile`
 
-with open("package.json.temp") as fh:
-    project = json.load(fh)
-with open("package.json") as fh:
-    data = json.load(fh)
-data["dependencies"].update(project["dependencies"])
-# Use the project's pnpm version and settings, not the image's ones
-data["packageManager"] = project["packageManager"]
-data.pop("pnpm", None)
-if "pnpm" in project:
-    data["pnpm"] = project["pnpm"]
-with open("package.json", "w") as fh:
-    json.dump(data, fh, indent=2)
-PYTHON
+The `builder` stage of {file}`frontend/Dockerfile` used to merge your project's `dependencies` into the {file}`package.json` of the `plone/frontend-builder` image.
+That {file}`package.json` sets its own `pnpm` version and settings, so the install doesn't use your project's ones, and fails when they differ.
+Copy your project's {file}`package.json` as it is instead.
+It matches your {file}`pnpm-lock.yaml`, and its `packageManager` sets the `pnpm` version that installs and builds your project.
+Update the `builder` stage as shown.
+
+```diff
+ COPY --chown=node packages/volto-my-project /app/packages/volto-my-project
+-COPY --chown=node volto.config.js /app/
+-COPY --chown=node package.json /app/package.json.temp
+-COPY --chown=node mrs.developer.json /app/
+-COPY --chown=node pnpm-workspace.yaml /app/
+-COPY --chown=node pnpm-lock.yaml /app/pnpm-lock.yaml
++COPY --chown=node volto.config.js package.json mrs.developer.json pnpm-workspace.yaml pnpm-lock.yaml /app/
+
+ RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
+     set -e
+-    python3 -c "import json; orig_data = json.load(open('package.json.temp')); orig_deps = orig_data['dependencies']; data = json.load(open('package.json')); data['dependencies'].update(orig_deps); json.dump(data, open('package.json', 'w'), indent=2)"
+-    rm package.json.temp
++    # Keep pnpm from asking to recreate the image's node_modules, when the
++    # project uses another pnpm version: there's no TTY here.
++    export CI=true
+     pnpm dlx mrs-developer missdev --no-config --fetch-https
+-    pnpm install && pnpm build:deps
++    pnpm install --frozen-lockfile
++    pnpm build:deps
+     pnpm build
+     # Remove devDependencies from node_modules/.pnpm before copying to runtime
+-    CI=1 pnpm prune --prod
++    pnpm prune --prod
+ EOT
 ```
 
+Replace `volto-my-project` with the name of your project's add-on.
+The {file}`frontend/Dockerfile` of an add-on repository generated with Cookieplone needs the same change.
+
 In the last stage of {file}`frontend/Dockerfile`, update the `pnpm` version as shown.
+If your {file}`Dockerfile` also has a `corepack use` line, update its version too.
 
 ```diff
  RUN <<EOT
      set -e
      CI=1 npm i -g corepack@latest && corepack enable pnpm
--    CI=1 corepack use pnpm@10.20.0
 -    CI=1 corepack prepare pnpm@10.20.0 --activate
-+    CI=1 corepack use pnpm@12.18.0
-+    CI=1 corepack prepare pnpm@12.18.0 --activate
++    CI=1 corepack prepare pnpm@12.30.1 --activate
  EOT
 ```
+
+##### Update CI
 
 Also update any `pnpm` version that your CI workflows install, for example in `pnpm/action-setup`.
 
