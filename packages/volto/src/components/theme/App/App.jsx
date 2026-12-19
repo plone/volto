@@ -122,6 +122,14 @@ export class App extends Component {
     const language =
       this.props.content?.language?.token ?? this.props.intl?.locale;
 
+    const userrolesExpander = this.props.content?.['@components']?.userroles;
+    let rolesBodyClasses;
+    if (userrolesExpander) {
+      rolesBodyClasses = userrolesExpander['items'].map(
+        (role) => `userrole-${role.replaceAll(' ', '-').toLowerCase()}`,
+      );
+    }
+
     return (
       <PluggablesProvider>
         {language && (
@@ -138,6 +146,11 @@ export class App extends Component {
               .replaceAll(' ', '-')
               .toLowerCase()}`}
           />
+        )}
+
+        {/* Body classes depending on roles */}
+        {rolesBodyClasses && (
+          <BodyClass className={rolesBodyClasses.join(' ')} />
         )}
 
         {/* Body class depending on sections */}
