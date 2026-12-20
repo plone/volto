@@ -24,7 +24,9 @@ If you do so, when you want to upgrade your project, you can generate a new proj
 It is usually better and quicker to move your items into new locations and copy your dependencies than dealing with following the upgrade steps, regardless of whether you have modified the boilerplate.
 
 ```{seealso}
-{ref}`upgrade-18-cookieplone-label`
+-   {doc}`../development/update-project-scaffold`
+-   {doc}`../development/upgrade-volto`
+-   {ref}`upgrade-18-cookieplone-label`
 ```
 ````
 
@@ -34,56 +36,129 @@ It is usually better and quicker to move your items into new locations and copy 
 
 (pnpm-plugin-volto-label)=
 
-### Upgrade to `pnpm` 12 and get the shared `pnpm` settings from `@plone/pnpm-plugin-volto`
+### Move your project to `pnpm` 12 and `@plone/pnpm-plugin-volto`
 ```{versionadded} Volto 19.9.0
 ```
 
 Starting with Volto 19.9.0, Volto projects use `pnpm` 12 and `@plone/pnpm-plugin-volto`.
-When you upgrade your project to Volto 19.9.0 or later, follow this section.
+When you upgrade your project to Volto 19.9.0 or later, you need to update its setup as described in this section.
 
-Volto now publishes `@plone/pnpm-plugin-volto`, a `pnpm` [config dependency](https://pnpm.io/config-dependencies) with the `pnpm` settings that every Volto project needs: `overrides`, `allowBuilds`, and `publicHoistPattern`.
-When Volto changes one of these settings, for example to add a security override, you get the change by updating the plugin, instead of editing your project by hand.
+```{seealso}
+{doc}`../conceptual-guides/pnpm` explains how `pnpm` 12 and the plugin work in Volto projects.
+```
+
+#### Why this change
+
+This change gives Volto control over the dependencies that go into your project's builds.
+
+-   **One set of good versions for all projects.**
+    `@plone/pnpm-plugin-volto` holds the `pnpm` settings that every Volto project needs: the versions that Volto forces for some dependencies (`overrides`), the packages allowed to run build scripts (`allowBuilds`), and the packages that tools such as ESLint need to find (`publicHoistPattern`).
+    Volto maintains these settings in one place for all projects, instead of each project keeping its own copy up to date by hand.
+-   **Security updates without the hassle.**
+    When a dependency deep in the tree has a vulnerability, Volto adds the fix to the plugin.
+    You get it by updating the plugin, with no changes to your project's files.
+    `pnpm` 12 can also update a vulnerable package wherever it sits in your dependency tree with `pnpm audit --fix=update`, which `pnpm` 10 couldn't do.
+-   **Easier upgrades from now on.**
+    Once your project uses the plugin, future changes to these settings come with Volto releases, so the next upgrades need less work.
+
 Your project's own settings always take precedence over the plugin's.
 
-`pnpm` 12 also makes it easier to keep your project secure.
-`pnpm audit --fix=update` updates a vulnerable package wherever it sits in your dependency tree, including deep in the dependencies of your dependencies, without adding an override for each one.
-`pnpm` 10 could only add overrides.
+#### Before you start
 
-Volto 19 projects generated with Cookieplone before Volto 19.9.0 use `pnpm` 10.
-This section upgrades them to `pnpm` 12 and adds the plugin.
 Projects that Cookieplone generates for Volto 19.9.0 or later already have this setup.
+Volto 19 projects generated before Volto 19.9.0 use `pnpm` 10, and need the changes below.
 
 The `plone/frontend-builder` and `plone/frontend-prod-config` Docker images for Volto 19.9.0 and later use `pnpm` 12.
-A project's {file}`frontend/Dockerfile` builds from the images of the Volto version that the project uses, so your Docker build doesn't change until you upgrade Volto.
-If you build from a tag that moves to new releases, such as `19` or `latest`, update your {file}`frontend/Dockerfile` as described in {ref}`pnpm-plugin-volto-docker-label` before your next build.
+The {file}`frontend/Dockerfile` that Cookieplone generates builds from the images of the exact Volto version that your project uses.
+If you didn't change how your project builds its Docker image, you don't need to do anything now: your build keeps working until you upgrade Volto, and the steps below update the {file}`Dockerfile` when you do.
 
-Most of the changes come from `pnpm` 11, which changed where `pnpm` reads its settings, and some of its defaults:
+```{important}
+Only if you changed your Docker build to use an image tag that moves to new releases, such as `19` or `latest`, update your {file}`frontend/Dockerfile` as described in {ref}`pnpm-plugin-volto-docker-label` before your next build.
+Otherwise your next build fails, because it gets the `pnpm` 12 images.
+```
 
--   It no longer reads settings from the `pnpm` field of {file}`package.json`.
--   `onlyBuiltDependencies`, `ignoredBuiltDependencies`, and `neverBuiltDependencies` were replaced by `allowBuilds`, a map from package name to `true` (run its build scripts) or `false` (don't).
--   It reads only authentication and registry settings from {file}`.npmrc`.
--   It ignores `npm_config_*` environment variables.
-    It reads `pnpm_config_*` instead.
--   An install fails if a dependency has build scripts and isn't listed in `allowBuilds`.
-    `pnpm` 10 only printed a warning.
--   It doesn't install versions published less than one day ago.
--   It blocks dependencies of your dependencies that come from Git repositories or tarball URLs.
--   It requires Node.js 22 or later.
-    Volto 19 already requires Node.js 24 or later.
+You have three ways to make the change.
 
-`pnpm` 12 adds a few more changes:
+-   **Generate the project again.**
+    This is the quickest way if you keep your code in your project's add-ons.
+    The new project already has `pnpm` 12, the plugin, and the updated {file}`Dockerfile` and CI.
+    See {ref}`pnpm-plugin-volto-regenerate-label`.
+-   **Ask your coding agent.**
+    If you use an AI coding agent, it can do either of the other two ways for you.
+    For example, ask it one of the following.
 
--   It fails when {file}`pnpm-workspace.yaml` has a setting it doesn't know, including the settings that `pnpm` 11 removed, if your project pins a `pnpm` version.
--   It no longer accepts `--frozen-lockfile false`.
-    Use `--no-frozen-lockfile` instead.
--   It no longer writes SSH URLs of Git dependencies hosted on GitHub, GitLab, or Bitbucket to {file}`pnpm-lock.yaml`.
+    ```text
+    Regenerate the project scaffold with Cookieplone and the answers saved in .cookieplone.json, keeping the customizations and the current code in it.
+    ```
 
-For all the changes, see the release notes of [`pnpm` 11.0.0](https://github.com/pnpm/pnpm/releases/tag/v11.0.0) and [`pnpm` 12.0.0](https://github.com/pnpm/pnpm/releases/tag/v12.0.0).
+    ```text
+    Move this Volto project to pnpm 12 and @plone/pnpm-plugin-volto, following https://6.docs.plone.org/volto/upgrade-guide/index.html#pnpm-plugin-volto-label.
+    ```
 
-#### Update {file}`package.json`
+    Then review its changes, and run the install and the tests yourself.
+-   **Follow the steps by hand.**
+    See {ref}`pnpm-plugin-volto-steps-label`.
 
-In {file}`frontend/package.json`, remove the `pnpm` field, and update `packageManager` as shown.
-The plugin provides the settings that Cookieplone generates, so for most projects they can be removed.
+(pnpm-plugin-volto-regenerate-label)=
+
+#### Generate the project again
+
+See also {doc}`../development/update-project-scaffold`.
+
+Cookieplone saves the answers you gave when it generated your project in a {file}`.cookieplone.json` file at the root of the project.
+It can read them back to generate the same project with the latest templates, without asking the questions again.
+
+From an empty folder outside your project, run:
+
+```shell
+uvx cookieplone --answers-file /path/to/your-project/.cookieplone.json --no-input
+```
+
+Cookieplone takes the template and all your answers from the file.
+Leave out `--no-input` to go through the questions again, with your answers as the defaults, for example to change one of them.
+
+Then bring your own work into the new project:
+
+1.  Copy your add-ons from {file}`frontend/packages` and {file}`backend/src`, and any other code you added.
+2.  Compare the rest of the files with your project, and copy over your own changes, such as extra dependencies, CI steps, or deployment settings.
+    Some generated values are new on each run, such as the database password in {file}`docker-compose.yml` and {file}`devops/.env_gha`.
+    Keep your project's values for those.
+3.  Install, run the tests, and commit.
+
+If your project has no {file}`.cookieplone.json`, because an older version of Cookieplone generated it, run `uvx cookieplone project`, and give the same answers as the first time.
+
+````{tip}
+A coding agent can do all of this for you.
+Ask it the following, and review its changes before you commit them.
+
+```text
+Regenerate the project scaffold with Cookieplone and the answers saved in .cookieplone.json, keeping the customizations and the current code in it.
+```
+````
+
+(pnpm-plugin-volto-steps-label)=
+
+#### Update the project by hand
+
+Make the following changes in the {file}`frontend` folder of your project, in this order.
+
+##### Step 1: Switch to `pnpm` 12
+
+In {file}`frontend/package.json`, update `packageManager`.
+
+```diff
+-  "packageManager": "pnpm@10.20.0"
++  "packageManager": "pnpm@12.30.1"
+```
+
+If you use corepack, run `corepack enable`, and `pnpm` switches to this version by itself in this folder.
+Otherwise, install `pnpm` 12.
+
+##### Step 2: Remove the `pnpm` field from {file}`package.json`
+
+`pnpm` 12 no longer reads settings from {file}`package.json`.
+In {file}`frontend/package.json`, remove the `pnpm` field.
+The plugin provides the settings that Cookieplone generated in it.
 
 ```diff
 -  "pnpm": {
@@ -104,17 +179,12 @@ The plugin provides the settings that Cookieplone generates, so for most project
 -      "unrs-resolver"
 -    ]
 -  },
--  "packageManager": "pnpm@10.20.0"
-+  "packageManager": "pnpm@12.30.1"
 ```
 
 Projects generated with older versions of Cookieplone may have a shorter list.
-The plugin provides all of these.
 
-If your `pnpm` field has other settings, move them to {file}`frontend/pnpm-workspace.yaml` instead of removing them.
-Convert any `onlyBuiltDependencies`, `ignoredBuiltDependencies`, or `neverBuiltDependencies` entries to `allowBuilds`.
-Packages that are allowed to run build scripts get `true`, and packages that aren't get `false`.
-`pnpm` 12 fails if the old settings are still there.
+If you added settings of your own to the `pnpm` field, move them to {file}`frontend/pnpm-workspace.yaml` instead of removing them.
+Convert `onlyBuiltDependencies`, `ignoredBuiltDependencies`, and `neverBuiltDependencies` to `allowBuilds`: packages allowed to run build scripts get `true`, and the others get `false`.
 For example, these settings in {file}`frontend/package.json`:
 
 ```json
@@ -134,12 +204,11 @@ allowBuilds:
   my-optional-tool: false
 ```
 
-You don't need to list the packages that Volto needs, such as `cypress` or `esbuild`.
+##### Step 3: Clean up {file}`.npmrc`
+
+`pnpm` 12 reads only authentication and registry settings from {file}`.npmrc`.
+In {file}`frontend/.npmrc`, remove the `public-hoist-pattern[]` lines that Cookieplone generated.
 The plugin provides them.
-
-#### Move settings out of {file}`.npmrc`
-
-In {file}`frontend/.npmrc`, remove the `public-hoist-pattern[]` lines that the plugin provides.
 
 ```diff
 -public-hoist-pattern[]=*eslint*
@@ -151,35 +220,44 @@ In {file}`frontend/.npmrc`, remove the `public-hoist-pattern[]` lines that the p
 ```
 
 Move any other setting, except authentication and registry settings, to {file}`frontend/pnpm-workspace.yaml`, using its camelCase name.
-For example, this hoist pattern of your own in {file}`frontend/.npmrc`:
-
-```ini
-public-hoist-pattern[]=*my-tool*
-```
-
-becomes this in {file}`frontend/pnpm-workspace.yaml`:
+For example, `public-hoist-pattern[]=*my-tool*` becomes:
 
 ```yaml
 publicHoistPattern:
   - '*my-tool*'
 ```
 
-The plugin's hoist patterns are added to yours, so you only need to list your own.
 If {file}`.npmrc` is then empty, delete it.
 
-#### Update scripts, Docker, and CI
+##### Step 4: Add the plugin
 
-If your CI workflows, {file}`Makefile`, or {file}`Dockerfile` set `npm_config_*` environment variables, rename them to `pnpm_config_*`.
-If they run `pnpm install --frozen-lockfile false`, use `pnpm install --no-frozen-lockfile` instead.
+From the {file}`frontend` folder, run:
+
+```shell
+pnpm add --config @plone/pnpm-plugin-volto
+```
+
+This adds the plugin to {file}`frontend/pnpm-workspace.yaml`.
+Also add it to `minimumReleaseAgeExclude`, so you can get a new version of the plugin, such as one with a security fix, on the day it's released.
+
+```yaml
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
+```
+
+If `pnpm add --config` fails with `ERR_PNPM_BAD_CONFIG_DEP`, the plugin was published less than a day ago.
+Add the `minimumReleaseAgeExclude` entry first, then run the command again.
 
 (pnpm-plugin-volto-docker-label)=
 
-##### Update {file}`frontend/Dockerfile`
+##### Step 5: Update {file}`frontend/Dockerfile`
 
-The `builder` stage of {file}`frontend/Dockerfile` used to merge your project's `dependencies` into the {file}`package.json` of the `plone/frontend-builder` image.
-That {file}`package.json` sets its own `pnpm` version and settings, so the install doesn't use your project's ones, and fails when they differ.
+The `builder` stage of {file}`frontend/Dockerfile` used to merge your project's `dependencies` into the {file}`package.json` of the `plone/frontend-builder` image, so the install used the image's `pnpm` version and settings.
 Copy your project's {file}`package.json` as it is instead.
-It matches your {file}`pnpm-lock.yaml`, and its `packageManager` sets the `pnpm` version that installs and builds your project.
+Then your project's `packageManager` sets the `pnpm` version of the build.
 Update the `builder` stage as shown.
 
 ```diff
@@ -212,7 +290,7 @@ Update the `builder` stage as shown.
 Replace `volto-my-project` with the name of your project's add-on.
 The {file}`frontend/Dockerfile` of an add-on repository generated with Cookieplone needs the same change.
 
-In the last stage of {file}`frontend/Dockerfile`, update the `pnpm` version as shown.
+In the last stage, update the `pnpm` version.
 If your {file}`Dockerfile` also has a `corepack use` line, update its version too.
 
 ```diff
@@ -224,32 +302,32 @@ If your {file}`Dockerfile` also has a `corepack use` line, update its version to
  EOT
 ```
 
-##### Update CI
+##### Step 6: Update CI and scripts
 
-Also update any `pnpm` version that your CI workflows install, for example in `pnpm/action-setup`.
+-   Update the `pnpm` version that your CI workflows install, for example in `pnpm/action-setup`, to `12.30.1`.
+-   If your CI workflows, {file}`Makefile`, or {file}`Dockerfile` set `npm_config_*` environment variables, rename them to `pnpm_config_*`.
+-   If they run `pnpm install --frozen-lockfile false`, use `pnpm install --no-frozen-lockfile` instead.
 
-#### Add the plugin and install
+##### Step 7: Install and commit
 
-Install `pnpm` 12 locally.
-If you use corepack, run `corepack enable`, and `pnpm` switches to the version in `packageManager` by itself.
-Then add the plugin from the {file}`frontend` folder.
+From the root of your project, run:
 
 ```shell
-pnpm add --config @plone/pnpm-plugin-volto
+make frontend-install
 ```
 
-This adds it to {file}`frontend/pnpm-workspace.yaml`.
-`pnpm` stores its integrity hash in {file}`pnpm-lock.yaml`, and `pnpm update` updates it like any other dependency.
+Commit all the changes, including {file}`frontend/pnpm-lock.yaml`.
+Expect a large change in {file}`pnpm-lock.yaml`, because `pnpm` 12 rewrites it.
 
-```yaml
-configDependencies:
-  '@plone/pnpm-plugin-volto': ^19.9.0
-```
+If the install fails, see {ref}`pnpm-plugin-volto-troubleshooting-label`.
+
+#### Keep the plugin up to date
+
+See also {doc}`../development/upgrade-volto`.
 
 The version of the plugin matches the version of Volto, and it's released together with each Volto release.
-Version 19.9.0 of the plugin has the settings of Volto 19.9.0, and `^19.9.0` gets every later plugin release for Volto 19.
+Version 19.9.0 of the plugin has the settings of Volto 19.9.0.
 {file}`pnpm-lock.yaml` pins the version you install, so your builds don't change by themselves.
-To get a new version, for example a new security override, run `pnpm update @plone/pnpm-plugin-volto` from the {file}`frontend` folder, and commit the updated {file}`pnpm-lock.yaml`.
 
 When you upgrade Volto, upgrade the plugin to the same version.
 Projects and add-ons generated with Cookieplone from Volto 19.9.0 on have a `make update-volto` command in {file}`frontend/Makefile` that does both.
@@ -278,42 +356,54 @@ update-volto: ## Update Volto to VERSION, the latest release by default, and @pl
 	make install
 ```
 
-`pnpm` 12 doesn't install versions published less than a day ago, and this also applies to the plugin.
-If its latest version is newer than that, `pnpm add --config` fails with `ERR_PNPM_BAD_CONFIG_DEP`.
-Either wait a day, or allow the plugin in {file}`frontend/pnpm-workspace.yaml`:
-
-```yaml
-minimumReleaseAgeExclude:
-  - '@plone/pnpm-plugin-volto'
-```
-
-Keeping this entry lets you update the plugin as soon as Volto releases a new version, for example with a security override.
-
-Finally, run the following command from the root of your project, and commit the changes, including the updated {file}`pnpm-lock.yaml`.
-Expect a large change in {file}`pnpm-lock.yaml`, because `pnpm` 12 rewrites it.
-
-```shell
-make frontend-install
-```
-
-If the install fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, your {file}`pnpm-lock.yaml` has versions published less than a day ago, for example from a recent dependency update.
-`pnpm` adds them to `minimumReleaseAgeExclude` in {file}`frontend/pnpm-workspace.yaml` for you.
-Check the added entries, and run the install again.
-You can remove the entries once those versions are older than a day.
-
-If the install fails with `Ignored build scripts`, one of your project's own dependencies has build scripts that aren't in `allowBuilds`.
-`pnpm` 10 skipped them with a warning, so check whether the package needs them.
-Then either run `pnpm approve-builds` from the {file}`frontend` folder, or add the package to `allowBuilds` in {file}`frontend/pnpm-workspace.yaml`, with `true` or `false`.
-
+To get a new version of the plugin without upgrading Volto, run `pnpm update @plone/pnpm-plugin-volto` from the {file}`frontend` folder, and commit the updated {file}`pnpm-lock.yaml`.
 See the plugin's {file}`settings.json` for the full list of shared settings.
 
-#### New defaults to know about
+(pnpm-plugin-volto-troubleshooting-label)=
+
+#### Troubleshooting the install
+
+-   **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`.**
+    Your {file}`pnpm-lock.yaml` has versions published less than a day ago, for example from a recent dependency update.
+    `pnpm` adds them to `minimumReleaseAgeExclude` in {file}`frontend/pnpm-workspace.yaml` for you.
+    Check the added entries, and run the install again.
+    You can remove the entries once those versions are older than a day.
+-   **`Ignored build scripts`.**
+    One of your project's own dependencies has build scripts that aren't in `allowBuilds`.
+    `pnpm` 10 skipped them with a warning, while `pnpm` 12 fails.
+    Check whether the package needs them.
+    Then either run `pnpm approve-builds` from the {file}`frontend` folder, or add the package to `allowBuilds` in {file}`frontend/pnpm-workspace.yaml`, with `true` or `false`.
+-   **Unknown setting in {file}`pnpm-workspace.yaml`.**
+    `pnpm` 12 fails when {file}`pnpm-workspace.yaml` has a setting it doesn't know, including settings that `pnpm` 11 removed.
+    Remove the setting, or replace it with its new name.
+
+#### What changed in `pnpm` 11 and 12
+
+You don't need this section to upgrade, but it explains the changes behind the steps above, and new defaults that may affect your project.
+See also {doc}`../conceptual-guides/pnpm`.
+
+`pnpm` 11 changed where `pnpm` reads its settings, and some of its defaults:
+
+-   It no longer reads settings from the `pnpm` field of {file}`package.json`.
+-   `onlyBuiltDependencies`, `ignoredBuiltDependencies`, and `neverBuiltDependencies` were replaced by `allowBuilds`.
+-   It reads only authentication and registry settings from {file}`.npmrc`.
+-   It ignores `npm_config_*` environment variables, and reads `pnpm_config_*` instead.
+-   An install fails if a dependency has build scripts and isn't listed in `allowBuilds`.
+-   It requires Node.js 22 or later.
+    Volto 19 already requires Node.js 24 or later.
+
+`pnpm` 12 adds a few more changes:
+
+-   It fails when {file}`pnpm-workspace.yaml` has a setting it doesn't know, if your project pins a `pnpm` version.
+-   It no longer accepts `--frozen-lockfile false`.
+-   It no longer writes SSH URLs of Git dependencies hosted on GitHub, GitLab, or Bitbucket to {file}`pnpm-lock.yaml`.
+
+New defaults to know about:
 
 -   **Recently published versions.**
-    `pnpm` 12 doesn't install a version published less than a day ago (`minimumReleaseAge`).
+    `pnpm` doesn't install a version published less than a day ago (`minimumReleaseAge`).
     This protects you from compromised releases, which are often found and removed soon after they're published.
-    If you need a fix the day it's released, such as a security fix, allow that package only in {file}`frontend/pnpm-workspace.yaml`.
-    Remove the entry once the release is older than a day.
+    If you need a fix the day it's released, such as a security fix, allow that package only in {file}`frontend/pnpm-workspace.yaml`, and remove the entry once the release is older than a day.
 
     ```yaml
     minimumReleaseAgeExclude:
@@ -321,13 +411,15 @@ See the plugin's {file}`settings.json` for the full list of shared settings.
     ```
 
 -   **Git and tarball dependencies.**
-    `pnpm` 12 blocks dependencies of your dependencies that come from Git repositories or tarball URLs (`blockExoticSubdeps`).
+    `pnpm` blocks dependencies of your dependencies that come from Git repositories or tarball URLs (`blockExoticSubdeps`).
     Your own direct dependencies and workspace packages, such as the Volto core checked out by `mrs-developer`, aren't affected.
     If an add-on depends on a Git repository, ask its maintainers to publish that dependency to npm.
     Until then, you can set `blockExoticSubdeps: false` in {file}`frontend/pnpm-workspace.yaml`.
 -   **Git dependencies over SSH.**
     {file}`pnpm-lock.yaml` now records Git dependencies hosted on GitHub, GitLab, or Bitbucket with HTTPS URLs.
     If a private repository needs SSH, configure Git to rewrite the URL on each machine that installs, for example with `git config --global url."git@github.com:".insteadOf "https://github.com/"`.
+
+For all the changes, see the release notes of [`pnpm` 11.0.0](https://github.com/pnpm/pnpm/releases/tag/v11.0.0) and [`pnpm` 12.0.0](https://github.com/pnpm/pnpm/releases/tag/v12.0.0).
 
 (nodejs-22-removed-label)=
 

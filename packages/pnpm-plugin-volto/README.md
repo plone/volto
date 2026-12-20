@@ -8,35 +8,39 @@ With this package, a project lists it once, and gets updated settings by bumping
 
 ## Usage
 
-Requires pnpm 10.29.3 or later.
-Earlier versions of pnpm 10 ignore the plugin's `allowBuilds`.
+Volto projects and add-ons use it starting with Volto 19.9.0, together with pnpm 12.
+Projects that Cookieplone generates for Volto 19.9.0 or later already have it.
+To add it to an existing project, see the [Volto upgrade guide](https://6.docs.plone.org/volto/upgrade-guide/index.html#pnpm-plugin-volto-label).
 
-Your project's `package.json` must not have a `pnpm` field.
-While it has one, pnpm 10 ignores the plugin's `overrides` and `allowBuilds`.
-Move any settings you need from it to `pnpm-workspace.yaml`.
+From the folder with your `pnpm-workspace.yaml`, run:
 
 ```shell
 pnpm add --config @plone/pnpm-plugin-volto
 ```
 
-This adds the package to `configDependencies` in your `pnpm-workspace.yaml`.
-pnpm 10 pins it to an exact version and integrity hash, so run the same command again to update it.
-
-```yaml
-configDependencies:
-  '@plone/pnpm-plugin-volto': 19.9.0+sha512-...
-```
-
-pnpm 11 and later accept a version range instead, and store the integrity hash in the lockfile.
+This adds the package to `configDependencies` in your `pnpm-workspace.yaml`, and stores its integrity hash in the lockfile.
+Also add it to `minimumReleaseAgeExclude`, so you can get a new version, such as one with a security fix, on the day it's released.
 
 ```yaml
 configDependencies:
   '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
 ```
 
 pnpm loads the package's `pnpmfile.cjs` automatically, because its name matches `@*/pnpm-plugin-*`.
+Its `updateConfig` hook adds the shared settings to your project's settings before pnpm resolves the dependencies.
 
 After adding it, remove the settings that the plugin now provides from your `pnpm-workspace.yaml`, unless you want to keep a different value.
+
+For how it works in a Volto project, see [`pnpm` in Volto projects](https://6.docs.plone.org/volto/conceptual-guides/pnpm.html).
+
+### pnpm 10
+
+The plugin also works with pnpm 10.29.3 or later, but Volto projects don't use it that way.
+Earlier versions of pnpm 10 ignore its `allowBuilds`, and pnpm 10 ignores its `overrides` and `allowBuilds` while your `package.json` has a `pnpm` field.
+pnpm 10 pins config dependencies to an exact version and integrity hash in `pnpm-workspace.yaml`, so run `pnpm add --config` again to update it.
 
 ## What it sets
 

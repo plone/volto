@@ -21,6 +21,8 @@ Or jump in to any topic listed below.
 
 overview
 creating-project
+upgrade-volto
+update-project-scaffold
 add-ons/index
 folder-structure
 environment-variables
