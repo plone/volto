@@ -1,8 +1,21 @@
 name: Acceptance Tests
-on: [push, pull_request]
+on:
+  # Pull requests run on the pull_request event only, so each check reports once
+  # per pull request, from this repository or a fork, and can be required.
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  pull_request:
+  workflow_dispatch:
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   core:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Basic
     timeout-minutes: 45
@@ -40,17 +53,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corecontent:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Content
     timeout-minutes: 45
@@ -88,17 +100,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corecontrolpanels:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Control Panels
     timeout-minutes: 45
@@ -136,17 +147,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coreblocks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks
     timeout-minutes: 35
@@ -184,17 +194,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coreblockslisting:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks - Listing
     timeout-minutes: 35
@@ -232,17 +241,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   corevoltoslate:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Volto Slate
     timeout-minutes: 45
@@ -280,17 +288,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   coresandbox:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Coresandbox
     timeout-minutes: 35
@@ -328,17 +335,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   multilingual:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -376,17 +382,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   workingcopy:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Working Copy
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -425,17 +430,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   deployment:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Deployment Mode
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -475,17 +479,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-seamless
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   multilingual-deployment:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual in Deployment Mode
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -525,17 +528,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-core:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Basic Subpath Site
     timeout-minutes: 45
@@ -576,17 +578,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-core
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-core
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corecontent:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Content Subpath Site
     timeout-minutes: 45
@@ -627,17 +628,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corecontent
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corecontent
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corecontrolpanels:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Control Panels Subpath Site
     timeout-minutes: 45
@@ -678,17 +678,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corecontrolpanels
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corecontrolpanels
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-coreblocks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks Subpath Site
     timeout-minutes: 35
@@ -729,17 +728,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-coreblocks
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-coreblocks
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-coreblockslisting:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Blocks - Listing Subpath Site
     timeout-minutes: 35
@@ -780,17 +778,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-coreblockslisting
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-coreblockslisting
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-corevoltoslate:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
     name: Core Volto Slate Subpath Site
     timeout-minutes: 45
@@ -831,17 +828,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-corevoltoslate
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-corevoltoslate
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-multilingual:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Multilingual Subpath Site
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -882,17 +878,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-multilingual
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-multilingual
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos
 
   subpath-workingcopy:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Working Copy Subpath Site
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -933,11 +928,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-screenshots-subpath-workingcopy
+          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/screenshots
       # Upload Cypress videos
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: cypress-videos-subpath-workingcopy
+          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
           path: packages/volto/cypress/videos

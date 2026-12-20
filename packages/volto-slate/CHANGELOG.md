@@ -8,6 +8,12 @@
 
 <!-- towncrier release notes start -->
 
+## 19.2.2 (2026-12-07)
+
+### Bugfix
+
+- Removed headings from the Tab order: linked headings get `tabindex="-1"` instead of `"0"`, so they can still receive focus from a table of contents link. @jladage [#8570](https://github.com/plone/volto/issues/8570)
+
 ## 19.2.1 (2026-11-16)
 
 ### Feature
