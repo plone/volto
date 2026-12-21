@@ -1,1 +1,0 @@
-Fixed the intermittent failure of the Cypress test "As editor I can cut a block into a Grid": guard `rangeIsInSplittableNode` against a `null` Slate selection, which crashed `insertBreak` with a `TypeError`, and use the verifying `getSlateEditorAndType` command to type the text block content. @wesleybl

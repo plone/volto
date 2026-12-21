@@ -1,1 +1,0 @@
-Documented the required move of Volto projects to pnpm 12 and `@plone/pnpm-plugin-volto` when they upgrade to Volto 19.9.0, including the new `frontend/Dockerfile` that copies the project's `package.json` as-is. @sneridagh
