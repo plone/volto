@@ -7,3 +7,9 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 19.9.0 (2026-12-21)
+
+### Feature
+
+- Added `@plone/pnpm-plugin-volto`, a pnpm config dependency that applies the pnpm settings shared by every Volto project and add-on. @sneridagh
