@@ -9,7 +9,7 @@
     }
   ],
   "license": "MIT",
-  "version": "19.8.3",
+  "version": "19.9.0",
   "repository": {
     "type": "git",
     "url": "git@github.com:plone/volto.git"
@@ -117,6 +117,7 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
+    "@babel/runtime": "^7.28.4",
     "@dnd-kit/core": "6.3.1",
     "@dnd-kit/modifiers": "9.0.0",
     "@dnd-kit/sortable": "10.0.0",
@@ -150,7 +151,7 @@
     "locale": "0.1.0",
     "lodash": "catalog:",
     "lodash-move": "1.1.1",
-    "moment": "2.29.4",
+    "moment": "2.31.0",
     "object-assign": "4.1.1",
     "prepend-http": "2",
     "prettier": "3.2.5",
@@ -173,7 +174,7 @@
     "react-dropzone": "11.1.0",
     "react-fast-compare": "2.0.4",
     "react-image-gallery": "1.2.7",
-    "react-intersection-observer": "9.1.0",
+    "react-intersection-observer": "11.0.1",
     "react-intl": "3.12.1",
     "react-intl-redux": "2.3.0",
     "react-popper": "^2.3.0",
@@ -215,7 +216,6 @@
     "@babel/eslint-parser": "^7.28.5",
     "@babel/plugin-proposal-export-default-from": "^7.27.1",
     "@babel/plugin-proposal-throw-expressions": "^7.27.1",
-    "@babel/runtime": "^7.28.4",
     "@babel/types": "7.20.5",
     "@fiverr/afterbuild-webpack-plugin": "^1.0.0",
     "@loadable/babel-plugin": "5.16.1",
@@ -301,7 +301,7 @@
     "resolve-url-loader": "^5.0.0",
     "sass": "1.58.0",
     "sass-loader": "^10.0.3",
-    "semver": "^7.5.4",
+    "semver": "^7.8.6",
     "start-server-and-test": "2.1.5",
     "storybook": "^8.6.15",
     "style-loader": "3.3.1",

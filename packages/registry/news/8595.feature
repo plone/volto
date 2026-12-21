@@ -1,1 +1,0 @@
-Add `config.setContentType` to configure a content type with one call: its view, icon, initial blocks, block focused when the form opens, and whether its links download the file or open it in the browser. @ericof
