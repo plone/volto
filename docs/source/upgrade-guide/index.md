@@ -1384,7 +1384,7 @@ Finally, in your project's or add-on's {file}`package.json` file, update the `sc
 ```
 
 ```{seealso}
-[Migration guide from Storybook 6.x to 8.0](https://storybook.js.org/docs/8/migration-guide/from-older-version)
+[Migration guide from Storybook 6.x to 8.0](https://github.com/storybookjs/storybook/blob/v8.6.14/docs/migration-guide/from-older-version.mdx)
 ```
 
 If you haven't customized the configuration, the migration is straightforward.
