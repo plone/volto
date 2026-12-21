@@ -1,1 +1,0 @@
-Move `@babel/runtime` from the devDependencies to the dependencies of `@plone/volto`, so that the production server finds the `@babel/runtime/helpers` modules that Babel-transpiled add-on packages require. @ericof

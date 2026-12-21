@@ -8,6 +8,12 @@
 
 <!-- towncrier release notes start -->
 
+## 2.4.0 (2026-12-21)
+
+### Feature
+
+- Add the `SetContentTypeOptions` type for the options of `config.setContentType`. @ericof [#8595](https://github.com/plone/volto/issues/8595)
+
 ## 2.3.0 (2026-11-18)
 
 ### Feature

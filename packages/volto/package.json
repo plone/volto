@@ -9,7 +9,7 @@
     }
   ],
   "license": "MIT",
-  "version": "19.8.3",
+  "version": "19.9.0",
   "repository": {
     "type": "git",
     "url": "git@github.com:plone/volto.git"
@@ -174,7 +174,7 @@
     "react-dropzone": "11.1.0",
     "react-fast-compare": "2.0.4",
     "react-image-gallery": "1.2.7",
-    "react-intersection-observer": "9.1.0",
+    "react-intersection-observer": "11.0.1",
     "react-intl": "3.12.1",
     "react-intl-redux": "2.3.0",
     "react-popper": "^2.3.0",

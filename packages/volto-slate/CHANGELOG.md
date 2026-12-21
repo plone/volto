@@ -8,6 +8,17 @@
 
 <!-- towncrier release notes start -->
 
+## 19.2.3 (2026-12-21)
+
+### Bugfix
+
+- Fixed an intermittent `TypeError: Cannot read properties of null (reading 'length')` crash when pressing Enter in a text block while the Slate editor has no selection, for example right after cutting a block. @wesleybl [#insert-break-null-selection](https://github.com/plone/volto/issues/insert-break-null-selection)
+- Fixed a crash of the slash menu of the text block when pressing Enter after typing a filter that matched no blocks. @sneridagh [#8560](https://github.com/plone/volto/issues/8560)
+
+### Internal
+
+- Upgraded {program}`react-intersection-observer` to version 11.0.1. @davisagli [#8481](https://github.com/plone/volto/issues/8481)
+
 ## 19.2.2 (2026-12-07)
 
 ### Bugfix
