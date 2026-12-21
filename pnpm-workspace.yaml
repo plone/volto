@@ -9,3 +9,26 @@ packages:
 # (in minutes), to keep freshly published (possibly compromised) releases out
 # of the lockfile.
 minimumReleaseAge: 4320
+
+publicHoistPattern:
+  - '*eslint*'
+  - '*prettier*'
+  - '*stylelint*'
+  - '*cypress*'
+  - '*process*'
+
+# Packages allowed (true) or not (false) to run their build scripts.
+allowBuilds:
+  '@parcel/watcher': false
+  '@tailwindcss/oxide': true
+  core-js: true
+  core-js-pure: true
+  cypress: true
+  es5-ext: true
+  esbuild: true
+  lightningcss-cli: true
+  unrs-resolver: true
+
+patchedDependencies:
+  http-proxy@1.18.1: patches/http-proxy@1.18.1.patch
+  react-dev-utils@12.0.1: patches/react-dev-utils@12.0.1.patch
