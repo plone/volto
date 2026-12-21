@@ -112,7 +112,12 @@ settings.staticFiles = [
 ```
 
 The rules are checked in sequential order, and the search stops at the first match.
-The default rules add headers that set the browser cache to 365 days for resources under the `/static` path and 60 seconds for all other paths.
+The default rules add headers that set the browser cache to 365 days for resources under the `/static` path, one day for the icons and the web app manifest in the {file}`public` folder ({file}`favicon.ico`, {file}`favicon-16x16.png`, {file}`icon.svg`, {file}`apple-touch-icon.png`, {file}`android-chrome-192x192.png`, {file}`site.webmanifest`, and others with these names), and 60 seconds for all other paths.
+
+The {file}`robots.txt` and the sitemaps are not static files.
+Volto generates them, and sets their `Cache-Control` header itself: anyone may cache {file}`robots.txt` for one day, and the sitemaps for one hour.
+When they are generated for a user who is logged in, they are sent with `Cache-Control: private, no-cache` instead, because they may contain what only that user can see.
+Errors are sent without a `Cache-Control` header.
 
 Notice the use of the ``__SERVER__`` condition. Because the code in a Volto
 project's ``config.js`` gets executed by both the server and the client
