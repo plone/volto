@@ -40,6 +40,8 @@ import { flattenToAppURL, getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import { hasBlocksData } from '@plone/volto/helpers/Blocks/Blocks';
 import { preloadLazyLibs } from '@plone/volto/helpers/Loadable';
 import { tryParseJSON } from '@plone/volto/helpers/FormValidation/FormValidation';
+import { isBackendUnavailable } from '@plone/volto/helpers/Api/saveUnavailable';
+import { showSaveUnavailableToast } from '@plone/volto/helpers/Api/saveUnavailableToast';
 
 import saveSVG from '@plone/volto/icons/save.svg';
 import clearSVG from '@plone/volto/icons/clear.svg';
@@ -183,13 +185,29 @@ class Edit extends Component {
       });
     }
     if (this.props.updateRequest.loading && nextProps.updateRequest.loaded) {
+      if (this.saveUnavailableToast) {
+        toast.dismiss(this.saveUnavailableToast);
+      }
       this.props.setFormData({});
       this.props.history.push(
         this.props.returnUrl || getBaseUrl(this.props.pathname),
       );
     }
 
-    if (this.props.updateRequest.loading && nextProps.updateRequest.error) {
+    if (
+      this.props.updateRequest.loading &&
+      isBackendUnavailable(nextProps.updateRequest.error)
+    ) {
+      // Plone or Volto is down: keep the form, say when to save again.
+      this.saveUnavailableToast = showSaveUnavailableToast(
+        nextProps.updateRequest.error,
+        this.props.intl,
+        this.saveUnavailableToast,
+      );
+    } else if (
+      this.props.updateRequest.loading &&
+      nextProps.updateRequest.error
+    ) {
       const message =
         nextProps.updateRequest.error?.response?.body?.error?.message ||
         nextProps.updateRequest.error?.response?.body?.message ||
@@ -309,6 +327,7 @@ class Edit extends Component {
         type={this.props.content?.['@type']}
         formData={this.props.content}
         requestError={this.state.error}
+        saveRequest={this.props.updateRequest}
         onSubmit={this.onSubmit}
         hideActions
         pathname={this.props.pathname}

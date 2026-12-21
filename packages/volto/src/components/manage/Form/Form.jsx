@@ -116,6 +116,10 @@ export class Form extends Component {
     editable: PropTypes.bool,
     onChangeFormData: PropTypes.func,
     requestError: PropTypes.string,
+    saveRequest: PropTypes.shape({
+      loading: PropTypes.bool,
+      loaded: PropTypes.bool,
+    }),
     allowedBlocks: PropTypes.arrayOf(PropTypes.string),
     showRestricted: PropTypes.bool,
     global: PropTypes.bool,
@@ -156,6 +160,7 @@ export class Form extends Component {
     onSelectForm: null,
     editable: true,
     requestError: null,
+    saveRequest: null,
     allowedBlocks: null,
     global: false,
     checkSavedDraft: noop,
@@ -329,6 +334,10 @@ export class Form extends Component {
       if (!isEqual(prevState?.formData, this.state.formData)) {
         this.props.onChangeFormData(this.state.formData);
       }
+    }
+    // With a saveRequest, the autosave draft is kept until the save succeeds.
+    if (prevProps.saveRequest?.loading && this.props.saveRequest?.loaded) {
+      this.props.onCancelDraft();
     }
     // on each formData update it will save the form to the localStorage
     if (!isEqual(prevState?.formData, this.state.formData)) {
@@ -698,7 +707,9 @@ export class Form extends Component {
           this.props.setFormData(this.props.formData);
         }
       }
-      this.props.onCancelDraft();
+      if (!this.props.saveRequest) {
+        this.props.onCancelDraft();
+      }
     }
   }
 

@@ -15,6 +15,7 @@ import config from '@plone/volto/registry';
 
 import {
   GET_CONTENT,
+  UPDATE_CONTENT,
   LOGIN,
   RESET_APIERROR,
   SET_APIERROR,
@@ -394,8 +395,11 @@ const apiMiddlewareFactory =
 
           // Check for actions who can raise api errors
           if (settings.actions_raising_api_errors.includes(action.type)) {
-            // Gateway timeout
-            if (error?.response?.statusCode === 504) {
+            // Gateway timeout, except for a save: the edit form stays open
+            if (
+              error?.response?.statusCode === 504 &&
+              type !== UPDATE_CONTENT
+            ) {
               next({
                 ...rest,
                 error,
