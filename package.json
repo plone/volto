@@ -41,24 +41,5 @@
     "lint-staged": "^15.2.2",
     "typescript": "^5.7.3"
   },
-  "packageManager": "pnpm@10.34.9",
-  "pnpm": {
-    "ignoredBuiltDependencies": [
-      "@parcel/watcher"
-    ],
-    "onlyBuiltDependencies": [
-      "@tailwindcss/oxide",
-      "core-js",
-      "core-js-pure",
-      "cypress",
-      "es5-ext",
-      "esbuild",
-      "lightningcss-cli",
-      "unrs-resolver"
-    ],
-    "patchedDependencies": {
-      "react-dev-utils@12.0.1": "patches/react-dev-utils@12.0.1.patch",
-      "http-proxy@1.18.1": "patches/http-proxy@1.18.1.patch"
-    }
-  }
+  "packageManager": "pnpm@12.30.1"
 }
