@@ -1,1 +1,0 @@
-Fixed an intermittent `TypeError: Cannot read properties of null (reading 'length')` crash when pressing Enter in a text block while the Slate editor has no selection, for example right after cutting a block. @wesleybl
