@@ -396,11 +396,6 @@ msgstr "URL-ul alternativ trebuie să înceapă cu un slash."
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "Cale URL alternativ → URL-ul către care se face redirect (data și timpul de creare, creat manual da/nu)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr "Altă persoană a editat acest conținut, iar acea versiune este afișată acum. Doriți să o înlocuiți cu versiunea dvs. salvată automat?"
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -451,6 +446,11 @@ msgstr "Atribuiri"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "Automat"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr "Salvarea automată a eșuat"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1194,6 +1194,11 @@ msgstr "Dezactivată"
 msgid "Disabled apply to subfolders"
 msgstr "Dezactivată aplicarea la subdirectoare"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr "Renunțați"
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1223,11 +1228,6 @@ msgstr "Doriți cu adevărat să ștergeți utilizatorul {username}?"
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "Doriți cu adevărat să ștergeți acest articol?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr "Doriți să restaurați conținutul salvat automat?"
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3216,6 +3216,11 @@ msgstr "Resetați titlul termenului"
 msgid "Reset the block"
 msgstr "Resetați blocul"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr "Restaurați"
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3933,6 +3938,11 @@ msgstr "Backendul răspunde, dar anteturile CORS nu sunt configurate corect și 
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "Serverul backend al site-ului dvs. nu răspunde, ne cerem scuze pentru inconvenient. Vă rugăm să încercați să reîncărcați pagina și să încercați din nou. Dacă problema persistă, vă rugăm să contactați administratorii site-ului."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr "Browserul nu vă poate păstra modificările. Salvați-le înainte de a părăsi această pagină."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4726,6 +4736,16 @@ msgstr "Ați fost deconectat de pe site."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Nu aveți permisiunea necesară pentru acest panou de control."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr "Aveți modificări nesalvate din {date}. Doriți să le restaurați?"
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr "Aveți modificări nesalvate din {date}. Cineva a salvat acest conținut după aceea. Doriți să restaurați modificările dvs. peste ale acelei persoane?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

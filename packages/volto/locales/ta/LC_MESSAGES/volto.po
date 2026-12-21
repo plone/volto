@@ -396,11 +396,6 @@ msgstr "மாற்று முகவரி பாதை ஒரு குற�
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "மாற்று முகவரி பாதை → இலக்கு முகவரி பாதை (படைப்பின் தேதி மற்றும் நேரம், கைமுறையாக ஆம்/இல்லை)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr ""
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -451,6 +446,11 @@ msgstr "பணிகள்"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "தானாக"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr "தானியங்கு சேமிப்பு தோல்வியடைந்தது"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1194,6 +1194,11 @@ msgstr "முடக்கப்பட்டது"
 msgid "Disabled apply to subfolders"
 msgstr "ஊனமுற்றோர் துணை கோப்புறைகளுக்கு பொருந்தும்"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr "நிராகரி"
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1223,11 +1228,6 @@ msgstr "பயனரை {username} நீக்க விரும்புக�
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "இந்த உருப்படியை நீக்க விரும்புகிறீர்களா?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr ""
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3216,6 +3216,11 @@ msgstr "கால தலைப்பை மீட்டமைக்கவும�
 msgid "Reset the block"
 msgstr "தொகுதியை மீட்டமைக்கவும்"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr "மீட்டமை"
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3933,6 +3938,11 @@ msgstr "பின்தளத்தில் பதிலளிக்கிற�
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "உங்கள் வலைத்தளத்தின் பின்தளத்தில் சேவையகம் பதிலளிக்கவில்லை, சிரமத்திற்கு நாங்கள் மன்னிப்பு கோருகிறோம். பக்கத்தை மீண்டும் ஏற்ற முயற்சிக்கவும், மீண்டும் முயற்சிக்கவும். சிக்கல் தொடர்ந்தால் தள நிர்வாகிகளை தொடர்பு கொள்ளவும்."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr "உலாவியால் உங்கள் மாற்றங்களைச் சேமிக்க முடியவில்லை. இந்தப் பக்கத்தை விட்டு வெளியேறும் முன் அவற்றைச் சேமிக்கவும்."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4726,6 +4736,16 @@ msgstr "நீங்கள் தளத்திலிருந்து வெ�
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "இந்த கட்டுப்பாட்டு குழுவுக்கு தேவையான இசைவு உங்களிடம் இல்லை."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr "{date} அன்று செய்த சேமிக்கப்படாத மாற்றங்கள் உள்ளன. அவற்றை மீட்டமைக்க விரும்புகிறீர்களா?"
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr "{date} அன்று செய்த சேமிக்கப்படாத மாற்றங்கள் உள்ளன. அதன் பிறகு வேறொருவர் இந்த உள்ளடக்கத்தைச் சேமித்துள்ளார். அவருடைய மாற்றங்களுக்குப் பதிலாக உங்கள் மாற்றங்களை மீட்டமைக்க விரும்புகிறீர்களா?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

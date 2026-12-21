@@ -397,11 +397,6 @@ msgstr "Le chemin d'URL alternatif doit commencer par une barre oblique."
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "Chemin d'URL alternatif → chemin URL cible (date et heure de création, créé manuellement oui/non)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr "Une autre personne a modifié ce contenu, qui est actuellement affiché. Voulez-vous le remplacer par votre contenu sauvegardé automatiquement ?"
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -452,6 +447,11 @@ msgstr "Affectations"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "Automatiquement"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr "Échec de l'enregistrement automatique"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1195,6 +1195,11 @@ msgstr "Désactivé"
 msgid "Disabled apply to subfolders"
 msgstr "Désactivé pour les sous-dossiers"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr "Abandonner"
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1224,11 +1229,6 @@ msgstr "Voulez-vous vraiment supprimer l'utilisateur {username} ?"
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "Voulez-vous vraiment supprimer cet élément ?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr "Souhaitez-vous restaurer votre contenu enregistré automatiquement ?"
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3217,6 +3217,11 @@ msgstr "Réinitialiser le titre"
 msgid "Reset the block"
 msgstr "Réinitialiser le bloc"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr "Restaurer"
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3934,6 +3939,11 @@ msgstr "Le backend répond, mais les en-têtes CORS ne sont pas configurés corr
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "Le backend de votre site ne répond pas, nous sommes désolé pour l'inconvénient. Veuillez essayer de recharger la page. Si le problème persiste, veuillez contacter l'administrateur du site."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr "Le navigateur ne peut pas conserver vos modifications. Enregistrez-les avant de quitter cette page."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4727,6 +4737,16 @@ msgstr "Vous avez été déconnecté du site."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Vous ne disposez pas des autorisations requises pour ce panneau de contrôle."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr "Vous avez des modifications non enregistrées du {date}. Souhaitez-vous les restaurer ?"
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr "Vous avez des modifications non enregistrées du {date}. Quelqu'un a enregistré ce contenu depuis. Souhaitez-vous restaurer vos modifications par-dessus les siennes ?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

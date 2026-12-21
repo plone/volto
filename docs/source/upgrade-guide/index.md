@@ -1075,6 +1075,20 @@ If you want to enable it in your project, you can set the `config.experimental.s
 config.experimental.saveAsDraft = true;
 ```
 
+### Autosave is no longer experimental
+```{versionchanged} Volto 19.9.0
+```
+
+The setting `config.experimental.saveAsDraft` has been removed.
+Autosave is now always on in the edit and add forms of content and in the form to add a comment, and off in all other forms.
+You can remove the setting from your add-on configuration.
+
+To keep drafts in a form of your own, pass the `autosave` prop to `Form`.
+Password fields are never stored.
+
+Drafts are now stored per user, and contain only the changed fields.
+Drafts made by earlier versions, under keys starting with `form-`, are removed from the browser, because they could contain the fields of any form, including passwords.
+
 ### Some tests need to add a `CookiesProvider`
 
 Components which use the `useCookies` hook from `react-cookie` now expect an explicit `CookiesProvider`.

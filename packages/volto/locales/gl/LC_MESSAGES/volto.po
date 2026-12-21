@@ -396,11 +396,6 @@ msgstr "O camiño da url alternativa debe comezar cunha barra (/)."
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "Ruta da url alternativa → ruta da url obxectivo (data e hora da creación, creada manualmente si/non)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr "Outra persoa editou este contido e actualmente estase a amosar. Queres substituílo polo teu contido gardado automaticamente?"
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -451,6 +446,11 @@ msgstr "Asignacións"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "Automáticamente"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr "Fallou o gardado automático"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1194,6 +1194,11 @@ msgstr "Deshabilitado"
 msgid "Disabled apply to subfolders"
 msgstr "Desactivado aplicar a subcartafoles"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr "Descartar"
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1223,11 +1228,6 @@ msgstr "Queres realmente eliminar o usuario {username}?"
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "Queres realmente eliminar este elemento?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr "Queres restaurar o contido gardado automaticamente?"
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3216,6 +3216,11 @@ msgstr "Restablecer o título do termo"
 msgid "Reset the block"
 msgstr "Restablece o bloque"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr "Restaurar"
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3933,6 +3938,11 @@ msgstr "O backend responde, pero as cabeceiras CORS non están configuradas corr
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "O servidor de backend do teu sitio web non responde. Desculpa as molestias. Tenta volver cargar a páxina e inténtao de novo. Se o problema persiste, ponte en contacto cos administradores do sitio."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr "O navegador non pode gardar os teus cambios. Gárdaos antes de saír desta páxina."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4726,6 +4736,16 @@ msgstr "Pecháches sesión no sitio."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Non tes os permisos necesarios para este panel de control."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr "Tes cambios sen gardar do {date}. Queres restauralos?"
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr "Tes cambios sen gardar do {date}. Alguén gardou este contido despois. Queres restaurar os teus cambios sobre os seus?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset

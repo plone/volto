@@ -396,11 +396,6 @@ msgstr "Alternatief URL-pad moet beginnen met een slash."
 msgid "Alternative url path → target url path (date and time of creation, manually created yes/no)"
 msgstr "Alternatief URL-pad → doel URL-pad (datum en tijd van aanmaak, manueel aangemaakt ja/nee)"
 
-#. Default: "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
-msgstr "Iemand anders heeft deze inhoud bewerkt en dat wordt nu weergegeven. Wil je dit vervangen door jouw automatisch opgeslagen inhoud?"
-
 #. Default: "Applied to subfolders"
 #: components/manage/Rules/Rules
 msgid "Applied to subfolders"
@@ -451,6 +446,11 @@ msgstr "Toewijzingen"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
 msgstr "Automatisch"
+
+#. Default: "Autosave failed"
+#: helpers/Utils/withSaveAsDraft
+msgid "Autosave failed"
+msgstr "Automatisch opslaan mislukt"
 
 #. Default: "Autosaved content found"
 #: helpers/Utils/withSaveAsDraft
@@ -1194,6 +1194,11 @@ msgstr "Uitgeschakeld"
 msgid "Disabled apply to subfolders"
 msgstr "Toepassen op submappen uitgeschakeld"
 
+#. Default: "Discard"
+#: helpers/Utils/withSaveAsDraft
+msgid "Discard"
+msgstr "Weggooien"
+
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1223,11 +1228,6 @@ msgstr "Wil je de gebruiker {username} echt verwijderen?"
 #: components/manage/Delete/Delete
 msgid "Do you really want to delete this item?"
 msgstr "Weet je zeker dat je dit item wilt verwijderen?"
-
-#. Default: "Do you want to restore your autosaved content?"
-#: helpers/Utils/withSaveAsDraft
-msgid "Do you want to restore your autosaved content?"
-msgstr "Wil je de automatisch opgeslagen inhoud herstellen?"
 
 #. Default: "Document"
 #: components/manage/Multilingual/TranslationObject
@@ -3216,6 +3216,11 @@ msgstr "Titel van term opnieuw instellen"
 msgid "Reset the block"
 msgstr "Blok opnieuw instellen"
 
+#. Default: "Restore"
+#: helpers/Utils/withSaveAsDraft
+msgid "Restore"
+msgstr "Herstellen"
+
 #. Default: "Results limit"
 #: components/manage/Widgets/QuerystringWidget
 msgid "Results limit"
@@ -3933,6 +3938,11 @@ msgstr "De backend reageert, maar de CORS headers zijn niet correct geconfiguree
 #: components/theme/CorsError/CorsError
 msgid "The backend server of your website is not answering, we apologize for the inconvenience. Please try to re-load the page and try again. If the problem persists please contact the site administrators."
 msgstr "De backend server van jouw website antwoord niet, onze excuses voor het ongemak. Herlaad de pagina opnieuw en probeer opnieuw. Indien het probleem blijft, contacteer dan de site beheerders."
+
+#. Default: "The browser cannot store your changes. Save them before you leave this page."
+#: helpers/Utils/withSaveAsDraft
+msgid "The browser cannot store your changes. Save them before you leave this page."
+msgstr "De browser kan je wijzigingen niet bewaren. Sla ze op voordat je deze pagina verlaat."
 
 #. Default: "The button presence disables the live search, the query is issued when you press ENTER"
 #: components/manage/Blocks/Search/schema
@@ -4726,6 +4736,16 @@ msgstr "Je bent afgemeld van de site."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "You have not the required permission for this control panel."
 msgstr "Je hebt niet de nodige rechten voor dit configuratiepaneel."
+
+#. Default: "You have unsaved changes from {date}. Do you want to restore them?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Do you want to restore them?"
+msgstr "Je hebt niet-opgeslagen wijzigingen van {date}. Wil je ze herstellen?"
+
+#. Default: "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+#: helpers/Utils/withSaveAsDraft
+msgid "You have unsaved changes from {date}. Someone saved this content after that. Do you want to restore your changes over theirs?"
+msgstr "Je hebt niet-opgeslagen wijzigingen van {date}. Iemand heeft deze inhoud daarna opgeslagen. Wil je jouw wijzigingen over die van hen heen herstellen?"
 
 #. Default: "Your email is required for reset your password."
 #: components/theme/PasswordReset/RequestPasswordReset
