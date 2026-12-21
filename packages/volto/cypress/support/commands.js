@@ -843,7 +843,7 @@ function shouldVerifyContent(type) {
 }
 
 Cypress.Commands.add('getSlateEditorAndType', (type, options = {}) => {
-  cy.getSlate().click(options).trigger('focus', options).type(type, options);
+  cy.getSlate().click(options).wait(50).type(type, options);
 
   if (shouldVerifyContent(type)) {
     return cy.getSlate().should('contain', type);
@@ -854,7 +854,7 @@ Cypress.Commands.add('getSlateEditorAndType', (type, options = {}) => {
 
 Cypress.Commands.add('getSlateEditorSelectorAndType', (selector, type) => {
   cy.wait(100);
-  cy.getSlateSelector(selector).click().trigger('focus').type(type);
+  cy.getSlateSelector(selector).click().wait(50).type(type);
 
   if (shouldVerifyContent(type)) {
     return cy.getSlateSelector(selector).should('contain', type);
