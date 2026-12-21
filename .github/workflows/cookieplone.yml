@@ -49,6 +49,14 @@ jobs:
           pipx install cookieplone
           pipx run --no-cache cookieplone frontend_addon --no-input volto_version=${{ steps.vars.outputs.volto-version }}
 
+      # The generated add-on pins its own pnpm version, such as pnpm 12 for
+      # Volto 19, which Volto's pnpm can't run. A newer pnpm switches to the
+      # version that Volto pins by itself, so the Volto steps keep working.
+      - name: Set up the pnpm version of the generated add-on
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: ${{ env.project-directory }}/package.json
+
       - name: Install generated package
         working-directory: ${{env.project-directory}}
         # Modified `make install` to fetch the proper branch
