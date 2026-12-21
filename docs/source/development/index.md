@@ -29,6 +29,7 @@ environment-variables
 shadowing
 customizing-components
 customizing-views
+customizing-forms
 creating-views
 images
 i18n
