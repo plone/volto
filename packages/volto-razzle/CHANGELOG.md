@@ -8,6 +8,16 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.3 (2026-12-21)
+
+### Bugfix
+
+- Update `css-loader` from 5 to 7.1.5. A CSS module in a `.css` file now gets the same class names in the client build and in the server build. The `.css` rule sets `esModule: false` and `exportLocalsConvention: 'as-is'`, so that `url()`, the default import of a CSS module, and class names with a dash work as before. @jensens [#8602](https://github.com/plone/volto/issues/8602)
+
+### Internal
+
+- Bump terser from 5.46.0 to 5.51.3. 
+
 ## 1.0.2 (2026-10-07)
 
 ### Internal
