@@ -39,8 +39,12 @@ For how it works in a Volto project, see [`pnpm` in Volto projects](https://6.do
 ### pnpm 10
 
 The plugin also works with pnpm 10.29.3 or later, but Volto projects don't use it that way.
-Earlier versions of pnpm 10 ignore its `allowBuilds`, and pnpm 10 ignores its `overrides` and `allowBuilds` while your `package.json` has a `pnpm` field.
-pnpm 10 pins config dependencies to an exact version and integrity hash in `pnpm-workspace.yaml`, so run `pnpm add --config` again to update it.
+Earlier versions of pnpm 10 ignore the plugin's `allowBuilds`.
+Remove the `pnpm` field from `package.json` before adding the plugin.
+While that field exists, `pnpm add --config` stores the plugin inside the `pnpm` field, which pnpm 11 and later no longer read.
+While `package.json` has an `onlyBuiltDependencies` list, pnpm 10 ignores the plugin's `allowBuilds`.
+pnpm 10 still applies the plugin's `overrides`.
+With the `pnpm` field removed, pnpm 10 pins config dependencies to an exact version and integrity hash in `pnpm-workspace.yaml`, so run `pnpm add --config` again to update it.
 
 ## What it sets
 
