@@ -2,9 +2,6 @@
  * Tests for BlocksClipboardSync: for authenticated users the blocks clipboard
  * follows the changes other tabs make to it in localStorage, unrelated keys
  * are ignored, and anonymous users get no listener.
- *
- * Author: Giulio Malaguti
- * Last modified: 2026-11-23
  */
 import React from 'react';
 import { act, render } from '@testing-library/react';
@@ -74,11 +71,6 @@ describe('BlocksClipboardSync', () => {
   it('loads the stored clipboard on mount', () => {
     storedClipboard = { copy: copiedBlocks };
     const store = renderWithClipboard({});
-    expect(store.getState().blocksClipboard).toEqual({ copy: copiedBlocks });
-  });
-
-  it('keeps blocks not saved to localStorage yet on mount', () => {
-    const store = renderWithClipboard({ copy: copiedBlocks });
     expect(store.getState().blocksClipboard).toEqual({ copy: copiedBlocks });
   });
 

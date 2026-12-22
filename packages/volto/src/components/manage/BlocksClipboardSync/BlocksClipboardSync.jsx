@@ -5,9 +5,7 @@
  * not editing, removed it and Paste disappeared in the editor. App mounts
  * this for authenticated users, so every tab follows the clipboard, not only
  * the ones rendering BlocksToolbar.
- *
- * Author: Giulio Malaguti
- * Last modified: 2026-11-23
+ * @module components/manage/BlocksClipboardSync/BlocksClipboardSync
  */
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector, useStore } from 'react-redux';
@@ -27,16 +25,6 @@ const ClipboardStorageListener = () => {
 
       const clipboard = loadBlocksClipboardFromStorage();
       const currentClipboard = store.getState().blocksClipboard || {};
-
-      // Saving to localStorage is debounced: on mount the storage can still be
-      // empty while this tab already holds the blocks just copied.
-      if (
-        !event &&
-        !clipboard &&
-        (currentClipboard.cut || currentClipboard.copy)
-      ) {
-        return;
-      }
 
       if (!isEqual(clipboard || {}, currentClipboard)) {
         dispatch(setBlocksClipboard(clipboard || {}));
