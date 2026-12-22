@@ -46,9 +46,10 @@ describe('Blocks copy/paste', () => {
     cy.get('#toolbar-paste-blocks').should('be.visible');
     cy.get('#toolbar-paste-blocks').click();
 
-    // THEN: the page will contain duplicated blocks
+    // THEN: the page will contain duplicated blocks, except the title,
+    // which is restricted to one per page
     cy.get('.documentFirstHeading').should(($blocks) => {
-      expect($blocks).to.have.length(2);
+      expect($blocks).to.have.length(1);
     });
 
     cy.get('.block-editor-maps').should(($blocks) => {
