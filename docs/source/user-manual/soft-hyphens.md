@@ -25,11 +25,12 @@ In HTML, it can also be written as `&shy;`.
 
 Volto has no button or keyboard shortcut to insert a soft hyphen.
 Instead, copy one from another application, such as a word processor or a character map, and paste it into the word.
+Pasting formatted text from a web page that uses `&shy;` also works, because the browser has already converted it to the character.
 You can use soft hyphens in the title, the description, and the text of blocks.
 
 ```{note}
-Typing `&shy;` in the editor does not insert a soft hyphen.
-It appears on the page as the literal text `&shy;`.
+Typing the text `&shy;` does not insert a soft hyphen in any field, including the title and the description.
+It is saved as typed, and appears as the literal text `&shy;` on the page, in the browser tab, and in the page's metadata.
 ```
 
 Soft hyphens are invisible while you edit, unless the line breaks at one.
