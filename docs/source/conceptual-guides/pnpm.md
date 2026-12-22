@@ -95,6 +95,7 @@ When a dependency needs a fix, for example a security override, Volto adds it to
 
 `overrides`
 :   Versions that Volto forces for some dependencies, wherever they appear in the dependency tree.
+    There are none at the moment.
 
 `allowBuilds`
 :   The packages that Volto needs, which may run build scripts, such as `esbuild` or `cypress`, and the ones that may not.

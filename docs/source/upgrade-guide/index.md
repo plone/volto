@@ -158,7 +158,8 @@ Otherwise, install `pnpm` 12.
 
 `pnpm` 12 no longer reads settings from {file}`package.json`.
 In {file}`frontend/package.json`, remove the `pnpm` field.
-The plugin provides the settings that Cookieplone generated in it.
+The plugin provides the build script settings that Cookieplone generated in it.
+Volto no longer needs the `overrides` for `react-refresh` and `@pmmmwh/react-refresh-webpack-plugin`, which install older versions than the ones that Volto uses.
 
 ```diff
 -  "pnpm": {
