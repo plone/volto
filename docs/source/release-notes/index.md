@@ -17,6 +17,44 @@ myst:
 
 <!-- towncrier release notes start -->
 
+## 19.9.0 (2026-12-21)
+
+### Bugfix
+
+- Show a 404 instead of a server error when the backend answers a content request with something that is not content, like the HTML or XML of a browser view. @jladage [#5097](https://github.com/plone/volto/issues/5097)
+- Improve contrast of contents page pagination, table headers, and disabled/inactive icons to meet WCAG AA requirements (#5144). @Humanaice [#5144](https://github.com/plone/volto/issues/5144)
+- Fix the literal `[local]` in the class names of a `*.module.less` file in production builds. The custom `getLocalIdent` function of the LESS plugin is gone, `css-loader` 7 does not need it. @jensens [#7587](https://github.com/plone/volto/issues/7587)
+- Fixed the missing hreflang links in the server-rendered HTML of multilingual sites: the content request keeps the `translations` expander while the site data is not loaded yet. @jladage [#8563](https://github.com/plone/volto/issues/8563)
+- Fix `apiPath` and `publicURL` of a concurrent request ending up in the server-rendered page when `RAZZLE_API_PATH` is not set. @jensens [#8593](https://github.com/plone/volto/issues/8593)
+- Build the sitemap URLs from the host of the sitemap request, not from the shared settings, which a concurrent request such as a health check on `/ok` could change during the `@search` request. @nileshgulia1 [#8593](https://github.com/plone/volto/issues/8593)
+- Fix CSS modules that lost their styles after a full page load. A `*.module.css` or `*.module.scss` file got different class names in the client build and in the server build. Update `css-loader` from 5.2.7 to 7.1.5, which names them alike. @jensens [#8602](https://github.com/plone/volto/issues/8602)
+- Move `@babel/runtime` from the devDependencies to the dependencies of `@plone/volto`, so that the production server finds the `@babel/runtime/helpers` modules that Babel-transpiled add-on packages require. @ericof [#8607](https://github.com/plone/volto/issues/8607)
+- Fix Object Browser icon view in two columns @iRohitSingh 
+- Fixed the content type layout editor saving the selected block a second time under the key `undefined`. @iFlameing 
+- Preserve teaser metadata after reset. @iRohitSingh 
+
+### Internal
+
+- Upgraded Vitest to version 4, which fixes several security advisories that affect Vitest 3. See {ref}`upgrade-guide-vitest-4-label` for how and why to upgrade your projects and add-ons. @davisagli [#8481](https://github.com/plone/volto/issues/8481)
+- Bump moment from 2.29.4 to 2.31.0. [#8558](https://github.com/plone/volto/issues/8558)
+- Bump semver from 7.8.5 to 7.8.6. [#8608](https://github.com/plone/volto/issues/8608)
+- Fixed the intermittent failure of the Cypress test "As editor I can cut a block into a Grid": guard `rangeIsInSplittableNode` against a `null` Slate selection, which crashed `insertBreak` with a `TypeError`, and use the verifying `getSlateEditorAndType` command to type the text block content. @wesleybl 
+- Update cross-spawn to 7.1.2. @wesleybl 
+- Updated the Plone backend Docker images to `6.2.4`. @sneridagh 
+- Upgraded {program}`react-intersection-observer` to version 11.0.1. @davisagli 
+
+### Documentation
+
+- Document `config.setContentType` in the configuration registry, and link to it from the settings reference for the content type settings it writes. @ericof [#8595](https://github.com/plone/volto/issues/8595)
+- Added the pages "Upgrade Volto in your project", "Update your project or add-on scaffold", and "`pnpm` in Volto projects", which explains `pnpm` 12 and `@plone/pnpm-plugin-volto`. @sneridagh 
+- Documented the required move of Volto projects to pnpm 12 and `@plone/pnpm-plugin-volto` when they upgrade to Volto 19.9.0, including the new `frontend/Dockerfile` that copies the project's `package.json` as-is. @sneridagh 
+- Documented the upgrade to Vitest 4 for projects and add-ons in the upgrade guide, and which Vitest version add-ons should use in Volto 19. @sneridagh 
+- Fixed the link to the Storybook 6.x to 8.0 migration guide in the upgrade guide, because the Storybook website now redirects it to the guide for its latest version. @sneridagh 
+- Update Python versions in Plone 6.2:
+  Plone 6.2.4 drops Python 3.10, and adds Python 3.15.
+  @mauritsvanrees 
+- Updated the link to the Docker Desktop installation page, which moved to a new URL. @sneridagh 
+
 ## 19.8.3 (2026-12-07)
 
 ### Bugfix

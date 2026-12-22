@@ -1,0 +1,1 @@
+Added `Cache-Control` headers to `robots.txt` (one day) and the sitemaps (one hour), with `private, no-cache` when they are generated for a user who is logged in, and cache the icons and the web app manifest in the `public` folder for one day instead of 60 seconds. @jladage

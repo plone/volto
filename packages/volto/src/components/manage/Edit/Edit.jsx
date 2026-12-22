@@ -26,7 +26,7 @@ import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import Unauthorized from '@plone/volto/components/theme/Unauthorized/Unauthorized';
 import CompareLanguages from '@plone/volto/components/manage/Multilingual/CompareLanguages';
 import TranslationObject from '@plone/volto/components/manage/Multilingual/TranslationObject';
-import { Form } from '@plone/volto/components/manage/Form';
+import EditForm from '@plone/volto/components/manage/Edit/EditForm';
 import {
   updateContent,
   getContent,
@@ -40,6 +40,7 @@ import { flattenToAppURL, getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import { hasBlocksData } from '@plone/volto/helpers/Blocks/Blocks';
 import { preloadLazyLibs } from '@plone/volto/helpers/Loadable';
 import { tryParseJSON } from '@plone/volto/helpers/FormValidation/FormValidation';
+import config from '@plone/volto/registry';
 
 import saveSVG from '@plone/volto/icons/save.svg';
 import clearSVG from '@plone/volto/icons/clear.svg';
@@ -300,33 +301,30 @@ class Edit extends Component {
   render() {
     const editPermission = find(this.props.objectActions, { id: 'edit' });
 
+    // A form registered for the type replaces the default one, once the item
+    // and its schema are loaded.
+    const type = this.props.content?.['@type'];
+    const FormComponent =
+      (type &&
+        this.props.schema &&
+        config.getComponent({ name: 'EditForm', dependencies: [type] })
+          .component) ||
+      EditForm;
+
     const pageEdit = (
-      <Form
-        isEditForm
-        ref={this.form}
-        navRoot={this.props.content?.['@components']?.navroot?.navroot || {}}
+      <FormComponent
+        content={this.props.content}
         schema={this.props.schema}
-        type={this.props.content?.['@type']}
-        formData={this.props.content}
-        requestError={this.state.error}
+        formRef={this.form}
         onSubmit={this.onSubmit}
-        hideActions
+        requestError={this.state.error}
+        loading={this.props.updateRequest.loading}
         pathname={this.props.pathname}
         visual={this.state.visual}
-        title={
-          this.props?.schema?.title
-            ? this.props.intl.formatMessage(messages.edit, {
-                title: this.props.schema.title,
-              })
-            : null
-        }
-        loading={this.props.updateRequest.loading}
         isFormSelected={this.state.formSelected === 'editForm'}
         onSelectForm={() => {
           this.setState({ formSelected: 'editForm' });
         }}
-        global
-        // Properties to pass to the BlocksForm to match the View ones
         history={this.props.history}
         location={this.props.location}
         token={this.props.token}

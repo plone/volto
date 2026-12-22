@@ -75,7 +75,7 @@ export function getContentIcon(type, isFolderish) {
  * Get the language independent fields presents in a schema.
  * @description Configurable in config
  * @function getLanguageIndependentFields
- * @param {string} schema content type JSON Schema serialization
+ * @param {Object} schema content type JSON Schema serialization
  * @returns {array} List of language independent fields
  */
 export function getLanguageIndependentFields(schema) {

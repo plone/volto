@@ -21,12 +21,15 @@ Or jump in to any topic listed below.
 
 overview
 creating-project
+upgrade-volto
+update-project-scaffold
 add-ons/index
 folder-structure
 environment-variables
 shadowing
 customizing-components
 customizing-views
+customizing-forms
 creating-views
 images
 i18n

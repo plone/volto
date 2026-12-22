@@ -133,6 +133,7 @@ The method is a facade over those keys: they stay the source of truth, and code 
 - `downloadable` and `viewableInBrowser` add the type to their list when `true`, and remove it when `false`. Setting one of them to `true` removes the type from the other list, so a type is never in both. Setting both to `true` in one call raises an error.
 - `initialBlocks` takes the block types, or the block data with `@type`, that a new item starts with. See {doc}`../blocks/settings`.
 - `initialBlocksFocus` takes the block type selected when the form opens. Setting the whole `blocks.initialBlocksFocus` to `null`, so that no block is selected, is not done by this method. When it is `null`, the `initialBlocksFocus` given to this method is not written.
+- `addForm`, `editForm`, and `translateForm` take the forms that add, edit, and translate an item of the type. They are registered as the `AddForm`, `EditForm`, and `TranslateForm` components, with the type as their dependency. See {doc}`../development/customizing-forms`.
 
 The options are typed as `SetContentTypeOptions` in `@plone/types`.
 
