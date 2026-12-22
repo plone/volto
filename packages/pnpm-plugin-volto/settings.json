@@ -1,8 +1,5 @@
 {
-  "overrides": {
-    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
-    "react-refresh": "^0.14.2"
-  },
+  "overrides": {},
   "allowBuilds": {
     "@parcel/watcher": false,
     "@tailwindcss/oxide": true,

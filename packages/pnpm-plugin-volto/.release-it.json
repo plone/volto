@@ -1,5 +1,6 @@
 {
   "plugins": {
+    "../scripts/voltoversion.js": {},
     "../scripts/prepublish.js": {}
   },
   "hooks": {

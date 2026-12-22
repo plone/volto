@@ -1,0 +1,1 @@
+Removed the `overrides` for `react-refresh` and `@pmmmwh/react-refresh-webpack-plugin`, which made projects install older versions than the ones that Volto uses. @sneridagh
