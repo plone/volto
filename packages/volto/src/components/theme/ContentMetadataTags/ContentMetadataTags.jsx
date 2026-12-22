@@ -6,6 +6,9 @@ import { getNavroot } from '@plone/volto/actions/navroot/navroot';
 import config from '@plone/volto/registry';
 import { useDispatch, useSelector } from 'react-redux';
 
+// Soft hyphens are only useful for breaking lines in the rendered page
+const removeSoftHyphens = (text) => text?.replace(/\u00AD/g, '');
+
 const ContentMetadataTags = (props) => {
   const {
     opengraph_title,
@@ -79,15 +82,18 @@ const ContentMetadataTags = (props) => {
   return (
     <>
       <Helmet>
-        <title>{getTitle()?.replace(/\u00AD/g, '')}</title>
+        <title>{removeSoftHyphens(getTitle())}</title>
         <link
           rel="canonical"
           href={seo_canonical_url || toPublicURL(props.content['@id'])}
         />
-        <meta name="description" content={seo_description || description} />
+        <meta
+          name="description"
+          content={removeSoftHyphens(seo_description || description)}
+        />
         <meta
           property="og:title"
-          content={opengraph_title || seo_title || title}
+          content={removeSoftHyphens(opengraph_title || seo_title || title)}
         />
         <meta
           property="og:url"
@@ -109,7 +115,9 @@ const ContentMetadataTags = (props) => {
         {(opengraph_description || seo_description || description) && (
           <meta
             property="og:description"
-            content={opengraph_description || seo_description || description}
+            content={removeSoftHyphens(
+              opengraph_description || seo_description || description,
+            )}
           />
         )}
         <meta name="twitter:card" content="summary_large_image" />
