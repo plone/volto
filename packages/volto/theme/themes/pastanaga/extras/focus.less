@@ -6,8 +6,8 @@
 
 // Global focus styles for all elements that support :focus-visible
 // Exclude contenteditable elements (slate editors, rich text inputs) from the generic
-// element ring — in block editing, visible focus is provided by the block's selection
-// border (.block.selected::before), and in form widgets by .slate_wysiwyg_box.
+// element ring — in the text block, visible focus is drawn around the block (see
+// blocks.less), and in form widgets around .slate_wysiwyg_box.
 :focus-visible:not([contenteditable]):not([data-slate-editor]) {
   .universal-focus-style();
 }
