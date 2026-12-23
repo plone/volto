@@ -40,6 +40,11 @@
   outline: none;
 }
 
+// The description color is too light to keep 4.5:1 once the placeholder is faded
+.block-editor-description [data-slate-placeholder='true'] {
+  color: @textColor;
+}
+
 .block .block.hovered::before,
 .block .block:hover::before {
   border-color: rgba(120, 192, 215, 0.375);
