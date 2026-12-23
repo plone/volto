@@ -15,7 +15,6 @@ publicHoistPattern:
   - '*prettier*'
   - '*stylelint*'
   - '*cypress*'
-  - '*process*'
 
 # Packages allowed (true) or not (false) to run their build scripts.
 allowBuilds:
