@@ -95,6 +95,29 @@ declare module '@plone/types' {
 
 To extend the type of any content item, use `ContentBase` instead of `Content`.
 
+### Content types and Undo control panels shared with Plone Aurora
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+The content types and Undo control panels now show the same screens as [Plone Aurora](https://github.com/plone/aurora), from the `@plone/controlpanels` package.
+If your project or add-ons don't customize these control panels, you don't need to do anything.
+
+The Undo control panel is now {file}`components/manage/Controlpanels/UndoControlpanel.tsx`, which replaces {file}`UndoControlpanel.jsx`.
+If you shadow the previous file, Volto still uses your customization, because it matches files with the `.jsx` and `.tsx` extensions.
+Your site then keeps the previous screen.
+Remove the customization to get the new one, or update it from the new file.
+
+The new component doesn't use the Redux store.
+The `getTransactions` and `revertTransactions` actions, and the `transactions` reducer, are still available for your own code.
+
+The markup of the screen is also different.
+Update your styles and acceptance tests if they use the previous one, such as `.controlpanel-undo` or `#undo-button`.
+
+The content types control panel moved from `/controlpanel/dexterity-types` to `/controlpanel/content-types`, and the previous URLs redirect to the new ones.
+The schema and layout editors keep their URLs.
+Volto's routes no longer use {file}`ContentTypes.jsx` and {file}`ContentType.jsx`, so customizations of these files don't change the control panel anymore.
+Shadow {file}`components/manage/Controlpanels/ContentTypesControlpanel/ContentTypesControlpanel.tsx` instead.
+
 ### Node.js 22 requires version 22.15 or later
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
