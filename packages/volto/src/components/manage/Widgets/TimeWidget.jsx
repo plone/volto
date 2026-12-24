@@ -20,7 +20,7 @@ const messages = defineMessages({
   },
 });
 
-const TimeWidgetComponent = (props) => {
+export const TimeWidgetComponent = (props) => {
   const { id, resettable, moment, value, onChange, isDisabled } = props;
 
   const intl = useIntl();

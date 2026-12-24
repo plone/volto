@@ -41,8 +41,8 @@ jobs:
       - name: Prettier check
         run: pnpm prettier
 
-  eslint:
-    name: ESlint
+  oxlint:
+    name: Oxlint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -60,11 +60,8 @@ jobs:
 
       - run: pnpm i
 
-      - name: Main ESlint check
+      - name: Oxlint check
         run: pnpm lint
-
-      - name: Volto ESlint check
-        run: pnpm lint:volto
 
   stylelint:
     name: Stylelint

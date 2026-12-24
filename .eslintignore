@@ -1,8 +1,0 @@
-node_modules
-build
-packages/volto
-packages/volto-guillotina
-!.*
-dist
-packages/registry/lib
-packages/registry/docs

@@ -112,6 +112,57 @@ If your project has its own Storybook configuration, make the following changes.
 Volto uses Prettier 3.10, which formats some code differently than version 3.2.
 Run `make format` in your project's {file}`frontend` folder, and commit the result.
 
+(upgrade-guide-oxlint-label)=
+
+### Oxlint replaces ESLint
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) instead of ESLint to lint JavaScript and TypeScript.
+It checks nearly the same rules, in less than a second.
+Prettier and Stylelint don't change.
+
+Volto no longer includes {file}`.eslintrc`, which the ESLint configuration of your project extends, nor ESLint and its plugins.
+To move your project to Oxlint, make the following changes in its {file}`frontend` folder.
+
+1.  Create the file {file}`.oxlintrc.json`.
+
+    ```json
+    {
+      "$schema": "./node_modules/oxlint/configuration_schema.json",
+      "extends": ["./core/packages/volto/oxlint.base.json"],
+      "categories": { "correctness": "off" },
+      "ignorePatterns": ["core/**"]
+    }
+    ```
+
+    Add your own rules under `rules`.
+    You don't need to list the aliases of your add-ons.
+2.  Delete {file}`.eslintrc.js` and {file}`.eslintignore`.
+3.  In {file}`package.json`, update the scripts.
+
+    ```json
+    "lint": "oxlint --deny-warnings packages",
+    "lint:fix": "oxlint --deny-warnings --fix packages",
+    ```
+
+4.  In Visual Studio Code, replace the ESLint extension with the [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
+5.  Replace comments that configure a rule, such as `/* eslint no-console: 0 */`, with `/* eslint-disable no-console */`.
+    The `eslint-disable` comments still work.
+
+The differences in the rules are the following.
+
+-   `import/no-unresolved` is gone.
+    The build fails on imports that can't be resolved.
+-   `react/forbid-elements` replaces the `no-restricted-syntax` rule that forbids the `<img>` tag.
+    It now also checks TypeScript files.
+    Change it in your `eslint-disable` comments too.
+-   Prettier no longer runs as a lint rule.
+    Run `make format` or `pnpm prettier` to check the format.
+
+If you prefer to keep ESLint, add `eslint` and the plugins you need to the `devDependencies` of your project, and copy the {file}`.eslintrc` file from Volto 19 to your project.
+Add-ons can still extend that configuration with {file}`eslint.extend.js`.
+
 ### `webpack-dev-server` 6 and SVGO 4
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
