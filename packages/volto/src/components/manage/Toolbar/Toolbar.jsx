@@ -7,6 +7,7 @@ import React, { Component } from 'react';
 import { defineMessages, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import jwtDecode from 'jwt-decode';
 import { connect } from 'react-redux';
 import { compose } from 'redux';
@@ -17,6 +18,7 @@ import find from 'lodash/find';
 import cx from 'classnames';
 import config from '@plone/volto/registry';
 
+import Toast from '@plone/volto/components/manage/Toast/Toast';
 import More from '@plone/volto/components/manage/Toolbar/More';
 import PersonalTools from '@plone/volto/components/manage/Toolbar/PersonalTools';
 import Types, {
@@ -116,6 +118,14 @@ const messages = defineMessages({
   back: {
     id: 'Back',
     defaultMessage: 'Back',
+  },
+  error: {
+    id: 'Error',
+    defaultMessage: 'Error',
+  },
+  unlockError: {
+    id: 'Could not unlock this page. Please try again.',
+    defaultMessage: 'Could not unlock this page. Please try again.',
   },
   unlock: {
     id: 'Unlock',
@@ -419,8 +429,18 @@ class Toolbar extends Component {
     this.closeMenu();
   };
 
-  unlock = (e) => {
-    this.props.unlockContent(getBaseUrl(this.props.pathname), true);
+  unlock = async () => {
+    try {
+      await this.props.unlockContent(getBaseUrl(this.props.pathname), true);
+    } catch {
+      toast.error(
+        <Toast
+          error
+          title={this.props.intl.formatMessage(messages.error)}
+          content={this.props.intl.formatMessage(messages.unlockError)}
+        />,
+      );
+    }
   };
 
   /**
@@ -576,7 +596,7 @@ class Toolbar extends Component {
                           messages.unlock,
                         )}
                         className="unlock"
-                        onClick={(e) => this.unlock(e)}
+                        onClick={this.unlock}
                         tabIndex={0}
                       >
                         <Icon

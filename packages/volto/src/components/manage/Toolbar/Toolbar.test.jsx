@@ -3,6 +3,7 @@ import renderer from 'react-test-renderer';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-intl-redux';
 import { MemoryRouter } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import jwt from 'jsonwebtoken';
 import thunk from 'redux-thunk';
 import { CookiesProvider } from 'react-cookie';
@@ -144,7 +145,7 @@ describe('Toolbar', () => {
     expect(json).toMatchSnapshot();
   });
 
-  it('renders the Toolbar component with lock', () => {
+  it('renders the Toolbar component with lock', async () => {
     const store = mockStore({
       types: { types: [{ title: 'Document', addable: true }] },
       actions: {
@@ -265,6 +266,7 @@ describe('Toolbar', () => {
         messages: {},
       },
     });
+    const dispatch = vi.spyOn(store, 'dispatch');
     const component = renderer.create(
       <Provider store={store}>
         <CookiesProvider>
@@ -278,6 +280,17 @@ describe('Toolbar', () => {
     );
     const json = component.toJSON();
     expect(json).toMatchSnapshot();
+
+    const error = vi.spyOn(toast, 'error').mockImplementation(() => {});
+    dispatch.mockRejectedValueOnce(new Error('Unlock failed'));
+    await component.root
+      .findByProps({ 'aria-label': 'Unlock' })
+      .props.onClick();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error.mock.calls[0][0].props.content).toBe(
+      'Could not unlock this page. Please try again.',
+    );
+    error.mockRestore();
   });
 
   describe('personal tools button with hideDefaultViewButtons', () => {
