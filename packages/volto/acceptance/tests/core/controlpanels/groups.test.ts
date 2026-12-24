@@ -5,25 +5,22 @@ import { setRegistry } from '../../registry';
 import { sitePath } from '../../site-path';
 import { createGroup } from '../../users';
 
-async function search(page: Page, text: string) {
-  await page.locator('#group-search-input').fill(text);
-  await page.locator('#group-search-input').press('Enter');
-}
+const path = sitePath('/controlpanel/users-groups/groups');
 
 async function addGroup(page: Page) {
-  await page.locator('#toolbar-add').click();
-  const dialog = page.getByRole('dialog');
-  await dialog.locator('#field-title').fill('demo-title');
-  await dialog.locator('#field-description').fill('Demo group');
-  await dialog.locator('#field-groupname').fill('uniquename');
-  await dialog.locator('#field-email').fill('test@gmail.com');
-  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Add group' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add group' });
+  await dialog.getByRole('textbox', { name: 'Title' }).fill('Demo title');
+  await dialog.getByRole('textbox', { name: 'Group id' }).fill('uniquename');
+  await dialog.getByRole('textbox', { name: 'Description' }).fill('Demo group');
+  await dialog.getByRole('textbox', { name: 'Email' }).fill('test@gmail.com');
+  await dialog.getByRole('button', { name: 'Create group' }).click();
 }
 
 const groupRow = (page: Page, name: string) =>
   page
     .getByRole('row')
-    .filter({ has: page.getByRole('cell', { name, exact: true }) });
+    .filter({ has: page.getByRole('rowheader', { name, exact: true }) });
 
 test.describe('Groups control panel', () => {
   test.beforeEach(async ({ page }) => {
@@ -31,9 +28,11 @@ test.describe('Groups control panel', () => {
   });
 
   test('adds a group', async ({ page }) => {
+    // The old URL goes to the new control panel
     await page.goto(sitePath('/controlpanel/groups'));
+    await expect(page).toHaveURL(path);
     await addGroup(page);
-    await expect(groupRow(page, 'uniquename')).toBeVisible();
+    await expect(groupRow(page, 'Demo title uniquename')).toBeVisible();
   });
 
   test('shows the error of the backend when adding a group fails', async ({
@@ -47,18 +46,23 @@ test.describe('Groups control panel', () => {
           })
         : route.fallback(),
     );
-    await page.goto(sitePath('/controlpanel/groups'));
+    await page.goto(path);
     await addGroup(page);
+    await page.getByText('Details', { exact: true }).click();
     await expect(page.getByText('Error from backend.')).toBeVisible();
   });
 
   test('deletes a group', async ({ page }) => {
-    await page.goto(sitePath('/controlpanel/groups'));
+    await page.goto(path);
     const row = groupRow(page, 'Administrators');
-    await row.getByRole('listbox').click();
-    await row.getByRole('option').first().click();
-    await expect(page.getByText('Delete Group')).toBeVisible();
-    await page.getByRole('button', { name: 'OK', exact: true }).click();
+    await row
+      .getByRole('button', { name: 'Actions for Administrators' })
+      .click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
+    await page
+      .getByRole('alertdialog')
+      .getByRole('button', { name: 'Delete group' })
+      .click();
     await expect(row).toHaveCount(0);
     await page.reload();
     await expect(groupRow(page, 'Reviewers')).toBeVisible();
@@ -66,22 +70,16 @@ test.describe('Groups control panel', () => {
   });
 
   test('updates the roles of a group', async ({ page }) => {
-    await page.goto(sitePath('/controlpanel/groups'));
-    const checkbox = groupRow(page, 'Administrators')
-      .locator('div.checkbox')
-      .first();
-    await expect(checkbox).not.toHaveClass(/checked/);
-    await checkbox.click();
-    const saved = page.waitForResponse(
-      (response) =>
-        response.request().method() === 'PATCH' &&
-        new URL(response.url()).pathname.endsWith('/@groups/Administrators'),
-    );
-    await page.locator('#toolbar-save').click();
-    expect((await saved).ok()).toBeTruthy();
+    await page.goto(`${path}/Reviewers`);
+    const sheet = page.getByRole('dialog');
+    const role = sheet.getByRole('checkbox', { name: 'Contributor' });
+    await expect(role).not.toBeChecked();
+    await sheet.getByText('Contributor', { exact: true }).click();
+    await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByText('Reviewers saved')).toBeVisible();
 
     await page.reload();
-    await expect(checkbox).toHaveClass(/checked/);
+    await expect(role).toBeChecked();
   });
 
   test('lists no groups until searching when the site has many', async ({
@@ -89,11 +87,13 @@ test.describe('Groups control panel', () => {
   }) => {
     await setRegistry(page, 'plone.many_groups', true);
     await createGroup(page, { groupname: 'editors' });
-    await page.goto(sitePath('/controlpanel/groups'));
-    await expect(page.locator('#group-search-input')).toBeVisible();
+    await page.goto(path);
+    const search = page.getByRole('searchbox', { name: 'Search' });
+    await expect(search).toBeVisible();
     await expect(groupRow(page, 'Administrators')).toHaveCount(0);
 
-    await search(page, 'editors');
+    await search.fill('editors');
+    await search.press('Enter');
     await expect(groupRow(page, 'editors')).toBeVisible();
     await expect(groupRow(page, 'Administrators')).toHaveCount(0);
   });

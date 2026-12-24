@@ -4,6 +4,539 @@
 import { defineMessages } from 'react-intl';
 
 export default defineMessages({
+  'controlpanels.contentRules.actionsFor': {
+    id: 'controlpanels.contentRules.actionsFor',
+    defaultMessage: 'Actions for {title}',
+  },
+  'controlpanels.contentRules.activeHere': {
+    id: 'controlpanels.contentRules.activeHere',
+    defaultMessage: 'Active here',
+  },
+  'controlpanels.contentRules.activeIn': {
+    id: 'controlpanels.contentRules.activeIn',
+    defaultMessage: '{title}: active here',
+  },
+  'controlpanels.contentRules.add': {
+    id: 'controlpanels.contentRules.add',
+    defaultMessage: 'Add',
+  },
+  'controlpanels.contentRules.addAction': {
+    id: 'controlpanels.contentRules.addAction',
+    defaultMessage: 'Add action',
+  },
+  'controlpanels.contentRules.addCondition': {
+    id: 'controlpanels.contentRules.addCondition',
+    defaultMessage: 'Add condition',
+  },
+  'controlpanels.contentRules.addExisting': {
+    id: 'controlpanels.contentRules.addExisting',
+    defaultMessage: 'Add an existing rule',
+  },
+  'controlpanels.contentRules.addHelp': {
+    id: 'controlpanels.contentRules.addHelp',
+    defaultMessage:
+      'Next, you choose what the rule does. It stays off until you turn it on.',
+  },
+  'controlpanels.contentRules.addPlace': {
+    id: 'controlpanels.contentRules.addPlace',
+    defaultMessage: 'Add a place',
+  },
+  'controlpanels.contentRules.addRule': {
+    id: 'controlpanels.contentRules.addRule',
+    defaultMessage: 'Add rule',
+  },
+  'controlpanels.contentRules.addTitle': {
+    id: 'controlpanels.contentRules.addTitle',
+    defaultMessage: 'Add rule',
+  },
+  'controlpanels.contentRules.addValue': {
+    id: 'controlpanels.contentRules.addValue',
+    defaultMessage: 'Type to find, then choose',
+  },
+  'controlpanels.contentRules.addWholeSite': {
+    id: 'controlpanels.contentRules.addWholeSite',
+    defaultMessage: 'Add the whole site',
+  },
+  'controlpanels.contentRules.allRules': {
+    id: 'controlpanels.contentRules.allRules',
+    defaultMessage: 'All content rules',
+  },
+  'controlpanels.contentRules.back': {
+    id: 'controlpanels.contentRules.back',
+    defaultMessage: 'Content rules',
+  },
+  'controlpanels.contentRules.cancel': {
+    id: 'controlpanels.contentRules.cancel',
+    defaultMessage: 'Cancel',
+  },
+  'controlpanels.contentRules.cascading': {
+    id: 'controlpanels.contentRules.cascading',
+    defaultMessage: 'Let its actions start other rules',
+  },
+  'controlpanels.contentRules.cascadingHelp': {
+    id: 'controlpanels.contentRules.cascadingHelp',
+    defaultMessage:
+      'For example, a rule for moved content also runs when this rule moves it. Two rules can keep starting each other.',
+  },
+  'controlpanels.contentRules.chooseEvent': {
+    id: 'controlpanels.contentRules.chooseEvent',
+    defaultMessage: 'Choose what starts the rule',
+  },
+  'controlpanels.contentRules.chooseValue': {
+    id: 'controlpanels.contentRules.chooseValue',
+    defaultMessage: 'Choose…',
+  },
+  'controlpanels.contentRules.columnActions': {
+    id: 'controlpanels.contentRules.columnActions',
+    defaultMessage: 'Actions',
+  },
+  'controlpanels.contentRules.columnOn': {
+    id: 'controlpanels.contentRules.columnOn',
+    defaultMessage: 'On',
+  },
+  'controlpanels.contentRules.columnRule': {
+    id: 'controlpanels.contentRules.columnRule',
+    defaultMessage: 'Rule',
+  },
+  'controlpanels.contentRules.columnWhat': {
+    id: 'controlpanels.contentRules.columnWhat',
+    defaultMessage: 'What it does',
+  },
+  'controlpanels.contentRules.columnWhere': {
+    id: 'controlpanels.contentRules.columnWhere',
+    defaultMessage: 'Where',
+  },
+  'controlpanels.contentRules.create': {
+    id: 'controlpanels.contentRules.create',
+    defaultMessage: 'Create rule',
+  },
+  'controlpanels.contentRules.created': {
+    id: 'controlpanels.contentRules.created',
+    defaultMessage: '{title} created',
+  },
+  'controlpanels.contentRules.delete': {
+    id: 'controlpanels.contentRules.delete',
+    defaultMessage: 'Delete',
+  },
+  'controlpanels.contentRules.deleteConfirm': {
+    id: 'controlpanels.contentRules.deleteConfirm',
+    defaultMessage: 'Delete rule',
+  },
+  'controlpanels.contentRules.deleteHelp': {
+    id: 'controlpanels.contentRules.deleteHelp',
+    defaultMessage: "It stops running everywhere, and it can't be restored.",
+  },
+  'controlpanels.contentRules.deleteTitle': {
+    id: 'controlpanels.contentRules.deleteTitle',
+    defaultMessage: 'Delete {title}?',
+  },
+  'controlpanels.contentRules.deleted': {
+    id: 'controlpanels.contentRules.deleted',
+    defaultMessage: '{title} deleted',
+  },
+  'controlpanels.contentRules.description': {
+    id: 'controlpanels.contentRules.description',
+    defaultMessage:
+      'Rules do something for you when content changes: send an email, move a page, publish it.',
+  },
+  'controlpanels.contentRules.edit': {
+    id: 'controlpanels.contentRules.edit',
+    defaultMessage: 'Edit',
+  },
+  'controlpanels.contentRules.editDetails': {
+    id: 'controlpanels.contentRules.editDetails',
+    defaultMessage: 'Edit name and description',
+  },
+  'controlpanels.contentRules.editElement': {
+    id: 'controlpanels.contentRules.editElement',
+    defaultMessage: 'Edit {title}',
+  },
+  'controlpanels.contentRules.elementAdded': {
+    id: 'controlpanels.contentRules.elementAdded',
+    defaultMessage: '{title} added',
+  },
+  'controlpanels.contentRules.elementLoadError': {
+    id: 'controlpanels.contentRules.elementLoadError',
+    defaultMessage: "The settings couldn't be loaded.",
+  },
+  'controlpanels.contentRules.elementRemoved': {
+    id: 'controlpanels.contentRules.elementRemoved',
+    defaultMessage: '{title} removed',
+  },
+  'controlpanels.contentRules.empty': {
+    id: 'controlpanels.contentRules.empty',
+    defaultMessage: 'There are no rules yet.',
+  },
+  'controlpanels.contentRules.eventAdded': {
+    id: 'controlpanels.contentRules.eventAdded',
+    defaultMessage: 'Content is added',
+  },
+  'controlpanels.contentRules.eventCommentAdded': {
+    id: 'controlpanels.contentRules.eventCommentAdded',
+    defaultMessage: 'A comment is added',
+  },
+  'controlpanels.contentRules.eventCommentRemoved': {
+    id: 'controlpanels.contentRules.eventCommentRemoved',
+    defaultMessage: 'A comment is removed',
+  },
+  'controlpanels.contentRules.eventCopied': {
+    id: 'controlpanels.contentRules.eventCopied',
+    defaultMessage: 'Content is copied',
+  },
+  'controlpanels.contentRules.eventModified': {
+    id: 'controlpanels.contentRules.eventModified',
+    defaultMessage: 'Content is changed',
+  },
+  'controlpanels.contentRules.eventRemoved': {
+    id: 'controlpanels.contentRules.eventRemoved',
+    defaultMessage: 'Content is removed',
+  },
+  'controlpanels.contentRules.eventReplyAdded': {
+    id: 'controlpanels.contentRules.eventReplyAdded',
+    defaultMessage: 'A reply to a comment is added',
+  },
+  'controlpanels.contentRules.eventReplyRemoved': {
+    id: 'controlpanels.contentRules.eventReplyRemoved',
+    defaultMessage: 'A reply to a comment is removed',
+  },
+  'controlpanels.contentRules.eventUserCreated': {
+    id: 'controlpanels.contentRules.eventUserCreated',
+    defaultMessage: 'A user is created',
+  },
+  'controlpanels.contentRules.eventUserLoggedIn': {
+    id: 'controlpanels.contentRules.eventUserLoggedIn',
+    defaultMessage: 'A user logs in',
+  },
+  'controlpanels.contentRules.eventUserLoggedOut': {
+    id: 'controlpanels.contentRules.eventUserLoggedOut',
+    defaultMessage: 'A user logs out',
+  },
+  'controlpanels.contentRules.eventUserRemoved': {
+    id: 'controlpanels.contentRules.eventUserRemoved',
+    defaultMessage: 'A user is removed',
+  },
+  'controlpanels.contentRules.eventWorkflow': {
+    id: 'controlpanels.contentRules.eventWorkflow',
+    defaultMessage: 'The workflow state changes',
+  },
+  'controlpanels.contentRules.fieldRequired': {
+    id: 'controlpanels.contentRules.fieldRequired',
+    defaultMessage: 'This is required.',
+  },
+  'controlpanels.contentRules.filter': {
+    id: 'controlpanels.contentRules.filter',
+    defaultMessage: 'Filter rules',
+  },
+  'controlpanels.contentRules.filterPlaceholder': {
+    id: 'controlpanels.contentRules.filterPlaceholder',
+    defaultMessage: 'Name, action or place',
+  },
+  'controlpanels.contentRules.folderPlaceholder': {
+    id: 'controlpanels.contentRules.folderPlaceholder',
+    defaultMessage: 'Search for a folder',
+  },
+  'controlpanels.contentRules.groupComments': {
+    id: 'controlpanels.contentRules.groupComments',
+    defaultMessage: 'Comments',
+  },
+  'controlpanels.contentRules.groupContent': {
+    id: 'controlpanels.contentRules.groupContent',
+    defaultMessage: 'Content',
+  },
+  'controlpanels.contentRules.groupOther': {
+    id: 'controlpanels.contentRules.groupOther',
+    defaultMessage: 'Other',
+  },
+  'controlpanels.contentRules.groupUsers': {
+    id: 'controlpanels.contentRules.groupUsers',
+    defaultMessage: 'Users',
+  },
+  'controlpanels.contentRules.if': {
+    id: 'controlpanels.contentRules.if',
+    defaultMessage: 'If',
+  },
+  'controlpanels.contentRules.ifHelp': {
+    id: 'controlpanels.contentRules.ifHelp',
+    defaultMessage:
+      'All of these must be true. Without conditions, the rule always runs.',
+  },
+  'controlpanels.contentRules.ifSummary': {
+    id: 'controlpanels.contentRules.ifSummary',
+    defaultMessage: 'If {conditions}',
+  },
+  'controlpanels.contentRules.includeSubfolders': {
+    id: 'controlpanels.contentRules.includeSubfolders',
+    defaultMessage: 'Include subfolders',
+  },
+  'controlpanels.contentRules.inherited': {
+    id: 'controlpanels.contentRules.inherited',
+    defaultMessage: 'From folders above',
+  },
+  'controlpanels.contentRules.inheritedFrom': {
+    id: 'controlpanels.contentRules.inheritedFrom',
+    defaultMessage: 'From {place}',
+  },
+  'controlpanels.contentRules.loadError': {
+    id: 'controlpanels.contentRules.loadError',
+    defaultMessage: "The rules couldn't be loaded.",
+  },
+  'controlpanels.contentRules.loading': {
+    id: 'controlpanels.contentRules.loading',
+    defaultMessage: 'Loading…',
+  },
+  'controlpanels.contentRules.mailVariables': {
+    id: 'controlpanels.contentRules.mailVariables',
+    defaultMessage:
+      "You can use values of the item, such as $'{title}', $'{absolute_url}', $'{review_state_title}' or $'{user_fullname}'.",
+  },
+  'controlpanels.contentRules.morePlaces': {
+    id: 'controlpanels.contentRules.morePlaces',
+    defaultMessage: 'and {count} more',
+  },
+  'controlpanels.contentRules.moveDown': {
+    id: 'controlpanels.contentRules.moveDown',
+    defaultMessage: 'Move {title} down',
+  },
+  'controlpanels.contentRules.moveUp': {
+    id: 'controlpanels.contentRules.moveUp',
+    defaultMessage: 'Move {title} up',
+  },
+  'controlpanels.contentRules.name': {
+    id: 'controlpanels.contentRules.name',
+    defaultMessage: 'Name',
+  },
+  'controlpanels.contentRules.namePlaceholder': {
+    id: 'controlpanels.contentRules.namePlaceholder',
+    defaultMessage: 'Tell the press team about news',
+  },
+  'controlpanels.contentRules.newRuleHere': {
+    id: 'controlpanels.contentRules.newRuleHere',
+    defaultMessage: 'New rule here',
+  },
+  'controlpanels.contentRules.noActions': {
+    id: 'controlpanels.contentRules.noActions',
+    defaultMessage: 'No actions yet. A rule needs at least one.',
+  },
+  'controlpanels.contentRules.noConditions': {
+    id: 'controlpanels.contentRules.noConditions',
+    defaultMessage: 'No conditions: it always runs.',
+  },
+  'controlpanels.contentRules.noMatches': {
+    id: 'controlpanels.contentRules.noMatches',
+    defaultMessage: 'No rules match.',
+  },
+  'controlpanels.contentRules.noPlaces': {
+    id: 'controlpanels.contentRules.noPlaces',
+    defaultMessage: "No places yet. The rule can't run until it has one.",
+  },
+  'controlpanels.contentRules.noRulesHere': {
+    id: 'controlpanels.contentRules.noRulesHere',
+    defaultMessage: 'No rules are set here.',
+  },
+  'controlpanels.contentRules.notFound': {
+    id: 'controlpanels.contentRules.notFound',
+    defaultMessage: "This rule couldn't be loaded.",
+  },
+  'controlpanels.contentRules.options': {
+    id: 'controlpanels.contentRules.options',
+    defaultMessage: 'Options',
+  },
+  'controlpanels.contentRules.placeAdded': {
+    id: 'controlpanels.contentRules.placeAdded',
+    defaultMessage: 'Now in {title}',
+  },
+  'controlpanels.contentRules.placeDescription': {
+    id: 'controlpanels.contentRules.placeDescription',
+    defaultMessage: 'These rules run for content in this place.',
+  },
+  'controlpanels.contentRules.placeRemoved': {
+    id: 'controlpanels.contentRules.placeRemoved',
+    defaultMessage: 'No longer in {title}',
+  },
+  'controlpanels.contentRules.placeTitle': {
+    id: 'controlpanels.contentRules.placeTitle',
+    defaultMessage: 'Rules in {title}',
+  },
+  'controlpanels.contentRules.placeTitleSite': {
+    id: 'controlpanels.contentRules.placeTitleSite',
+    defaultMessage: 'Rules on the whole site',
+  },
+  'controlpanels.contentRules.placesError': {
+    id: 'controlpanels.contentRules.placesError',
+    defaultMessage: "The places couldn't be loaded.",
+  },
+  'controlpanels.contentRules.removeElement': {
+    id: 'controlpanels.contentRules.removeElement',
+    defaultMessage: 'Remove {title}',
+  },
+  'controlpanels.contentRules.removePlace': {
+    id: 'controlpanels.contentRules.removePlace',
+    defaultMessage: 'Remove {title}',
+  },
+  'controlpanels.contentRules.retry': {
+    id: 'controlpanels.contentRules.retry',
+    defaultMessage: 'Try again',
+  },
+  'controlpanels.contentRules.ruleDescription': {
+    id: 'controlpanels.contentRules.ruleDescription',
+    defaultMessage: 'Description',
+  },
+  'controlpanels.contentRules.ruleIsOff': {
+    id: 'controlpanels.contentRules.ruleIsOff',
+    defaultMessage: 'The rule itself is off, so it runs nowhere.',
+  },
+  'controlpanels.contentRules.ruleOn': {
+    id: 'controlpanels.contentRules.ruleOn',
+    defaultMessage: '{title}: on',
+  },
+  'controlpanels.contentRules.ruleSwitch': {
+    id: 'controlpanels.contentRules.ruleSwitch',
+    defaultMessage: 'Rule is on',
+  },
+  'controlpanels.contentRules.rulesHere': {
+    id: 'controlpanels.contentRules.rulesHere',
+    defaultMessage: 'Set here',
+  },
+  'controlpanels.contentRules.save': {
+    id: 'controlpanels.contentRules.save',
+    defaultMessage: 'Save',
+  },
+  'controlpanels.contentRules.saveError': {
+    id: 'controlpanels.contentRules.saveError',
+    defaultMessage: "The change couldn't be saved",
+  },
+  'controlpanels.contentRules.saved': {
+    id: 'controlpanels.contentRules.saved',
+    defaultMessage: 'Changes saved',
+  },
+  'controlpanels.contentRules.show': {
+    id: 'controlpanels.contentRules.show',
+    defaultMessage: 'Show',
+  },
+  'controlpanels.contentRules.showAll': {
+    id: 'controlpanels.contentRules.showAll',
+    defaultMessage: 'All {count}',
+  },
+  'controlpanels.contentRules.showAttention': {
+    id: 'controlpanels.contentRules.showAttention',
+    defaultMessage: 'Need attention {count}',
+  },
+  'controlpanels.contentRules.showOff': {
+    id: 'controlpanels.contentRules.showOff',
+    defaultMessage: 'Off {count}',
+  },
+  'controlpanels.contentRules.siteEventHelp': {
+    id: 'controlpanels.contentRules.siteEventHelp',
+    defaultMessage: 'Events about users happen on the whole site.',
+  },
+  'controlpanels.contentRules.siteSetup': {
+    id: 'controlpanels.contentRules.siteSetup',
+    defaultMessage: 'Site setup',
+  },
+  'controlpanels.contentRules.siteSwitch': {
+    id: 'controlpanels.contentRules.siteSwitch',
+    defaultMessage: 'Run content rules on this site',
+  },
+  'controlpanels.contentRules.siteSwitchHelp': {
+    id: 'controlpanels.contentRules.siteSwitchHelp',
+    defaultMessage: 'When off, no rule runs, whatever its own switch says.',
+  },
+  'controlpanels.contentRules.statusNoActions': {
+    id: 'controlpanels.contentRules.statusNoActions',
+    defaultMessage: 'No actions',
+  },
+  'controlpanels.contentRules.statusNoActionsHelp': {
+    id: 'controlpanels.contentRules.statusNoActionsHelp',
+    defaultMessage: 'This rule is on, but it does nothing: add an action.',
+  },
+  'controlpanels.contentRules.statusNoPlace': {
+    id: 'controlpanels.contentRules.statusNoPlace',
+    defaultMessage: 'No place',
+  },
+  'controlpanels.contentRules.statusNoPlaceHelp': {
+    id: 'controlpanels.contentRules.statusNoPlaceHelp',
+    defaultMessage:
+      "This rule is on, but it can't run: add the place where it applies.",
+  },
+  'controlpanels.contentRules.statusOff': {
+    id: 'controlpanels.contentRules.statusOff',
+    defaultMessage: 'Off',
+  },
+  'controlpanels.contentRules.statusOffHelp': {
+    id: 'controlpanels.contentRules.statusOffHelp',
+    defaultMessage:
+      'This rule is off, so it does nothing yet. Turn it on when it is ready.',
+  },
+  'controlpanels.contentRules.statusPaused': {
+    id: 'controlpanels.contentRules.statusPaused',
+    defaultMessage: 'Paused',
+  },
+  'controlpanels.contentRules.statusPausedHelp': {
+    id: 'controlpanels.contentRules.statusPausedHelp',
+    defaultMessage:
+      "This rule is on, but it isn't active in any of its places.",
+  },
+  'controlpanels.contentRules.statusRunning': {
+    id: 'controlpanels.contentRules.statusRunning',
+    defaultMessage: 'Running',
+  },
+  'controlpanels.contentRules.statusRunningHelp': {
+    id: 'controlpanels.contentRules.statusRunningHelp',
+    defaultMessage: 'This rule runs in: {places}.',
+  },
+  'controlpanels.contentRules.stop': {
+    id: 'controlpanels.contentRules.stop',
+    defaultMessage: 'Stop other rules after this one',
+  },
+  'controlpanels.contentRules.stopHelp': {
+    id: 'controlpanels.contentRules.stopHelp',
+    defaultMessage:
+      'No other rule runs for the same event once this one has run.',
+  },
+  'controlpanels.contentRules.subfoldersOf': {
+    id: 'controlpanels.contentRules.subfoldersOf',
+    defaultMessage: '{title}: include subfolders',
+  },
+  'controlpanels.contentRules.then': {
+    id: 'controlpanels.contentRules.then',
+    defaultMessage: 'Then',
+  },
+  'controlpanels.contentRules.thenHelp': {
+    id: 'controlpanels.contentRules.thenHelp',
+    defaultMessage: 'These run in order.',
+  },
+  'controlpanels.contentRules.thenSummary': {
+    id: 'controlpanels.contentRules.thenSummary',
+    defaultMessage: 'Then {actions}',
+  },
+  'controlpanels.contentRules.title': {
+    id: 'controlpanels.contentRules.title',
+    defaultMessage: 'Content rules',
+  },
+  'controlpanels.contentRules.when': {
+    id: 'controlpanels.contentRules.when',
+    defaultMessage: 'When',
+  },
+  'controlpanels.contentRules.whenHelp': {
+    id: 'controlpanels.contentRules.whenHelp',
+    defaultMessage: "This can't be changed later.",
+  },
+  'controlpanels.contentRules.where': {
+    id: 'controlpanels.contentRules.where',
+    defaultMessage: 'Where',
+  },
+  'controlpanels.contentRules.whereHelp': {
+    id: 'controlpanels.contentRules.whereHelp',
+    defaultMessage: 'The rule runs for content in these places.',
+  },
+  'controlpanels.contentRules.whereSiteHelp': {
+    id: 'controlpanels.contentRules.whereSiteHelp',
+    defaultMessage: 'Events about users only reach rules on the whole site.',
+  },
+  'controlpanels.contentRules.wholeSite': {
+    id: 'controlpanels.contentRules.wholeSite',
+    defaultMessage: 'Whole site',
+  },
   'controlpanels.contentTypes.actionsFor': {
     id: 'controlpanels.contentTypes.actionsFor',
     defaultMessage: 'Actions for {title}',
@@ -1235,5 +1768,1925 @@ export default defineMessages({
   'controlpanels.undo.undoneMany': {
     id: 'controlpanels.undo.undoneMany',
     defaultMessage: '{count} transactions undone',
+  },
+  'controlpanels.usersGroups.bulk.addRole': {
+    id: 'controlpanels.usersGroups.bulk.addRole',
+    defaultMessage: 'Assign role',
+  },
+  'controlpanels.usersGroups.bulk.addToGroup': {
+    id: 'controlpanels.usersGroups.bulk.addToGroup',
+    defaultMessage: 'Add to group',
+  },
+  'controlpanels.usersGroups.bulk.andMore': {
+    id: 'controlpanels.usersGroups.bulk.andMore',
+    defaultMessage: 'and {number} more',
+  },
+  'controlpanels.usersGroups.bulk.clear': {
+    id: 'controlpanels.usersGroups.bulk.clear',
+    defaultMessage: 'Clear',
+  },
+  'controlpanels.usersGroups.bulk.confirmAddRole': {
+    id: 'controlpanels.usersGroups.bulk.confirmAddRole',
+    defaultMessage: 'Assign to {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmAddRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmAddRoleOne',
+    defaultMessage: 'Assign to {number} user',
+  },
+  'controlpanels.usersGroups.bulk.confirmAddToGroup': {
+    id: 'controlpanels.usersGroups.bulk.confirmAddToGroup',
+    defaultMessage: 'Add {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmAddToGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmAddToGroupOne',
+    defaultMessage: 'Add {number} user',
+  },
+  'controlpanels.usersGroups.bulk.confirmDeleteGroups': {
+    id: 'controlpanels.usersGroups.bulk.confirmDeleteGroups',
+    defaultMessage: 'Delete {number} groups',
+  },
+  'controlpanels.usersGroups.bulk.confirmDeleteGroupsOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmDeleteGroupsOne',
+    defaultMessage: 'Delete {number} group',
+  },
+  'controlpanels.usersGroups.bulk.confirmDeleteUsers': {
+    id: 'controlpanels.usersGroups.bulk.confirmDeleteUsers',
+    defaultMessage: 'Delete {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmDeleteUsersOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmDeleteUsersOne',
+    defaultMessage: 'Delete {number} user',
+  },
+  'controlpanels.usersGroups.bulk.confirmRemoveFromGroup': {
+    id: 'controlpanels.usersGroups.bulk.confirmRemoveFromGroup',
+    defaultMessage: 'Remove {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmRemoveFromGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmRemoveFromGroupOne',
+    defaultMessage: 'Remove {number} user',
+  },
+  'controlpanels.usersGroups.bulk.confirmRemoveRole': {
+    id: 'controlpanels.usersGroups.bulk.confirmRemoveRole',
+    defaultMessage: 'Remove from {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmRemoveRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmRemoveRoleOne',
+    defaultMessage: 'Remove from {number} user',
+  },
+  'controlpanels.usersGroups.bulk.confirmResetPassword': {
+    id: 'controlpanels.usersGroups.bulk.confirmResetPassword',
+    defaultMessage: 'Send to {number} users',
+  },
+  'controlpanels.usersGroups.bulk.confirmResetPasswordOne': {
+    id: 'controlpanels.usersGroups.bulk.confirmResetPasswordOne',
+    defaultMessage: 'Send to {number} user',
+  },
+  'controlpanels.usersGroups.bulk.copied': {
+    id: 'controlpanels.usersGroups.bulk.copied',
+    defaultMessage: 'Error details copied',
+  },
+  'controlpanels.usersGroups.bulk.copy': {
+    id: 'controlpanels.usersGroups.bulk.copy',
+    defaultMessage: 'Copy error details',
+  },
+  'controlpanels.usersGroups.bulk.copyError': {
+    id: 'controlpanels.usersGroups.bulk.copyError',
+    defaultMessage: "The error details couldn't be copied",
+  },
+  'controlpanels.usersGroups.bulk.deleteGroups': {
+    id: 'controlpanels.usersGroups.bulk.deleteGroups',
+    defaultMessage: 'Delete groups',
+  },
+  'controlpanels.usersGroups.bulk.deleteGroupsExplanation': {
+    id: 'controlpanels.usersGroups.bulk.deleteGroupsExplanation',
+    defaultMessage:
+      "Their members aren't deleted, but they lose the roles these groups give them. This can't be undone.",
+  },
+  'controlpanels.usersGroups.bulk.deleteUsers': {
+    id: 'controlpanels.usersGroups.bulk.deleteUsers',
+    defaultMessage: 'Delete users',
+  },
+  'controlpanels.usersGroups.bulk.deleteUsersExplanation': {
+    id: 'controlpanels.usersGroups.bulk.deleteUsersExplanation',
+    defaultMessage:
+      "Their accounts and group memberships are removed. The content they created is kept. This can't be undone.",
+  },
+  'controlpanels.usersGroups.bulk.dismiss': {
+    id: 'controlpanels.usersGroups.bulk.dismiss',
+    defaultMessage: 'Dismiss',
+  },
+  'controlpanels.usersGroups.bulk.doneAddRole': {
+    id: 'controlpanels.usersGroups.bulk.doneAddRole',
+    defaultMessage: '{target} assigned to {number} users',
+  },
+  'controlpanels.usersGroups.bulk.doneAddRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.doneAddRoleOne',
+    defaultMessage: '{target} assigned to {number} user',
+  },
+  'controlpanels.usersGroups.bulk.doneAddToGroup': {
+    id: 'controlpanels.usersGroups.bulk.doneAddToGroup',
+    defaultMessage: '{number} users added to {target}',
+  },
+  'controlpanels.usersGroups.bulk.doneAddToGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.doneAddToGroupOne',
+    defaultMessage: '{number} user added to {target}',
+  },
+  'controlpanels.usersGroups.bulk.doneDeleteGroups': {
+    id: 'controlpanels.usersGroups.bulk.doneDeleteGroups',
+    defaultMessage: '{number} groups deleted',
+  },
+  'controlpanels.usersGroups.bulk.doneDeleteGroupsOne': {
+    id: 'controlpanels.usersGroups.bulk.doneDeleteGroupsOne',
+    defaultMessage: '{number} group deleted',
+  },
+  'controlpanels.usersGroups.bulk.doneDeleteUsers': {
+    id: 'controlpanels.usersGroups.bulk.doneDeleteUsers',
+    defaultMessage: '{number} users deleted',
+  },
+  'controlpanels.usersGroups.bulk.doneDeleteUsersOne': {
+    id: 'controlpanels.usersGroups.bulk.doneDeleteUsersOne',
+    defaultMessage: '{number} user deleted',
+  },
+  'controlpanels.usersGroups.bulk.doneRemoveFromGroup': {
+    id: 'controlpanels.usersGroups.bulk.doneRemoveFromGroup',
+    defaultMessage: '{number} users removed from {target}',
+  },
+  'controlpanels.usersGroups.bulk.doneRemoveFromGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.doneRemoveFromGroupOne',
+    defaultMessage: '{number} user removed from {target}',
+  },
+  'controlpanels.usersGroups.bulk.doneRemoveRole': {
+    id: 'controlpanels.usersGroups.bulk.doneRemoveRole',
+    defaultMessage: '{target} removed from {number} users',
+  },
+  'controlpanels.usersGroups.bulk.doneRemoveRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.doneRemoveRoleOne',
+    defaultMessage: '{target} removed from {number} user',
+  },
+  'controlpanels.usersGroups.bulk.doneResetPassword': {
+    id: 'controlpanels.usersGroups.bulk.doneResetPassword',
+    defaultMessage: 'Password reset sent to {number} users',
+  },
+  'controlpanels.usersGroups.bulk.doneResetPasswordOne': {
+    id: 'controlpanels.usersGroups.bulk.doneResetPasswordOne',
+    defaultMessage: 'Password reset sent to {number} user',
+  },
+  'controlpanels.usersGroups.bulk.failedItem': {
+    id: 'controlpanels.usersGroups.bulk.failedItem',
+    defaultMessage: 'failed. {reason}',
+  },
+  'controlpanels.usersGroups.bulk.group': {
+    id: 'controlpanels.usersGroups.bulk.group',
+    defaultMessage: 'Group',
+  },
+  'controlpanels.usersGroups.bulk.idleGroups': {
+    id: 'controlpanels.usersGroups.bulk.idleGroups',
+    defaultMessage: 'Select groups to act on several at once.',
+  },
+  'controlpanels.usersGroups.bulk.idleUsers': {
+    id: 'controlpanels.usersGroups.bulk.idleUsers',
+    defaultMessage: 'Select users to act on several at once.',
+  },
+  'controlpanels.usersGroups.bulk.more': {
+    id: 'controlpanels.usersGroups.bulk.more',
+    defaultMessage: 'More…',
+  },
+  'controlpanels.usersGroups.bulk.nameWithId': {
+    id: 'controlpanels.usersGroups.bulk.nameWithId',
+    defaultMessage: '{name} ({id})',
+  },
+  'controlpanels.usersGroups.bulk.notDeleted': {
+    id: 'controlpanels.usersGroups.bulk.notDeleted',
+    defaultMessage: "{number} can't be deleted:",
+  },
+  'controlpanels.usersGroups.bulk.notUpdated': {
+    id: 'controlpanels.usersGroups.bulk.notUpdated',
+    defaultMessage: 'Not updated',
+  },
+  'controlpanels.usersGroups.bulk.open': {
+    id: 'controlpanels.usersGroups.bulk.open',
+    defaultMessage: '{action}…',
+  },
+  'controlpanels.usersGroups.bulk.outcome': {
+    id: 'controlpanels.usersGroups.bulk.outcome',
+    defaultMessage: '{succeeded} updated, {skipped} skipped, {failed} failed',
+  },
+  'controlpanels.usersGroups.bulk.outcomeDeleted': {
+    id: 'controlpanels.usersGroups.bulk.outcomeDeleted',
+    defaultMessage: '{succeeded} deleted, {skipped} skipped, {failed} failed',
+  },
+  'controlpanels.usersGroups.bulk.outcomeHelp': {
+    id: 'controlpanels.usersGroups.bulk.outcomeHelp',
+    defaultMessage: '{action}. The ones below were not changed.',
+  },
+  'controlpanels.usersGroups.bulk.outcomeSent': {
+    id: 'controlpanels.usersGroups.bulk.outcomeSent',
+    defaultMessage: '{succeeded} sent, {skipped} skipped, {failed} failed',
+  },
+  'controlpanels.usersGroups.bulk.outcomeTarget': {
+    id: 'controlpanels.usersGroups.bulk.outcomeTarget',
+    defaultMessage: '{action}: {target}',
+  },
+  'controlpanels.usersGroups.bulk.protected': {
+    id: 'controlpanels.usersGroups.bulk.protected',
+    defaultMessage:
+      '{names}: you can\'t change them. Bulk actions skip them and report them as "Skipped".',
+  },
+  'controlpanels.usersGroups.bulk.removeFromGroup': {
+    id: 'controlpanels.usersGroups.bulk.removeFromGroup',
+    defaultMessage: 'Remove from group',
+  },
+  'controlpanels.usersGroups.bulk.removeRole': {
+    id: 'controlpanels.usersGroups.bulk.removeRole',
+    defaultMessage: 'Remove role',
+  },
+  'controlpanels.usersGroups.bulk.resetExplanation': {
+    id: 'controlpanels.usersGroups.bulk.resetExplanation',
+    defaultMessage:
+      'Each of them gets an email with a link to choose a new password.',
+  },
+  'controlpanels.usersGroups.bulk.resetPassword': {
+    id: 'controlpanels.usersGroups.bulk.resetPassword',
+    defaultMessage: 'Send password reset',
+  },
+  'controlpanels.usersGroups.bulk.retry': {
+    id: 'controlpanels.usersGroups.bulk.retry',
+    defaultMessage: 'Retry failed ({number})',
+  },
+  'controlpanels.usersGroups.bulk.role': {
+    id: 'controlpanels.usersGroups.bulk.role',
+    defaultMessage: 'Role',
+  },
+  'controlpanels.usersGroups.bulk.select': {
+    id: 'controlpanels.usersGroups.bulk.select',
+    defaultMessage: 'Select {name}',
+  },
+  'controlpanels.usersGroups.bulk.selected': {
+    id: 'controlpanels.usersGroups.bulk.selected',
+    defaultMessage: '{number} selected',
+  },
+  'controlpanels.usersGroups.bulk.selection': {
+    id: 'controlpanels.usersGroups.bulk.selection',
+    defaultMessage: 'Selection',
+  },
+  'controlpanels.usersGroups.bulk.skipped': {
+    id: 'controlpanels.usersGroups.bulk.skipped',
+    defaultMessage: '{number} skipped:',
+  },
+  'controlpanels.usersGroups.bulk.skippedItem': {
+    id: 'controlpanels.usersGroups.bulk.skippedItem',
+    defaultMessage: 'skipped, not sent. {reason}',
+  },
+  'controlpanels.usersGroups.bulk.skippedMark': {
+    id: 'controlpanels.usersGroups.bulk.skippedMark',
+    defaultMessage: 'Skipped',
+  },
+  'controlpanels.usersGroups.bulk.start': {
+    id: 'controlpanels.usersGroups.bulk.start',
+    defaultMessage: 'Select',
+  },
+  'controlpanels.usersGroups.bulk.stop': {
+    id: 'controlpanels.usersGroups.bulk.stop',
+    defaultMessage: 'Done',
+  },
+  'controlpanels.usersGroups.bulk.titleAddRole': {
+    id: 'controlpanels.usersGroups.bulk.titleAddRole',
+    defaultMessage: 'Assign {target} to {number} users?',
+  },
+  'controlpanels.usersGroups.bulk.titleAddRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.titleAddRoleOne',
+    defaultMessage: 'Assign {target} to {number} user?',
+  },
+  'controlpanels.usersGroups.bulk.titleAddToGroup': {
+    id: 'controlpanels.usersGroups.bulk.titleAddToGroup',
+    defaultMessage: 'Add {number} users to {target}?',
+  },
+  'controlpanels.usersGroups.bulk.titleAddToGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.titleAddToGroupOne',
+    defaultMessage: 'Add {number} user to {target}?',
+  },
+  'controlpanels.usersGroups.bulk.titleDeleteGroups': {
+    id: 'controlpanels.usersGroups.bulk.titleDeleteGroups',
+    defaultMessage: 'Delete {number} groups?',
+  },
+  'controlpanels.usersGroups.bulk.titleDeleteGroupsOne': {
+    id: 'controlpanels.usersGroups.bulk.titleDeleteGroupsOne',
+    defaultMessage: 'Delete {number} group?',
+  },
+  'controlpanels.usersGroups.bulk.titleDeleteUsers': {
+    id: 'controlpanels.usersGroups.bulk.titleDeleteUsers',
+    defaultMessage: 'Delete {number} users?',
+  },
+  'controlpanels.usersGroups.bulk.titleDeleteUsersOne': {
+    id: 'controlpanels.usersGroups.bulk.titleDeleteUsersOne',
+    defaultMessage: 'Delete {number} user?',
+  },
+  'controlpanels.usersGroups.bulk.titleRemoveFromGroup': {
+    id: 'controlpanels.usersGroups.bulk.titleRemoveFromGroup',
+    defaultMessage: 'Remove {number} users from {target}?',
+  },
+  'controlpanels.usersGroups.bulk.titleRemoveFromGroupOne': {
+    id: 'controlpanels.usersGroups.bulk.titleRemoveFromGroupOne',
+    defaultMessage: 'Remove {number} user from {target}?',
+  },
+  'controlpanels.usersGroups.bulk.titleRemoveRole': {
+    id: 'controlpanels.usersGroups.bulk.titleRemoveRole',
+    defaultMessage: 'Remove {target} from {number} users?',
+  },
+  'controlpanels.usersGroups.bulk.titleRemoveRoleOne': {
+    id: 'controlpanels.usersGroups.bulk.titleRemoveRoleOne',
+    defaultMessage: 'Remove {target} from {number} user?',
+  },
+  'controlpanels.usersGroups.bulk.titleResetPassword': {
+    id: 'controlpanels.usersGroups.bulk.titleResetPassword',
+    defaultMessage: 'Send a password reset to {number} users?',
+  },
+  'controlpanels.usersGroups.bulk.titleResetPasswordOne': {
+    id: 'controlpanels.usersGroups.bulk.titleResetPasswordOne',
+    defaultMessage: 'Send a password reset to {number} user?',
+  },
+  'controlpanels.usersGroups.csv.allReady': {
+    id: 'controlpanels.usersGroups.csv.allReady',
+    defaultMessage: 'Rows ready: {ready}',
+  },
+  'controlpanels.usersGroups.csv.back': {
+    id: 'controlpanels.usersGroups.csv.back',
+    defaultMessage: 'Back',
+  },
+  'controlpanels.usersGroups.csv.badEmail': {
+    id: 'controlpanels.usersGroups.csv.badEmail',
+    defaultMessage: "The email address isn't valid",
+  },
+  'controlpanels.usersGroups.csv.blocked': {
+    id: 'controlpanels.usersGroups.csv.blocked',
+    defaultMessage: 'Error',
+  },
+  'controlpanels.usersGroups.csv.checkTitle': {
+    id: 'controlpanels.usersGroups.csv.checkTitle',
+    defaultMessage: 'Check the rows',
+  },
+  'controlpanels.usersGroups.csv.checked': {
+    id: 'controlpanels.usersGroups.csv.checked',
+    defaultMessage:
+      'Checked here: required fields, email format, duplicates in the file, roles and groups you can assign.',
+  },
+  'controlpanels.usersGroups.csv.checkedMany': {
+    id: 'controlpanels.usersGroups.csv.checkedMany',
+    defaultMessage:
+      'Usernames already on the site are only found when importing.',
+  },
+  'controlpanels.usersGroups.csv.choose': {
+    id: 'controlpanels.usersGroups.csv.choose',
+    defaultMessage: 'Choose file…',
+  },
+  'controlpanels.usersGroups.csv.chooseOther': {
+    id: 'controlpanels.usersGroups.csv.chooseOther',
+    defaultMessage: 'Choose another file',
+  },
+  'controlpanels.usersGroups.csv.cleaned': {
+    id: 'controlpanels.usersGroups.csv.cleaned',
+    defaultMessage:
+      'From an export? Roles and groups that users only get from their groups are left out: they come with the group.',
+  },
+  'controlpanels.usersGroups.csv.close': {
+    id: 'controlpanels.usersGroups.csv.close',
+    defaultMessage: 'Close',
+  },
+  'controlpanels.usersGroups.csv.columnCheck': {
+    id: 'controlpanels.usersGroups.csv.columnCheck',
+    defaultMessage: 'Status',
+  },
+  'controlpanels.usersGroups.csv.columnLine': {
+    id: 'controlpanels.usersGroups.csv.columnLine',
+    defaultMessage: 'Row',
+  },
+  'controlpanels.usersGroups.csv.confirm': {
+    id: 'controlpanels.usersGroups.csv.confirm',
+    defaultMessage: 'Create {number} users',
+  },
+  'controlpanels.usersGroups.csv.confirmOne': {
+    id: 'controlpanels.usersGroups.csv.confirmOne',
+    defaultMessage: 'Create {number} user',
+  },
+  'controlpanels.usersGroups.csv.downloadRest': {
+    id: 'controlpanels.usersGroups.csv.downloadRest',
+    defaultMessage: 'Download the rows not created (CSV)',
+  },
+  'controlpanels.usersGroups.csv.drop': {
+    id: 'controlpanels.usersGroups.csv.drop',
+    defaultMessage: 'Drop a CSV file here',
+  },
+  'controlpanels.usersGroups.csv.duplicate': {
+    id: 'controlpanels.usersGroups.csv.duplicate',
+    defaultMessage: 'The same user as in row {line}',
+  },
+  'controlpanels.usersGroups.csv.exists': {
+    id: 'controlpanels.usersGroups.csv.exists',
+    defaultMessage: 'The site already has this user',
+  },
+  'controlpanels.usersGroups.csv.export': {
+    id: 'controlpanels.usersGroups.csv.export',
+    defaultMessage: 'Export CSV',
+  },
+  'controlpanels.usersGroups.csv.exportError': {
+    id: 'controlpanels.usersGroups.csv.exportError',
+    defaultMessage: "The users couldn't be exported.",
+  },
+  'controlpanels.usersGroups.csv.exportHelp': {
+    id: 'controlpanels.usersGroups.csv.exportHelp',
+    defaultMessage:
+      'The exported file has the roles and groups users really have, also through other groups, with at most 25 groups for each user.',
+  },
+  'controlpanels.usersGroups.csv.ignoredColumns': {
+    id: 'controlpanels.usersGroups.csv.ignoredColumns',
+    defaultMessage: 'These columns are ignored: {columns}.',
+  },
+  'controlpanels.usersGroups.csv.import': {
+    id: 'controlpanels.usersGroups.csv.import',
+    defaultMessage: 'Import users…',
+  },
+  'controlpanels.usersGroups.csv.importError': {
+    id: 'controlpanels.usersGroups.csv.importError',
+    defaultMessage: "The users couldn't be imported.",
+  },
+  'controlpanels.usersGroups.csv.importTitle': {
+    id: 'controlpanels.usersGroups.csv.importTitle',
+    defaultMessage: 'Import users',
+  },
+  'controlpanels.usersGroups.csv.importing': {
+    id: 'controlpanels.usersGroups.csv.importing',
+    defaultMessage: 'Importing the users. This can take a while.',
+  },
+  'controlpanels.usersGroups.csv.intro': {
+    id: 'controlpanels.usersGroups.csv.intro',
+    defaultMessage:
+      "Create many users at once from a CSV file. You'll check every row before anything is created.",
+  },
+  'controlpanels.usersGroups.csv.maybeImported': {
+    id: 'controlpanels.usersGroups.csv.maybeImported',
+    defaultMessage:
+      'Some may have been created: look at the list before you try again.',
+  },
+  'controlpanels.usersGroups.csv.missingColumn': {
+    id: 'controlpanels.usersGroups.csv.missingColumn',
+    defaultMessage: 'The file has no column "{column}".',
+  },
+  'controlpanels.usersGroups.csv.missingGroups': {
+    id: 'controlpanels.usersGroups.csv.missingGroups',
+    defaultMessage: "Some of the created users weren't added to every group",
+  },
+  'controlpanels.usersGroups.csv.moreRows': {
+    id: 'controlpanels.usersGroups.csv.moreRows',
+    defaultMessage: 'Show more rows ({number})',
+  },
+  'controlpanels.usersGroups.csv.noEmail': {
+    id: 'controlpanels.usersGroups.csv.noEmail',
+    defaultMessage: 'No email address',
+  },
+  'controlpanels.usersGroups.csv.noRows': {
+    id: 'controlpanels.usersGroups.csv.noRows',
+    defaultMessage: 'The file has no users.',
+  },
+  'controlpanels.usersGroups.csv.noUsername': {
+    id: 'controlpanels.usersGroups.csv.noUsername',
+    defaultMessage: 'No username',
+  },
+  'controlpanels.usersGroups.csv.notAddedTo': {
+    id: 'controlpanels.usersGroups.csv.notAddedTo',
+    defaultMessage: 'not added to {groups}',
+  },
+  'controlpanels.usersGroups.csv.optional': {
+    id: 'controlpanels.usersGroups.csv.optional',
+    defaultMessage:
+      'It can also have: {columns}. Separate several roles or groups with commas.',
+  },
+  'controlpanels.usersGroups.csv.or': {
+    id: 'controlpanels.usersGroups.csv.or',
+    defaultMessage: 'or',
+  },
+  'controlpanels.usersGroups.csv.passwordHelp': {
+    id: 'controlpanels.usersGroups.csv.passwordHelp',
+    defaultMessage:
+      'Users without a password in the file get an email with a link to choose one.',
+  },
+  'controlpanels.usersGroups.csv.previewHelp': {
+    id: 'controlpanels.usersGroups.csv.previewHelp',
+    defaultMessage:
+      'Rows with an error are not imported: fix them in the file and import them later. Rows with a warning are imported without the part named.',
+  },
+  'controlpanels.usersGroups.csv.readError': {
+    id: 'controlpanels.usersGroups.csv.readError',
+    defaultMessage: "The file couldn't be read.",
+  },
+  'controlpanels.usersGroups.csv.reading': {
+    id: 'controlpanels.usersGroups.csv.reading',
+    defaultMessage: 'Checking the file…',
+  },
+  'controlpanels.usersGroups.csv.ready': {
+    id: 'controlpanels.usersGroups.csv.ready',
+    defaultMessage: 'Ready',
+  },
+  'controlpanels.usersGroups.csv.refused': {
+    id: 'controlpanels.usersGroups.csv.refused',
+    defaultMessage: 'Plone refused the file, and no user was created.',
+  },
+  'controlpanels.usersGroups.csv.refusedGroups': {
+    id: 'controlpanels.usersGroups.csv.refusedGroups',
+    defaultMessage:
+      "Without these groups, which you can't add users to: {names}",
+  },
+  'controlpanels.usersGroups.csv.refusedRoles': {
+    id: 'controlpanels.usersGroups.csv.refusedRoles',
+    defaultMessage:
+      "Without these roles, which you can't give to a new user: {names}",
+  },
+  'controlpanels.usersGroups.csv.required': {
+    id: 'controlpanels.usersGroups.csv.required',
+    defaultMessage: 'Columns the file needs: {columns}.',
+  },
+  'controlpanels.usersGroups.csv.result': {
+    id: 'controlpanels.usersGroups.csv.result',
+    defaultMessage:
+      '{created} created, {failed} failed, {waiting} not imported',
+  },
+  'controlpanels.usersGroups.csv.resultAll': {
+    id: 'controlpanels.usersGroups.csv.resultAll',
+    defaultMessage: '{number} users created',
+  },
+  'controlpanels.usersGroups.csv.resultAllOne': {
+    id: 'controlpanels.usersGroups.csv.resultAllOne',
+    defaultMessage: '{number} user created',
+  },
+  'controlpanels.usersGroups.csv.resultPartial': {
+    id: 'controlpanels.usersGroups.csv.resultPartial',
+    defaultMessage: 'Not every user was created',
+  },
+  'controlpanels.usersGroups.csv.retry': {
+    id: 'controlpanels.usersGroups.csv.retry',
+    defaultMessage: 'Retry remaining rows ({number})',
+  },
+  'controlpanels.usersGroups.csv.rowCount': {
+    id: 'controlpanels.usersGroups.csv.rowCount',
+    defaultMessage: '{number} rows',
+  },
+  'controlpanels.usersGroups.csv.rowCountOne': {
+    id: 'controlpanels.usersGroups.csv.rowCountOne',
+    defaultMessage: '{number} row',
+  },
+  'controlpanels.usersGroups.csv.rowName': {
+    id: 'controlpanels.usersGroups.csv.rowName',
+    defaultMessage: 'Row {line} ({name})',
+  },
+  'controlpanels.usersGroups.csv.show': {
+    id: 'controlpanels.usersGroups.csv.show',
+    defaultMessage: 'Rows to show',
+  },
+  'controlpanels.usersGroups.csv.showAll': {
+    id: 'controlpanels.usersGroups.csv.showAll',
+    defaultMessage: 'All {number}',
+  },
+  'controlpanels.usersGroups.csv.showNew': {
+    id: 'controlpanels.usersGroups.csv.showNew',
+    defaultMessage: 'Show the {number} new users',
+  },
+  'controlpanels.usersGroups.csv.showNewOne': {
+    id: 'controlpanels.usersGroups.csv.showNewOne',
+    defaultMessage: 'Show the new user',
+  },
+  'controlpanels.usersGroups.csv.showProblems': {
+    id: 'controlpanels.usersGroups.csv.showProblems',
+    defaultMessage: 'Problems {number}',
+  },
+  'controlpanels.usersGroups.csv.someReady': {
+    id: 'controlpanels.usersGroups.csv.someReady',
+    defaultMessage: 'Rows ready: {ready}. Left out: {blocked}',
+  },
+  'controlpanels.usersGroups.csv.step': {
+    id: 'controlpanels.usersGroups.csv.step',
+    defaultMessage: 'Step {step} of 3',
+  },
+  'controlpanels.usersGroups.csv.stopped': {
+    id: 'controlpanels.usersGroups.csv.stopped',
+    defaultMessage: 'The import stopped there. Rows not imported yet: {rows}.',
+  },
+  'controlpanels.usersGroups.csv.template': {
+    id: 'controlpanels.usersGroups.csv.template',
+    defaultMessage: 'Download a template CSV',
+  },
+  'controlpanels.usersGroups.csv.tooManyCells': {
+    id: 'controlpanels.usersGroups.csv.tooManyCells',
+    defaultMessage: 'More cells than columns',
+  },
+  'controlpanels.usersGroups.csv.unknownGroups': {
+    id: 'controlpanels.usersGroups.csv.unknownGroups',
+    defaultMessage:
+      "Without these groups, which the site doesn't have: {names}",
+  },
+  'controlpanels.usersGroups.csv.unknownRoles': {
+    id: 'controlpanels.usersGroups.csv.unknownRoles',
+    defaultMessage: "Without these roles, which the site doesn't have: {names}",
+  },
+  'controlpanels.usersGroups.csv.warning': {
+    id: 'controlpanels.usersGroups.csv.warning',
+    defaultMessage: 'Warning',
+  },
+  'controlpanels.usersGroups.failure.badRequest': {
+    id: 'controlpanels.usersGroups.failure.badRequest',
+    defaultMessage: 'Plone refused the change.',
+  },
+  'controlpanels.usersGroups.failure.conflict': {
+    id: 'controlpanels.usersGroups.failure.conflict',
+    defaultMessage: 'Someone else changed it at the same time. Retry.',
+  },
+  'controlpanels.usersGroups.failure.forbidden': {
+    id: 'controlpanels.usersGroups.failure.forbidden',
+    defaultMessage: "You don't have permission to do this.",
+  },
+  'controlpanels.usersGroups.failure.network': {
+    id: 'controlpanels.usersGroups.failure.network',
+    defaultMessage:
+      "The site couldn't be reached. Check the connection and retry.",
+  },
+  'controlpanels.usersGroups.failure.notApplied': {
+    id: 'controlpanels.usersGroups.failure.notApplied',
+    defaultMessage: "Plone answered OK but didn't apply the change.",
+  },
+  'controlpanels.usersGroups.failure.notFound': {
+    id: 'controlpanels.usersGroups.failure.notFound',
+    defaultMessage: 'Not found: it may have been deleted.',
+  },
+  'controlpanels.usersGroups.failure.other': {
+    id: 'controlpanels.usersGroups.failure.other',
+    defaultMessage: "The change couldn't be made.",
+  },
+  'controlpanels.usersGroups.failure.partiallyCleared': {
+    id: 'controlpanels.usersGroups.failure.partiallyCleared',
+    defaultMessage:
+      "Some of its roles or groups were removed, but it wasn't deleted. Try again.",
+  },
+  'controlpanels.usersGroups.failure.server': {
+    id: 'controlpanels.usersGroups.failure.server',
+    defaultMessage: 'The site had a problem. Retry later.',
+  },
+  'controlpanels.usersGroups.failure.unauthorized': {
+    id: 'controlpanels.usersGroups.failure.unauthorized',
+    defaultMessage: 'Your session has expired. Log in again and retry.',
+  },
+  'controlpanels.usersGroups.group.add': {
+    id: 'controlpanels.usersGroups.group.add',
+    defaultMessage: 'Add group',
+  },
+  'controlpanels.usersGroups.group.addHelp': {
+    id: 'controlpanels.usersGroups.group.addHelp',
+    defaultMessage: 'Members of a group get its roles everywhere on the site.',
+  },
+  'controlpanels.usersGroups.group.cantSaveEmail': {
+    id: 'controlpanels.usersGroups.group.cantSaveEmail',
+    defaultMessage: "Can't save: enter the group's email again.",
+  },
+  'controlpanels.usersGroups.group.cantSaveTitle': {
+    id: 'controlpanels.usersGroups.group.cantSaveTitle',
+    defaultMessage: "Can't save: enter the group's title.",
+  },
+  'controlpanels.usersGroups.group.create': {
+    id: 'controlpanels.usersGroups.group.create',
+    defaultMessage: 'Create group',
+  },
+  'controlpanels.usersGroups.group.createError': {
+    id: 'controlpanels.usersGroups.group.createError',
+    defaultMessage: "The group couldn't be added.",
+  },
+  'controlpanels.usersGroups.group.created': {
+    id: 'controlpanels.usersGroups.group.created',
+    defaultMessage: '{name} created',
+  },
+  'controlpanels.usersGroups.group.delete': {
+    id: 'controlpanels.usersGroups.group.delete',
+    defaultMessage: 'Delete group',
+  },
+  'controlpanels.usersGroups.group.deleteError': {
+    id: 'controlpanels.usersGroups.group.deleteError',
+    defaultMessage: "{name} couldn't be deleted",
+  },
+  'controlpanels.usersGroups.group.deleteExplanation': {
+    id: 'controlpanels.usersGroups.group.deleteExplanation',
+    defaultMessage:
+      "Its members aren't deleted, but they lose the roles this group gives them. This can't be undone.",
+  },
+  'controlpanels.usersGroups.group.deleteHelp': {
+    id: 'controlpanels.usersGroups.group.deleteHelp',
+    defaultMessage:
+      'Members keep their accounts but lose the roles they got from {name}.',
+  },
+  'controlpanels.usersGroups.group.deleteManagerOnly': {
+    id: 'controlpanels.usersGroups.group.deleteManagerOnly',
+    defaultMessage: 'Only Managers can delete a group with Manager.',
+  },
+  'controlpanels.usersGroups.group.deleteOpen': {
+    id: 'controlpanels.usersGroups.group.deleteOpen',
+    defaultMessage: 'Delete group…',
+  },
+  'controlpanels.usersGroups.group.deleteTitle': {
+    id: 'controlpanels.usersGroups.group.deleteTitle',
+    defaultMessage: 'Delete {name}?',
+  },
+  'controlpanels.usersGroups.group.deleted': {
+    id: 'controlpanels.usersGroups.group.deleted',
+    defaultMessage: '{name} deleted',
+  },
+  'controlpanels.usersGroups.group.description': {
+    id: 'controlpanels.usersGroups.group.description',
+    defaultMessage: 'Description',
+  },
+  'controlpanels.usersGroups.group.emailNeeded': {
+    id: 'controlpanels.usersGroups.group.emailNeeded',
+    defaultMessage:
+      "Enter an email: a group's email can't be removed yet, only changed.",
+  },
+  'controlpanels.usersGroups.group.id': {
+    id: 'controlpanels.usersGroups.group.id',
+    defaultMessage: 'Group id',
+  },
+  'controlpanels.usersGroups.group.idFixed': {
+    id: 'controlpanels.usersGroups.group.idFixed',
+    defaultMessage: "Set when the group was created. Can't be changed.",
+  },
+  'controlpanels.usersGroups.group.idHelp': {
+    id: 'controlpanels.usersGroups.group.idHelp',
+    defaultMessage: "Suggested from the title. Can't be changed later.",
+  },
+  'controlpanels.usersGroups.group.idTaken': {
+    id: 'controlpanels.usersGroups.group.idTaken',
+    defaultMessage: 'A group with this id already exists.',
+  },
+  'controlpanels.usersGroups.group.loadError': {
+    id: 'controlpanels.usersGroups.group.loadError',
+    defaultMessage: "The group couldn't be loaded.",
+  },
+  'controlpanels.usersGroups.group.loading': {
+    id: 'controlpanels.usersGroups.group.loading',
+    defaultMessage: 'Loading the group…',
+  },
+  'controlpanels.usersGroups.group.memberAdd': {
+    id: 'controlpanels.usersGroups.group.memberAdd',
+    defaultMessage: 'Add members',
+  },
+  'controlpanels.usersGroups.group.memberAddError': {
+    id: 'controlpanels.usersGroups.group.memberAddError',
+    defaultMessage: "{name} couldn't be added.",
+  },
+  'controlpanels.usersGroups.group.memberAdded': {
+    id: 'controlpanels.usersGroups.group.memberAdded',
+    defaultMessage: '{name} added to {group}',
+  },
+  'controlpanels.usersGroups.group.memberCount': {
+    id: 'controlpanels.usersGroups.group.memberCount',
+    defaultMessage: 'Group · {number} members',
+  },
+  'controlpanels.usersGroups.group.memberCountOne': {
+    id: 'controlpanels.usersGroups.group.memberCountOne',
+    defaultMessage: 'Group · {number} member',
+  },
+  'controlpanels.usersGroups.group.memberGroup': {
+    id: 'controlpanels.usersGroups.group.memberGroup',
+    defaultMessage: 'Group',
+  },
+  'controlpanels.usersGroups.group.memberJustAdded': {
+    id: 'controlpanels.usersGroups.group.memberJustAdded',
+    defaultMessage: 'Added',
+  },
+  'controlpanels.usersGroups.group.memberNoMatches': {
+    id: 'controlpanels.usersGroups.group.memberNoMatches',
+    defaultMessage: 'Nobody found.',
+  },
+  'controlpanels.usersGroups.group.memberRemove': {
+    id: 'controlpanels.usersGroups.group.memberRemove',
+    defaultMessage: 'Remove',
+  },
+  'controlpanels.usersGroups.group.memberRemoveError': {
+    id: 'controlpanels.usersGroups.group.memberRemoveError',
+    defaultMessage: "{name} couldn't be removed.",
+  },
+  'controlpanels.usersGroups.group.memberRemoveNamed': {
+    id: 'controlpanels.usersGroups.group.memberRemoveNamed',
+    defaultMessage: 'Remove {name}',
+  },
+  'controlpanels.usersGroups.group.memberRemoved': {
+    id: 'controlpanels.usersGroups.group.memberRemoved',
+    defaultMessage: '{name} removed from {group}',
+  },
+  'controlpanels.usersGroups.group.memberRemoving': {
+    id: 'controlpanels.usersGroups.group.memberRemoving',
+    defaultMessage: 'Removing…',
+  },
+  'controlpanels.usersGroups.group.memberSearch': {
+    id: 'controlpanels.usersGroups.group.memberSearch',
+    defaultMessage: 'Search users and groups',
+  },
+  'controlpanels.usersGroups.group.memberSearchError': {
+    id: 'controlpanels.usersGroups.group.memberSearchError',
+    defaultMessage: "The search didn't work. Try again.",
+  },
+  'controlpanels.usersGroups.group.memberSearchUsers': {
+    id: 'controlpanels.usersGroups.group.memberSearchUsers',
+    defaultMessage: 'Search users',
+  },
+  'controlpanels.usersGroups.group.memberSearching': {
+    id: 'controlpanels.usersGroups.group.memberSearching',
+    defaultMessage: 'Searching…',
+  },
+  'controlpanels.usersGroups.group.members': {
+    id: 'controlpanels.usersGroups.group.members',
+    defaultMessage: 'Members',
+  },
+  'controlpanels.usersGroups.group.membersCount': {
+    id: 'controlpanels.usersGroups.group.membersCount',
+    defaultMessage: '{number} members',
+  },
+  'controlpanels.usersGroups.group.membersCountOne': {
+    id: 'controlpanels.usersGroups.group.membersCountOne',
+    defaultMessage: '{number} member',
+  },
+  'controlpanels.usersGroups.group.membersFilter': {
+    id: 'controlpanels.usersGroups.group.membersFilter',
+    defaultMessage: 'Filter members',
+  },
+  'controlpanels.usersGroups.group.membersFilterLoaded': {
+    id: 'controlpanels.usersGroups.group.membersFilterLoaded',
+    defaultMessage: 'The filter only covers the members shown so far.',
+  },
+  'controlpanels.usersGroups.group.membersFilterNone': {
+    id: 'controlpanels.usersGroups.group.membersFilterNone',
+    defaultMessage: 'No members match "{search}".',
+  },
+  'controlpanels.usersGroups.group.membersManagerOnly': {
+    id: 'controlpanels.usersGroups.group.membersManagerOnly',
+    defaultMessage: 'Grants Manager: only Managers can change its members.',
+  },
+  'controlpanels.usersGroups.group.membersMore': {
+    id: 'controlpanels.usersGroups.group.membersMore',
+    defaultMessage: 'Show more',
+  },
+  'controlpanels.usersGroups.group.membersNow': {
+    id: 'controlpanels.usersGroups.group.membersNow',
+    defaultMessage:
+      'Adding or removing members is saved right away, not with Save.',
+  },
+  'controlpanels.usersGroups.group.membersShown': {
+    id: 'controlpanels.usersGroups.group.membersShown',
+    defaultMessage: 'Showing {shown} of {number}',
+  },
+  'controlpanels.usersGroups.group.noMembers': {
+    id: 'controlpanels.usersGroups.group.noMembers',
+    defaultMessage: 'No members yet.',
+  },
+  'controlpanels.usersGroups.group.notSaved': {
+    id: 'controlpanels.usersGroups.group.notSaved',
+    defaultMessage: "Plone didn't save these changes: {fields}.",
+  },
+  'controlpanels.usersGroups.group.pickGroups': {
+    id: 'controlpanels.usersGroups.group.pickGroups',
+    defaultMessage: 'Groups',
+  },
+  'controlpanels.usersGroups.group.pickUsers': {
+    id: 'controlpanels.usersGroups.group.pickUsers',
+    defaultMessage: 'Users',
+  },
+  'controlpanels.usersGroups.group.properties': {
+    id: 'controlpanels.usersGroups.group.properties',
+    defaultMessage: 'Properties',
+  },
+  'controlpanels.usersGroups.group.rolesHelp': {
+    id: 'controlpanels.usersGroups.group.rolesHelp',
+    defaultMessage: 'Every member of {name} gets these roles.',
+  },
+  'controlpanels.usersGroups.group.saveError': {
+    id: 'controlpanels.usersGroups.group.saveError',
+    defaultMessage: "The group couldn't be saved.",
+  },
+  'controlpanels.usersGroups.group.saved': {
+    id: 'controlpanels.usersGroups.group.saved',
+    defaultMessage: '{name} saved',
+  },
+  'controlpanels.usersGroups.group.title': {
+    id: 'controlpanels.usersGroups.group.title',
+    defaultMessage: 'Title',
+  },
+  'controlpanels.usersGroups.groups.columnMembers': {
+    id: 'controlpanels.usersGroups.groups.columnMembers',
+    defaultMessage: 'Members',
+  },
+  'controlpanels.usersGroups.groups.columnTitle': {
+    id: 'controlpanels.usersGroups.groups.columnTitle',
+    defaultMessage: 'Title',
+  },
+  'controlpanels.usersGroups.groups.everyone': {
+    id: 'controlpanels.usersGroups.groups.everyone',
+    defaultMessage: 'Everyone who signs in',
+  },
+  'controlpanels.usersGroups.groups.loadError': {
+    id: 'controlpanels.usersGroups.groups.loadError',
+    defaultMessage: "The groups couldn't be loaded.",
+  },
+  'controlpanels.usersGroups.groups.loading': {
+    id: 'controlpanels.usersGroups.groups.loading',
+    defaultMessage: 'Loading groups…',
+  },
+  'controlpanels.usersGroups.groups.loggedIn': {
+    id: 'controlpanels.usersGroups.groups.loggedIn',
+    defaultMessage: 'Logged-in users',
+  },
+  'controlpanels.usersGroups.groups.manageMembers': {
+    id: 'controlpanels.usersGroups.groups.manageMembers',
+    defaultMessage: 'Manage members',
+  },
+  'controlpanels.usersGroups.groups.noMatches': {
+    id: 'controlpanels.usersGroups.groups.noMatches',
+    defaultMessage: 'No groups found.',
+  },
+  'controlpanels.usersGroups.groups.noMatchesBoth': {
+    id: 'controlpanels.usersGroups.groups.noMatchesBoth',
+    defaultMessage: 'No groups match "{search}" with these filters: {filters}.',
+  },
+  'controlpanels.usersGroups.groups.noMatchesFilters': {
+    id: 'controlpanels.usersGroups.groups.noMatchesFilters',
+    defaultMessage: 'No groups match these filters: {filters}.',
+  },
+  'controlpanels.usersGroups.groups.noMatchesSearch': {
+    id: 'controlpanels.usersGroups.groups.noMatchesSearch',
+    defaultMessage: 'No groups match "{search}".',
+  },
+  'controlpanels.usersGroups.groups.rolesNotReported': {
+    id: 'controlpanels.usersGroups.groups.rolesNotReported',
+    defaultMessage: 'Not reported by Plone',
+  },
+  'controlpanels.usersGroups.groups.search': {
+    id: 'controlpanels.usersGroups.groups.search',
+    defaultMessage: 'Search',
+  },
+  'controlpanels.usersGroups.groups.searchById': {
+    id: 'controlpanels.usersGroups.groups.searchById',
+    defaultMessage: 'Search by group id',
+  },
+  'controlpanels.usersGroups.groups.searchFirst': {
+    id: 'controlpanels.usersGroups.groups.searchFirst',
+    defaultMessage: 'Search to list groups',
+  },
+  'controlpanels.usersGroups.groups.searchFirstHint': {
+    id: 'controlpanels.usersGroups.groups.searchFirstHint',
+    defaultMessage:
+      "This site has many groups, so they aren't listed until you search. Type at least 2 characters of a group's id.",
+  },
+  'controlpanels.usersGroups.groups.searchPlaceholder': {
+    id: 'controlpanels.usersGroups.groups.searchPlaceholder',
+    defaultMessage: 'Group name or id',
+  },
+  'controlpanels.usersGroups.groups.shown': {
+    id: 'controlpanels.usersGroups.groups.shown',
+    defaultMessage: '{number} groups',
+  },
+  'controlpanels.usersGroups.groups.shownOf': {
+    id: 'controlpanels.usersGroups.groups.shownOf',
+    defaultMessage: 'Showing {number} of {total} groups.',
+  },
+  'controlpanels.usersGroups.groups.shownOne': {
+    id: 'controlpanels.usersGroups.groups.shownOne',
+    defaultMessage: '{number} group',
+  },
+  'controlpanels.usersGroups.matrix.addAll': {
+    id: 'controlpanels.usersGroups.matrix.addAll',
+    defaultMessage: 'Add all listed users…',
+  },
+  'controlpanels.usersGroups.matrix.addError': {
+    id: 'controlpanels.usersGroups.matrix.addError',
+    defaultMessage: "{name} couldn't be added to {group}.",
+  },
+  'controlpanels.usersGroups.matrix.addHelp': {
+    id: 'controlpanels.usersGroups.matrix.addHelp',
+    defaultMessage: 'They will get these roles: {roles}.',
+  },
+  'controlpanels.usersGroups.matrix.allUsers': {
+    id: 'controlpanels.usersGroups.matrix.allUsers',
+    defaultMessage: 'All users',
+  },
+  'controlpanels.usersGroups.matrix.cell': {
+    id: 'controlpanels.usersGroups.matrix.cell',
+    defaultMessage: '{row} · {column}:',
+  },
+  'controlpanels.usersGroups.matrix.cellLocked': {
+    id: 'controlpanels.usersGroups.matrix.cellLocked',
+    defaultMessage: '{row} in {column}: not a member, locked.',
+  },
+  'controlpanels.usersGroups.matrix.cellLockedMember': {
+    id: 'controlpanels.usersGroups.matrix.cellLockedMember',
+    defaultMessage: '{row} in {column}: member, locked.',
+  },
+  'controlpanels.usersGroups.matrix.chooseOther': {
+    id: 'controlpanels.usersGroups.matrix.chooseOther',
+    defaultMessage: 'Choose another user',
+  },
+  'controlpanels.usersGroups.matrix.chooseUser': {
+    id: 'controlpanels.usersGroups.matrix.chooseUser',
+    defaultMessage: 'Choose a user to see their groups and roles.',
+  },
+  'controlpanels.usersGroups.matrix.columnListed': {
+    id: 'controlpanels.usersGroups.matrix.columnListed',
+    defaultMessage: '{group} · {number} users listed',
+  },
+  'controlpanels.usersGroups.matrix.failed': {
+    id: 'controlpanels.usersGroups.matrix.failed',
+    defaultMessage: "{number} changes weren't saved",
+  },
+  'controlpanels.usersGroups.matrix.failedHelp': {
+    id: 'controlpanels.usersGroups.matrix.failedHelp',
+    defaultMessage: 'These are back as they were.',
+  },
+  'controlpanels.usersGroups.matrix.failedOne': {
+    id: 'controlpanels.usersGroups.matrix.failedOne',
+    defaultMessage: "{number} change wasn't saved",
+  },
+  'controlpanels.usersGroups.matrix.filterByGroup': {
+    id: 'controlpanels.usersGroups.matrix.filterByGroup',
+    defaultMessage: 'Filter users by group',
+  },
+  'controlpanels.usersGroups.matrix.filterFirst': {
+    id: 'controlpanels.usersGroups.matrix.filterFirst',
+    defaultMessage: 'Search users or choose a group',
+  },
+  'controlpanels.usersGroups.matrix.filterFirstHint': {
+    id: 'controlpanels.usersGroups.matrix.filterFirstHint',
+    defaultMessage:
+      "This site has many users or groups, so memberships aren't listed until you search. Type at least 2 characters of a name, username or email, or choose a group.",
+  },
+  'controlpanels.usersGroups.matrix.keys': {
+    id: 'controlpanels.usersGroups.matrix.keys',
+    defaultMessage: 'Arrows move · Space toggles · Changes save right away',
+  },
+  'controlpanels.usersGroups.matrix.legend': {
+    id: 'controlpanels.usersGroups.matrix.legend',
+    defaultMessage: 'Legend',
+  },
+  'controlpanels.usersGroups.matrix.legendDirect': {
+    id: 'controlpanels.usersGroups.matrix.legendDirect',
+    defaultMessage: 'Direct',
+  },
+  'controlpanels.usersGroups.matrix.legendFailed': {
+    id: 'controlpanels.usersGroups.matrix.legendFailed',
+    defaultMessage: 'Not saved',
+  },
+  'controlpanels.usersGroups.matrix.legendInherited': {
+    id: 'controlpanels.usersGroups.matrix.legendInherited',
+    defaultMessage: 'Inherited from a group (maybe also direct)',
+  },
+  'controlpanels.usersGroups.matrix.legendLocked': {
+    id: 'controlpanels.usersGroups.matrix.legendLocked',
+    defaultMessage: 'Locked, reason below the table',
+  },
+  'controlpanels.usersGroups.matrix.legendMember': {
+    id: 'controlpanels.usersGroups.matrix.legendMember',
+    defaultMessage: 'Member',
+  },
+  'controlpanels.usersGroups.matrix.legendNested': {
+    id: 'controlpanels.usersGroups.matrix.legendNested',
+    defaultMessage: 'Member through another group',
+  },
+  'controlpanels.usersGroups.matrix.legendNotAssigned': {
+    id: 'controlpanels.usersGroups.matrix.legendNotAssigned',
+    defaultMessage: 'Not assigned',
+  },
+  'controlpanels.usersGroups.matrix.legendNotMember': {
+    id: 'controlpanels.usersGroups.matrix.legendNotMember',
+    defaultMessage: 'Not a member',
+  },
+  'controlpanels.usersGroups.matrix.legendSaving': {
+    id: 'controlpanels.usersGroups.matrix.legendSaving',
+    defaultMessage: 'Saving',
+  },
+  'controlpanels.usersGroups.matrix.manyGroups': {
+    id: 'controlpanels.usersGroups.matrix.manyGroups',
+    defaultMessage:
+      'Only the groups of the listed users are shown. Search groups to see others.',
+  },
+  'controlpanels.usersGroups.matrix.mode': {
+    id: 'controlpanels.usersGroups.matrix.mode',
+    defaultMessage: 'Show',
+  },
+  'controlpanels.usersGroups.matrix.modeGroups': {
+    id: 'controlpanels.usersGroups.matrix.modeGroups',
+    defaultMessage: 'Membership',
+  },
+  'controlpanels.usersGroups.matrix.modeRoles': {
+    id: 'controlpanels.usersGroups.matrix.modeRoles',
+    defaultMessage: 'Roles',
+  },
+  'controlpanels.usersGroups.matrix.moreGroups': {
+    id: 'controlpanels.usersGroups.matrix.moreGroups',
+    defaultMessage: 'Show more groups ({number})',
+  },
+  'controlpanels.usersGroups.matrix.moreUsers': {
+    id: 'controlpanels.usersGroups.matrix.moreUsers',
+    defaultMessage: 'Show more users',
+  },
+  'controlpanels.usersGroups.matrix.noGroups': {
+    id: 'controlpanels.usersGroups.matrix.noGroups',
+    defaultMessage: 'No groups to show',
+  },
+  'controlpanels.usersGroups.matrix.onlyTheirs': {
+    id: 'controlpanels.usersGroups.matrix.onlyTheirs',
+    defaultMessage: 'Show groups of listed users',
+  },
+  'controlpanels.usersGroups.matrix.openGroup': {
+    id: 'controlpanels.usersGroups.matrix.openGroup',
+    defaultMessage: 'Open group',
+  },
+  'controlpanels.usersGroups.matrix.removeAll': {
+    id: 'controlpanels.usersGroups.matrix.removeAll',
+    defaultMessage: 'Remove all listed users…',
+  },
+  'controlpanels.usersGroups.matrix.removeError': {
+    id: 'controlpanels.usersGroups.matrix.removeError',
+    defaultMessage: "{name} couldn't be removed from {group}.",
+  },
+  'controlpanels.usersGroups.matrix.removeHelp': {
+    id: 'controlpanels.usersGroups.matrix.removeHelp',
+    defaultMessage:
+      'They lose these roles unless they have them another way: {roles}.',
+  },
+  'controlpanels.usersGroups.matrix.removed': {
+    id: 'controlpanels.usersGroups.matrix.removed',
+    defaultMessage: '{name} removed from {group}',
+  },
+  'controlpanels.usersGroups.matrix.roleDirect': {
+    id: 'controlpanels.usersGroups.matrix.roleDirect',
+    defaultMessage: 'Assigned to the user.',
+  },
+  'controlpanels.usersGroups.matrix.roleUnresolved': {
+    id: 'controlpanels.usersGroups.matrix.roleUnresolved',
+    defaultMessage: 'They have this role, assigned or from a group.',
+  },
+  'controlpanels.usersGroups.matrix.rolesHelp': {
+    id: 'controlpanels.usersGroups.matrix.rolesHelp',
+    defaultMessage:
+      "This site can't yet tell a role given directly from the same role coming from a group, so changing roles in bulk could remove access by mistake. Change a user's roles in their sheet.",
+  },
+  'controlpanels.usersGroups.matrix.rolesReadOnly': {
+    id: 'controlpanels.usersGroups.matrix.rolesReadOnly',
+    defaultMessage: 'Not assigned.',
+  },
+  'controlpanels.usersGroups.matrix.rolesTitle': {
+    id: 'controlpanels.usersGroups.matrix.rolesTitle',
+    defaultMessage: 'Roles are read-only here for now',
+  },
+  'controlpanels.usersGroups.matrix.saving': {
+    id: 'controlpanels.usersGroups.matrix.saving',
+    defaultMessage: 'Saving…',
+  },
+  'controlpanels.usersGroups.matrix.searchGroups': {
+    id: 'controlpanels.usersGroups.matrix.searchGroups',
+    defaultMessage: 'Search groups',
+  },
+  'controlpanels.usersGroups.matrix.searchGroupsPlaceholder': {
+    id: 'controlpanels.usersGroups.matrix.searchGroupsPlaceholder',
+    defaultMessage: 'Group name',
+  },
+  'controlpanels.usersGroups.matrix.searchUsers': {
+    id: 'controlpanels.usersGroups.matrix.searchUsers',
+    defaultMessage: 'Search users',
+  },
+  'controlpanels.usersGroups.matrix.searchUsersPlaceholder': {
+    id: 'controlpanels.usersGroups.matrix.searchUsersPlaceholder',
+    defaultMessage: 'Name or email',
+  },
+  'controlpanels.usersGroups.matrix.size': {
+    id: 'controlpanels.usersGroups.matrix.size',
+    defaultMessage: '{users} users × {groups} groups',
+  },
+  'controlpanels.usersGroups.matrix.sizeRoles': {
+    id: 'controlpanels.usersGroups.matrix.sizeRoles',
+    defaultMessage: '{users} users × {roles} roles · read-only',
+  },
+  'controlpanels.usersGroups.matrix.typeToFind': {
+    id: 'controlpanels.usersGroups.matrix.typeToFind',
+    defaultMessage: 'Type to find a group: there are too many to list.',
+  },
+  'controlpanels.usersGroups.matrix.via': {
+    id: 'controlpanels.usersGroups.matrix.via',
+    defaultMessage: 'Member through {group}: remove them from there.',
+  },
+  'controlpanels.usersGroups.notice.details': {
+    id: 'controlpanels.usersGroups.notice.details',
+    defaultMessage: 'Details',
+  },
+  'controlpanels.usersGroups.panel.description': {
+    id: 'controlpanels.usersGroups.panel.description',
+    defaultMessage:
+      'Manage who can sign in, what they can do and which groups they belong to.',
+  },
+  'controlpanels.usersGroups.panel.sections': {
+    id: 'controlpanels.usersGroups.panel.sections',
+    defaultMessage: 'Sections',
+  },
+  'controlpanels.usersGroups.panel.settings': {
+    id: 'controlpanels.usersGroups.panel.settings',
+    defaultMessage: 'Change the settings',
+  },
+  'controlpanels.usersGroups.panel.title': {
+    id: 'controlpanels.usersGroups.panel.title',
+    defaultMessage: 'Users and groups',
+  },
+  'controlpanels.usersGroups.reason.emailNotRemovable': {
+    id: 'controlpanels.usersGroups.reason.emailNotRemovable',
+    defaultMessage: "The email can't be removed yet, only changed.",
+  },
+  'controlpanels.usersGroups.reason.grantsManager': {
+    id: 'controlpanels.usersGroups.reason.grantsManager',
+    defaultMessage:
+      'This group gives the Manager role. Only Managers can add members to it.',
+  },
+  'controlpanels.usersGroups.reason.inheritedRole': {
+    id: 'controlpanels.usersGroups.reason.inheritedRole',
+    defaultMessage:
+      "Inherited from {groups}. It may also be assigned directly: Plone can't tell yet, so it stays as it is when you save.",
+  },
+  'controlpanels.usersGroups.reason.lastManager': {
+    id: 'controlpanels.usersGroups.reason.lastManager',
+    defaultMessage: 'The site would have no Manager left.',
+  },
+  'controlpanels.usersGroups.reason.loop': {
+    id: 'controlpanels.usersGroups.reason.loop',
+    defaultMessage: 'This would put the group inside itself.',
+  },
+  'controlpanels.usersGroups.reason.managerOnly': {
+    id: 'controlpanels.usersGroups.reason.managerOnly',
+    defaultMessage: 'Only Managers can assign the Manager role.',
+  },
+  'controlpanels.usersGroups.reason.noAccess': {
+    id: 'controlpanels.usersGroups.reason.noAccess',
+    defaultMessage: 'You need the Manager or Site Administrator role.',
+  },
+  'controlpanels.usersGroups.reason.ownAccess': {
+    id: 'controlpanels.usersGroups.reason.ownAccess',
+    defaultMessage: 'This would remove your own access to Site setup.',
+  },
+  'controlpanels.usersGroups.reason.protectedGroup': {
+    id: 'controlpanels.usersGroups.reason.protectedGroup',
+    defaultMessage:
+      'This group gives the Manager role. Only Managers can change its roles and members, or delete it.',
+  },
+  'controlpanels.usersGroups.reason.protectedUser': {
+    id: 'controlpanels.usersGroups.reason.protectedUser',
+    defaultMessage: 'This user is a Manager. Only Managers can change them.',
+  },
+  'controlpanels.usersGroups.reason.roleNotHeld': {
+    id: 'controlpanels.usersGroups.reason.roleNotHeld',
+    defaultMessage:
+      "You don't hold them, and Plone doesn't accept them when creating a user. Add them in the user's sheet afterwards.",
+  },
+  'controlpanels.usersGroups.reason.rolesNotReported': {
+    id: 'controlpanels.usersGroups.reason.rolesNotReported',
+    defaultMessage:
+      "Plone doesn't report the roles of this group, so they can't be changed here.",
+  },
+  'controlpanels.usersGroups.reason.self': {
+    id: 'controlpanels.usersGroups.reason.self',
+    defaultMessage: "You can't delete your own account.",
+  },
+  'controlpanels.usersGroups.reason.sourceNotReported': {
+    id: 'controlpanels.usersGroups.reason.sourceNotReported',
+    defaultMessage:
+      "Inherited, but Plone doesn't report where from, so it can't be changed here.",
+  },
+  'controlpanels.usersGroups.reason.specialGroup': {
+    id: 'controlpanels.usersGroups.reason.specialGroup',
+    defaultMessage: 'Plone manages this group: every logged-in user is in it.',
+  },
+  'controlpanels.usersGroups.reason.uncertainRole': {
+    id: 'controlpanels.usersGroups.reason.uncertainRole',
+    defaultMessage:
+      "Inherited from a group, and maybe also assigned directly. It can't be changed here until Plone tells the two apart.",
+  },
+  'controlpanels.usersGroups.reason.unknownGroup': {
+    id: 'controlpanels.usersGroups.reason.unknownGroup',
+    defaultMessage: "This group's details aren't loaded yet.",
+  },
+  'controlpanels.usersGroups.role.contributor': {
+    id: 'controlpanels.usersGroups.role.contributor',
+    defaultMessage: 'Contributor',
+  },
+  'controlpanels.usersGroups.role.editor': {
+    id: 'controlpanels.usersGroups.role.editor',
+    defaultMessage: 'Editor',
+  },
+  'controlpanels.usersGroups.role.manager': {
+    id: 'controlpanels.usersGroups.role.manager',
+    defaultMessage: 'Manager',
+  },
+  'controlpanels.usersGroups.role.member': {
+    id: 'controlpanels.usersGroups.role.member',
+    defaultMessage: 'Member',
+  },
+  'controlpanels.usersGroups.role.reader': {
+    id: 'controlpanels.usersGroups.role.reader',
+    defaultMessage: 'Reader',
+  },
+  'controlpanels.usersGroups.role.reviewer': {
+    id: 'controlpanels.usersGroups.role.reviewer',
+    defaultMessage: 'Reviewer',
+  },
+  'controlpanels.usersGroups.role.siteAdministrator': {
+    id: 'controlpanels.usersGroups.role.siteAdministrator',
+    defaultMessage: 'Site Administrator',
+  },
+  'controlpanels.usersGroups.roleBadge.inheritedFrom': {
+    id: 'controlpanels.usersGroups.roleBadge.inheritedFrom',
+    defaultMessage: 'Inherited from {groups}',
+  },
+  'controlpanels.usersGroups.roleBadge.noSource': {
+    id: 'controlpanels.usersGroups.roleBadge.noSource',
+    defaultMessage: 'inherited, source not reported',
+  },
+  'controlpanels.usersGroups.roleBadge.sourceNotReported': {
+    id: 'controlpanels.usersGroups.roleBadge.sourceNotReported',
+    defaultMessage: 'Inherited, source not reported',
+  },
+  'controlpanels.usersGroups.roleBadge.via': {
+    id: 'controlpanels.usersGroups.roleBadge.via',
+    defaultMessage: 'via {groups}',
+  },
+  'controlpanels.usersGroups.section.groups': {
+    id: 'controlpanels.usersGroups.section.groups',
+    defaultMessage: 'Groups',
+  },
+  'controlpanels.usersGroups.section.memberships': {
+    id: 'controlpanels.usersGroups.section.memberships',
+    defaultMessage: 'Memberships',
+  },
+  'controlpanels.usersGroups.section.users': {
+    id: 'controlpanels.usersGroups.section.users',
+    defaultMessage: 'Users',
+  },
+  'controlpanels.usersGroups.skip.inherited': {
+    id: 'controlpanels.usersGroups.skip.inherited',
+    defaultMessage: 'It comes from another group.',
+  },
+  'controlpanels.usersGroups.skip.lastManager': {
+    id: 'controlpanels.usersGroups.skip.lastManager',
+    defaultMessage: 'The last Manager on this site.',
+  },
+  'controlpanels.usersGroups.skip.noEmail': {
+    id: 'controlpanels.usersGroups.skip.noEmail',
+    defaultMessage: 'No email address.',
+  },
+  'controlpanels.usersGroups.skip.ownAccess': {
+    id: 'controlpanels.usersGroups.skip.ownAccess',
+    defaultMessage: 'You would lose your own access.',
+  },
+  'controlpanels.usersGroups.skip.protected': {
+    id: 'controlpanels.usersGroups.skip.protected',
+    defaultMessage: 'Only Managers can change them.',
+  },
+  'controlpanels.usersGroups.skip.self': {
+    id: 'controlpanels.usersGroups.skip.self',
+    defaultMessage: "It's you.",
+  },
+  'controlpanels.usersGroups.skip.unchanged': {
+    id: 'controlpanels.usersGroups.skip.unchanged',
+    defaultMessage: 'Nothing to change.',
+  },
+  'controlpanels.usersGroups.user.account': {
+    id: 'controlpanels.usersGroups.user.account',
+    defaultMessage: 'Account',
+  },
+  'controlpanels.usersGroups.user.add': {
+    id: 'controlpanels.usersGroups.user.add',
+    defaultMessage: 'Add user',
+  },
+  'controlpanels.usersGroups.user.addHelp': {
+    id: 'controlpanels.usersGroups.user.addHelp',
+    defaultMessage: 'The new user can sign in as soon as the account exists.',
+  },
+  'controlpanels.usersGroups.user.cancel': {
+    id: 'controlpanels.usersGroups.user.cancel',
+    defaultMessage: 'Cancel',
+  },
+  'controlpanels.usersGroups.user.change': {
+    id: 'controlpanels.usersGroups.user.change',
+    defaultMessage: '{field}: {value}',
+  },
+  'controlpanels.usersGroups.user.changeGroupAdded': {
+    id: 'controlpanels.usersGroups.user.changeGroupAdded',
+    defaultMessage: 'Added to group: {group}',
+  },
+  'controlpanels.usersGroups.user.changeGroupRemoved': {
+    id: 'controlpanels.usersGroups.user.changeGroupRemoved',
+    defaultMessage: 'Removed from group: {group}',
+  },
+  'controlpanels.usersGroups.user.changeRemoved': {
+    id: 'controlpanels.usersGroups.user.changeRemoved',
+    defaultMessage: '{field}: removed',
+  },
+  'controlpanels.usersGroups.user.changeRoleAdded': {
+    id: 'controlpanels.usersGroups.user.changeRoleAdded',
+    defaultMessage: 'Role added: {role}',
+  },
+  'controlpanels.usersGroups.user.changeRoleRemoved': {
+    id: 'controlpanels.usersGroups.user.changeRoleRemoved',
+    defaultMessage: 'Role removed: {role}',
+  },
+  'controlpanels.usersGroups.user.close': {
+    id: 'controlpanels.usersGroups.user.close',
+    defaultMessage: 'Close',
+  },
+  'controlpanels.usersGroups.user.create': {
+    id: 'controlpanels.usersGroups.user.create',
+    defaultMessage: 'Create user',
+  },
+  'controlpanels.usersGroups.user.createError': {
+    id: 'controlpanels.usersGroups.user.createError',
+    defaultMessage: "The user couldn't be added.",
+  },
+  'controlpanels.usersGroups.user.created': {
+    id: 'controlpanels.usersGroups.user.created',
+    defaultMessage: '{name} created',
+  },
+  'controlpanels.usersGroups.user.createdGroupsError': {
+    id: 'controlpanels.usersGroups.user.createdGroupsError',
+    defaultMessage:
+      "{name} was created, but Plone didn't add them to these groups. Try again in their sheet, or ask a Manager.",
+  },
+  'controlpanels.usersGroups.user.createdGroupsTitle': {
+    id: 'controlpanels.usersGroups.user.createdGroupsTitle',
+    defaultMessage: 'User created. Not added to: {groups}',
+  },
+  'controlpanels.usersGroups.user.createdOpen': {
+    id: 'controlpanels.usersGroups.user.createdOpen',
+    defaultMessage: 'Open {name}',
+  },
+  'controlpanels.usersGroups.user.delete': {
+    id: 'controlpanels.usersGroups.user.delete',
+    defaultMessage: 'Delete user',
+  },
+  'controlpanels.usersGroups.user.deleteError': {
+    id: 'controlpanels.usersGroups.user.deleteError',
+    defaultMessage: "{name} couldn't be deleted",
+  },
+  'controlpanels.usersGroups.user.deleteExplanation': {
+    id: 'controlpanels.usersGroups.user.deleteExplanation',
+    defaultMessage:
+      "The account and its group memberships are removed. The content they created is kept. This can't be undone.",
+  },
+  'controlpanels.usersGroups.user.deleteFolder': {
+    id: 'controlpanels.usersGroups.user.deleteFolder',
+    defaultMessage: 'Also delete their personal folder and its content',
+  },
+  'controlpanels.usersGroups.user.deleteHelp': {
+    id: 'controlpanels.usersGroups.user.deleteHelp',
+    defaultMessage:
+      'Removes the account and its group memberships. The content they created is kept.',
+  },
+  'controlpanels.usersGroups.user.deleteLocalRoles': {
+    id: 'controlpanels.usersGroups.user.deleteLocalRoles',
+    defaultMessage: 'Also remove their local roles',
+  },
+  'controlpanels.usersGroups.user.deleteLocalRolesHelp': {
+    id: 'controlpanels.usersGroups.user.deleteLocalRolesHelp',
+    defaultMessage: "So a future user with the same id doesn't get them.",
+  },
+  'controlpanels.usersGroups.user.deleteManagerOnly': {
+    id: 'controlpanels.usersGroups.user.deleteManagerOnly',
+    defaultMessage: 'Only Managers can delete a Manager.',
+  },
+  'controlpanels.usersGroups.user.deleteOpen': {
+    id: 'controlpanels.usersGroups.user.deleteOpen',
+    defaultMessage: 'Delete user…',
+  },
+  'controlpanels.usersGroups.user.deleteTitle': {
+    id: 'controlpanels.usersGroups.user.deleteTitle',
+    defaultMessage: 'Delete {name}?',
+  },
+  'controlpanels.usersGroups.user.deleted': {
+    id: 'controlpanels.usersGroups.user.deleted',
+    defaultMessage: '{name} deleted',
+  },
+  'controlpanels.usersGroups.user.discard': {
+    id: 'controlpanels.usersGroups.user.discard',
+    defaultMessage: 'Discard',
+  },
+  'controlpanels.usersGroups.user.discardChanges': {
+    id: 'controlpanels.usersGroups.user.discardChanges',
+    defaultMessage: 'Discard changes',
+  },
+  'controlpanels.usersGroups.user.email': {
+    id: 'controlpanels.usersGroups.user.email',
+    defaultMessage: 'Email',
+  },
+  'controlpanels.usersGroups.user.emailLogin': {
+    id: 'controlpanels.usersGroups.user.emailLogin',
+    defaultMessage: 'Used to sign in.',
+  },
+  'controlpanels.usersGroups.user.fullname': {
+    id: 'controlpanels.usersGroups.user.fullname',
+    defaultMessage: 'Full name',
+  },
+  'controlpanels.usersGroups.user.groupAdd': {
+    id: 'controlpanels.usersGroups.user.groupAdd',
+    defaultMessage: 'Add to group',
+  },
+  'controlpanels.usersGroups.user.groupNew': {
+    id: 'controlpanels.usersGroups.user.groupNew',
+    defaultMessage: '{group} · new',
+  },
+  'controlpanels.usersGroups.user.groupSearch': {
+    id: 'controlpanels.usersGroups.user.groupSearch',
+    defaultMessage: 'Find a group',
+  },
+  'controlpanels.usersGroups.user.groupToRemove': {
+    id: 'controlpanels.usersGroups.user.groupToRemove',
+    defaultMessage: 'Removed when you save',
+  },
+  'controlpanels.usersGroups.user.groupUndo': {
+    id: 'controlpanels.usersGroups.user.groupUndo',
+    defaultMessage: 'Undo',
+  },
+  'controlpanels.usersGroups.user.groupUndoNamed': {
+    id: 'controlpanels.usersGroups.user.groupUndoNamed',
+    defaultMessage: 'Undo the change to {group}',
+  },
+  'controlpanels.usersGroups.user.groups': {
+    id: 'controlpanels.usersGroups.user.groups',
+    defaultMessage: 'Groups',
+  },
+  'controlpanels.usersGroups.user.groupsGiveRoles': {
+    id: 'controlpanels.usersGroups.user.groupsGiveRoles',
+    defaultMessage: 'They will also get the roles of these groups: {roles}.',
+  },
+  'controlpanels.usersGroups.user.groupsLimited': {
+    id: 'controlpanels.usersGroups.user.groupsLimited',
+    defaultMessage:
+      'Only the first {number} groups are listed. Type to find others.',
+  },
+  'controlpanels.usersGroups.user.keepEditing': {
+    id: 'controlpanels.usersGroups.user.keepEditing',
+    defaultMessage: 'Keep editing',
+  },
+  'controlpanels.usersGroups.user.leaveDescription': {
+    id: 'controlpanels.usersGroups.user.leaveDescription',
+    defaultMessage:
+      "You changed {name} but didn't save. If you leave now, these changes are lost:",
+  },
+  'controlpanels.usersGroups.user.leaveTitle': {
+    id: 'controlpanels.usersGroups.user.leaveTitle',
+    defaultMessage: 'Discard unsaved changes?',
+  },
+  'controlpanels.usersGroups.user.loadError': {
+    id: 'controlpanels.usersGroups.user.loadError',
+    defaultMessage: "The user couldn't be loaded.",
+  },
+  'controlpanels.usersGroups.user.loading': {
+    id: 'controlpanels.usersGroups.user.loading',
+    defaultMessage: 'Loading the user…',
+  },
+  'controlpanels.usersGroups.user.moreFields': {
+    id: 'controlpanels.usersGroups.user.moreFields',
+    defaultMessage: 'More profile fields',
+  },
+  'controlpanels.usersGroups.user.nestedGroups': {
+    id: 'controlpanels.usersGroups.user.nestedGroups',
+    defaultMessage: 'Through other groups',
+  },
+  'controlpanels.usersGroups.user.nestedGroupsHelp': {
+    id: 'controlpanels.usersGroups.user.nestedGroupsHelp',
+    defaultMessage: 'Change these in the groups themselves.',
+  },
+  'controlpanels.usersGroups.user.noGroups': {
+    id: 'controlpanels.usersGroups.user.noGroups',
+    defaultMessage: 'Not in any group.',
+  },
+  'controlpanels.usersGroups.user.ownAccount': {
+    id: 'controlpanels.usersGroups.user.ownAccount',
+    defaultMessage: 'This is your account',
+  },
+  'controlpanels.usersGroups.user.ownAccountHelp': {
+    id: 'controlpanels.usersGroups.user.ownAccountHelp',
+    defaultMessage:
+      'Changes that would lock you out of Site setup are blocked. Another Manager can make them.',
+  },
+  'controlpanels.usersGroups.user.password': {
+    id: 'controlpanels.usersGroups.user.password',
+    defaultMessage: 'Password',
+  },
+  'controlpanels.usersGroups.user.passwordAtOnce': {
+    id: 'controlpanels.usersGroups.user.passwordAtOnce',
+    defaultMessage: 'Sent right away, not with Save.',
+  },
+  'controlpanels.usersGroups.user.passwordConfirm': {
+    id: 'controlpanels.usersGroups.user.passwordConfirm',
+    defaultMessage: 'Confirm password',
+  },
+  'controlpanels.usersGroups.user.passwordError': {
+    id: 'controlpanels.usersGroups.user.passwordError',
+    defaultMessage: "The link couldn't be sent to {name}",
+  },
+  'controlpanels.usersGroups.user.passwordHelp': {
+    id: 'controlpanels.usersGroups.user.passwordHelp',
+    defaultMessage:
+      'Sends an email with a link to choose a new password. The current password keeps working until then.',
+  },
+  'controlpanels.usersGroups.user.passwordLength': {
+    id: 'controlpanels.usersGroups.user.passwordLength',
+    defaultMessage: 'At least {number} characters.',
+  },
+  'controlpanels.usersGroups.user.passwordLink': {
+    id: 'controlpanels.usersGroups.user.passwordLink',
+    defaultMessage: 'Send a link to set the password',
+  },
+  'controlpanels.usersGroups.user.passwordLinkHelp': {
+    id: 'controlpanels.usersGroups.user.passwordLinkHelp',
+    defaultMessage:
+      'They get an email and choose their own password. Recommended.',
+  },
+  'controlpanels.usersGroups.user.passwordManagerOnly': {
+    id: 'controlpanels.usersGroups.user.passwordManagerOnly',
+    defaultMessage: 'Only Managers can send a password reset to a Manager.',
+  },
+  'controlpanels.usersGroups.user.passwordMismatch': {
+    id: 'controlpanels.usersGroups.user.passwordMismatch',
+    defaultMessage: "The passwords don't match.",
+  },
+  'controlpanels.usersGroups.user.passwordNoEmail': {
+    id: 'controlpanels.usersGroups.user.passwordNoEmail',
+    defaultMessage: 'This user has no email address to send a link to.',
+  },
+  'controlpanels.usersGroups.user.passwordNow': {
+    id: 'controlpanels.usersGroups.user.passwordNow',
+    defaultMessage: 'Set the password now',
+  },
+  'controlpanels.usersGroups.user.passwordNowHelp': {
+    id: 'controlpanels.usersGroups.user.passwordNowHelp',
+    defaultMessage: 'You choose it and share it with them yourself.',
+  },
+  'controlpanels.usersGroups.user.passwordSend': {
+    id: 'controlpanels.usersGroups.user.passwordSend',
+    defaultMessage: 'Send password reset link',
+  },
+  'controlpanels.usersGroups.user.passwordSent': {
+    id: 'controlpanels.usersGroups.user.passwordSent',
+    defaultMessage: 'Password reset link sent to {name}',
+  },
+  'controlpanels.usersGroups.user.profile': {
+    id: 'controlpanels.usersGroups.user.profile',
+    defaultMessage: 'Profile',
+  },
+  'controlpanels.usersGroups.user.readOnly': {
+    id: 'controlpanels.usersGroups.user.readOnly',
+    defaultMessage: 'Read-only for you',
+  },
+  'controlpanels.usersGroups.user.readOnlyManager': {
+    id: 'controlpanels.usersGroups.user.readOnlyManager',
+    defaultMessage:
+      '{name} has the Manager role. As a Site Administrator you can view this account, but not change it, reset its password or delete it. Ask a Manager if something needs to change.',
+  },
+  'controlpanels.usersGroups.user.required': {
+    id: 'controlpanels.usersGroups.user.required',
+    defaultMessage: 'This field is required.',
+  },
+  'controlpanels.usersGroups.user.requiredMark': {
+    id: 'controlpanels.usersGroups.user.requiredMark',
+    defaultMessage: 'Required',
+  },
+  'controlpanels.usersGroups.user.roleFromGroup': {
+    id: 'controlpanels.usersGroups.user.roleFromGroup',
+    defaultMessage: '{role} (from {group})',
+  },
+  'controlpanels.usersGroups.user.roles': {
+    id: 'controlpanels.usersGroups.user.roles',
+    defaultMessage: 'Roles',
+  },
+  'controlpanels.usersGroups.user.rolesAtCreation': {
+    id: 'controlpanels.usersGroups.user.rolesAtCreation',
+    defaultMessage:
+      'At creation Plone accepts only the roles you hold, plus Member.',
+  },
+  'controlpanels.usersGroups.user.save': {
+    id: 'controlpanels.usersGroups.user.save',
+    defaultMessage: 'Save',
+  },
+  'controlpanels.usersGroups.user.saveErrorGroups': {
+    id: 'controlpanels.usersGroups.user.saveErrorGroups',
+    defaultMessage: "Some groups couldn't be changed: {groups}.",
+  },
+  'controlpanels.usersGroups.user.saveErrorProfile': {
+    id: 'controlpanels.usersGroups.user.saveErrorProfile',
+    defaultMessage: "The profile and roles couldn't be saved.",
+  },
+  'controlpanels.usersGroups.user.saved': {
+    id: 'controlpanels.usersGroups.user.saved',
+    defaultMessage: '{name} saved',
+  },
+  'controlpanels.usersGroups.user.unsaved': {
+    id: 'controlpanels.usersGroups.user.unsaved',
+    defaultMessage: 'Unsaved changes in {sections}',
+  },
+  'controlpanels.usersGroups.user.unsavedMark': {
+    id: 'controlpanels.usersGroups.user.unsavedMark',
+    defaultMessage: 'Unsaved changes',
+  },
+  'controlpanels.usersGroups.user.unsupportedFields': {
+    id: 'controlpanels.usersGroups.user.unsupportedFields',
+    defaultMessage: "These fields can't be edited here yet: {fields}.",
+  },
+  'controlpanels.usersGroups.user.username': {
+    id: 'controlpanels.usersGroups.user.username',
+    defaultMessage: 'Username',
+  },
+  'controlpanels.usersGroups.user.usernameFixed': {
+    id: 'controlpanels.usersGroups.user.usernameFixed',
+    defaultMessage: "Usernames can't be changed.",
+  },
+  'controlpanels.usersGroups.user.usernameHelp': {
+    id: 'controlpanels.usersGroups.user.usernameHelp',
+    defaultMessage: "It can't be changed later.",
+  },
+  'controlpanels.usersGroups.user.usernameTaken': {
+    id: 'controlpanels.usersGroups.user.usernameTaken',
+    defaultMessage: 'This username is already taken.',
+  },
+  'controlpanels.usersGroups.user.you': {
+    id: 'controlpanels.usersGroups.user.you',
+    defaultMessage: 'You',
+  },
+  'controlpanels.usersGroups.users.actionsFor': {
+    id: 'controlpanels.usersGroups.users.actionsFor',
+    defaultMessage: 'Actions for {name}',
+  },
+  'controlpanels.usersGroups.users.allGroups': {
+    id: 'controlpanels.usersGroups.users.allGroups',
+    defaultMessage: 'Any group',
+  },
+  'controlpanels.usersGroups.users.allRoles': {
+    id: 'controlpanels.usersGroups.users.allRoles',
+    defaultMessage: 'Any role',
+  },
+  'controlpanels.usersGroups.users.changeInSettings': {
+    id: 'controlpanels.usersGroups.users.changeInSettings',
+    defaultMessage: 'Change this in Settings',
+  },
+  'controlpanels.usersGroups.users.clearFilters': {
+    id: 'controlpanels.usersGroups.users.clearFilters',
+    defaultMessage: 'Clear filters',
+  },
+  'controlpanels.usersGroups.users.clearSearch': {
+    id: 'controlpanels.usersGroups.users.clearSearch',
+    defaultMessage: 'Clear search',
+  },
+  'controlpanels.usersGroups.users.columnActions': {
+    id: 'controlpanels.usersGroups.users.columnActions',
+    defaultMessage: 'Actions',
+  },
+  'controlpanels.usersGroups.users.columnEmail': {
+    id: 'controlpanels.usersGroups.users.columnEmail',
+    defaultMessage: 'Email',
+  },
+  'controlpanels.usersGroups.users.columnGroups': {
+    id: 'controlpanels.usersGroups.users.columnGroups',
+    defaultMessage: 'Groups',
+  },
+  'controlpanels.usersGroups.users.columnName': {
+    id: 'controlpanels.usersGroups.users.columnName',
+    defaultMessage: 'Name',
+  },
+  'controlpanels.usersGroups.users.columnRoles': {
+    id: 'controlpanels.usersGroups.users.columnRoles',
+    defaultMessage: 'Roles',
+  },
+  'controlpanels.usersGroups.users.delete': {
+    id: 'controlpanels.usersGroups.users.delete',
+    defaultMessage: 'Delete…',
+  },
+  'controlpanels.usersGroups.users.edit': {
+    id: 'controlpanels.usersGroups.users.edit',
+    defaultMessage: 'Edit',
+  },
+  'controlpanels.usersGroups.users.filterGroup': {
+    id: 'controlpanels.usersGroups.users.filterGroup',
+    defaultMessage: 'Group',
+  },
+  'controlpanels.usersGroups.users.filterRole': {
+    id: 'controlpanels.usersGroups.users.filterRole',
+    defaultMessage: 'Role',
+  },
+  'controlpanels.usersGroups.users.filters': {
+    id: 'controlpanels.usersGroups.users.filters',
+    defaultMessage: 'Filters',
+  },
+  'controlpanels.usersGroups.users.filtersCount': {
+    id: 'controlpanels.usersGroups.users.filtersCount',
+    defaultMessage: 'Filters · {number}',
+  },
+  'controlpanels.usersGroups.users.filtersShow': {
+    id: 'controlpanels.usersGroups.users.filtersShow',
+    defaultMessage: 'Show results',
+  },
+  'controlpanels.usersGroups.users.loadError': {
+    id: 'controlpanels.usersGroups.users.loadError',
+    defaultMessage: "The users couldn't be loaded.",
+  },
+  'controlpanels.usersGroups.users.loadMore': {
+    id: 'controlpanels.usersGroups.users.loadMore',
+    defaultMessage: 'Load more',
+  },
+  'controlpanels.usersGroups.users.loading': {
+    id: 'controlpanels.usersGroups.users.loading',
+    defaultMessage: 'Loading users…',
+  },
+  'controlpanels.usersGroups.users.mayHaveMore': {
+    id: 'controlpanels.usersGroups.users.mayHaveMore',
+    defaultMessage:
+      'Showing the first {number} users. Sorting only covers these: refine the search to narrow them down.',
+  },
+  'controlpanels.usersGroups.users.moreGroups': {
+    id: 'controlpanels.usersGroups.users.moreGroups',
+    defaultMessage: '+{number}',
+  },
+  'controlpanels.usersGroups.users.new': {
+    id: 'controlpanels.usersGroups.users.new',
+    defaultMessage: 'New',
+  },
+  'controlpanels.usersGroups.users.noMatches': {
+    id: 'controlpanels.usersGroups.users.noMatches',
+    defaultMessage: 'No users match.',
+  },
+  'controlpanels.usersGroups.users.noMatchesBoth': {
+    id: 'controlpanels.usersGroups.users.noMatchesBoth',
+    defaultMessage: 'No users match "{search}" with these filters: {filters}.',
+  },
+  'controlpanels.usersGroups.users.noMatchesFilters': {
+    id: 'controlpanels.usersGroups.users.noMatchesFilters',
+    defaultMessage: 'No users match these filters: {filters}.',
+  },
+  'controlpanels.usersGroups.users.noMatchesLoaded': {
+    id: 'controlpanels.usersGroups.users.noMatchesLoaded',
+    defaultMessage:
+      'None of the first {number} users match these filters: {filters}. There are more: load them, or refine the search.',
+  },
+  'controlpanels.usersGroups.users.noMatchesSearch': {
+    id: 'controlpanels.usersGroups.users.noMatchesSearch',
+    defaultMessage: 'No users match "{search}".',
+  },
+  'controlpanels.usersGroups.users.protected': {
+    id: 'controlpanels.usersGroups.users.protected',
+    defaultMessage: 'Protected',
+  },
+  'controlpanels.usersGroups.users.retry': {
+    id: 'controlpanels.usersGroups.users.retry',
+    defaultMessage: 'Try again',
+  },
+  'controlpanels.usersGroups.users.roleMayHaveMore': {
+    id: 'controlpanels.usersGroups.users.roleMayHaveMore',
+    defaultMessage:
+      'Only the first {total} users were checked for this role. Found: {number}. Load more, or refine the search.',
+  },
+  'controlpanels.usersGroups.users.rolesUnresolved': {
+    id: 'controlpanels.usersGroups.users.rolesUnresolved',
+    defaultMessage:
+      "This site has many groups, so this list doesn't tell which roles come from a group.",
+  },
+  'controlpanels.usersGroups.users.search': {
+    id: 'controlpanels.usersGroups.users.search',
+    defaultMessage: 'Search',
+  },
+  'controlpanels.usersGroups.users.searchFirst': {
+    id: 'controlpanels.usersGroups.users.searchFirst',
+    defaultMessage: 'Search to list users',
+  },
+  'controlpanels.usersGroups.users.searchFirstHint': {
+    id: 'controlpanels.usersGroups.users.searchFirstHint',
+    defaultMessage:
+      "This site has many users, so they aren't listed until you search. Type at least 2 characters of a name, username or email, or choose a group.",
+  },
+  'controlpanels.usersGroups.users.searchPlaceholder': {
+    id: 'controlpanels.usersGroups.users.searchPlaceholder',
+    defaultMessage: 'Name, username or email',
+  },
+  'controlpanels.usersGroups.users.shown': {
+    id: 'controlpanels.usersGroups.users.shown',
+    defaultMessage: '{number} users',
+  },
+  'controlpanels.usersGroups.users.shownOf': {
+    id: 'controlpanels.usersGroups.users.shownOf',
+    defaultMessage: 'Showing {number} of {total} users.',
+  },
+  'controlpanels.usersGroups.users.shownOne': {
+    id: 'controlpanels.usersGroups.users.shownOne',
+    defaultMessage: '{number} user',
+  },
+  'controlpanels.usersGroups.users.view': {
+    id: 'controlpanels.usersGroups.users.view',
+    defaultMessage: 'View',
+  },
+  'controlpanels.usersGroups.warning.notReread': {
+    id: 'controlpanels.usersGroups.warning.notReread',
+    defaultMessage:
+      "The user was created, but couldn't be read again. Reload to see them.",
   },
 });

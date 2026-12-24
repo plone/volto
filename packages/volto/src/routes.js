@@ -30,13 +30,10 @@ import PersonalInformation from '@plone/volto/components/manage/Preferences/Pers
 import { Contents } from '@plone/volto/components/manage/Contents';
 import { Rules } from '@plone/volto/components/manage/Rules';
 import {
-  RulesControlpanel,
-  AddRuleControlpanel,
-  EditRuleControlpanel,
-  ConfigureRuleControlpanel,
-  UsersControlpanel,
-  UserGroupMembershipControlPanel,
-  GroupsControlpanel,
+  ContentRulesControlpanel,
+  RulesRedirect,
+  UsersGroupsControlpanel,
+  UsersGroupsRedirect,
   AddonsControlpanel,
   AliasesControlpanel,
   ContentTypeLayout,
@@ -199,36 +196,24 @@ export const defaultRoutes = [
     component: ModerateComments,
   },
   {
-    path: '/controlpanel/users',
-    component: UsersControlpanel,
+    path: '/controlpanel/users-groups/:section?/:id?',
+    component: UsersGroupsControlpanel,
   },
   {
-    path: '/controlpanel/usergroupmembership',
-    component: UserGroupMembershipControlPanel,
-  },
-  {
-    path: '/controlpanel/groups',
-    component: GroupsControlpanel,
+    path: '/controlpanel/:panel(users|groups|usergroupmembership)',
+    component: UsersGroupsRedirect,
   },
   {
     path: '/controlpanel/plone-upgrade',
     component: UpgradeControlPanel,
   },
   {
-    path: '/controlpanel/rules/:id/configure',
-    component: ConfigureRuleControlpanel,
+    path: '/controlpanel/content-rules/:id?',
+    component: ContentRulesControlpanel,
   },
   {
-    path: '/controlpanel/rules/:id/edit',
-    component: EditRuleControlpanel,
-  },
-  {
-    path: '/controlpanel/rules/add',
-    component: AddRuleControlpanel,
-  },
-  {
-    path: '/controlpanel/rules',
-    component: RulesControlpanel,
+    path: '/controlpanel/rules/:id?',
+    component: RulesRedirect,
   },
   {
     path: '/controlpanel/relations',
