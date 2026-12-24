@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./packages/volto/oxlint.base.json"],
+  "categories": {
+    "correctness": "off"
+  },
+  "ignorePatterns": [
+    "**/__tests__/fixtures/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/lib/**",
+    "**/storybook-static/**",
+    "packages/registry/docs/**"
+  ],
+  "rules": {
+    "react/forbid-elements": "off",
+    "no-console": "off"
+  },
+  "overrides": [
+    {
+      "files": ["packages/{components,registry,types}/**"],
+      "rules": {
+        "array-callback-return": "off",
+        "eqeqeq": "off",
+        "no-redeclare": "off",
+        "no-useless-rename": "off",
+        "import/first": "off",
+        "jsx-a11y/no-autofocus": "off",
+        "react-hooks/rules-of-hooks": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/volto-razzle*/**",
+        "packages/volto-babel-preset-razzle/**"
+      ],
+      "rules": {
+        "no-redeclare": "off",
+        "no-undef": "off",
+        "no-unused-vars": "off",
+        "no-useless-concat": "off",
+        "no-useless-escape": "off",
+        "react-hooks/rules-of-hooks": "off"
+      }
+    }
+  ]
+}

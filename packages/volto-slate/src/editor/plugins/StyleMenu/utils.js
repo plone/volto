@@ -1,4 +1,3 @@
-/* eslint no-console: ["error", { allow: ["warn", "error"] }] */
 import { Editor, Transforms } from 'slate';
 import { isBlockActive } from '@plone/volto-slate/utils/blocks';
 import config from '@plone/volto/registry';
@@ -37,6 +36,7 @@ export const toggleBlockStyle = (editor, style) => {
   } else if (!isListItem && !wantsList) {
     internalToggleBlockStyle(editor, style);
   } else {
+    // eslint-disable-next-line no-console
     console.warn('toggleBlockStyle case not covered, please examine:', {
       wantsList,
       isActive,
@@ -63,6 +63,7 @@ export const toggleInlineStyle = (editor, style) => {
   } else if (!isListItem && !wantsList) {
     internalToggleInlineStyle(editor, style);
   } else {
+    // eslint-disable-next-line no-console
     console.warn('toggleInlineStyle case not covered, please examine:', {
       wantsList,
       isActive,

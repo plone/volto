@@ -3,7 +3,7 @@ towncrier.toml
 .changelog.draft
 node_modules/
 .release-it.json
-.eslintrc.js
+.oxlintrc.json
 lib
 bin
 docs

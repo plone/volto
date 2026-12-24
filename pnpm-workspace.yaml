@@ -12,6 +12,7 @@ minimumReleaseAge: 4320
 
 publicHoistPattern:
   - '*eslint*'
+  - '*oxlint*'
   - '*prettier*'
   - '*stylelint*'
   - '*playwright*'

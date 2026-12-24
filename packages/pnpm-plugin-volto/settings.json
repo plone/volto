@@ -20,6 +20,7 @@
   },
   "publicHoistPattern": [
     "*eslint*",
+    "*oxlint*",
     "*prettier*",
     "*stylelint*",
     "babel-plugin-react-intl",

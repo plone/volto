@@ -15,15 +15,14 @@ export default function withQueryString(WrappedComponent) {
     const dispatch = useDispatch();
 
     const qs = useSelector((state) => state.querystring);
-    // This showed up after updating eslint-plugin-react-hooks
-    // TODO: fix it properly
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     const indexes = qs?.indexes || {};
 
     React.useEffect(() => {
       if (Object.keys(indexes).length === 0) {
         dispatch(getQuerystring());
       }
+      // TODO: `indexes` is a new object in every render while there is no `qs`
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dispatch, indexes]);
 
     return <WrappedComponent {...props} querystring={qs} />;

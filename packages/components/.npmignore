@@ -15,7 +15,7 @@ setupTesting.ts
 .prettierignore
 .prettierrc
 .release-it.json
-.eslintrc.cjs
+.oxlintrc.json
 .stylelintrc
 Makefile
 

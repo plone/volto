@@ -43,6 +43,7 @@ const Icon = ({
   id,
   ariaHidden,
 }) => (
+  // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
   <svg
     xmlns={name?.attributes?.xmlns}
     viewBox={name?.attributes?.viewBox}
