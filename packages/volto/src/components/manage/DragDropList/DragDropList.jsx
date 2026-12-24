@@ -40,8 +40,10 @@ const useActiveDrag = (listId) =>
   );
 
 // A handle can contain the whole item. Its controls and editors keep working,
-// and don't start a drag.
-const isInteractive = (event) => {
+// and don't start a drag. The same goes for what the item renders in a portal,
+// like the block chooser: React sends its events here too.
+const isFromContent = (event) => {
+  if (!event.currentTarget.contains(event.target)) return true;
   const element = event.target.closest(INTERACTIVE_ELEMENTS);
   return (
     !!element &&
@@ -114,8 +116,18 @@ const DragDropItem = ({
   const handleRef = useRef(null);
   const isKeyboardDrag = useRef(false);
   // Only the handle starts a drag. The whole item is the draggable element, so
-  // that the browser shows it under the pointer.
-  const [isHandlePressed, setIsHandlePressed] = useState(false);
+  // that the browser shows it under the pointer. This is not a state, because a
+  // render between the press and the click can replace the element that gets the
+  // click, and then the click is lost.
+  const isHandlePressed = useRef(false);
+  const setIsHandlePressed = (value) => {
+    isHandlePressed.current = value;
+    if (value) {
+      ref.current?.setAttribute('draggable', 'true');
+    } else {
+      ref.current?.removeAttribute('draggable');
+    }
+  };
 
   const { dragProps, dragButtonProps, isDragging } = useDrag({
     hasDragButton: true,
@@ -167,7 +179,9 @@ const DragDropItem = ({
     (event.key === 'Enter' || event.key === ' ');
 
   // Without the handle, a drag comes from the content, such as selected text
-  const isDraggable = isHandlePressed || isDragging;
+  const onlyFromHandle = (handler) => (event) => {
+    if (isHandlePressed.current) handler(event);
+  };
 
   return children({
     child,
@@ -178,7 +192,9 @@ const DragDropItem = ({
       innerRef: ref,
       draggableProps: {
         ...dropProps,
-        ...(isDraggable && dragProps),
+        onDragStart: onlyFromHandle(dragProps.onDragStart),
+        onDrag: onlyFromHandle(dragProps.onDrag),
+        onDragEnd: onlyFromHandle(dragProps.onDragEnd),
         'data-drag-item': childId.toString(),
         ...(isKeyboardTarget && { tabIndex: -1 }),
         style: {
@@ -191,7 +207,7 @@ const DragDropItem = ({
         tabIndex: 0,
         'aria-describedby': dragButtonProps['aria-describedby'],
         onPointerDown: (event) => {
-          if (isInteractive(event)) return;
+          if (isFromContent(event)) return;
           setIsHandlePressed(true);
           window.addEventListener(
             'pointerup',
@@ -211,7 +227,7 @@ const DragDropItem = ({
           const isContentClick =
             event.currentTarget === ref.current &&
             event.target !== event.currentTarget;
-          if (event.detail === 0 && !isContentClick && !isInteractive(event)) {
+          if (event.detail === 0 && !isContentClick && !isFromContent(event)) {
             startKeyboardDrag(event);
           }
         },

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import DragDropList from './DragDropList';
 
@@ -184,6 +185,38 @@ describe('DragDropList', () => {
 
     fireEvent.pointerUp(window);
     expect(item).not.toHaveAttribute('draggable');
+  });
+
+  it("doesn't render the item again, or make it draggable, when a portal in the handle is pressed", () => {
+    const renderItem = vi.fn();
+    render(
+      <DragDropList childList={[['a', 'a']]} onMoveItem={() => {}}>
+        {({ draginfo }) => {
+          renderItem();
+          return (
+            <div
+              ref={draginfo.innerRef}
+              {...draginfo.draggableProps}
+              {...draginfo.dragHandleProps}
+              data-testid="item"
+            >
+              <span>Content</span>
+              {createPortal(<span>Chooser</span>, document.body)}
+            </div>
+          );
+        }}
+      </DragDropList>,
+    );
+    // React Aria renders once when the first press tells it the kind of pointer
+    fireEvent.pointerDown(document.body);
+    renderItem.mockClear();
+
+    fireEvent.pointerDown(screen.getByText('Chooser'));
+    expect(screen.getByTestId('item')).not.toHaveAttribute('draggable');
+
+    fireEvent.pointerDown(screen.getByText('Content'));
+    expect(screen.getByTestId('item')).toHaveAttribute('draggable', 'true');
+    expect(renderItem).not.toHaveBeenCalled();
   });
 
   it('moves an item of the outer list over a nested list', async () => {
