@@ -1,0 +1,1 @@
+Upgrade to Vitest 5 and `@testing-library/jest-dom` 8. Remove the `--no-threads` option, which no longer exists, from the `coverage` script.

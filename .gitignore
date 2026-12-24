@@ -48,6 +48,7 @@ locales/*.json
 .vscode/settings.json
 
 # Tests
+.vitest
 /tests/bin
 /tests/develop-eggs
 /tests/parts

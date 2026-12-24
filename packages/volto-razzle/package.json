@@ -63,6 +63,7 @@
     "webpackbar": "^7.0.0"
   },
   "devDependencies": {
+    "vite": "catalog:",
     "vitest": "catalog:",
     "jsdom": "catalog:"
   },
