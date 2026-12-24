@@ -1,0 +1,1 @@
+Restored the scroll position on Back and Forward navigation and on reload, instead of scrolling to the top, also on pages whose listings load after the page. @sneridagh
