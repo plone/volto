@@ -21,6 +21,9 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   use: {
     ...devices['Desktop Chrome'],
+    // Set it to use an installed browser, such as `chrome`, instead of the one
+    // that `playwright install` downloads.
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
     baseURL: process.env.FRONTEND_URL || 'http://localhost:3000',
     viewport: { width: 1440, height: 1000 },
     trace: 'retain-on-failure',
