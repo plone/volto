@@ -1,1 +1,1 @@
-Use the Chrome of the GitHub runner in the Playwright acceptance tests, instead of installing a browser in every job. @sneridagh
+Install only the headless browser of Playwright in the acceptance test jobs, without system packages. @sneridagh

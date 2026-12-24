@@ -27,6 +27,14 @@ inputs:
 runs:
   using: composite
   steps:
+    # The runner image already has the system libraries that the browser needs.
+    # Do not add `--with-deps`: it also downloads fonts from the Ubuntu mirror,
+    # which takes minutes when the mirror is slow.
+    - name: Install the headless browser
+      shell: bash
+      working-directory: packages/volto
+      run: pnpm exec playwright install --only-shell chromium
+
     - name: Start the servers
       shell: bash
       working-directory: packages/volto
@@ -51,9 +59,6 @@ runs:
       working-directory: packages/volto
       env:
         FRONTEND_URL: ${{ inputs.frontend-url }}
-        # Use the Chrome of the runner image. Installing a browser takes about 19
-        # seconds in each job, and minutes when the Ubuntu mirror is slow.
-        PLAYWRIGHT_CHANNEL: chrome
         PROJECT: ${{ inputs.project }}
         TESTS: ${{ inputs.tests }}
       run: pnpm exec playwright test --project="$PROJECT" --reporter=list,github,html $TESTS
