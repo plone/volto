@@ -75,6 +75,22 @@ If your project has its own Storybook configuration, make the following changes.
     They are now part of the `storybook` package.
     Add `@storybook/addon-docs` to the `addons` list instead of `@storybook/addon-essentials`.
 -   Import from `storybook/manager-api`, `storybook/theming`, `storybook/actions`, and `storybook/test`, instead of the `@storybook/*` packages with the same names.
+-   In {file}`.storybook/main.js`, replace `resultConfig.module.rules[13].exclude`, because the position of the rule changed.
+    Find the rule by its loader instead, as follows.
+
+    ```js
+    const babelRule = resultConfig.module.rules.find((rule) =>
+      [].concat(rule.use ?? []).some((use) => use.loader?.includes('babel-loader')),
+    );
+    babelRule.exclude = (input) =>
+    ```
+
+### Prettier 3.10
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses Prettier 3.10, which formats some code differently than version 3.2.
+Run `make format` in your project's {file}`frontend` folder, and commit the result.
 
 ### `webpack-dev-server` 6 and SVGO 4
 ```{versionadded} Volto 20.0.0-alpha.0

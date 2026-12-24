@@ -778,8 +778,8 @@ importers:
         specifier: 3.2.4
         version: 3.2.4
       react-image-gallery:
-        specifier: 1.4.0
-        version: 1.4.0(react@18.3.1)
+        specifier: 1.2.7
+        version: 1.2.7(react@18.3.1)
       react-intersection-observer:
         specifier: 11.0.1
         version: 11.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -9020,10 +9020,10 @@ packages:
   react-fast-compare@3.2.4:
     resolution: {integrity: sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw==}
 
-  react-image-gallery@1.4.0:
-    resolution: {integrity: sha512-m7xLq7+g6/xh+BhVMAxvRU0132sNcEFglYsVsgthrnItl9VtLE7MuVvVWD9pvzcI+WBP5+p9HvnRwIiyhPkBDg==}
+  react-image-gallery@1.2.7:
+    resolution: {integrity: sha512-ts7yMWykvZhslGMuvVAUk7a1dJIx9QtIwK6Clv8dOGxPsJid92FRrLvXbZDvkYcUyj48sHalnBhqU6mZNCB2jg==}
     peerDependencies:
-      react: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^16.0.0 || ^17.0.0
 
   react-input-autosize@3.0.0:
     resolution: {integrity: sha512-nL9uS7jEs/zu8sqwFE5MAPx6pPkNAriACQ2rGLlqmKr2sPGtN7TXTyDdQt4lbNXVx7Uzadb40x8qotIuru6Rhg==}
@@ -18855,7 +18855,7 @@ snapshots:
 
   react-fast-compare@3.2.4: {}
 
-  react-image-gallery@1.4.0(react@18.3.1):
+  react-image-gallery@1.2.7(react@18.3.1):
     dependencies:
       react: 18.3.1
 
