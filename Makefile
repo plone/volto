@@ -203,7 +203,7 @@ backend-docker-start-no-cors: ## Starts the Docker-based backend without CORS in
 frontend-docker-start: ## Starts a Docker-based frontend for development
 	$(MAKE) -C "./packages/volto/" frontend-docker-start
 
-##### Acceptance tests (Playwright and, for the suites that are not yet migrated, Cypress)
+##### Acceptance tests (Playwright and, for the content types control panel, Cypress)
 ######### Dev mode Acceptance tests
 
 .PHONY: acceptance-frontend-dev-start
@@ -233,11 +233,11 @@ ci-acceptance-test: ## Run the core Playwright tests in headless mode for CI
 	$(MAKE) -C "./packages/volto/" ci-acceptance-test
 
 .PHONY: cypress-acceptance-test
-cypress-acceptance-test: ## Start Cypress in interactive mode, for the suites that are not yet migrated to Playwright
+cypress-acceptance-test: ## Start Cypress in interactive mode, for the content types control panel
 	$(MAKE) -C "./packages/volto/" cypress-acceptance-test
 
 .PHONY: cypress-ci-acceptance-test
-cypress-ci-acceptance-test: ## Run the core Cypress tests in headless mode, for the suites that are not yet migrated to Playwright
+cypress-ci-acceptance-test: ## Run the core Cypress tests in headless mode, for the content types control panel
 	$(MAKE) -C "./packages/volto/" cypress-ci-acceptance-test
 
 .PHONY: ci-acceptance-test-run-all
@@ -287,15 +287,15 @@ coresandbox-acceptance-frontend-dev-start: ## Start acceptance frontend in devel
 	$(MAKE) -C "./packages/volto/" coresandbox-acceptance-frontend-dev-start
 
 .PHONY: coresandbox-acceptance-test
-coresandbox-acceptance-test: ## Start Cypress in interactive mode for core sandbox tests
+coresandbox-acceptance-test: ## Start Playwright in interactive mode for core sandbox tests
 	$(MAKE) -C "./packages/volto/" coresandbox-acceptance-test
 
 .PHONY: coresandbox-ci-acceptance-test
-coresandbox-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for core sandbox tests
+coresandbox-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for core sandbox tests
 	$(MAKE) -C "./packages/volto/" coresandbox-ci-acceptance-test
 
 .PHONY: coresandbox-ci-acceptance-test-run-all
-coresandbox-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for core sandbox tests
+coresandbox-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for core sandbox tests
 	$(MAKE) -C "./packages/volto/" coresandbox-ci-acceptance-test-run-all
 
 ######### Multilingual Acceptance tests
@@ -309,15 +309,15 @@ multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in pro
 	$(MAKE) -C "./packages/volto/" multilingual-acceptance-frontend-prod-start
 
 .PHONY: multilingual-acceptance-test
-multilingual-acceptance-test: ## Start Cypress in interactive mode for multilingual tests
+multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests
 	$(MAKE) -C "./packages/volto/" multilingual-acceptance-test
 
 .PHONY: multilingual-ci-acceptance-test
-multilingual-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for multilingual tests
+multilingual-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for multilingual tests
 	$(MAKE) -C "./packages/volto/" multilingual-ci-acceptance-test
 
 .PHONY: multilingual-ci-acceptance-test-run-all
-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for multilingual tests
+multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for multilingual tests
 	$(MAKE) -C "./packages/volto/" multilingual-ci-acceptance-test-run-all
 
 ######### Deployment Multilingual Acceptance tests
@@ -331,15 +331,15 @@ deployment-multilingual-acceptance-frontend-prod-start: ## Start acceptance fron
 	$(MAKE) -C "./packages/volto/" deployment-multilingual-acceptance-frontend-prod-start
 
 .PHONY: deployment-multilingual-acceptance-test
-deployment-multilingual-acceptance-test: ## Start Cypress in interactive mode for multilingual tests for deployment
+deployment-multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests for deployment
 	$(MAKE) -C "./packages/volto/" deployment-multilingual-acceptance-test
 
 .PHONY: deployment-multilingual-ci-acceptance-test
-deployment-multilingual-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for multilingual tests for deployment
+deployment-multilingual-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for multilingual tests for deployment
 	$(MAKE) -C "./packages/volto/" deployment-multilingual-ci-acceptance-test
 
 .PHONY: deployment-multilingual-ci-acceptance-test-run-all
-deployment-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for multilingual tests for deployment
+deployment-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for multilingual tests for deployment
 	$(MAKE) -C "./packages/volto/" deployment-multilingual-ci-acceptance-test-run-all
 
 ######### Working Copy Acceptance tests
@@ -353,15 +353,15 @@ working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in pro
 	$(MAKE) -C "./packages/volto/" working-copy-acceptance-frontend-prod-start
 
 .PHONY: working-copy-acceptance-test
-working-copy-acceptance-test: ## Start Cypress in interactive mode for working copy tests
+working-copy-acceptance-test: ## Start Playwright in interactive mode for working copy tests
 	$(MAKE) -C "./packages/volto/" working-copy-acceptance-test
 
 .PHONY: working-copy-ci-acceptance-test
-working-copy-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for working copy tests
+working-copy-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for working copy tests
 	$(MAKE) -C "./packages/volto/" working-copy-ci-acceptance-test
 
 .PHONY: working-copy-ci-acceptance-test-run-all
-working-copy-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for working copy tests
+working-copy-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for working copy tests
 	$(MAKE) -C "./packages/volto/" working-copy-ci-acceptance-test-run-all
 
 ######### Prefixed Core Acceptance tests
@@ -393,7 +393,7 @@ subpath-multilingual-acceptance-frontend-prod-start: ## Start acceptance fronten
 	$(MAKE) -C "./packages/volto/" subpath-multilingual-acceptance-frontend-prod-start
 
 .PHONY: subpath-multilingual-acceptance-test
-subpath-multilingual-acceptance-test: ## Start Cypress in interactive mode for prefixed multilingual tests
+subpath-multilingual-acceptance-test: ## Start Playwright in interactive mode for prefixed multilingual tests
 	$(MAKE) -C "./packages/volto/" subpath-multilingual-acceptance-test
 
 ######### Prefixed Working Copy Acceptance tests
@@ -403,7 +403,7 @@ subpath-working-copy-acceptance-frontend-prod-start: ## Start acceptance fronten
 	$(MAKE) -C "./packages/volto/" subpath-working-copy-acceptance-frontend-prod-start
 
 .PHONY: subpath-working-copy-acceptance-test
-subpath-working-copy-acceptance-test: ## Start Cypress in interactive mode for prefixed working copy tests
+subpath-working-copy-acceptance-test: ## Start Playwright in interactive mode for prefixed working copy tests
 	$(MAKE) -C "./packages/volto/" subpath-working-copy-acceptance-test
 
 # include local overrides if present
