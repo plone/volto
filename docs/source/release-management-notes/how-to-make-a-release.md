@@ -136,10 +136,10 @@ The following is sample output.
 Release plan
 ============
 
-Core packages (level 1)
- 1. @plone/registry (packages/registry) - 1 news fragment
+Utils (level 1)
+ 1. @plone/scripts (packages/scripts) - 1 news fragment
 
-Add-on packages (level 3)
+Add-on packages (level 2)
  2. @plone/volto-slate (packages/volto-slate) - 2 news fragments
 
 Application
@@ -151,12 +151,10 @@ pnpm plugin (same version as Volto)
 
 The packages are released in dependency order, so each package is released after the packages it depends on.
 
-1.  `@plone/types`
-2.  Core packages: `@plone/components` and `@plone/registry`
-3.  Utilities packages: `@plone/babel-preset-razzle`, `@plone/scripts`, `@plone/razzle-dev-utils`, and `@plone/razzle`
-4.  Add-on packages: `@plone/volto-slate`
-5.  The application: `@plone/volto`
-6.  The `pnpm` plugin: `@plone/pnpm-plugin-volto`
+1.  Utilities packages: `@plone/babel-preset-razzle`, `@plone/scripts`, `@plone/razzle-dev-utils`, and `@plone/razzle`
+2.  Add-on packages: `@plone/volto-slate`
+3.  The application: `@plone/volto`
+4.  The `pnpm` plugin: `@plone/pnpm-plugin-volto`
 
 This order is defined in `RELEASE_GROUPS` in {file}`packages/scripts/preleaser.js`.
 If you add a new releasable package, add it to the right group in that list.
@@ -178,7 +176,7 @@ pnpm prereleaser --release
 The script asks you for each package in the plan, one at a time.
 
 ```console
-Release @plone/registry? [Y/n/q]
+Release @plone/scripts? [Y/n/q]
 ```
 
 -   Press {kbd}`Enter` or {kbd}`Y` to release the package.
@@ -239,8 +237,8 @@ To release an alpha version of the next major version, use the `release-major-al
 pnpm --filter <package> release-major-alpha
 ```
 
-For example, to make a dry run of the release of `@plone/registry`, use the following command.
+For example, to make a dry run of the release of `@plone/scripts`, use the following command.
 
 ```shell
-pnpm --filter @plone/registry dry-release
+pnpm --filter @plone/scripts dry-release
 ```

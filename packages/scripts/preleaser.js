@@ -10,15 +10,7 @@ const IGNORE_GLOBS = ['**/node_modules/**', '_build/**', 'docs/**'];
 
 const RELEASE_GROUPS = [
   {
-    label: '@plone/types',
-    packages: ['@plone/types'],
-  },
-  {
-    label: 'Core packages (level 1)',
-    packages: ['@plone/components', '@plone/registry'],
-  },
-  {
-    label: 'Utils (level 2)',
+    label: 'Utils (level 1)',
     packages: [
       '@plone/babel-preset-razzle',
       '@plone/scripts',
@@ -27,7 +19,7 @@ const RELEASE_GROUPS = [
     ],
   },
   {
-    label: 'Add-on packages (level 3)',
+    label: 'Add-on packages (level 2)',
     packages: ['@plone/volto-slate'],
   },
   {

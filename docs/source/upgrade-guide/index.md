@@ -30,6 +30,72 @@ It is usually better and quicker to move your items into new locations and copy 
 ```
 ````
 
+(volto-upgrade-guide-20.x.x)=
+
+## Upgrading to Volto 20.x.x
+
+(shared-packages-label)=
+
+### `@plone/components`, `@plone/registry`, and `@plone/types` come from npm
+```{versionadded} Volto 20.0.0
+```
+
+Volto shares these packages with [Plone Aurora](https://github.com/plone/aurora), and each had its own copy of them.
+They are now developed and released in the Plone Aurora repository, and Volto installs them from npm.
+Volto 20 uses `@plone/components` 5, `@plone/registry` 4, and `@plone/types` 3.
+It also adds `@plone/quanta`, the components of the Quanta design system.
+
+The packages are no longer in the {file}`core/packages` folder of your project.
+
+#### Update your project
+
+`@plone/pnpm-plugin-volto` sets the versions of these packages in your project and all its add-ons, including the ones that declare them as `workspace:*` or `workspace:^`.
+Update the plugin to the version of Volto 20 that you use, as described in {ref}`pnpm-plugin-volto-label`.
+
+You can then clean up your project:
+
+-   In the {file}`package.json` files of your project and your add-ons, replace `workspace:*` with `catalog:` for these packages.
+-   In the {file}`Makefile` of your project, remove the targets {file}`core/packages/registry/dist` and {file}`core/packages/components/dist`, and the `build-deps` target that uses them.
+-   In the {file}`package.json` of your project, remove the `build:deps` script.
+-   Update the paths that point to {file}`core/packages/components`, {file}`core/packages/registry`, or {file}`core/packages/types`, for example in ESLint, Vitest, or TypeScript configuration files, to use the installed packages.
+
+#### Replace the components that `@plone/components` 5 removed
+
+`@plone/components` 5 only has `Breadcrumbs`, `Button`, `Checkbox`, `Container`, `Link`, `Menu`, `Pagination`, `RadioGroup`, `Spinner`, `Table`, and `Toast`, with their related components.
+If your add-on uses another one, such as `Modal`, `TextField`, `Select`, or `Tooltip`, use the component of the same name from `react-aria-components`, and style it yourself.
+`@plone/quanta` also has most of them, but it styles them with Tailwind CSS, which Volto doesn't include.
+
+The icons moved to `@plone/icons`.
+
+```diff
+-import { CloseIcon } from '@plone/components/Icons';
++import { CloseIcon } from '@plone/icons';
+```
+
+The CSS files of the removed components, such as `@plone/components/src/styles/basic/TextField.css`, don't exist anymore.
+{file}`@plone/components/dist/basic.css` no longer has the `--quanta-*` CSS custom properties.
+Volto now loads the colors from `@plone/quanta`, so you can still use them, but `--quanta-lemmon` is now `--quanta-lemon`, and `--quanta-icon-size` is gone.
+
+```{seealso}
+The [`@plone/components` upgrade guide](https://plone-aurora.readthedocs.io/upgrade-guide/plone-components.html) lists all the changes.
+```
+
+#### Check the types of your add-ons
+
+`Content` in `@plone/types` 3 is a union of the content types of Plone, so TypeScript knows the fields of each one.
+If your add-on compares the `@type` of an item with your own content type, declare it.
+
+```ts
+declare module '@plone/types' {
+  export interface ContentTypeMap {
+    Video: ContentBase & { '@type': 'Video'; duration: string };
+  }
+}
+```
+
+To extend the type of any content item, use `ContentBase` instead of `Content`.
+
+
 (volto-upgrade-guide-19.x.x)=
 
 ## Upgrading to Volto 19.x.x

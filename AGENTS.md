@@ -12,7 +12,6 @@ Main areas:
 
 - `packages/volto` - the main Volto application package
 - `packages/volto-slate` - the Slate editor integration used by Volto
-- `packages/components`, `packages/registry`, `packages/types` - reusable libraries
 - `packages/scripts` - Node.js tooling and release helpers
 - `packages/volto-razzle*`, `packages/volto-babel-preset-razzle` - Volto's Razzle toolchain forks
 - `packages/coresandbox` - development-only core sandbox add-on
@@ -20,6 +19,7 @@ Main areas:
 
 ## Monorepo Rules
 
+- `@plone/types`, `@plone/registry`, `@plone/components` and `@plone/quanta` are developed in https://github.com/plone/aurora, and installed from npm. Their versions are in `catalog.json`. Change them there, not here.
 - Use `pnpm --filter <package>` for package-scoped work.
 - Keep changes package-local unless a cross-package change is required by design.
 - Before adding a dependency, check whether the same dependency already exists in the workspace root or a sibling package.
