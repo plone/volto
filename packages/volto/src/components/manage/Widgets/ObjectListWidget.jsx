@@ -440,8 +440,7 @@ const ObjectListWidget = (props) => {
                   <div
                     className={`objectlist-table-row${rowError ? ' has-error' : ''}`}
                   >
-                    <button
-                      type="button"
+                    <div
                       style={{
                         visibility: 'visible',
                         display: 'inline-block',
@@ -450,7 +449,7 @@ const ObjectListWidget = (props) => {
                       className="drag handle"
                     >
                       <Icon name={dragSVG} size="18px" />
-                    </button>
+                    </div>
                     {columnNames.map((name) => (
                       <div
                         key={name}
@@ -619,7 +618,7 @@ const ObjectListWidget = (props) => {
                         : intl.formatMessage(messages.labelShowItem)
                     } #${index + 1}`}
                   >
-                    <button
+                    <div
                       style={{
                         visibility: 'visible',
                         display: 'inline-block',
@@ -628,7 +627,7 @@ const ObjectListWidget = (props) => {
                       className="drag handle"
                     >
                       <Icon name={dragSVG} size="18px" />
-                    </button>
+                    </div>
 
                     <div className="accordion-title-wrapper">
                       {`${itemName(child, index)} #${index + 1}`}
