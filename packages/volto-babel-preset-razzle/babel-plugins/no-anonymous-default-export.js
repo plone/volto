@@ -18,12 +18,10 @@ module.exports = function (opts) {
       ExportDefaultDeclaration: function (path) {
         const def = path.node.declaration;
 
-        if (
-          !(
-            def.type === 'ArrowFunctionExpression' ||
-            def.type === 'FunctionDeclaration'
-          )
-        ) {
+        if (!(
+          def.type === 'ArrowFunctionExpression' ||
+          def.type === 'FunctionDeclaration'
+        )) {
           return;
         }
 
