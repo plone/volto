@@ -12,6 +12,12 @@ myst:
 ```{versionadded} Volto 16.4.0
 ```
 
+```{deprecated} Volto 20.0.0-alpha.0
+Volto uses Oxlint instead of ESLint, and doesn't use this file.
+It only has an effect in projects that keep their own ESLint configuration.
+See {ref}`upgrade-guide-oxlint-label`.
+```
+
 Starting with Volto v16.4.0, you can customize the ESLint configuration from an add-on.
 You should provide a {file}`eslint.extend.js` file in your add-on's root folder, which exports a `modify(defaultConfig)` function.
 For example, to host some code outside the regular {file}`src/` folder of your add-on, you need to add the following {file}`eslint.extend.js` file:

@@ -95,13 +95,12 @@ When a dependency needs a fix, for example a security override, Volto adds it to
 
 `overrides`
 :   Versions that Volto forces for some dependencies, wherever they appear in the dependency tree.
-    There are none at the moment.
 
 `allowBuilds`
-:   The packages that Volto needs, which may run build scripts, such as `esbuild` or `cypress`, and the ones that may not.
+:   The packages that Volto needs, which may run build scripts, such as `esbuild` or `core-js`, and the ones that may not.
 
 `publicHoistPattern`
-:   Packages hoisted to the root {file}`node_modules`, so that tools such as ESLint, Prettier, and Stylelint find their plugins.
+:   Packages hoisted to the root {file}`node_modules`, so that tools such as Oxlint, Prettier, and Stylelint find their plugins.
 
 See the plugin's {file}`settings.json` for the full list.
 
@@ -128,7 +127,7 @@ It has an `updateConfig` hook, which adds the shared settings to your project's 
 Your project's own settings always take precedence over the plugin's.
 
 -   For `overrides` and `allowBuilds`, a value you set for a package replaces the plugin's value for that package.
-    For example, set `cypress: false` in `allowBuilds` to skip the Cypress binary download.
+    For example, set `core-js: false` in `allowBuilds` to skip its install script.
 -   For `publicHoistPattern`, your patterns are added to the plugin's.
 
 

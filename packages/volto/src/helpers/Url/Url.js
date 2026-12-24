@@ -293,7 +293,7 @@ export function addSubpathPrefix(src) {
 export function stripSubpathPrefix(src) {
   let url = src;
   const { subpathPrefix } = config.settings;
-  if (subpathPrefix && src.match(new RegExp(`^${subpathPrefix}(/|$)`))) {
+  if (subpathPrefix && src.match(new RegExp(`^${subpathPrefix}([/?#]|$)`))) {
     url = src.slice(subpathPrefix.length);
   }
   return url;
@@ -327,7 +327,7 @@ export const getFieldURL = (data) => {
  * @returns {boolean} URL with the protocol
  */
 export function normalizeUrl(url) {
-  return prependHttp(url);
+  return prependHttp(url, { https: false });
 }
 
 /**

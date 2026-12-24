@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 global.__CLIENT__ = true;
 global.__DEVELOPMENT__ = false;
@@ -13,6 +13,8 @@ window.matchMedia =
       matches: query === '(min-width: 1024px)',
       addListener: function () {},
       removeListener: function () {},
+      addEventListener: function () {},
+      removeEventListener: function () {},
     };
   };
 

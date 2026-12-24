@@ -11,14 +11,15 @@ myst:
 
 Volto developers can enjoy a lot of freedom in their choice of text editors and IDEs, thanks to the strong tooling provided by the JavaScript ecosystem.
 
-Volto uses {term}`ESLint`, the advanced JavaScript linting and formatting tool, {term}`Stylelint`, and {term}`Prettier`.
+Volto uses [Oxlint](https://oxc.rs/docs/guide/usage/linter), a fast linter for JavaScript and TypeScript, {term}`Stylelint`, and {term}`Prettier`.
 
 
 (linting-editor-integration-label)=
 
 ## Editor integration
 
-For Visual Studio Code, you'll need to install [VS Code ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint).
+For Visual Studio Code, you'll need to install the [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
+It finds the {file}`.oxlintrc.json` files of Volto and of your add-ons by itself.
 
 ```{note}
 When you run `make install` to develop with or contribute to Volto, it creates a workspace file {file}`.vscode/settings.json` that contains preferences for Visual Studio Code.
@@ -28,14 +29,29 @@ This file is ignored by git, so you can add more preferences specific to the wor
 For Vim and NeoVim, you can use [Asynchronous Lint Engine (ALE)](https://github.com/dense-analysis/ale)
 It provides out-of-the box integration with all the tooling provided by Volto.
 
-PyCharm Professional includes [ESLint](https://www.jetbrains.com/help/pycharm/eslint.html), [Stylelint](https://www.jetbrains.com/help/pycharm/using-stylelint-code-quality-tool.html), and [Prettier](https://www.jetbrains.com/help/pycharm/prettier.html).
+PyCharm Professional includes [Stylelint](https://www.jetbrains.com/help/pycharm/using-stylelint-code-quality-tool.html) and [Prettier](https://www.jetbrains.com/help/pycharm/prettier.html).
 
 Use this checklist to make sure you have correctly configured your editor, most importantly for `.js` and `.jsx` files, the editor should automatically:
 
 -   flag syntax errors
 -   flag unused imports
--   properly flag imported modules that are not found
+-   flag names that an imported module doesn't export
 -   format code on save
+
+
+## Oxlint configuration
+
+Volto has two configuration files.
+
+{file}`packages/volto/oxlint.base.json`
+:   The rules for Volto core, projects, and add-ons.
+
+{file}`packages/volto/.oxlintrc.json`
+:   Extends the previous one with rules that apply to Volto core only, such as the warnings about imports from barrel files.
+
+Comments such as `// eslint-disable-next-line no-console` still work.
+Oxlint ignores comments that configure a rule, such as `/* eslint no-console: 0 */`.
+Use `/* eslint-disable no-console */` instead.
 
 
 ## Don't lint documentation
@@ -61,13 +77,13 @@ Your commits must not break the automated tests, or {term}`GitHub workflows`, th
 Code linting is the first step in the testing hierarchy.
 
 Volto core should automatically perform linting commands when you commit locally, as provided by the {term}`husky` integration.
-However if the automated check doesn't happen when performing a commit, or you want to get less information, you can also run each linting task manually, as described in {ref}`linting-eslint-prettier-and-stylelint-label`.
+However if the automated check doesn't happen when performing a commit, or you want to get less information, you can also run each linting task manually, as described in {ref}`linting-oxlint-prettier-and-stylelint-label`.
 
-If you want to see exactly which linting commands are set to run after a commit, look at the {file}`.lintstagedrc` at the root of the repository.
+If you want to see exactly which linting commands are set to run after a commit, look at the {file}`lint-staged.config.js` at the root of the repository.
 
 Volto core performs linting using the following commands:
 
-`eslint`
+`oxlint`
 :   For finding problems in the project's code files.
 
 `prettier`
@@ -89,11 +105,11 @@ From here we will have access to the commands to check for errors and to fix the
 ```
 
 
-(linting-eslint-prettier-and-stylelint-label)=
+(linting-oxlint-prettier-and-stylelint-label)=
 
-### Eslint, Prettier, and Stylelint
+### Oxlint, Prettier, and Stylelint
 
-You can run the pnpm `eslint`, `prettier`, and `stylelint` commands from the Volto package folder:
+You can run the pnpm `lint`, `prettier`, and `stylelint` commands from the Volto package folder:
 
 ```shell
 pnpm lint

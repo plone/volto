@@ -9,12 +9,27 @@ packages:
 # (in minutes), to keep freshly published (possibly compromised) releases out
 # of the lockfile.
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - '@plone/*'
 
 publicHoistPattern:
   - '*eslint*'
+  - '*oxlint*'
   - '*prettier*'
   - '*stylelint*'
-  - '*cypress*'
+  - '*playwright*'
+
+# Security fixes for transitive dependencies of packages that haven't released
+# an update yet. Keep them in sync with `packages/pnpm-plugin-volto/settings.json`,
+# and remove them when the packages update their ranges.
+overrides:
+  'css-select@5>css-what': ^8.1.0
+  'css-select@5>domutils': ^4.1.0
+  'css-select@6>css-what': ^8.1.0
+  'css-select@6>domutils': ^4.1.0
+  'svgo>css-what': ^8.1.0
+  'fork-ts-checker-webpack-plugin@9>minimatch': ^11.0.10
+  esbuild@>=0.27.3 <0.28.1: ^0.28.1
 
 # Packages allowed (true) or not (false) to run their build scripts.
 allowBuilds:
@@ -22,7 +37,6 @@ allowBuilds:
   '@tailwindcss/oxide': true
   core-js: true
   core-js-pure: true
-  cypress: true
   es5-ext: true
   esbuild: true
   lightningcss-cli: true

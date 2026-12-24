@@ -30,6 +30,7 @@ exports[`RegistryImageWidget > renders a file widget component with value 1`] = 
         >
           <div
             class="file-widget-dropzone"
+            role="button"
             tabindex="0"
           >
             <img
@@ -45,7 +46,7 @@ exports[`RegistryImageWidget > renders a file widget component with value 1`] = 
               Replace existing file
             </label>
             <input
-              autocomplete="off"
+              aria-label="file upload"
               id="field-my-field"
               multiple=""
               name="my-field"
@@ -122,6 +123,7 @@ exports[`RegistryImageWidget > renders an empty file widget component 1`] = `
         >
           <div
             class="file-widget-dropzone"
+            role="button"
             tabindex="0"
           >
             <div
@@ -139,7 +141,7 @@ exports[`RegistryImageWidget > renders an empty file widget component 1`] = `
               Choose a file
             </label>
             <input
-              autocomplete="off"
+              aria-label="file upload"
               id="field-my-field"
               multiple=""
               name="my-field"

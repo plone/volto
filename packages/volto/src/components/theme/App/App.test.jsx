@@ -9,6 +9,7 @@ import { CookiesProvider } from 'react-cookie';
 import { __test__ as App } from './App';
 
 beforeAll(() => {
+  document.title = 'Page';
   config.settings.navDepth = 1;
   config.views.errorViews = {
     ECONNREFUSED: () => <div className="ECONNREFUSED" />,

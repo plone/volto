@@ -30,6 +30,470 @@ It is usually better and quicker to move your items into new locations and copy 
 ```
 ````
 
+(volto-upgrade-guide-20.x.x)=
+
+## Upgrading to Volto 20.x.x
+
+(shared-packages-label)=
+
+### `@plone/components`, `@plone/registry`, and `@plone/types` come from npm
+```{versionadded} Volto 20.0.0
+```
+
+Volto shares these packages with [Plone Aurora](https://github.com/plone/aurora), and each had its own copy of them.
+They are now developed and released in the Plone Aurora repository, and Volto installs them from npm.
+Volto 20 uses `@plone/components` 5, `@plone/registry` 4, and `@plone/types` 3.
+It also adds `@plone/quanta`, the components of the Quanta design system, only for the editing interface.
+
+The packages are no longer in the {file}`core/packages` folder of your project.
+
+#### Update your project
+
+`@plone/pnpm-plugin-volto` sets the versions of these packages in your project and all its add-ons, including the ones that declare them as `workspace:*` or `workspace:^`.
+Update the plugin to the version of Volto 20 that you use, as described in {ref}`pnpm-plugin-volto-label`.
+
+You can then clean up your project:
+
+-   In the {file}`package.json` files of your project and your add-ons, replace `workspace:*` with `catalog:` for these packages.
+-   In the {file}`Makefile` of your project, remove the targets {file}`core/packages/registry/dist` and {file}`core/packages/components/dist`, and the `build-deps` target that uses them.
+-   In the {file}`package.json` of your project, remove the `build:deps` script.
+-   Update the paths that point to {file}`core/packages/components`, {file}`core/packages/registry`, or {file}`core/packages/types`, for example in ESLint, Vitest, or TypeScript configuration files, to use the installed packages.
+
+#### Replace the components that `@plone/components` 5 removed
+
+`@plone/components` 5 only has `Breadcrumbs`, `Button`, `Checkbox`, `Container`, `Link`, `Menu`, `Pagination`, `RadioGroup`, `Spinner`, `Table`, and `Toast`, with their related components.
+If your add-on uses another one, such as `Modal`, `TextField`, `Select`, or `Tooltip`, use the component of the same name from `react-aria-components`, and style it yourself.
+
+`@plone/quanta` also has most of them, but use it only for the editing interface, and never for the public site.
+Its components are unstyled in Volto, unless your add-on ships its own compiled CSS.
+See {ref}`quanta-only-in-cmsui-label`.
+
+The icons moved to `@plone/icons`.
+
+```diff
+-import { CloseIcon } from '@plone/components/Icons';
++import { CloseIcon } from '@plone/icons';
+```
+
+The CSS files of the removed components, such as `@plone/components/src/styles/basic/TextField.css`, don't exist anymore.
+{file}`@plone/components/dist/basic.css` no longer has the CSS custom properties of the Quanta colors, such as `--quanta-sapphire`.
+In the editing interface, Volto now loads the colors from `@plone/quanta`, so you can still use them there, but `--quanta-lemmon` is now `--quanta-lemon`.
+
+```{seealso}
+The [`@plone/components` upgrade guide](https://plone-aurora.readthedocs.io/upgrade-guide/plone-components.html) lists all the changes.
+```
+
+#### Check the types of your add-ons
+
+`Content` in `@plone/types` 3 is a union of the content types of Plone, so TypeScript knows the fields of each one.
+If your add-on compares the `@type` of an item with your own content type, declare it.
+
+```ts
+declare module '@plone/types' {
+  export interface ContentTypeMap {
+    Video: ContentBase & { '@type': 'Video'; duration: string };
+  }
+}
+```
+
+To extend the type of any content item, use `ContentBase` instead of `Content`.
+
+### Control panels shared with Plone Aurora
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+These control panels now show the same screens as [Plone Aurora](https://github.com/plone/aurora), from the `@plone/controlpanels` package:
+
+-   content types
+-   content rules, and the rules of each folder
+-   users and groups
+-   Undo
+
+If your project or add-ons don't customize or extend these control panels, you don't need to do anything.
+
+The previous URLs redirect to the new ones.
+
+| Before | After |
+| --- | --- |
+| `/controlpanel/dexterity-types` | `/controlpanel/content-types` |
+| `/controlpanel/rules` | `/controlpanel/content-rules` |
+| `/controlpanel/users` | `/controlpanel/users-groups/users` |
+| `/controlpanel/groups` | `/controlpanel/users-groups/groups` |
+| `/controlpanel/usergroupmembership` | `/controlpanel/users-groups/memberships` |
+
+The schema and layout editors of the content types keep their URLs, and so do the Undo control panel and the rules of a folder, such as `/news/rules`.
+
+The site setup has one item for users and groups instead of three.
+If you set icons in `config.settings.controlPanelsIcons`, use the key `users-groups` instead of `users` and `groups`, and `content-rules` instead of `rules`.
+
+#### Update your customizations
+
+The Undo control panel is now {file}`components/manage/Controlpanels/UndoControlpanel.tsx`, which replaces {file}`UndoControlpanel.jsx`.
+The rules of a folder are now {file}`components/manage/Rules/Rules.tsx`, which replaces {file}`Rules.jsx`.
+If you shadow one of the previous files, Volto still uses your customization, because it matches files with the `.jsx` and `.tsx` extensions.
+Your site then keeps the previous screen.
+Remove the customization to get the new one, or update it from the new file.
+
+Customizations of the following files in {file}`components/manage/Controlpanels` don't have an effect anymore.
+Remove them, or shadow the new file.
+
+| Before | After |
+| --- | --- |
+| {file}`ContentTypes.jsx`, {file}`ContentType.jsx` | {file}`ContentTypesControlpanel/ContentTypesControlpanel.tsx` |
+| The files in {file}`Rules` | {file}`ContentRulesControlpanel/ContentRulesControlpanel.tsx` |
+| The files in {file}`Users` and {file}`Groups` | {file}`UsersGroupsControlpanel/UsersGroupsControlpanel.tsx` |
+
+`@plone/volto/components` doesn't export these components anymore.
+If your add-on uses one of them, copy it from Volto 19 to your add-on.
+
+-   `RulesControlpanel`, `AddRuleControlpanel`, `EditRuleControlpanel`, and `ConfigureRuleControlpanel`
+-   `UsersControlpanel`, `RenderUsers`, `GroupsControlpanel`, `RenderGroups`, and `UserGroupMembershipControlPanel`
+
+The new components don't use the Redux store.
+The actions and reducers for transactions, rules, users, and groups are still available for your own code.
+
+The markup of the screens is also different.
+Update your styles and acceptance tests if they use the previous one, such as `.controlpanel-undo`, `#undo-button`, or `.users-control-panel`.
+
+### Node.js 22 requires version 22.15 or later
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Several of the upgraded dependencies are published only as ES modules, or need Node.js 22.15 or later.
+Node.js 24 and 26 are still supported.
+
+### Upgraded dependencies
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto upgraded most of its dependencies.
+If your add-ons import any of the following packages, or customize a Volto component that uses them, adapt your code.
+
+`jwt-decode` 4
+:   The default export is gone.
+    Replace `import jwtDecode from 'jwt-decode'` with `import { jwtDecode } from 'jwt-decode'`.
+
+`filesize` 11
+:   The default export is gone, and it uses base 10 units by default.
+    Replace `import filesize from 'filesize'` with `import { filesize } from 'filesize'`, and pass `{ base: 2, standard: 'jedec' }` to keep the previous output.
+
+`prepend-http` 4
+:   It adds `https://` by default.
+    Pass `{ https: false }` to keep the previous behavior.
+
+`git-url-parse` and `decorate-component-with-props`
+:   Volto didn't use them, and doesn't depend on them anymore.
+    Add them to your add-on's dependencies if you use them.
+
+### `react-intl` 7
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses `react-intl` 7, instead of version 3.
+Components that use `injectIntl`, `useIntl`, `defineMessages`, and `FormattedMessage` keep working, and the translation files and the `i18n` command don't change.
+Check your add-ons for the following cases.
+
+-   `FormattedHTMLMessage` and `formatHTMLMessage` are gone.
+    Use `FormattedMessage` with a function for each tag instead.
+-   The function for a tag gets the content as a single array, instead of several arguments.
+
+    ```diff
+    -values={{ strong: (...chunks) => <strong>{chunks}</strong> }}
+    +values={{ strong: (chunks) => <strong>{chunks}</strong> }}
+    ```
+
+-   If a message has literal HTML tags that you don't want to replace, pass `ignoreTag`.
+    Otherwise `react-intl` logs an error, and a message with an unclosed tag isn't translated.
+
+    ```jsx
+    <FormattedMessage id="Paste the <iframe> code" defaultMessage="Paste the <iframe> code" ignoreTag />
+    ```
+
+    ```js
+    intl.formatMessage(messages.placeholder, undefined, { ignoreTag: true });
+    ```
+
+If your add-on declares `react-intl` in its {file}`package.json`, set the version to `7.1.14`, the same one as Volto, so that your project installs only one copy.
+
+### `react-select` 5, `react-toastify` 11, and `react-dropzone` 20
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses new major versions of these packages.
+If your add-on declares any of them in its {file}`package.json`, set the same versions as Volto.
+
+`react-select` 5
+:   The text input has the role `combobox` instead of `textbox`, and the generated class names that start with `css-` changed.
+    Update the tests and snapshots that depend on them.
+    The class names that start with `react-select` didn't change, except that `react-select__input` is now on the `<input>` element itself.
+    The input now covers the placeholder and the value, so Cypress and Playwright can't click on their text.
+    Click on `.react-select__control` instead, and type in `.react-select__input`.
+    See the [`react-select` upgrade guide](https://react-select.com/upgrade).
+
+`react-toastify` 11
+:   `toast.success()` and the other functions keep working.
+    -   Replace `toast.POSITION.BOTTOM_CENTER` with `"bottom-center"`, and the same for the other positions.
+    -   Remove `transition: null` from the options of a toast, to use the transition of Volto.
+    -   `toast.update()` has no effect on a toast that is closing.
+        If a toast has a link to a page that updates the same toast, stop the propagation of the click on the link, so that the click doesn't close the toast.
+    -   `react-toastify` adds its styles by itself.
+        Don't import {file}`ReactToastify.css` in your theme, because Less can't compile it.
+    -   The element `.Toastify__toast-body` no longer exists.
+        Volto's `Toast` component renders `.toast-content` instead.
+    -   To change the width of the toasts, set the CSS variable `--toastify-toast-width` in `.Toastify__toast-container`, instead of its width and margins.
+
+`react-dropzone` 20
+:   The `accept` prop must be an object.
+    Volto's file widget and `ContentsUploadModal` still take a string or a list of strings.
+    If your add-on uses `Dropzone` directly, change the prop, or convert it with `getDropzoneAccept` from `@plone/volto/helpers/Dropzone/Dropzone`.
+
+    ```diff
+    -<Dropzone accept="image/*">
+    +<Dropzone accept={{ 'image/*': [] }}>
+    ```
+
+    `getRootProps()` sets the role `presentation` instead of `button`.
+    Use `getRootProps({ role: 'button' })` to keep the previous one.
+
+### Drag and drop with React Aria instead of `react-beautiful-dnd`
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+`react-beautiful-dnd` is archived and doesn't support React 19.
+Volto now uses [React Aria](https://react-aria.adobe.com/dnd) to reorder blocks, and the items of the object list, vocabulary terms, and schema widgets.
+
+If your add-on uses the `DragDropList` component, it keeps working, because its props and the ones that it passes to its children are the same.
+There are a few differences.
+
+-   `onMoveItem` isn't called when the item keeps its position.
+    Its argument has only `draggableId`, `source.index`, and `destination.index`.
+-   Put `draginfo.dragHandleProps` in a `<div>` or a `<span>`, because Firefox doesn't drag a `<button>`.
+-   With the keyboard, press {kbd}`Enter` or {kbd}`Space` on the handle, {kbd}`Tab` to choose the new place, and {kbd}`Enter` to drop the item there.
+    Update your acceptance tests, if they move items with {kbd}`Space` and the arrow keys.
+
+The `data-rbd-*` attributes are gone.
+Replace them in your styles and acceptance tests.
+
+| Before | After |
+| --- | --- |
+| `[data-rbd-droppable-id]` | `[data-drag-list]` |
+| `[data-rbd-draggable-context-id]` | `[data-drag-item]` |
+| `[data-rbd-draggable-id="ID"]` | `[data-drag-item="ID"]` |
+
+In the schema widget, the value for a fieldset is now its ID instead of its title.
+
+Volto doesn't install `react-beautiful-dnd` anymore, and the loadable library `reactBeautifulDnd` is gone.
+If your project shadows {file}`DragDropList.jsx`, {file}`SchemaWidget.jsx`, or {file}`SchemaWidgetFieldset.jsx`, remove the customization, or update it from the new version.
+If you use the library in your own code, add `react-beautiful-dnd` to the dependencies of your add-on, and register it in the configuration of your add-on.
+
+```js
+import loadable from '@loadable/component';
+
+config.settings.loadables.reactBeautifulDnd = loadable.lib(
+  () => import('react-beautiful-dnd'),
+);
+```
+
+### Storybook 11
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses Storybook 11.
+If your project has its own Storybook configuration, make the following changes.
+
+-   Remove the packages `@storybook/addon-essentials`, `@storybook/addon-actions`, `@storybook/addon-controls`, `@storybook/test`, and `@storybook/theming`.
+    They are now part of the `storybook` package.
+    Add `@storybook/addon-docs` to the `addons` list instead of `@storybook/addon-essentials`.
+-   Import from `storybook/manager-api`, `storybook/theming`, `storybook/actions`, and `storybook/test`, instead of the `@storybook/*` packages with the same names.
+-   In {file}`.storybook/main.js`, replace `resultConfig.module.rules[13].exclude`, because the position of the rule changed.
+    Find the rule by its loader instead, as follows.
+
+    ```js
+    const babelRule = resultConfig.module.rules.find((rule) =>
+      [].concat(rule.use ?? []).some((use) => use.loader?.includes('babel-loader')),
+    );
+    babelRule.exclude = (input) =>
+    ```
+
+-   Remove the assignment to `resultConfig.module.rules[13].include`.
+    The rule has no `include` anymore, so it already covers your add-ons.
+-   Resolve the addons in {file}`.storybook/main.js` from Volto, as follows.
+    Storybook now looks for them from the {file}`.storybook` folder of your project, where they aren't installed, and skips the ones that it doesn't find without an error.
+
+    ```js
+    const resolveFromVolto = (name) =>
+      path.dirname(
+        require.resolve(`${name}/package.json`, { paths: [projectRootPath] }),
+      );
+
+    module.exports = {
+      addons: [
+        resolveFromVolto('@storybook/addon-links'),
+        resolveFromVolto('@storybook/addon-docs'),
+        resolveFromVolto('@storybook/addon-webpack5-compiler-babel'),
+      ],
+    };
+    ```
+
+### Prettier 3.10
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses Prettier 3.10, which formats some code differently than version 3.2.
+Run `make format` in your project's {file}`frontend` folder, and commit the result.
+
+(upgrade-guide-oxlint-label)=
+
+### Oxlint replaces ESLint
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) instead of ESLint to lint JavaScript and TypeScript.
+It checks nearly the same rules, in less than a second.
+Prettier and Stylelint don't change.
+
+Volto no longer includes {file}`.eslintrc`, which the ESLint configuration of your project extends, nor ESLint and its plugins.
+To move your project to Oxlint, make the following changes in its {file}`frontend` folder.
+
+1.  Create the file {file}`.oxlintrc.json`.
+
+    ```json
+    {
+      "$schema": "./node_modules/oxlint/configuration_schema.json",
+      "extends": ["./core/packages/volto/oxlint.base.json"],
+      "categories": { "correctness": "off" },
+      "ignorePatterns": ["core/**"]
+    }
+    ```
+
+    Add your own rules under `rules`.
+    You don't need to list the aliases of your add-ons.
+2.  Delete {file}`.eslintrc.js` and {file}`.eslintignore`.
+3.  In {file}`package.json`, update the scripts.
+
+    ```json
+    "lint": "oxlint --deny-warnings packages",
+    "lint:fix": "oxlint --deny-warnings --fix packages",
+    ```
+
+4.  In Visual Studio Code, replace the ESLint extension with the [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
+5.  Replace comments that configure a rule, such as `/* eslint no-console: 0 */`, with `/* eslint-disable no-console */`.
+    The `eslint-disable` comments still work.
+
+The differences in the rules are the following.
+
+-   `import/no-unresolved` is gone.
+    The build fails on imports that can't be resolved.
+-   `react/forbid-elements` replaces the `no-restricted-syntax` rule that forbids the `<img>` tag.
+    It now also checks TypeScript files.
+    Change it in your `eslint-disable` comments too.
+-   Prettier no longer runs as a lint rule.
+    Run `make format` or `pnpm prettier` to check the format.
+
+If you prefer to keep ESLint, add `eslint` and the plugins you need to the `devDependencies` of your project, and copy the {file}`.eslintrc` file from Volto 19 to your project.
+Add-ons can still extend that configuration with {file}`eslint.extend.js`.
+
+### `webpack-dev-server` 6 and SVGO 4
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+This affects you only if you customize the webpack configuration in {file}`razzle.extend.js`.
+
+-   `webpack-dev-server` 6 removes SockJS support and the `bypass` proxy option.
+    See its [change log](https://github.com/webpack/webpack-dev-server/blob/main/CHANGELOG.md).
+-   SVGO 4 no longer includes `removeViewBox` in `preset-default`.
+    Remove its override from your configuration, because the `viewBox` is now kept by default.
+
+(upgrade-guide-vitest-5-label)=
+
+### Vitest has been upgraded to version 5
+```{versionchanged} Volto 20.0.0
+```
+
+Volto now uses {term}`Vitest` 5 for its unit tests, instead of Vitest 4.
+The Vitest packages in Volto's {ref}`centralized pnpm catalog <centralized-pnpm-catalog-label>`, {program}`vitest`, {program}`@vitest/ui`, and {program}`@vitest/coverage-v8`, were updated to Vitest 5.
+Vitest is a development dependency, so this change doesn't affect the code of the site that you build and deploy.
+
+If your add-on declares `"vitest": "catalog:"` in its {file}`package.json`, it gets Vitest 5 when you upgrade Volto.
+If it declares its own version instead, see {ref}`upgrade-guide-vitest-4-label` for how to take the version from Volto's catalog.
+
+Vitest 5 requires Vite 6.4 or later.
+Vite is now a peer dependency of Vitest, so the version that your add-on declares is the one that Vitest uses.
+Take it from Volto's catalog, too.
+
+```diff
+   "devDependencies": {
++    "vite": "catalog:",
+     "vitest": "catalog:"
+   }
+```
+
+After you upgrade, run your tests, and fix the ones that fail.
+The following changes are the most likely to affect the tests of an add-on.
+
+-   Projects in `test.projects` now inherit the root configuration.
+    If your {file}`vitest.config.mjs` repeats the same `plugins` or `setupFiles` in the root configuration and in a project, they apply twice.
+    Remove them from the project, or set `extends: false` in it.
+-   Mocks forget their calls before each test, because `clearMocks` is now `true` by default.
+    A test that checks calls made outside of itself, such as in a `beforeAll` hook, must make those calls in the test or in a `beforeEach` hook.
+-   `vi.mock()`, `vi.unmock()`, and `vi.hoisted()` throw an error when you call them inside of a function or a `describe` block.
+    Move them to the top level of the file.
+-   Assertions with `.resolves` and `.rejects` fail the test when you don't `await` them.
+-   You can no longer replace `global.document` in the `jsdom` environment.
+    Such a test fails with the error `TypeError: Cannot set property document of [object Window] which has only a getter`.
+    Use the `document` that the environment provides.
+-   Vitest no longer reads the types of custom matchers from Jest.
+    If TypeScript reports that a matcher such as `toBeInTheDocument` doesn't exist, use {program}`@testing-library/jest-dom` 8, which is the version in Volto's catalog, and import `@testing-library/jest-dom/vitest` instead of `@testing-library/jest-dom`.
+
+For the other changes, see the [Vitest 5 migration guide](https://github.com/vitest-dev/vitest/blob/v5.1.2/docs/guide/migration/index.md).
+
+(upgrade-20-cypress-label)=
+
+### Cypress is removed in favor of Playwright
+```{versionremoved} Volto 20
+```
+
+Volto now uses [Playwright](https://playwright.dev/) for its acceptance tests, and no longer uses, installs, or provides Cypress.
+Volto 20 removes the following.
+
+-   The Cypress commands and helpers in `@plone/volto/cypress`.
+-   The dependencies `cypress`, `cypress-axe`, `cypress-file-upload`, and `@testing-library/cypress`, and the entry for `cypress` in Volto's catalog.
+-   The `cypress` settings in `@plone/pnpm-plugin-volto`.
+-   The globals `cy` and `Cypress`, and the settings for Cypress tests, in Volto's Oxlint configuration.
+-   The access to the history, Redux store, and settings when `window.Cypress` exists.
+-   The attributes `data-slate-value` and `data-slate-selection`, and the events `Test_SelectWord` and `Test_SelectRange`, which the Volto Slate editor only had in Cypress.
+-   The make targets `cypress-install` and `guillotina-*`, and the acceptance tests for Guillotina.
+
+We recommend that you migrate the acceptance tests of your project or add-on to Playwright.
+See {doc}`../contributing/acceptance-tests`.
+
+If you want to keep your Cypress tests, install and set up Cypress in your project or add-on.
+
+1.  Add `cypress`, and the Cypress plugins that you use, to the `devDependencies` of your project or add-on.
+    Use explicit versions instead of `catalog:`.
+1.  Allow Cypress to run its install script, and hoist it, in {file}`pnpm-workspace.yaml`.
+
+    ```yaml
+    publicHoistPattern:
+      - '*cypress*'
+
+    allowBuilds:
+      cypress: true
+    ```
+
+1.  Copy the files that you import from [`packages/volto/cypress` in Volto 19](https://github.com/plone/volto/tree/19.9.0/packages/volto/cypress) into your project or add-on, and import them from there.
+1.  If your tests use `cy.navigate`, `cy.store`, or `cy.settings`, set the flag that exposes the history, store, and settings before the page loads.
+
+    ```js
+    Cypress.on('window:before:load', (win) => {
+      win.__VOLTO_ACCEPTANCE__ = true;
+    });
+    ```
+
+1.  Declare the globals `cy` and `Cypress` in your {file}`.oxlintrc.json`.
+
+If you work on Volto itself, `make acceptance-test`, `make ci-acceptance-test`, `make deployment-acceptance-test`, and `make subpath-acceptance-test` now run Playwright.
+
 (volto-upgrade-guide-19.x.x)=
 
 ## Upgrading to Volto 19.x.x

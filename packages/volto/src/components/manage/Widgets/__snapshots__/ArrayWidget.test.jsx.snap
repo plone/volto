@@ -29,66 +29,80 @@ exports[`No 'No value' option when default value is 0 1`] = `
           class="eight wide column"
         >
           <div
-            class="react-select-container css-2b097c-container"
+            class="react-select-container css-b62m3t-container"
             id="field-my-field"
           >
+            <span
+              class="css-1f43avz-a11yText-A11yText"
+              id="react-select-3-live-region"
+            />
             <span
               aria-atomic="false"
               aria-live="polite"
               aria-relevant="additions text"
               class="css-1f43avz-a11yText-A11yText"
+              role="log"
             >
               <span
                 id="aria-selection"
               />
               <span
-                id="aria-context"
+                id="aria-focused"
+              />
+              <span
+                id="aria-results"
               >
-                option 0 focused, 1 of 2. 2 results available. Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.
+                2 results available.
+              </span>
+              <span
+                id="aria-guidance"
+              >
+                Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.
               </span>
             </span>
             <div
-              class="react-select__control react-select__control--is-focused react-select__control--menu-is-open css-1ptmoe7-control"
+              class="react-select__control react-select__control--is-focused react-select__control--menu-is-open css-n1ykus-control"
             >
               <div
-                class="react-select__value-container react-select__value-container--is-multi css-1dvrfad"
+                class="react-select__value-container react-select__value-container--is-multi css-hyro1j"
               >
                 <div
-                  class="react-select__placeholder css-1wa3eu0-placeholder"
+                  class="react-select__placeholder css-1jqq78o-placeholder"
+                  id="react-select-3-placeholder"
                 >
                   Select…
                 </div>
                 <div
-                  class="css-1g6gooi"
+                  class="react-select__input-container css-19bb58m"
+                  data-value=""
                 >
-                  <div
+                  <input
+                    aria-activedescendant="react-select-3-option-0"
+                    aria-autocomplete="list"
+                    aria-controls="react-select-3-listbox"
+                    aria-describedby="react-select-3-placeholder"
+                    aria-expanded="true"
+                    aria-haspopup="true"
+                    aria-label="My field"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
                     class="react-select__input"
-                    style="display: inline-block;"
-                  >
-                    <input
-                      aria-autocomplete="list"
-                      aria-label="My field"
-                      autocapitalize="none"
-                      autocomplete="off"
-                      autocorrect="off"
-                      id="react-select-3-input"
-                      spellcheck="false"
-                      style="box-sizing: content-box; width: 2px; background: 0px center; border: 0px; font-size: inherit; opacity: 1; outline: 0px; padding: 0px; color: inherit;"
-                      tabindex="0"
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      style="position: absolute; top: 0px; left: 0px; visibility: hidden; height: 0px; overflow: scroll; white-space: pre; font-size: inherit; letter-spacing: initial; text-transform: initial;"
-                    />
-                  </div>
+                    id="react-select-3-input"
+                    role="combobox"
+                    spellcheck="false"
+                    style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                    tabindex="0"
+                    type="text"
+                    value=""
+                  />
                 </div>
               </div>
               <div
                 class="react-select__indicators css-1wy0on6"
               >
                 <span
-                  class="react-select__indicator-separator css-6fp5c8-indicatorSeparator"
+                  class="react-select__indicator-separator css-1405zvp-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
@@ -109,14 +123,20 @@ exports[`No 'No value' option when default value is 0 1`] = `
               </div>
             </div>
             <div
-              class="react-select__menu css-109xf7j-menu"
+              class="react-select__menu css-1n3oi2j-menu"
             >
               <div
-                class="react-select__menu-list react-select__menu-list--is-multi css-11unzgr"
+                aria-multiselectable="true"
+                class="react-select__menu-list react-select__menu-list--is-multi css-qr46ko"
+                id="react-select-3-listbox"
+                role="listbox"
               >
                 <div
-                  class="react-select__option react-select__option--is-focused css-p2m0aa-option"
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="react-select__option react-select__option--is-focused css-113zway-option"
                   id="react-select-3-option-0"
+                  role="option"
                   tabindex="-1"
                 >
                   <div>
@@ -141,8 +161,11 @@ exports[`No 'No value' option when default value is 0 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="react-select__option css-4khget-option"
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="react-select__option css-1d4gyp6-option"
                   id="react-select-3-option-1"
+                  role="option"
                   tabindex="-1"
                 >
                   <div>
@@ -228,91 +251,84 @@ exports[`renders an array widget component 1`] = `
         className="eight wide column"
       >
         <div
-          className="react-select-container css-2b097c-container"
+          className="react-select-container css-b62m3t-container"
           id="field-my-field"
           onKeyDown={[Function]}
         >
+          <span
+            className="css-1f43avz-a11yText-A11yText"
+            id="react-select-2-live-region"
+          />
           <span
             aria-atomic="false"
             aria-live="polite"
             aria-relevant="additions text"
             className="css-1f43avz-a11yText-A11yText"
+            role="log"
           />
           <div
-            className="react-select__control css-1ard45z-control"
+            className="react-select__control css-14zk71i-control"
             onMouseDown={[Function]}
             onTouchEnd={[Function]}
           >
             <div
-              className="react-select__value-container react-select__value-container--is-multi css-1dvrfad"
+              className="react-select__value-container react-select__value-container--is-multi css-hyro1j"
             >
               <div
-                className="react-select__placeholder css-1wa3eu0-placeholder"
+                className="react-select__placeholder css-1jqq78o-placeholder"
+                id="react-select-2-placeholder"
               >
                 Select…
               </div>
               <div
-                className="css-1g6gooi"
+                className="react-select__input-container css-19bb58m"
+                data-value=""
               >
-                <div
+                <input
+                  aria-activedescendant=""
+                  aria-autocomplete="list"
+                  aria-describedby="react-select-2-placeholder"
+                  aria-expanded={false}
+                  aria-haspopup={true}
+                  aria-label="My field"
+                  autoCapitalize="none"
+                  autoComplete="off"
+                  autoCorrect="off"
                   className="react-select__input"
+                  disabled={false}
+                  id="react-select-2-input"
+                  onBlur={[Function]}
+                  onChange={[Function]}
+                  onFocus={[Function]}
+                  role="combobox"
+                  spellCheck="false"
                   style={
                     {
-                      "display": "inline-block",
+                      "background": 0,
+                      "border": 0,
+                      "color": "inherit",
+                      "font": "inherit",
+                      "gridArea": "1 / 2",
+                      "label": "input",
+                      "margin": 0,
+                      "minWidth": "2px",
+                      "opacity": 1,
+                      "outline": 0,
+                      "padding": 0,
+                      "width": "100%",
                     }
                   }
-                >
-                  <input
-                    aria-autocomplete="list"
-                    aria-label="My field"
-                    autoCapitalize="none"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    disabled={false}
-                    id="react-select-2-input"
-                    onBlur={[Function]}
-                    onChange={[Function]}
-                    onFocus={[Function]}
-                    spellCheck="false"
-                    style={
-                      {
-                        "background": 0,
-                        "border": 0,
-                        "boxSizing": "content-box",
-                        "color": "inherit",
-                        "fontSize": "inherit",
-                        "label": "input",
-                        "opacity": 1,
-                        "outline": 0,
-                        "padding": 0,
-                        "width": "1px",
-                      }
-                    }
-                    tabIndex="0"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    style={
-                      {
-                        "height": 0,
-                        "left": 0,
-                        "overflow": "scroll",
-                        "position": "absolute",
-                        "top": 0,
-                        "visibility": "hidden",
-                        "whiteSpace": "pre",
-                      }
-                    }
-                  />
-                </div>
+                  tabIndex={0}
+                  type="text"
+                  value=""
+                />
               </div>
             </div>
             <div
               className="react-select__indicators css-1wy0on6"
             >
               <span
-                className="react-select__indicator-separator css-6fp5c8-indicatorSeparator"
+                className="react-select__indicator-separator css-1405zvp-indicatorSeparator"
               />
               <div
                 aria-hidden="true"

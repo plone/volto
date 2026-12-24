@@ -1,0 +1,1 @@
+Replace `react-beautiful-dnd` with React Aria for drag and drop. See the upgrade guide for the changes that your add-ons might need. @sneridagh

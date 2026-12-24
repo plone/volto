@@ -6,7 +6,6 @@ webpack-assets.json
 webpack-stats.json
 npm-debug.log
 junit.xml
-eslint.xml
 yarn-error.log
 build
 .changelog.draft
@@ -48,6 +47,7 @@ locales/*.json
 .vscode/settings.json
 
 # Tests
+.vitest
 /tests/bin
 /tests/develop-eggs
 /tests/parts
@@ -59,8 +59,7 @@ output.xml
 report.html
 selenium-screenshot-*.png
 /selenium/
-cypress/videos/
-cypress/screenshots
+playwright-report/
 /styles/Microsoft
 
 # Local environment setup

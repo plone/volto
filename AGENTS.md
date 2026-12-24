@@ -12,7 +12,6 @@ Main areas:
 
 - `packages/volto` - the main Volto application package
 - `packages/volto-slate` - the Slate editor integration used by Volto
-- `packages/components`, `packages/registry`, `packages/types` - reusable libraries
 - `packages/scripts` - Node.js tooling and release helpers
 - `packages/volto-razzle*`, `packages/volto-babel-preset-razzle` - Volto's Razzle toolchain forks
 - `packages/coresandbox` - development-only core sandbox add-on
@@ -20,6 +19,8 @@ Main areas:
 
 ## Monorepo Rules
 
+- `@plone/types`, `@plone/registry`, `@plone/components` and `@plone/quanta` are developed in https://github.com/plone/aurora, and installed from npm. Their versions are in `catalog.json`. Change them there, not here.
+- Use the components of `@plone/quanta` only in the editing interface (CMSUI), never in the public site, such as block or content type views. They are unstyled in Volto unless the package that uses them ships its own compiled CSS, as `@plone/controlpanels` does. In the public site, use `@plone/components` or `react-aria-components`, with your own styles: Volto loads the CSS of `@plone/components` and the `--quanta-*` custom properties only in the CMSUI.
 - Use `pnpm --filter <package>` for package-scoped work.
 - Keep changes package-local unless a cross-package change is required by design.
 - Before adding a dependency, check whether the same dependency already exists in the workspace root or a sibling package.
@@ -50,7 +51,7 @@ pnpm --filter @plone/<package> <script>
 - TypeScript is recommended for all new modules and features across the repository.
 - Refactoring existing code toward TypeScript during related changes is welcome, but it is not required.
 - Volto is still a mixed codebase: the app packages are not TypeScript-only, and `packages/volto` remains heavily JavaScript-based.
-- `packages/volto` uses Razzle, Less, Semantic UI, Storybook, and Cypress. Do not rewrite workflows there as if it were a Vite library package.
+- `packages/volto` uses Razzle, Less, Semantic UI, Storybook, and Playwright. Write acceptance tests in Playwright. Do not rewrite workflows there as if it were a Vite library package.
 - The reusable libraries (`components`, `registry`) are progressively modernized and have stricter TypeScript-oriented validation.
 - For editor work, treat `packages/volto` and `packages/volto-slate` as one functional area; changes in one often require tests or fixtures in the other.
 - For docs or contributor guidance changes, validate with the docs targets in `Makefile` instead of package scripts.

@@ -31,36 +31,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/basic/**/*.js
+          tests: acceptance/tests/core/basic/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   corecontent:
     runs-on: ubuntu-latest
@@ -78,36 +56,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/content/**/*.js
+          tests: acceptance/tests/core/content/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   corecontrolpanels:
     runs-on: ubuntu-latest
@@ -125,36 +81,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/controlpanels/**/*.js
+          tests: acceptance/tests/core/controlpanels/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   coreblocks:
     runs-on: ubuntu-latest
@@ -172,36 +106,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/blocks/*.js
+          tests: acceptance/tests/core/blocks/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   coreblockslisting:
     runs-on: ubuntu-latest
@@ -219,36 +131,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/blocks/listing/*.js
+          tests: acceptance/tests/core/blocks-listing/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   corevoltoslate:
     runs-on: ubuntu-latest
@@ -266,36 +156,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/volto-slate/**/*.js
+          tests: acceptance/tests/core/volto-slate/
           start: |
             make ci-acceptance-backend-start
             make acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   coresandbox:
     runs-on: ubuntu-latest
@@ -313,36 +181,15 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress Coresandbox Acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/coresandbox/**/*.js
+          project: coresandbox
+          tests: acceptance/tests/coresandbox/
           start: |
             make coresandbox-acceptance-backend-start
             make coresandbox-acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   multilingual:
     name: Multilingual
@@ -360,36 +207,15 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/multilingual/**/*.js
+          project: multilingual
+          tests: acceptance/tests/multilingual/
           start: |
             make multilingual-acceptance-backend-start
             make multilingual-acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   workingcopy:
     name: Working Copy
@@ -408,36 +234,15 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/workingCopy/**/*.js
+          project: working-copy
+          tests: acceptance/tests/working-copy/
           start: |
             make working-copy-acceptance-backend-start
             make working-copy-acceptance-frontend-prod-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   deployment:
     name: Deployment Mode
@@ -455,38 +260,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/basic/**/*.js
-          config: baseUrl=http://localhost
+          tests: acceptance/tests/core/basic/
           start: |
             make ci-acceptance-backend-start
             make deployment-acceptance-frontend-prod-start
             make deployment-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000 http://localhost'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://127.0.0.1:3000 http://localhost'
+          frontend-url: http://localhost
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   multilingual-deployment:
     name: Multilingual in Deployment Mode
@@ -504,38 +288,18 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/multilingual/**/*.js
-          config: baseUrl=http://localhost
+          project: multilingual
+          tests: acceptance/tests/multilingual/
           start: |
             make deployment-multilingual-acceptance-backend-start
             make deployment-multilingual-acceptance-frontend-prod-start
             make deployment-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://127.0.0.1:3000 http://localhost'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://127.0.0.1:3000 http://localhost'
+          frontend-url: http://localhost
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-core:
     runs-on: ubuntu-latest
@@ -553,39 +317,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/basic/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/basic/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-corecontent:
     runs-on: ubuntu-latest
@@ -603,39 +345,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/content/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/content/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-corecontrolpanels:
     runs-on: ubuntu-latest
@@ -653,39 +373,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/controlpanels/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/controlpanels/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-coreblocks:
     runs-on: ubuntu-latest
@@ -703,39 +401,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/blocks/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/blocks/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-coreblockslisting:
     runs-on: ubuntu-latest
@@ -753,39 +429,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/blocks/listing/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/blocks-listing/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-corevoltoslate:
     runs-on: ubuntu-latest
@@ -803,39 +457,17 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/volto-slate/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          tests: acceptance/tests/core/volto-slate/
           start: |
             make ci-acceptance-backend-start
             make subpath-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-multilingual:
     name: Multilingual Subpath Site
@@ -853,39 +485,18 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/multilingual/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          project: multilingual
+          tests: acceptance/tests/multilingual/
           start: |
             make deployment-multilingual-acceptance-backend-start
             make subpath-multilingual-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
   subpath-workingcopy:
     name: Working Copy Subpath Site
@@ -903,36 +514,15 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Cypress acceptance tests
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Playwright acceptance tests
+        uses: ./.github/actions/playwright_acceptance
         with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/workingCopy/**/*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
+          project: working-copy
+          tests: acceptance/tests/working-copy/
           start: |
             make working-copy-acceptance-backend-start
             make subpath-working-copy-acceptance-frontend-prod-start
             make deployment-subpath-acceptance-web-server-start
-          wait-on: 'npx wait-on --httpTimeout 20000 http-get://127.0.0.1:55001/plone http://localhost/foo'
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
+          wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
+          frontend-url: http://localhost/foo
+          artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}

@@ -1,0 +1,73 @@
+name: Run Playwright acceptance tests
+description: Start the servers, wait for them, and run a set of Playwright tests
+
+inputs:
+  project:
+    description: Playwright project, see packages/volto/playwright.config.ts
+    required: false
+    default: core
+  tests:
+    description: Paths of the tests to run, relative to packages/volto
+    required: true
+  start:
+    description: Commands that start the servers, one per line
+    required: true
+  wait-on:
+    description: URLs to wait for before running the tests
+    required: false
+    default: 'http-get://127.0.0.1:55001/plone http://127.0.0.1:3000'
+  frontend-url:
+    description: URL of the site under test
+    required: false
+    default: 'http://localhost:3000'
+  artifact-name:
+    description: Name of the artifact with the results of a failed run
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The runner image already has the system libraries that the browser needs.
+    # Do not add `--with-deps`: it also downloads fonts from the Ubuntu mirror,
+    # which takes minutes when the mirror is slow.
+    - name: Install the headless browser
+      shell: bash
+      working-directory: packages/volto
+      run: pnpm exec playwright install --only-shell chromium
+
+    - name: Start the servers
+      shell: bash
+      working-directory: packages/volto
+      env:
+        BABEL_ENV: production
+        START: ${{ inputs.start }}
+        WAIT_ON: ${{ inputs.wait-on }}
+      run: |
+        mkdir -p acceptance/results/servers
+        while IFS= read -r command; do
+          [ -z "$command" ] && continue
+          log="acceptance/results/servers/${command##* }.log"
+          nohup bash -c "$command" < /dev/null > "$log" 2>&1 &
+        done <<< "$START"
+        if ! pnpm exec wait-on --timeout 1200000 --httpTimeout 20000 $WAIT_ON; then
+          tail -n 100 acceptance/results/servers/*.log
+          exit 1
+        fi
+
+    - name: Run the tests
+      shell: bash
+      working-directory: packages/volto
+      env:
+        FRONTEND_URL: ${{ inputs.frontend-url }}
+        PROJECT: ${{ inputs.project }}
+        TESTS: ${{ inputs.tests }}
+      run: pnpm exec playwright test --project="$PROJECT" --reporter=list,github,html $TESTS
+
+    - name: Upload the results
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          packages/volto/acceptance/results
+          packages/volto/playwright-report

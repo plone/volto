@@ -14,7 +14,7 @@ This file applies only to `packages/volto` and its subdirectories.
 - `src/components/` contains most UI and editor code.
 - `src/config/` and registry-related wiring define app composition and extensibility points.
 - `theme/` contains Less and Semantic UI customization.
-- `cypress/` contains acceptance coverage and fixtures.
+- `acceptance/` contains the Playwright acceptance tests and fixtures. Add-ons import `test`, `expect`, `login`, and `createContent` from `acceptance/tests/{test,login,content}.ts`, so keep them stable.
 
 ## Editing Rules
 

@@ -1,0 +1,1 @@
+Set the versions of the `@plone/components`, `@plone/quanta`, `@plone/registry`, and `@plone/types` packages, so projects and add-ons that declare them as `workspace:*` get the ones from npm. @sneridagh

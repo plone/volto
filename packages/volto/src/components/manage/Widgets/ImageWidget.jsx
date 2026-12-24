@@ -287,6 +287,7 @@ const UnconnectedImageInput = (props) => {
   );
 
   return imageValue ? (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       className="image-upload-widget-image"
       onClick={onFocus}
@@ -316,6 +317,7 @@ const UnconnectedImageInput = (props) => {
       )}
     </div>
   ) : (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       className="image-upload-widget"
       onClick={onFocus}
@@ -324,7 +326,7 @@ const UnconnectedImageInput = (props) => {
     >
       <Dropzone
         noClick
-        accept="image/*"
+        accept={{ 'image/*': [] }}
         onDrop={(acceptedFiles) => {
           setDragging(false);
           if (acceptedFiles.length > 0) {
@@ -344,7 +346,7 @@ const UnconnectedImageInput = (props) => {
         className="dropzone"
       >
         {({ getRootProps, getInputProps }) => (
-          <div {...getRootProps()}>
+          <div {...getRootProps({ role: 'button' })}>
             <Message>
               {dragging && <Dimmer active />}
               {uploading && (

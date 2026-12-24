@@ -14,8 +14,6 @@ on:
       - 'pnpm-workspace.yaml'
       - 'packages/volto/**'
       - 'packages/volto-slate/**'
-      - 'packages/registry/**'
-      - 'packages/components/**'
       - 'packages/scripts/**'
       - 'packages/volto-razzle*/**'
       - 'packages/volto-babel-preset-razzle/**'
@@ -27,8 +25,6 @@ on:
       - 'pnpm-workspace.yaml'
       - 'packages/volto/**'
       - 'packages/volto-slate/**'
-      - 'packages/registry/**'
-      - 'packages/components/**'
       - 'packages/scripts/**'
       - 'packages/volto-razzle*/**'
       - 'packages/volto-babel-preset-razzle/**'
@@ -40,7 +36,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  CYPRESS_INSTALL_BINARY: 0
   node-version: 26.x
 
 jobs:

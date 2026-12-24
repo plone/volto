@@ -18,8 +18,17 @@ const messages = defineMessages({
   },
 });
 
-export const MenuList = ({ children }) => {
-  return <DynamicHeightList>{children}</DynamicHeightList>;
+export const MenuList = ({ children, innerProps }) => {
+  return (
+    <DynamicHeightList
+      id={innerProps?.id}
+      role={innerProps?.role}
+      aria-label={null}
+      containerRole="presentation"
+    >
+      {children}
+    </DynamicHeightList>
+  );
 };
 
 // this prevents the menu from being opened/closed when the user clicks

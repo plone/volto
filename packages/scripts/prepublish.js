@@ -40,7 +40,7 @@ class PrePublishReleaseItPlugin extends Plugin {
     // This value could be set either on .release-it.json or passed via
     // command line with --no-plonePrePublish.publish
     const pluginOptions = this.config.options?.plonePrePublish;
-    const publish = pluginOptions ? pluginOptions.publish ?? true : true;
+    const publish = pluginOptions ? (pluginOptions.publish ?? true) : true;
     if (publish) {
       await this.step({
         enabled: true,

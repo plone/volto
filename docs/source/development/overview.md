@@ -69,7 +69,7 @@ While developing a project using Volto, you might perform the following routine 
 -   Use schema-based forms to write block components
 -   Write new form widgets
 -   {doc}`Write tests in Vitest <../contributing/testing>`
--   {doc}`Write integration tests in Cypress <../contributing/acceptance-tests>`
+-   {doc}`Write integration tests in Playwright <../contributing/acceptance-tests>`
 -   Split your code and lazy-load libraries to improve performance
 -   Use more advanced React concepts, including hooks, context providers, and other topics
 -   Make your code reusable by separating business logic and repeated behaviors as Higher Order Components (HOCs)
