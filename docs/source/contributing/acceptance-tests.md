@@ -4,18 +4,25 @@ myst:
     "description": "Developer guidelines for acceptance tests."
     "property=og:description": "Developer guidelines for acceptance tests."
     "property=og:title": "Acceptance tests"
-    "keywords": "Volto, Plone, frontend, React, helper command, redux, acceptance, tests, Cypress"
+    "keywords": "Volto, Plone, frontend, React, helper command, redux, acceptance, tests, Playwright, Cypress"
 ---
 
 # Acceptance tests
 
-Volto uses [Cypress](https://www.cypress.io/) for browser-based acceptance tests.
+Volto uses [Playwright](https://playwright.dev/) for browser-based acceptance tests.
+
+```{deprecated} Volto 20
+Cypress is deprecated in favor of Playwright.
+Write new acceptance tests in Playwright.
+Some of Volto's own suites still use Cypress until they are migrated.
+See {ref}`acceptance-tests-cypress-label`.
+```
 
 There are a number of tests available covering all the configuration use cases.
 These tests have both a specific backend and frontend configuration setup and a related set of tests.
 The continuous integration infrastructure runs them all automatically on every push to a branch or a pull request.
 
-The tests can be run in headless mode (same as the CI does), or within the Cypress user interface.
+The tests can be run in headless mode (same as the CI does), or within the Playwright user interface.
 The latter is the one that you run under development.
 
 
@@ -31,6 +38,13 @@ If you've changed any dependency, run `make install` from the repository root an
 Otherwise acceptance tests may fail due to an out-of-sync lockfile.
 See {ref}`developing-core-dependency-updates-label`.
 
+1.  Install the browser that Playwright uses.
+    You need to do this only once, and again when Volto updates Playwright.
+
+    ```shell
+    make playwright-install
+    ```
+
 1.  In the first session, start the backend server.
 
     ```shell
@@ -43,48 +57,126 @@ See {ref}`developing-core-dependency-updates-label`.
     make acceptance-frontend-dev-start
     ```
 
-1.  In the third session, start the Cypress tests runner.
+1.  In the third session, start the Playwright user interface.
 
     ```shell
     make acceptance-test
     ```
 
-1.  In the Cypress pop-up test style, choose `E2E Testing`, since Volto's tests are end-to-end tests.
+1.  Select a test in the tree to run it.
 
-1.  In the next section, select the browser you want Cypress to run in.
-    Although the core tests use `headless Electron` by default, you can choose your preferred browser for the tests development.
+To run the tests in headless mode against the same servers, use the following command.
 
-1.  In the main Cypress runner section, you will see all of the test specs that Volto developers have written to test Volto and its packages.
+```shell
+make ci-acceptance-test
+```
 
-1.  To run a test, interact with the file based tree that displays all possible tests to run, and click on the test spec you need to run.
+To run only some of the tests, pass Playwright a part of their path or a line number.
 
-We provide the following major test specs:
+```shell
+pnpm exec playwright test --project=core core/basic/login core/blocks/blocks-grid.test.ts:63
+```
 
--   Core (`core` used to test the core functionality of Volto)
+All tests share one backend, and each test resets its database.
+For this reason, the tests run one at a time.
+
+
+### Configure the tests
+
+The tests read the following environment variables.
+
+`FRONTEND_URL`
+:   The URL of the site under test.
+    It can include a subpath, such as `http://localhost/foo`.
+    The default is `http://localhost:3000`.
+
+`API_PATH`
+:   The URL of the Plone site in the backend.
+    The default is `http://127.0.0.1:55001/plone`.
+
+
+## Write new acceptance tests
+
+Go to the folder {file}`packages/volto/acceptance/tests/core` to see existing tests.
+
+Follow these guidelines when you write a test.
+
+-   Import `test` and `expect` from {file}`acceptance/tests/test.ts`, not from `@playwright/test`.
+    This `test` resets the backend before and after each test.
+-   Create the content that a test needs with `createContent`, which uses the REST API.
+    Use the browser only for the behavior under test.
+-   Find elements by their role, label, or text when possible.
+-   Wait for a condition with `expect`, instead of for a fixed time.
+-   Wrap the site's paths in `sitePath`, so that the test also passes when the site is served from a subpath.
+
+```ts
+import { createContent } from '../../content';
+import { login } from '../../login';
+import { sitePath } from '../../site-path';
+import { expect, test } from '../../test';
+
+test('shows the page in the folder contents', async ({ page }) => {
+  await login(page);
+  await createContent(page, {
+    contentType: 'Document',
+    contentId: 'my-page',
+    contentTitle: 'My Page',
+  });
+  await page.goto(sitePath('/contents'));
+  await expect(page.getByRole('row', { name: '/my-page' })).toBeVisible();
+});
+```
+
+```{seealso}
+[Playwright documentation](https://playwright.dev/docs/writing-tests)
+```
+
+
+### Access history, Redux store, and settings
+
+In acceptance tests, Volto exposes the history as `window.appHistory`, the {term}`Redux` store as `window.store`, and the settings as `window.settings`.
+Read them with `page.evaluate`.
+
+```ts
+const token = await page.evaluate(
+  () => (window as any).store.getState().userSession.token,
+);
+```
+
+Volto does this when `window.__VOLTO_ACCEPTANCE__` is `true` before the page loads.
+Volto's `test` sets it for you.
+In the tests of your add-on, set it with `page.addInitScript`.
+
+
+(acceptance-tests-cypress-label)=
+
+## Cypress tests
+
+```{deprecated} Volto 20
+Cypress, and the commands in {file}`packages/volto/cypress/support/commands.js`, are deprecated.
+```
+
+The following of Volto's test suites still use Cypress.
+
+-   Core control panels and Volto Slate, in {file}`packages/volto/cypress/tests/core`
 -   Multilingual (`multilingual` tests the multilingual support of Volto)
 -   Working Copy (`workingCopy` tests the working copy feature of Volto)
 -   Core Sandbox (`coresandbox` tests Volto using configuration and elements that are not present in vanilla Volto)
 
-There are convenience commands for each of these specs.
+Install Cypress with `make cypress-install`, then start it for the core suites with the following command.
+
+```shell
+make cypress-acceptance-test
+```
+
+There are convenience commands for the other suites.
 See `Makefile` at the root of the repository for more information.
 
 
-### Write new acceptance tests
-
-Go to the folder `packages/volto/cypress/tests` to see existing tests.
-There is a directory per spec.
-This directory is hot reloaded with your changes as you write the tests.
-
-```{seealso}
-[Cypress documentation](https://docs.cypress.io/app/get-started/why-cypress)
-```
-
-
-## Helper commands
+### Helper commands
 
 There are some helper commands in {file}`packages/volto/cypress/support/commands.js` written by Volto contributors and made available for the acceptance tests using Cypress.
 
-Volto core makes heavy use of these helpers in the core tests to avoid verbose duplication, and they can make your life easier.
 The following is an example of commands used in tests:
 
 ```js
@@ -104,9 +196,9 @@ The following is an example of commands used in tests:
 This makes it easier to focus on the `act` and `assert` actions of the tests that make use of this test hook.
 
 
-### Access history, Redux store, and settings
+### Access history, Redux store, and settings in Cypress
 
-We expose the history, {term}`Redux` store, and settings from the app (only for Cypress environments) so we can easily access them and execute actions (like navigate using the router), dispatch Redux actions, or change app settings "on the fly".
+We expose the history, {term}`Redux` store, and settings from the app so we can easily access them and execute actions (like navigate using the router), dispatch Redux actions, or change app settings "on the fly".
 
 
 #### Navigate using React router

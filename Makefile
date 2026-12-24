@@ -140,8 +140,12 @@ docs-test: docs-clean docs-linkcheckbroken docs-vale  ## Clean docs build, then 
 
 ##### Build
 
+.PHONY: playwright-install
+playwright-install: ## Install the browser that Playwright uses for acceptance tests
+	$(MAKE) -C "./packages/volto/" playwright-install
+
 .PHONY: cypress-install
-cypress-install: ## Install Cypress for acceptance tests
+cypress-install: ## Install Cypress for acceptance tests (deprecated)
 	$(NODEBIN)/cypress install
 
 packages/registry/dist: $(shell find packages/registry/src -type f)
@@ -199,7 +203,7 @@ backend-docker-start-no-cors: ## Starts the Docker-based backend without CORS in
 frontend-docker-start: ## Starts a Docker-based frontend for development
 	$(MAKE) -C "./packages/volto/" frontend-docker-start
 
-##### Acceptance tests (Cypress)
+##### Acceptance tests (Playwright and, for the suites that are not yet migrated, Cypress)
 ######### Dev mode Acceptance tests
 
 .PHONY: acceptance-frontend-dev-start
@@ -221,15 +225,23 @@ acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 	$(MAKE) -C "./packages/volto/" acceptance-frontend-prod-start
 
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
+acceptance-test: ## Start the core Playwright tests in interactive mode
 	$(MAKE) -C "./packages/volto/" acceptance-test
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
+ci-acceptance-test: ## Run the core Playwright tests in headless mode for CI
 	$(MAKE) -C "./packages/volto/" ci-acceptance-test
 
+.PHONY: cypress-acceptance-test
+cypress-acceptance-test: ## Start Cypress in interactive mode, for the suites that are not yet migrated to Playwright
+	$(MAKE) -C "./packages/volto/" cypress-acceptance-test
+
+.PHONY: cypress-ci-acceptance-test
+cypress-ci-acceptance-test: ## Run the core Cypress tests in headless mode, for the suites that are not yet migrated to Playwright
+	$(MAKE) -C "./packages/volto/" cypress-ci-acceptance-test
+
 .PHONY: ci-acceptance-test-run-all
-ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run Cypress tests in headless mode
+ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run the core Playwright tests in headless mode
 	$(MAKE) -C "./packages/volto/" ci-acceptance-test-run-all
 
 ######### Deployment Core Acceptance tests
@@ -239,7 +251,7 @@ deployment-acceptance-frontend-prod-start: ## Start acceptance frontend in produ
 	$(MAKE) -C "./packages/volto/" deployment-acceptance-frontend-prod-start
 
 .PHONY: deployment-acceptance-test
-deployment-acceptance-test: ## Start Cypress in interactive mode for tests in deployment
+deployment-acceptance-test: ## Start the core Playwright tests in interactive mode for tests in deployment
 	$(MAKE) -C "./packages/volto/" deployment-acceptance-test
 
 .PHONY: deployment-acceptance-web-server-start
@@ -247,7 +259,7 @@ deployment-acceptance-web-server-start: ## Start the reverse proxy (Traefik) in 
 	$(MAKE) -C "./packages/volto/" deployment-acceptance-web-server-start
 
 .PHONY: deployment-ci-acceptance-test-run-all
-deployment-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for deployment tests
+deployment-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the core Playwright tests in headless mode for CI for deployment tests
 	$(MAKE) -C "./packages/volto/" deployment-ci-acceptance-test-run-all
 
 ######### Cookieplone / (deprecated) Project Acceptance tests
@@ -367,7 +379,7 @@ subpath-ci-acceptance-test-run-all: ## Runs prefixed Core Full Acceptance Testin
 	$(MAKE) -C "./packages/volto/" subpath-ci-acceptance-test-run-all
 
 .PHONY: subpath-acceptance-test
-subpath-acceptance-test: ## Start Prefixed Cypress Acceptance Tests
+subpath-acceptance-test: ## Start the prefixed core Playwright tests in interactive mode
 	$(MAKE) -C "./packages/volto/" subpath-acceptance-test
 
 .PHONY: deployment-subpath-acceptance-web-server-start

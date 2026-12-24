@@ -61,6 +61,7 @@ selenium-screenshot-*.png
 /selenium/
 cypress/videos/
 cypress/screenshots
+playwright-report/
 /styles/Microsoft
 
 # Local environment setup
