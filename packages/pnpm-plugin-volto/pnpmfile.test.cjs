@@ -33,3 +33,16 @@ test('merges hoist patterns without duplicates', () => {
     ...settings.publicHoistPattern.filter((p) => p !== '*eslint*'),
   ]);
 });
+
+// The packages that Volto shares with Plone Aurora: projects must get the same
+// versions as Volto.
+test('sets the versions of the shared packages that Volto uses', () => {
+  const catalog = require('../../catalog.json');
+  const shared = Object.fromEntries(
+    Object.entries(catalog).filter(([name]) => name.startsWith('@plone/')),
+  );
+  assert.ok(Object.keys(shared).length > 0);
+  for (const [name, version] of Object.entries(shared)) {
+    assert.equal(settings.overrides[name], version);
+  }
+});

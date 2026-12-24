@@ -40,59 +40,6 @@ jobs:
       - name: Run unit tests Volto
         run: pnpm --filter @plone/volto test
 
-  registry:
-    name: '@plone/registry'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: [24.x, 26.x]
-    steps:
-      - uses: actions/checkout@v5
-
-      # node and pnpm setup
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          cache: true
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-
-      - run: pnpm i
-
-      - name: Build @plone/registry
-        run: pnpm --filter @plone/registry build
-
-      - name: Run unit tests @plone/registry
-        run: pnpm --filter @plone/registry test
-
-  components:
-    name: '@plone/components'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-    steps:
-      - uses: actions/checkout@v5
-
-      # node and pnpm setup
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          cache: true
-
-      - name: Use Node.js ${{ env.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.node-version }}
-
-      - run: pnpm i
-
-      - name: Run unit tests @plone/components
-        run: pnpm --filter @plone/components test
-
   volto-razzle:
     name: '@plone/volto-razzle'
     runs-on: ubuntu-latest

@@ -1,0 +1,148 @@
+"use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/addon-registry/create-blocks-docs-loader.ts
+var create_blocks_docs_loader_exports = {};
+__export(create_blocks_docs_loader_exports, {
+  createBlocksDocsLoader: () => createBlocksDocsLoader,
+  findBlocksDocs: () => findBlocksDocs,
+  getBlocksDocsLoaderCode: () => getBlocksDocsLoaderCode,
+  parseFrontmatter: () => parseFrontmatter,
+  stripFrontmatter: () => stripFrontmatter
+});
+module.exports = __toCommonJS(create_blocks_docs_loader_exports);
+var import_fs = __toESM(require("fs"), 1);
+var import_path = __toESM(require("path"), 1);
+var import_tmp = __toESM(require("tmp"), 1);
+var DOCS_SUFFIX = ".block.md";
+var FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
+function parseFrontmatter(markdown) {
+  const match = markdown.match(FRONTMATTER);
+  if (!match) return {};
+  return Object.fromEntries(
+    match[1].split(/\r?\n/).map((line) => line.match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/)).filter((entry) => Boolean(entry)).map(([, key, value]) => [key, value.replace(/^(['"])(.*)\1$/, "$2")])
+  );
+}
+function stripFrontmatter(markdown) {
+  return markdown.replace(FRONTMATTER, "");
+}
+function findFiles(dir, found = []) {
+  let entries;
+  try {
+    entries = import_fs.default.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const fullPath = import_path.default.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      findFiles(fullPath, found);
+    } else if (entry.isFile() && entry.name.endsWith(DOCS_SUFFIX)) {
+      found.push(fullPath);
+    }
+  }
+  return found;
+}
+function findBlocksDocs(paths) {
+  const sources = /* @__PURE__ */ new Map();
+  const add = (key, source) => {
+    sources.delete(key);
+    sources.set(key, source);
+  };
+  for (const dir of paths) {
+    for (const file of findFiles(dir)) {
+      const { block, variation, element, title, document_model } = parseFrontmatter(import_fs.default.readFileSync(file, "utf-8"));
+      if (block) {
+        add(variation ? `${block}|${variation}` : block, {
+          block,
+          ...variation ? { variation } : {},
+          path: file
+        });
+      } else if (element) {
+        for (const name of element.split(",").map((item) => item.trim())) {
+          if (!name) continue;
+          add(`element:${document_model || ""}:${name}`, {
+            element: name,
+            ...title ? { title } : {},
+            ...document_model ? { document_model } : {},
+            path: file
+          });
+        }
+      } else if (document_model) {
+        add(`document_model:${document_model}`, {
+          document_model,
+          path: file
+        });
+      } else {
+        console.warn(
+          `[@plone/registry] ${file} has no "block", "element" or "document_model" in its frontmatter, ignoring it.`
+        );
+      }
+    }
+  }
+  return [...sources.values()];
+}
+function getBlocksDocsLoaderCode(sources) {
+  const files = [...new Set(sources.map((source) => source.path))];
+  const imports = files.map(
+    (file, index) => `import docs${index} from ${JSON.stringify(`${file}?raw`)};`
+  );
+  const items = sources.map(({ path: file, ...keys }) => {
+    const fields = Object.entries(keys).map(
+      ([key, value]) => `${key}: ${JSON.stringify(value)}, `
+    );
+    return `  { ${fields.join("")}markdown: docs${files.indexOf(file)} },`;
+  });
+  return `/*
+Don't change this file manually.
+It is autogenerated by @plone/registry.
+Instead, add or change the *.block.md files of the blocks.
+*/
+${imports.join("\n")}
+
+export default [
+${items.join("\n")}
+];
+`;
+}
+function createBlocksDocsLoader(paths, { tempInProject } = {}) {
+  const loaderPath = tempInProject ? import_path.default.join(process.cwd(), ".plone", "registry.blocksDocs.js") : import_tmp.default.tmpNameSync({ postfix: ".js" });
+  import_fs.default.mkdirSync(import_path.default.dirname(loaderPath), { recursive: true });
+  import_fs.default.writeFileSync(loaderPath, getBlocksDocsLoaderCode(findBlocksDocs(paths)));
+  return loaderPath;
+}
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  createBlocksDocsLoader,
+  findBlocksDocs,
+  getBlocksDocsLoaderCode,
+  parseFrontmatter,
+  stripFrontmatter
+});

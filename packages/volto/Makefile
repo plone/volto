@@ -62,22 +62,12 @@ clean: ## Clean development environment
 .PHONY: install
 install: ## Set up development environment
 	pnpm i
-	make build-deps
 
 ##### Build
 
 .PHONY: playwright-install
 playwright-install: ## Install the browser that Playwright uses for acceptance tests
 	$(NODEBIN)/playwright install --with-deps chromium
-
-../registry/dist: $(shell find ../registry/src -type f)
-	(cd ../../ && pnpm build:registry)
-
-../components/dist: $(shell find ../components/src -type f)
-	(cd ../../ && pnpm build:components)
-
-.PHONY: build-deps
-build-deps: ../registry/dist ../components/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Extract and compile translations
@@ -91,7 +81,7 @@ storybook-start: ## Start Storybook server on port 6006
 	pnpm run storybook
 
 .PHONY: storybook-build
-storybook-build: build-deps ## Build Storybook
+storybook-build: ## Build Storybook
 	pnpm build-storybook -o ../../docs/_build/html/storybook
 
 ##### Release (it runs the one inside)
@@ -135,7 +125,7 @@ ci-acceptance-backend-start: ## Start backend acceptance server in headless mode
 	# docker run -i --rm -e ZSERVER_HOST=0.0.0.0 -e ZSERVER_PORT=55001 -p 55001:55001 -e ADDONS='$(KGS) $(TESTING_ADDONS)' -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default -e CONFIGURE_PACKAGES=plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors $(DOCKER_IMAGE) ./bin/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-frontend-prod-start
-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode
+acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 	pnpm build && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start:prod
 
 .PHONY: acceptance-test
@@ -153,7 +143,7 @@ ci-acceptance-test-run-all: ## With a single command, start both the acceptance 
 ######### Deployment Core Acceptance tests
 
 .PHONY: deployment-acceptance-frontend-prod-start
-deployment-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for deployment
+deployment-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for deployment
 	pnpm build && pnpm start:prod
 
 .PHONY: deployment-acceptance-test
@@ -171,7 +161,7 @@ deployment-ci-acceptance-test-run-all: ## With a single command, run the backend
 ######### Cookieplone Acceptance tests
 
 .PHONY: cookieplone-acceptance-frontend-prod-start
-cookieplone-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for cookieplone tests
+cookieplone-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for cookieplone tests
 	(cd ../../volto-add-on && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod)
 
 ######### Core Sandbox Acceptance tests
@@ -181,11 +171,11 @@ coresandbox-acceptance-backend-start: ## Start backend acceptance server for cor
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default,plone.volto:coresandbox -e CONFIGURE_PACKAGES=plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors,plone.volto.coresandbox $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: coresandbox-acceptance-frontend-prod-start
-coresandbox-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for core sandbox tests
+coresandbox-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for core sandbox tests
 	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: coresandbox-acceptance-frontend-dev-start
-coresandbox-acceptance-frontend-dev-start: build-deps ## Start acceptance frontend in development mode for core sandbox tests
+coresandbox-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode for core sandbox tests
 	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start
 
 .PHONY: coresandbox-acceptance-test
@@ -207,7 +197,7 @@ multilingual-acceptance-backend-start: ## Start backend acceptance server for mu
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:multilingual $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: multilingual-acceptance-frontend-prod-start
-multilingual-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for multilingual tests
+multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for multilingual tests
 	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: multilingual-acceptance-test
@@ -229,7 +219,7 @@ deployment-multilingual-acceptance-backend-start: ## Start backend acceptance se
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:multilingual $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: deployment-multilingual-acceptance-frontend-prod-start
-deployment-multilingual-acceptance-frontend-prod-start: build-deps ##Start acceptance frontend in production mode for multilingual tests for deployment
+deployment-multilingual-acceptance-frontend-prod-start: ##Start acceptance frontend in production mode for multilingual tests for deployment
 	ADDONS=@plone/volto-coresandbox:multilingualFixture pnpm build && pnpm start:prod
 
 .PHONY: deployment-multilingual-acceptance-test
@@ -251,7 +241,7 @@ working-copy-acceptance-backend-start: ## Start backend acceptance server for wo
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.app.iterate:default,plone.volto:default $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: working-copy-acceptance-frontend-prod-start
-working-copy-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for working copy tests
+working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for working copy tests
 	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: working-copy-acceptance-test
@@ -269,7 +259,7 @@ working-copy-ci-acceptance-test-run-all: ## With a single command, run the backe
 ######### Prefixed Core Acceptance tests
 
 .PHONY: subpath-acceptance-frontend-prod-start
-subpath-acceptance-frontend-prod-start: build-deps ## Start the prefixed Core Acceptance Frontend Fixture
+subpath-acceptance-frontend-prod-start: ## Start the prefixed Core Acceptance Frontend Fixture
 	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: subpath-ci-acceptance-test-run-all
@@ -291,7 +281,7 @@ deployment-subpath-acceptance-web-server-start: ## Start the prefixed webserver
 ######### Prefixed Multilingual Acceptance tests
 
 .PHONY: subpath-multilingual-acceptance-frontend-prod-start
-subpath-multilingual-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for prefixed multilingual tests
+subpath-multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed multilingual tests
 	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
 
 .PHONY: subpath-multilingual-acceptance-test
@@ -301,7 +291,7 @@ subpath-multilingual-acceptance-test: ## Start Playwright in interactive mode fo
 ######### Prefixed Working Copy Acceptance tests
 
 .PHONY: subpath-working-copy-acceptance-frontend-prod-start
-subpath-working-copy-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for prefixed working copy tests
+subpath-working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed working copy tests
 	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
 
 .PHONY: subpath-working-copy-acceptance-test
