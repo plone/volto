@@ -1,0 +1,1 @@
+Remove the `aria-label` of the "Log in" and "Register" links, which did not match their visible, translated text. @sneridagh

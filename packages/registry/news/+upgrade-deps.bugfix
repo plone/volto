@@ -1,0 +1,1 @@
+Sort the customizations found in the add-ons, since `glob` 15 doesn't guarantee their order. @sneridagh

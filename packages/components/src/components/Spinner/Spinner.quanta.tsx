@@ -56,8 +56,8 @@ export function Spinner({
     !isDecorative && typeof label === 'string' && label.length > 0;
   const ariaLabel = isDecorative
     ? undefined
-    : ariaLabelProp ??
-      (typeof label === 'string' && label.length > 0 ? label : 'Loading');
+    : (ariaLabelProp ??
+      (typeof label === 'string' && label.length > 0 ? label : 'Loading'));
   const customSize = resolveCustomSize(size);
   const presetSize = isPresetSize(size) ? size : 'sm';
 

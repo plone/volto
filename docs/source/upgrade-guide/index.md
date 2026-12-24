@@ -34,6 +34,95 @@ It is usually better and quicker to move your items into new locations and copy 
 
 ## Upgrading to Volto 20.x.x
 
+### Node.js 22 requires version 22.15 or later
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Several of the upgraded dependencies are published only as ES modules, or need Node.js 22.15 or later.
+Node.js 24 and 26 are still supported.
+
+### Upgraded dependencies
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto upgraded most of its dependencies.
+If your add-ons import any of the following packages, or customize a Volto component that uses them, adapt your code.
+
+`jwt-decode` 4
+:   The default export is gone.
+    Replace `import jwtDecode from 'jwt-decode'` with `import { jwtDecode } from 'jwt-decode'`.
+
+`filesize` 11
+:   The default export is gone, and it uses base 10 units by default.
+    Replace `import filesize from 'filesize'` with `import { filesize } from 'filesize'`, and pass `{ base: 2, standard: 'jedec' }` to keep the previous output.
+
+`prepend-http` 4
+:   It adds `https://` by default.
+    Pass `{ https: false }` to keep the previous behavior.
+
+`git-url-parse` and `decorate-component-with-props`
+:   Volto didn't use them, and doesn't depend on them anymore.
+    Add them to your add-on's dependencies if you use them.
+
+### Storybook 11
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses Storybook 11.
+If your project has its own Storybook configuration, make the following changes.
+
+-   Remove the packages `@storybook/addon-essentials`, `@storybook/addon-actions`, `@storybook/addon-controls`, `@storybook/test`, and `@storybook/theming`.
+    They are now part of the `storybook` package.
+    Add `@storybook/addon-docs` to the `addons` list instead of `@storybook/addon-essentials`.
+-   Import from `storybook/manager-api`, `storybook/theming`, `storybook/actions`, and `storybook/test`, instead of the `@storybook/*` packages with the same names.
+-   In {file}`.storybook/main.js`, replace `resultConfig.module.rules[13].exclude`, because the position of the rule changed.
+    Find the rule by its loader instead, as follows.
+
+    ```js
+    const babelRule = resultConfig.module.rules.find((rule) =>
+      [].concat(rule.use ?? []).some((use) => use.loader?.includes('babel-loader')),
+    );
+    babelRule.exclude = (input) =>
+    ```
+
+-   Remove the assignment to `resultConfig.module.rules[13].include`.
+    The rule has no `include` anymore, so it already covers your add-ons.
+-   Resolve the addons in {file}`.storybook/main.js` from Volto, as follows.
+    Storybook now looks for them from the {file}`.storybook` folder of your project, where they aren't installed, and skips the ones that it doesn't find without an error.
+
+    ```js
+    const resolveFromVolto = (name) =>
+      path.dirname(
+        require.resolve(`${name}/package.json`, { paths: [projectRootPath] }),
+      );
+
+    module.exports = {
+      addons: [
+        resolveFromVolto('@storybook/addon-links'),
+        resolveFromVolto('@storybook/addon-docs'),
+        resolveFromVolto('@storybook/addon-webpack5-compiler-babel'),
+      ],
+    };
+    ```
+
+### Prettier 3.10
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses Prettier 3.10, which formats some code differently than version 3.2.
+Run `make format` in your project's {file}`frontend` folder, and commit the result.
+
+### `webpack-dev-server` 6 and SVGO 4
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+This affects you only if you customize the webpack configuration in {file}`razzle.extend.js`.
+
+-   `webpack-dev-server` 6 removes SockJS support and the `bypass` proxy option.
+    See its [change log](https://github.com/webpack/webpack-dev-server/blob/main/CHANGELOG.md).
+-   SVGO 4 no longer includes `removeViewBox` in `preset-default`.
+    Remove its override from your configuration, because the `viewBox` is now kept by default.
+
 (upgrade-guide-vitest-5-label)=
 
 ### Vitest has been upgraded to version 5
