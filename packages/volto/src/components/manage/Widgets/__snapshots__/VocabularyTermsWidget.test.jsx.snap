@@ -50,24 +50,19 @@ exports[`renders a dictionary widget component 1`] = `
             </button>
           </div>
           <div
-            data-rbd-droppable-context-id="0"
-            data-rbd-droppable-id="id-0"
+            data-drag-list=""
             style="position: relative;"
           >
             <div
               class="vocabularyterm"
-              data-rbd-draggable-context-id="0"
-              data-rbd-draggable-id="talk"
+              data-drag-item="talk"
             >
               <div
                 style="align-items: center; display: flex;"
               >
                 <div
-                  aria-describedby="rbd-hidden-text-0-hidden-text-0"
+                  aria-describedby="react-aria-description-0"
                   class="draghandlewrapper"
-                  data-rbd-drag-handle-context-id="0"
-                  data-rbd-drag-handle-draggable-id="talk"
-                  draggable="false"
                   role="button"
                   tabindex="0"
                 >
@@ -134,18 +129,14 @@ exports[`renders a dictionary widget component 1`] = `
             </div>
             <div
               class="vocabularyterm"
-              data-rbd-draggable-context-id="0"
-              data-rbd-draggable-id="keynote"
+              data-drag-item="keynote"
             >
               <div
                 style="align-items: center; display: flex;"
               >
                 <div
-                  aria-describedby="rbd-hidden-text-0-hidden-text-0"
+                  aria-describedby="react-aria-description-0"
                   class="draghandlewrapper"
-                  data-rbd-drag-handle-context-id="0"
-                  data-rbd-drag-handle-draggable-id="keynote"
-                  draggable="false"
                   role="button"
                   tabindex="0"
                 >
@@ -212,18 +203,14 @@ exports[`renders a dictionary widget component 1`] = `
             </div>
             <div
               class="vocabularyterm"
-              data-rbd-draggable-context-id="0"
-              data-rbd-draggable-id="lightning-talk"
+              data-drag-item="lightning-talk"
             >
               <div
                 style="align-items: center; display: flex;"
               >
                 <div
-                  aria-describedby="rbd-hidden-text-0-hidden-text-0"
+                  aria-describedby="react-aria-description-0"
                   class="draghandlewrapper"
-                  data-rbd-drag-handle-context-id="0"
-                  data-rbd-drag-handle-draggable-id="lightning-talk"
-                  draggable="false"
                   role="button"
                   tabindex="0"
                 >

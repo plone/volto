@@ -22,22 +22,6 @@ vi.mock('uuid', () => {
   };
 });
 
-vi.mock('react-beautiful-dnd', () => ({
-  DragDropContext: ({ children }) => <div>{children}</div>,
-  Droppable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      droppableProps: {},
-      placeholder: <div />,
-    }),
-  Draggable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      draggableProps: {},
-      dragHandleProps: {},
-    }),
-}));
-
 vi.mock('./Order/Order', () => ({
   default: () => <div>Order Component</div>,
 }));
