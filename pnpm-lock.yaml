@@ -193,14 +193,14 @@ catalogs:
       specifier: 5.0.0-alpha.10
       version: 5.0.0-alpha.10
     '@plone/quanta':
-      specifier: 1.0.0-alpha.10
-      version: 1.0.0-alpha.10
+      specifier: 1.0.0-alpha.11
+      version: 1.0.0-alpha.11
     '@plone/registry':
-      specifier: 4.0.0-alpha.12
-      version: 4.0.0-alpha.12
+      specifier: 4.0.0-alpha.13
+      version: 4.0.0-alpha.13
     '@plone/types':
-      specifier: 3.0.0-alpha.16
-      version: 3.0.0-alpha.16
+      specifier: 3.0.0-alpha.18
+      version: 3.0.0-alpha.18
     '@testing-library/jest-dom':
       specifier: ^8.0.0
       version: 8.0.0
@@ -296,10 +296,10 @@ importers:
     devDependencies:
       '@plone/registry':
         specifier: 'catalog:'
-        version: 4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+        version: 4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/types':
         specifier: 'catalog:'
-        version: 3.0.0-alpha.16(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        version: 3.0.0-alpha.18(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@types/react':
         specifier: ^18
         version: 18.3.31
@@ -398,13 +398,13 @@ importers:
         version: 5.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/controlpanels':
         specifier: 1.0.0-alpha.6
-        version: 1.0.0-alpha.6(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+        version: 1.0.0-alpha.6(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/quanta':
         specifier: 'catalog:'
-        version: 1.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+        version: 1.0.0-alpha.11(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/registry':
         specifier: 'catalog:'
-        version: 4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+        version: 4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/scripts':
         specifier: workspace:*
         version: link:../scripts
@@ -699,7 +699,7 @@ importers:
         version: link:../volto-razzle-dev-utils
       '@plone/types':
         specifier: 'catalog:'
-        version: 3.0.0-alpha.16(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        version: 3.0.0-alpha.18(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/volto-coresandbox':
         specifier: workspace:*
         version: link:../coresandbox
@@ -3032,8 +3032,8 @@ packages:
       vite:
         optional: true
 
-  '@plone/quanta@1.0.0-alpha.10':
-    resolution: {integrity: sha512-5tP4NZrBUPyuXr42cPtq1rXKAmkM+aCsQ1H25e4jKlYUdV1VIJU+18G82VGSEbInIJsEv6cpXry+4soQFls8AA==}
+  '@plone/quanta@1.0.0-alpha.11':
+    resolution: {integrity: sha512-6uZAxR+1pnikWnMP1HIIXYOXz3akA+V4a7WvTRMhZSoEVWvu8XbQkpFAJ/fk0YK+77aqatdm3Fio/XkGOArnyQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -3041,8 +3041,8 @@ packages:
       react-dom:
         optional: true
 
-  '@plone/registry@4.0.0-alpha.12':
-    resolution: {integrity: sha512-T64sIR5oNQXUF9Wx/X3N06GZOlXkpDqkAEJ1FiSM3VJ59O+t1+SirM6sur851hLBin64Xm9s83OFKfTot4puzQ==}
+  '@plone/registry@4.0.0-alpha.13':
+    resolution: {integrity: sha512-QniwJ7fzGpSgyGZEozeFQinZUOFEsUezxh7ofNImCjkacUBn5uF73LcnpxqHXTbB4jmMUU8UMSZOeg6MvXzF9Q==}
     hasBin: true
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -3054,8 +3054,8 @@ packages:
       vite:
         optional: true
 
-  '@plone/types@3.0.0-alpha.16':
-    resolution: {integrity: sha512-lfY7dTWDyMc6+Lj0VaVK4E3YD65Jq1mNuySYEhFq6tJ0/U1YeCy3O505AWYzdWU4S9DbXCDJbbjKE4JpcyILSA==}
+  '@plone/types@3.0.0-alpha.18':
+    resolution: {integrity: sha512-lPQGuvTGkVAhzFJyU5qMQLDegWZ2uMzXtNuCsAP1H5kmZQFqQhPXa7p4g5uyNttw3j4T3nrLbfvNP/e96WzyxQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -12059,11 +12059,11 @@ snapshots:
       - typescript
       - vite
 
-  '@plone/controlpanels@1.0.0-alpha.6(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
+  '@plone/controlpanels@1.0.0-alpha.6(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
-      '@plone/helpers': 2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone/helpers': 2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
-      '@plone/quanta': 1.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+      '@plone/quanta': 1.0.0-alpha.11(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       jotai: 2.20.3(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0)
       react: 18.2.0
       react-aria: 3.53.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -12082,9 +12082,9 @@ snapshots:
       - typescript
       - vite
 
-  '@plone/helpers@2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@plone/helpers@2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
-      '@plone/registry': 4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
+      '@plone/registry': 4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       jotai: 2.20.3(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0)
       jotai-optics: 0.4.0(jotai@2.20.3(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0))(optics-ts@2.4.1)
       optics-ts: 2.4.1
@@ -12098,7 +12098,7 @@ snapshots:
 
   '@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
-      '@plone/types': 3.0.0-alpha.16(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone/types': 3.0.0-alpha.18(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@react-aria/utils': 3.34.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@react-spectrum/utils': 3.13.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
@@ -12115,7 +12115,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@plone/quanta@1.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
+  '@plone/quanta@1.0.0-alpha.11(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.7)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
@@ -12136,7 +12136,7 @@ snapshots:
       - typescript
       - vite
 
-  '@plone/registry@4.0.0-alpha.12(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
+  '@plone/registry@4.0.0-alpha.13(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@8.1.1)(vite@6.4.4(@types/node@24.19.2)(jiti@2.7.0)(less@3.13.1)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))':
     dependencies:
       auto-config-loader: 1.7.8
       crypto-random-string: 3.2.0
@@ -12152,7 +12152,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@plone/types@3.0.0-alpha.16(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@plone/types@3.0.0-alpha.18(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       react: 18.2.0
     optionalDependencies:
