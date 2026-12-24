@@ -15,7 +15,7 @@ This file applies only to `packages/volto` and its subdirectories.
 - `src/config/` and registry-related wiring define app composition and extensibility points.
 - `theme/` contains Less and Semantic UI customization.
 - `acceptance/` contains the Playwright acceptance tests and fixtures. Add-ons import `test`, `expect`, `login`, and `createContent` from `acceptance/tests/{test,login,content}.ts`, so keep them stable.
-- `cypress/` contains the acceptance tests of the content types control panel, which are not yet migrated to Playwright, and the deprecated Cypress commands for add-ons.
+- `cypress/` contains the deprecated Cypress commands for add-ons, and the Guillotina tests, which CI does not run.
 
 ## Editing Rules
 

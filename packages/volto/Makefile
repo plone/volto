@@ -115,7 +115,7 @@ backend-docker-start: ## Starts a Docker-based backend for development
 frontend-docker-start: ## Starts a Docker-based frontend for development
 	docker run -it --rm --name=volto --link backend -p 3000:3000 -e RAZZLE_INTERNAL_API_PATH=http://backend:8080/Plone -e RAZZLE_DEV_PROXY_API_PATH=http://backend:8080/Plone plone/plone-frontend:latest
 
-##### Acceptance tests (Playwright and, for the content types control panel, Cypress)
+##### Acceptance tests (Playwright)
 ######### Dev mode Acceptance tests
 
 .PHONY: acceptance-frontend-dev-start
@@ -149,14 +149,6 @@ acceptance-test: ## Start the core Playwright tests in interactive mode
 .PHONY: ci-acceptance-test
 ci-acceptance-test: ## Run the core Playwright tests in headless mode for CI
 	$(NODEBIN)/playwright test --project=core
-
-.PHONY: cypress-acceptance-test
-cypress-acceptance-test: ## Start Cypress in interactive mode, for the content types control panel
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open
-
-.PHONY: cypress-ci-acceptance-test
-cypress-ci-acceptance-test: ## Run the core Cypress tests in headless mode, for the content types control panel
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/core/**/*.{js,jsx,ts,tsx}'
 
 .PHONY: ci-acceptance-test-run-all
 ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run the core Playwright tests in headless mode

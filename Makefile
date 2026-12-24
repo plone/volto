@@ -203,7 +203,7 @@ backend-docker-start-no-cors: ## Starts the Docker-based backend without CORS in
 frontend-docker-start: ## Starts a Docker-based frontend for development
 	$(MAKE) -C "./packages/volto/" frontend-docker-start
 
-##### Acceptance tests (Playwright and, for the content types control panel, Cypress)
+##### Acceptance tests (Playwright)
 ######### Dev mode Acceptance tests
 
 .PHONY: acceptance-frontend-dev-start
@@ -231,14 +231,6 @@ acceptance-test: ## Start the core Playwright tests in interactive mode
 .PHONY: ci-acceptance-test
 ci-acceptance-test: ## Run the core Playwright tests in headless mode for CI
 	$(MAKE) -C "./packages/volto/" ci-acceptance-test
-
-.PHONY: cypress-acceptance-test
-cypress-acceptance-test: ## Start Cypress in interactive mode, for the content types control panel
-	$(MAKE) -C "./packages/volto/" cypress-acceptance-test
-
-.PHONY: cypress-ci-acceptance-test
-cypress-ci-acceptance-test: ## Run the core Cypress tests in headless mode, for the content types control panel
-	$(MAKE) -C "./packages/volto/" cypress-ci-acceptance-test
 
 .PHONY: ci-acceptance-test-run-all
 ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run the core Playwright tests in headless mode

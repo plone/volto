@@ -90,35 +90,6 @@ jobs:
             make acceptance-frontend-prod-start
           artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
 
-      # These specs move to Playwright with the new content types control panel.
-      # The servers of the previous step are still running.
-      - name: Cypress acceptance tests of the content types control panel
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/controlpanels/dexterity-controlpanel*.js
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
-
   coreblocks:
     runs-on: ubuntu-latest
     name: Core Blocks
@@ -413,37 +384,6 @@ jobs:
           wait-on: 'http-get://127.0.0.1:55001/plone http://localhost/foo'
           frontend-url: http://localhost/foo
           artifact-name: playwright-${{ github.job }}-${{ matrix.node-version }}
-
-      # These specs move to Playwright with the new content types control panel.
-      # The servers of the previous step are still running.
-      - name: Cypress acceptance tests of the content types control panel
-        uses: cypress-io/github-action@v6
-        env:
-          BABEL_ENV: production
-          CYPRESS_RETRIES: 2
-          # Recommended: pass the GitHub token lets this action correctly
-          # determine the unique run id necessary to re-run the checks
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          install: false
-          working-directory: packages/volto
-          browser: chrome
-          spec: cypress/tests/core/controlpanels/dexterity-controlpanel*.js
-          config: baseUrl=http://localhost/foo
-          env: subpathPrefix=/foo
-
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/screenshots
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-${{ github.job }}-${{ matrix.node-version }}
-          path: packages/volto/cypress/videos
 
   subpath-coreblocks:
     runs-on: ubuntu-latest

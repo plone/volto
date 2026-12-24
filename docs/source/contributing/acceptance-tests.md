@@ -14,8 +14,7 @@ Volto uses [Playwright](https://playwright.dev/) for browser-based acceptance te
 ```{deprecated} Volto 20
 Cypress is deprecated in favor of Playwright.
 Write new acceptance tests in Playwright.
-Only the tests of the content types control panel still use Cypress, until they are migrated.
-See {ref}`acceptance-tests-cypress-label`.
+For the commands that Volto still provides for the Cypress tests of add-ons, see {ref}`acceptance-tests-cypress-label`.
 ```
 
 There are a number of tests available covering all the configuration use cases.
@@ -184,14 +183,8 @@ In the tests of your add-on, set it with `page.addInitScript`.
 Cypress, and the commands in {file}`packages/volto/cypress/support/commands.js`, are deprecated.
 ```
 
-Of Volto's own tests, only those of the content types control panel still use Cypress.
-They are in {file}`packages/volto/cypress/tests/core/controlpanels`.
-
-Install Cypress with `make cypress-install`, then start it with the following command.
-
-```shell
-make cypress-acceptance-test
-```
+Volto's own tests no longer use Cypress, except those for Guillotina, which CI does not run.
+The commands stay in Volto 20, so that the existing Cypress tests of your add-ons keep running.
 
 
 ### Helper commands
