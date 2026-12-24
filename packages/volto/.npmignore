@@ -17,12 +17,6 @@ styles/
 .vale.ini
 netlify.toml
 
-# Cypress
-cypress/fixtures
-cypress/tests
-cypress/screenshots
-cypress/videos
-
 # Playwright
 acceptance
 playwright.config.ts

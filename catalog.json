@@ -13,7 +13,6 @@
   "@vitejs/plugin-react": "^5.0.2",
   "@vitest/coverage-v8": "^5.1.2",
   "@vitest/ui": "^5.1.2",
-  "cypress": "15.21.2",
   "glob": "^14.0.7",
   "jsdom": "^28.1.0",
   "lodash": "4.18.1",

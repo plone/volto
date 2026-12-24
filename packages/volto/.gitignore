@@ -47,8 +47,6 @@ output.xml
 report.html
 selenium-screenshot-*.png
 /selenium/
-cypress/videos/
-cypress/screenshots
 acceptance/results/
 playwright-report/
 blob-report/

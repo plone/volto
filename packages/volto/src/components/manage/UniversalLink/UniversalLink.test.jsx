@@ -178,7 +178,7 @@ describe('UniversalLink', () => {
 
   it('UniversalLink renders external link where link is blacklisted', () => {
     const notInEN =
-      /^(?!.*(#|\/en|\/static|\/controlpanel|\/cypress|\/login|\/logout|\/contact-form)).*$/;
+      /^(?!.*(#|\/en|\/static|\/controlpanel|\/login|\/logout|\/contact-form)).*$/;
     config.settings.externalRoutes = [
       {
         match: {

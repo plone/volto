@@ -144,10 +144,6 @@ docs-test: docs-clean docs-linkcheckbroken docs-vale  ## Clean docs build, then 
 playwright-install: ## Install the browser that Playwright uses for acceptance tests
 	$(MAKE) -C "./packages/volto/" playwright-install
 
-.PHONY: cypress-install
-cypress-install: ## Install Cypress for acceptance tests (deprecated)
-	$(NODEBIN)/cypress install
-
 packages/registry/dist: $(shell find packages/registry/src -type f)
 	pnpm build:registry
 

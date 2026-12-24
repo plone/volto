@@ -70,10 +70,6 @@ install: ## Set up development environment
 playwright-install: ## Install the browser that Playwright uses for acceptance tests
 	$(NODEBIN)/playwright install --with-deps chromium
 
-.PHONY: cypress-install
-cypress-install: ## Install Cypress for acceptance tests (deprecated)
-	$(NODEBIN)/cypress install
-
 ../registry/dist: $(shell find ../registry/src -type f)
 	(cd ../../ && pnpm build:registry)
 
@@ -166,7 +162,7 @@ deployment-acceptance-test: ## Start the core Playwright tests in interactive mo
 
 .PHONY: deployment-acceptance-web-server-start
 deployment-acceptance-web-server-start: ## Start the reverse proxy (Traefik) in port 80 for deployment
-	cd cypress/docker && docker compose -f seamless.yml up
+	cd acceptance/docker && docker compose -f seamless.yml up
 
 .PHONY: deployment-ci-acceptance-test-run-all
 deployment-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the core Playwright tests in headless mode for CI for deployment tests
@@ -290,7 +286,7 @@ subpath-acceptance-frontend-dev-start: ## Start acceptance frontend in developme
 
 .PHONY: deployment-subpath-acceptance-web-server-start
 deployment-subpath-acceptance-web-server-start: ## Start the prefixed webserver
-	cd cypress/docker && docker compose -f prefixed.yml up
+	cd acceptance/docker && docker compose -f prefixed.yml up
 
 ######### Prefixed Multilingual Acceptance tests
 
@@ -311,28 +307,6 @@ subpath-working-copy-acceptance-frontend-prod-start: build-deps ## Start accepta
 .PHONY: subpath-working-copy-acceptance-test
 subpath-working-copy-acceptance-test: ## Start Playwright in interactive mode for prefixed working copy tests
 	FRONTEND_URL=http://localhost/foo $(NODEBIN)/playwright test --project=working-copy --ui
-
-######### Guillotina Acceptance tests
-
-.PHONY: guillotina-acceptance-backend-start
-guillotina-acceptance-backend-start: ## Start backend acceptance server for Guillotina tests
-	docker-compose -f g-api/docker-compose.yml up > /dev/null
-
-.PHONY: guillotina-acceptance-frontend-prod-start
-guillotina-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for Guillotina tests
-	ADDONS=volto-guillotina RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:8081/db/web RAZZLE_LEGACY_TRAVERSE=true pnpm build && pnpm start:prod
-
-.PHONY: guillotina-acceptance-test
-guillotina-acceptance-test: ## Start Cypress in interactive mode for Guillotina tests
-	NODE_ENV=production CYPRESS_API=guillotina $(NODEBIN)/cypress open --config specPattern='cypress/tests/guillotina/**/*.{js,jsx,ts,tsx}'
-
-.PHONY: guillotina-ci-acceptance-test
-guillotina-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for Guillotina tests
-	NODE_ENV=production CYPRESS_API=guillotina $(NODEBIN)/cypress run --config specPattern='cypress/tests/guillotina/**/*.{js,jsx,ts,tsx}'
-
-.PHONY: guillotina-ci-acceptance-test-run-all
-guillotina-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for Guillotina tests
-	$(NODEBIN)/start-test "make guillotina-acceptance-backend-start" http-get://127.0.0.1:8081 "make guillotina-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make guillotina-ci-acceptance-test"
 
 ######### Plone 5 Acceptance tests
 

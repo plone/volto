@@ -14,7 +14,6 @@ publicHoistPattern:
   - '*eslint*'
   - '*prettier*'
   - '*stylelint*'
-  - '*cypress*'
   - '*playwright*'
 
 # Packages allowed (true) or not (false) to run their build scripts.
@@ -23,7 +22,6 @@ allowBuilds:
   '@tailwindcss/oxide': true
   core-js: true
   core-js-pure: true
-  cypress: true
   es5-ext: true
   esbuild: true
   lightningcss-cli: true

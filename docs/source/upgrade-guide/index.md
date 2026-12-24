@@ -77,19 +77,52 @@ The following changes are the most likely to affect the tests of an add-on.
 
 For the other changes, see the [Vitest 5 migration guide](https://github.com/vitest-dev/vitest/blob/v5.1.2/docs/guide/migration/index.md).
 
-### Cypress is deprecated in favor of Playwright
-```{deprecated} Volto 20
+(upgrade-20-cypress-label)=
+
+### Cypress is removed in favor of Playwright
+```{versionremoved} Volto 20
 ```
 
-Volto now uses [Playwright](https://playwright.dev/) for its acceptance tests.
-The Cypress commands that Volto provides in `@plone/volto/cypress` are deprecated, and a future major version will remove them.
-They still work in Volto 20, so your existing Cypress tests keep running, but write new acceptance tests in Playwright.
+Volto now uses [Playwright](https://playwright.dev/) for its acceptance tests, and no longer uses, installs, or provides Cypress.
+Volto 20 removes the following.
+
+-   The Cypress commands and helpers in `@plone/volto/cypress`.
+-   The dependencies `cypress`, `cypress-axe`, `cypress-file-upload`, and `@testing-library/cypress`, and the entry for `cypress` in Volto's catalog.
+-   The `cypress` settings in `@plone/pnpm-plugin-volto`.
+-   The globals `cy` and `Cypress` in Volto's ESLint configuration.
+-   The access to the history, Redux store, and settings when `window.Cypress` exists.
+-   The attributes `data-slate-value` and `data-slate-selection`, and the events `Test_SelectWord` and `Test_SelectRange`, which the Volto Slate editor only had in Cypress.
+-   The make targets `cypress-install` and `guillotina-*`, and the acceptance tests for Guillotina.
+
+We recommend that you migrate the acceptance tests of your project or add-on to Playwright.
+See {doc}`../contributing/acceptance-tests`.
+
+If you want to keep your Cypress tests, install and set up Cypress in your project or add-on.
+
+1.  Add `cypress`, and the Cypress plugins that you use, to the `devDependencies` of your project or add-on.
+    Use explicit versions instead of `catalog:`.
+1.  Allow Cypress to run its install script, and hoist it, in {file}`pnpm-workspace.yaml`.
+
+    ```yaml
+    publicHoistPattern:
+      - '*cypress*'
+
+    allowBuilds:
+      cypress: true
+    ```
+
+1.  Copy the files that you import from [`packages/volto/cypress` in Volto 19](https://github.com/plone/volto/tree/19.9.0/packages/volto/cypress) into your project or add-on, and import them from there.
+1.  If your tests use `cy.navigate`, `cy.store`, or `cy.settings`, set the flag that exposes the history, store, and settings before the page loads.
+
+    ```js
+    Cypress.on('window:before:load', (win) => {
+      win.__VOLTO_ACCEPTANCE__ = true;
+    });
+    ```
+
+1.  Declare the globals `cy` and `Cypress` in your ESLint configuration.
 
 If you work on Volto itself, `make acceptance-test`, `make ci-acceptance-test`, `make deployment-acceptance-test`, and `make subpath-acceptance-test` now run Playwright.
-
-```{seealso}
-{doc}`../contributing/acceptance-tests`
-```
 
 (volto-upgrade-guide-19.x.x)=
 

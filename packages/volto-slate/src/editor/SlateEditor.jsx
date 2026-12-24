@@ -11,7 +11,6 @@ import { isIMEComposing } from '@plone/volto/helpers/Utils/Utils';
 
 import { Element, Leaf } from './render';
 
-import withTestingFeatures from './extensions/withTestingFeatures';
 import { makeEditor } from '@plone/volto-slate/utils/editor';
 import { toggleInlineFormat } from '@plone/volto-slate/utils/blocks';
 import { toggleMark } from '@plone/volto-slate/utils/marks';
@@ -194,8 +193,7 @@ class SlateEditor extends Component {
         try {
           Transforms.select(editor, Editor.end(editor, []));
         } catch (error) {
-          // Weird error only happening in Cypress
-          // Adding a try/catch
+          // Go on without a selection
           // eslint-disable-next-line no-console
           console.log(error);
         }
@@ -265,7 +263,6 @@ class SlateEditor extends Component {
       selected,
       placeholder,
       onKeyDown,
-      testingEditorRef,
       readOnly,
       className,
       renderExtensions = [],
@@ -295,15 +292,8 @@ class SlateEditor extends Component {
     }
     this.editor = editor;
 
-    if (testingEditorRef) {
-      testingEditorRef.current = editor;
-    }
-
-    // debug-values are `data-` HTML attributes in withTestingFeatures HOC
-
     return (
       <div
-        {...this.props['debug-values']}
         className={cx('slate-editor', {
           'show-toolbar': this.state.showExpandedToolbar,
           selected,
@@ -429,6 +419,4 @@ SlateEditor.defaultProps = {
 };
 
 // May be needed to wrap in React.memo(), it used to be wrapped in connect()
-export default __CLIENT__ && window?.Cypress
-  ? withTestingFeatures(SlateEditor)
-  : SlateEditor;
+export default SlateEditor;

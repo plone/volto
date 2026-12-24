@@ -80,8 +80,6 @@
         "**/*.test.jsx",
         "**/*.test.ts",
         "**/*.test.tsx",
-        "**/cypress/**/*.js",
-        "**/cypress/**/*.ts",
       ],
       "plugins": ["no-only-tests"],
       "rules": {
@@ -118,8 +116,6 @@
     "__DEBUG__": true,
     "__SSR__": true,
     "__SENTRY__": true,
-    "cy": true,
-    "Cypress": true,
     "socket": true,
     "webpackIsomorphicTools": true,
     "vitest": true,
