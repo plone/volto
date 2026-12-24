@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'fs';
 import path from 'path';
 import { svgLoader } from './vite-plugins/svg.mjs';
 import { fileURLToPath } from 'url';
@@ -60,6 +61,30 @@ const sharedPlugins = [
   }),
 ];
 
+const voltoSlateProject = {
+  extends: true,
+  test: {
+    name: 'volto-slate',
+    root: '../volto-slate',
+    isolate: true,
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: [
+      `${projectRoot}/test-setup-globals.js`,
+      `${projectRoot}/test-setup-config.jsx`,
+      `${projectRoot}/test-addons-loader.js`,
+    ],
+    globalSetup: `${projectRoot}/global-test-setup.js`,
+  },
+  resolve: {
+    alias: voltoSlateAliases,
+  },
+};
+
+// Add-ons load this config from their own folder, where the volto-slate folder
+// doesn't exist. Vitest 5 fails to start when the root of a project is missing.
+const hasVoltoSlate = existsSync(path.resolve(voltoSlateProject.test.root));
+
 export default defineConfig({
   plugins: sharedPlugins,
   resolve: {
@@ -87,26 +112,7 @@ export default defineConfig({
           globalSetup: `${projectRoot}/global-test-setup.js`,
         },
       },
-      // volto-slate project
-      {
-        extends: true,
-        test: {
-          name: 'volto-slate',
-          root: '../volto-slate',
-          isolate: true,
-          globals: true,
-          environment: 'jsdom',
-          setupFiles: [
-            `${projectRoot}/test-setup-globals.js`,
-            `${projectRoot}/test-setup-config.jsx`,
-            `${projectRoot}/test-addons-loader.js`,
-          ],
-          globalSetup: `${projectRoot}/global-test-setup.js`,
-        },
-        resolve: {
-          alias: voltoSlateAliases,
-        },
-      },
+      ...(hasVoltoSlate ? [voltoSlateProject] : []),
     ],
     snapshotFormat: { printBasicPrototype: false },
     coverage: {
