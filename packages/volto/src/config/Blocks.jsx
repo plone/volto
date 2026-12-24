@@ -398,6 +398,7 @@ const blocksConfig = {
     edit: EditHTMLBlock,
     schema: BlockSettingsSchema,
     blockSchema: HTMLBlockSchema,
+    disableEnter: true,
     restricted: false,
     mostUsed: false,
     sidebarTab: 0,
