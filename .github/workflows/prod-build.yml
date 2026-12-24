@@ -36,7 +36,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  CYPRESS_INSTALL_BINARY: 0
   node-version: 26.x
 
 jobs:

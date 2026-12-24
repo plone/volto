@@ -50,7 +50,7 @@ pnpm --filter @plone/<package> <script>
 - TypeScript is recommended for all new modules and features across the repository.
 - Refactoring existing code toward TypeScript during related changes is welcome, but it is not required.
 - Volto is still a mixed codebase: the app packages are not TypeScript-only, and `packages/volto` remains heavily JavaScript-based.
-- `packages/volto` uses Razzle, Less, Semantic UI, Storybook, and Playwright. The Cypress tests are deprecated: write new acceptance tests in Playwright. Do not rewrite workflows there as if it were a Vite library package.
+- `packages/volto` uses Razzle, Less, Semantic UI, Storybook, and Playwright. Write acceptance tests in Playwright. Do not rewrite workflows there as if it were a Vite library package.
 - The reusable libraries (`components`, `registry`) are progressively modernized and have stricter TypeScript-oriented validation.
 - For editor work, treat `packages/volto` and `packages/volto-slate` as one functional area; changes in one often require tests or fixtures in the other.
 - For docs or contributor guidance changes, validate with the docs targets in `Makefile` instead of package scripts.

@@ -15,7 +15,6 @@
   "@vitejs/plugin-react": "^5.2.0",
   "@vitest/coverage-v8": "^5.1.2",
   "@vitest/ui": "^5.1.2",
-  "cypress": "15.21.2",
   "esbuild": "0.25.12",
   "glob": "^15.0.9",
   "jsdom": "^28.1.0",

@@ -143,10 +143,6 @@ docs-test: docs-clean docs-linkcheckbroken docs-vale  ## Clean docs build, then 
 playwright-install: ## Install the browser that Playwright uses for acceptance tests
 	$(MAKE) -C "./packages/volto/" playwright-install
 
-.PHONY: cypress-install
-cypress-install: ## Install Cypress for acceptance tests (deprecated)
-	$(NODEBIN)/cypress install
-
 .PHONY: i18n
 i18n: ## Converts your po files into json to translate volto frontend
 	$(MAKE) -C "./packages/volto/" i18n

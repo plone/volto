@@ -13,13 +13,13 @@ test('adds the shared settings to an empty config', () => {
 test("keeps the project's own values over the shared ones", () => {
   const config = hooks.updateConfig({
     overrides: { 'left-pad': '1.3.0' },
-    allowBuilds: { cypress: false },
+    allowBuilds: { 'core-js': false },
   });
   assert.deepEqual(config.overrides, {
     ...settings.overrides,
     'left-pad': '1.3.0',
   });
-  assert.equal(config.allowBuilds.cypress, false);
+  assert.equal(config.allowBuilds['core-js'], false);
   assert.equal(config.allowBuilds.esbuild, true);
 });
 

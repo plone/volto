@@ -4,17 +4,16 @@ myst:
     "description": "Developer guidelines for acceptance tests."
     "property=og:description": "Developer guidelines for acceptance tests."
     "property=og:title": "Acceptance tests"
-    "keywords": "Volto, Plone, frontend, React, helper command, redux, acceptance, tests, Playwright, Cypress"
+    "keywords": "Volto, Plone, frontend, React, helper command, redux, acceptance, tests, Playwright"
 ---
 
 # Acceptance tests
 
 Volto uses [Playwright](https://playwright.dev/) for browser-based acceptance tests.
 
-```{deprecated} Volto 20
-Cypress is deprecated in favor of Playwright.
-Write new acceptance tests in Playwright.
-For the commands that Volto still provides for the Cypress tests of add-ons, see {ref}`acceptance-tests-cypress-label`.
+```{versionchanged} Volto 20
+Volto no longer uses or provides Cypress.
+See {ref}`upgrade-20-cypress-label`.
 ```
 
 There are a number of tests available covering all the configuration use cases.
@@ -173,90 +172,3 @@ const token = await page.evaluate(
 Volto does this when `window.__VOLTO_ACCEPTANCE__` is `true` before the page loads.
 Volto's `test` sets it for you.
 In the tests of your add-on, set it with `page.addInitScript`.
-
-
-(acceptance-tests-cypress-label)=
-
-## Cypress tests
-
-```{deprecated} Volto 20
-Cypress, and the commands in {file}`packages/volto/cypress/support/commands.js`, are deprecated.
-```
-
-Volto's own tests no longer use Cypress, except those for Guillotina, which CI does not run.
-The commands stay in Volto 20, so that the existing Cypress tests of your add-ons keep running.
-
-
-### Helper commands
-
-There are some helper commands in {file}`packages/volto/cypress/support/commands.js` written by Volto contributors and made available for the acceptance tests using Cypress.
-
-The following is an example of commands used in tests:
-
-```js
-  beforeEach(() => {
-    cy.autologin();
-    cy.createContent({
-      contentType: 'Document',
-      contentId: 'my-page-1',
-      contentTitle: 'My Page-1',
-      allow_discussion: true,
-    });
-    cy.visit('/contents');
-  });
-```
-
-`cy.autologin` and `cy.createContent` are commands that will auto login, then create the entered content before each test will run.
-This makes it easier to focus on the `act` and `assert` actions of the tests that make use of this test hook.
-
-
-### Access history, Redux store, and settings in Cypress
-
-We expose the history, {term}`Redux` store, and settings from the app so we can easily access them and execute actions (like navigate using the router), dispatch Redux actions, or change app settings "on the fly".
-
-
-#### Navigate using React router
-
-You can navigate using the React router without reloading the page with the following command:
-
-```js
-cy.navigate('/events');
-```
-
-
-#### Redux store
-
-You can access the Redux store and check for specific states and dispatch actions as shown:
-
-```js
-import { updateIntl } from 'react-intl-redux';
-import deLocales from '../../locales/de.json';
-
-const dispatch = action =>
-  cy
-    .window()
-    .its('store')
-    .invoke('dispatch', action);
-
-dispatch(
-  updateIntl({
-    locale: 'de',
-    messages: deLocales,
-  }),
-);
-```
-
-```{seealso}
-[Testing Redux Store](https://www.cypress.io/blog/testing-redux-store)
-```
-
-
-#### Volto settings
-
-You can modify the main Volto settings on the fly.
-
-```js
-cy.settings().then(settings => {
-  settings.supportedLanguages = ['de', 'en'];
-});
-```
