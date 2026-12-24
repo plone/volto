@@ -16,22 +16,9 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
 
-    - name: Cache Cypress Binary
-      id: cache-cypress-binary
-      uses: actions/cache@v5
-      with:
-        path: ~/.cache/Cypress
-        key: binary-${{ inputs.node-version }}-${{ hashFiles('pnpm-lock.yaml', 'package.json') }}
-
     - name: Install Volto dependencies
       shell: bash
       run: make install
-
-    - name: Install Cypress if not in cache
-      if: steps.cache-cypress-binary.outputs.cache-hit != 'true'
-      shell: bash
-      working-directory: packages/volto
-      run: make cypress-install
 
 inputs:
   node-version:

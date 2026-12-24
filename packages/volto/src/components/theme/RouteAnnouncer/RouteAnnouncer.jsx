@@ -1,12 +1,29 @@
 import { useEffect, useState } from 'react';
 
+/**
+ * Remove the focus that is left from the previous page, for example on the link
+ * that the user clicked. Forms focus their first field when they open, and that
+ * can happen before the title of the page changes, so leave their fields alone.
+ */
+function resetFocus() {
+  const element = document.activeElement;
+  if (
+    element?.matches(
+      'main :is(input, textarea, select, [contenteditable="true"])',
+    )
+  ) {
+    return;
+  }
+  element?.blur();
+}
+
 function RouteAnnouncer() {
   const [pageTitle, setPageTitle] = useState('');
 
   useEffect(() => {
     function updatePage(title) {
       setPageTitle(title);
-      document.activeElement.blur();
+      resetFocus();
     }
     function handlePop(event) {
       const pageTitle = event.target.document.title;
