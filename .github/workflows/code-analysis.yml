@@ -85,9 +85,6 @@ jobs:
       - name: Volto Stylelint check
         run: pnpm --filter @plone/volto stylelint
 
-      - name: Components Stylelint check
-        run: pnpm --filter @plone/components stylelint
-
   i18n:
     name: i18n
     runs-on: ubuntu-latest
@@ -128,9 +125,6 @@ jobs:
           node-version: ${{ env.node-version }}
 
       - run: pnpm i
-
-      - name: Build packages
-        run: make build-deps
 
       - name: Build @plone/volto types
         run: pnpm --filter @plone/volto build:types

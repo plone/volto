@@ -76,7 +76,6 @@ clean: ## Clean development environment
 .PHONY: install
 install: ## Set up development environment
 	pnpm i
-	make build-deps
 
 ##### Documentation
 
@@ -147,18 +146,6 @@ playwright-install: ## Install the browser that Playwright uses for acceptance t
 .PHONY: cypress-install
 cypress-install: ## Install Cypress for acceptance tests (deprecated)
 	$(NODEBIN)/cypress install
-
-packages/registry/dist: $(shell find packages/registry/src -type f)
-	pnpm build:registry
-
-packages/components/dist: $(shell find packages/components/src -type f)
-	pnpm build:components
-
-.PHONY: build-deps
-build-deps: packages/registry/dist packages/components/dist ## Build dependencies
-
-.PHONY: build-all-deps
-build-all-deps: packages/registry/dist packages/components/dist ## Build all dependencies
 
 .PHONY: i18n
 i18n: ## Converts your po files into json to translate volto frontend
