@@ -49,7 +49,9 @@ context('Listing block tests', () => {
         .type('listingBlockVariationWithFullobjectsAndData{enter}');
 
       // Add Type criteria filter to force a call of getQueryStringResults
-      cy.get('.querystring-widget .fields').contains('Add criteria').click();
+      cy.get('.querystring-widget .fields')
+        .contains('.react-select__control', 'Add criteria')
+        .click();
       cy.get(
         '.querystring-widget .fields:first-of-type .field:first-of-type .react-select__menu .react-select__option',
       )
@@ -94,7 +96,9 @@ context('Listing block tests', () => {
         .type('listingBlockVariationWithFullobjectsButNoData{enter}');
 
       // Add Type criteria filter to force a call of getQueryStringResults
-      cy.get('.querystring-widget .fields').contains('Add criteria').click();
+      cy.get('.querystring-widget .fields')
+        .contains('.react-select__control', 'Add criteria')
+        .click();
       cy.get(
         '.querystring-widget .fields:first-of-type .field:first-of-type .react-select__menu .react-select__option',
       )

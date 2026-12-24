@@ -50,18 +50,18 @@ describe('ControlPanel: Dexterity Content-Types Schema', () => {
     cy.get(
       '[data-rbd-draggable-id="color"] .toolbar button[aria-label="Edit"]',
     ).click();
-    cy.get('.modal .react-select-container')
-      .click()
-      .type('Specifications{enter}');
+    cy.get('.modal .react-select-container .react-select__input').type(
+      'Specifications{enter}',
+    );
     cy.get('.modal textarea[id="field-values"]').type(
       'Blue{enter}Red{enter}Green',
     );
     cy.get('.modal label[for="field-required"]').click();
     cy.get('.modal .actions button[aria-label="Save"]').click();
     cy.get('[data-rbd-draggable-id="Specifications"]').click();
-    cy.get('.react-select-container[id="field-color"]')
-      .click()
-      .type('Red{enter}');
+    cy.get(
+      '.react-select-container[id="field-color"] .react-select__input',
+    ).type('Red{enter}');
 
     // Save
     cy.get('#toolbar-save').click();
@@ -74,9 +74,9 @@ describe('ControlPanel: Dexterity Content-Types Schema', () => {
     cy.get('#toolbar-add-bike').click();
     cy.get('input[name="title"]').type('Kona').should('have.value', 'Kona');
     cy.get('.formtabs button').contains('Specifications').click();
-    cy.get('.react-select-container[id="field-color"]')
-      .click()
-      .type('Green{enter}');
+    cy.get(
+      '.react-select-container[id="field-color"] .react-select__input',
+    ).type('Green{enter}');
 
     // then a new bike has been created
     cy.get('#toolbar-save').click();

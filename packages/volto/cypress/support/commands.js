@@ -955,7 +955,9 @@ Cypress.Commands.add('configureListingWith', (contentType) => {
   cy.get('.sidebar-container .tabs-wrapper .menu .item')
     .contains('Block')
     .click();
-  cy.get('.querystring-widget .fields').contains('Add criteria').click();
+  cy.get('.querystring-widget .fields')
+    .contains('.react-select__control', 'Add criteria')
+    .click();
   cy.get(
     '.querystring-widget .fields:first-of-type .field:first-of-type .react-select__menu .react-select__option',
   )
@@ -976,12 +978,16 @@ Cypress.Commands.add(
   'addLocationQuerystring',
   (option = 'Relative path', value) => {
     cy.get('.block-editor-listing').click();
-    cy.get('.querystring-widget .fields').contains('Add criteria').click();
+    cy.get('.querystring-widget .fields')
+      .contains('.react-select__control', 'Add criteria')
+      .click();
     cy.get('.querystring-widget .react-select__menu .react-select__option')
       .contains('Location')
       .click();
 
-    cy.get('.querystring-widget .fields').contains('Absolute path').click();
+    cy.get('.querystring-widget .fields')
+      .contains('.react-select__control', 'Absolute path')
+      .click();
     cy.get(
       '.querystring-widget .fields .react-select__menu .react-select__option',
     )

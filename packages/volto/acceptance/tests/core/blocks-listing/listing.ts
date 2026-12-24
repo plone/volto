@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect } from '../../test';
 import { createContent } from '../../content';
 import { addBlockFromSlashMenu } from '../../blocks';
@@ -30,6 +30,14 @@ export async function editListing(page: Page, path = '/my-page') {
 // distributions based on kitconcept.core.
 export const PATH_CRITERION = /^(Location|Path)$/;
 
+// The input of the select covers its text, so a click on the text itself fails
+async function openSelect(container: Locator, text: string) {
+  await container
+    .locator('.react-select__control')
+    .filter({ hasText: text })
+    .click();
+}
+
 export async function addCriterion(page: Page, name: string | RegExp) {
   await page
     .locator('.block-editor-listing')
@@ -40,7 +48,7 @@ export async function addCriterion(page: Page, name: string | RegExp) {
     .getByText('Block', { exact: true })
     .click();
   const query = page.locator('.querystring-widget');
-  await query.getByText('Add criteria', { exact: true }).click();
+  await openSelect(query, 'Add criteria');
   await query
     .locator('.react-select__option')
     .getByText(name, { exact: true })
@@ -60,7 +68,7 @@ export async function typeCriterion(page: Page, type: string) {
 }
 export async function relativeLocation(page: Page) {
   const row = await addCriterion(page, PATH_CRITERION);
-  await row.getByText('Absolute path', { exact: true }).click();
+  await openSelect(row, 'Absolute path');
   await row
     .locator('.react-select__option')
     .getByText('Relative path', { exact: true })

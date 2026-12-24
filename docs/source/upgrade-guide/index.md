@@ -105,12 +105,16 @@ If your add-on declares any of them in its {file}`package.json`, set the same ve
 :   The text input has the role `combobox` instead of `textbox`, and the generated class names that start with `css-` changed.
     Update the tests and snapshots that depend on them.
     The class names that start with `react-select` didn't change, except that `react-select__input` is now on the `<input>` element itself.
+    The input now covers the placeholder and the value, so Cypress and Playwright can't click on their text.
+    Click on `.react-select__control` instead, and type in `.react-select__input`.
     See the [`react-select` upgrade guide](https://react-select.com/upgrade).
 
 `react-toastify` 11
 :   `toast.success()` and the other functions keep working.
     -   Replace `toast.POSITION.BOTTOM_CENTER` with `"bottom-center"`, and the same for the other positions.
     -   Remove `transition: null` from the options of a toast, to use the transition of Volto.
+    -   `toast.update()` has no effect on a toast that is closing.
+        If a toast has a link to a page that updates the same toast, stop the propagation of the click on the link, so that the click doesn't close the toast.
     -   `react-toastify` adds its styles by itself.
         Don't import {file}`ReactToastify.css` in your theme, because Less can't compile it.
     -   The element `.Toastify__toast-body` no longer exists.
