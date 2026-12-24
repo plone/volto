@@ -394,7 +394,8 @@
       "files": [
         "**/*.test.{js,jsx,ts,tsx}",
         "**/__mocks__/**",
-        "**/cypress/**/*.{js,ts}"
+        "**/cypress/**/*.{js,ts}",
+        "**/acceptance/**/*.{js,ts}"
       ],
       "plugins": ["jest"],
       "env": {
@@ -426,6 +427,12 @@
       ],
       "rules": {
         "react/forbid-elements": "off"
+      }
+    },
+    {
+      "files": ["**/acceptance/**/*.{js,ts}"],
+      "rules": {
+        "react-hooks/rules-of-hooks": "off"
       }
     }
   ]

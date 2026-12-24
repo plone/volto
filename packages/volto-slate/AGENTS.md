@@ -13,7 +13,7 @@ This file applies only to `packages/volto-slate` and its subdirectories.
 - Refactoring touched code toward TypeScript is welcome, but not required.
 - Treat changes here as editor-platform changes, not isolated component tweaks.
 - Preserve serialization, deserialization, and editor schema expectations.
-- When changing editor behavior, check whether fixtures, Cypress flows, or Volto-side block/editor integrations also need updates.
+- When changing editor behavior, check whether fixtures, acceptance tests, or Volto-side block/editor integrations also need updates.
 - Avoid introducing APIs that bypass existing Volto editor configuration patterns unless the task explicitly calls for it.
 
 ## Validation

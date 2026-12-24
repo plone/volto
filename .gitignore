@@ -47,6 +47,7 @@ locales/*.json
 .vscode/settings.json
 
 # Tests
+.vitest
 /tests/bin
 /tests/develop-eggs
 /tests/parts
@@ -60,6 +61,7 @@ selenium-screenshot-*.png
 /selenium/
 cypress/videos/
 cypress/screenshots
+playwright-report/
 /styles/Microsoft
 
 # Local environment setup
