@@ -4,7 +4,7 @@
  */
 
 import Cookies from 'universal-cookie';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import compact from 'lodash/compact';
 import flatten from 'lodash/flatten';
 import union from 'lodash/union';

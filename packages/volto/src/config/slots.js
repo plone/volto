@@ -5,9 +5,7 @@ import { isCmsUi } from '@plone/volto/helpers/Url/Url';
 
 const InjectPloneComponentsCSS = loadable(
   () =>
-    import(
-      '@plone/volto/components/theme/InjectPloneComponentsCSS/InjectPloneComponentsCSS'
-    ),
+    import('@plone/volto/components/theme/InjectPloneComponentsCSS/InjectPloneComponentsCSS'),
   { fallback: null },
 );
 

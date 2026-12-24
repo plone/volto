@@ -4,7 +4,7 @@ import uniqBy from 'lodash/uniqBy';
 import debounce from 'lodash/debounce';
 import { useIntl } from 'react-intl';
 import { useSelector, useDispatch, shallowEqual } from 'react-redux';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { toast } from 'react-toastify';
 import { Button, Checkbox } from 'semantic-ui-react';
 import { messages } from '@plone/volto/helpers/MessageLabels/MessageLabels';

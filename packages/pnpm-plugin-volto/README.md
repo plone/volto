@@ -50,7 +50,7 @@ With the `pnpm` field removed, pnpm 10 pins config dependencies to an exact vers
 
 The settings live in [`settings.json`](./settings.json):
 
-- `overrides`: version overrides that Volto needs, including security fixes for transitive dependencies. There are none at the moment.
+- `overrides`: version overrides that Volto needs, including security fixes for transitive dependencies.
 - `allowBuilds`: packages whose install scripts must run (`true`) or must not run (`false`).
 - `publicHoistPattern`: packages hoisted to the root `node_modules`, so that tools such as ESLint, Prettier and Stylelint find their plugins.
 

@@ -41,6 +41,9 @@
     "types",
     "**/*.test.js",
     "**/*.test.tsx",
-    "**/*.test.ts"
+    "**/*.test.ts",
+    "**/*.stories.js",
+    "**/*.stories.jsx",
+    "**/*.stories.tsx"
   ]
 }

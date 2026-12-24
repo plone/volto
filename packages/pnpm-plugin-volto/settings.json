@@ -1,5 +1,13 @@
 {
-  "overrides": {},
+  "overrides": {
+    "css-select@5>css-what": "^8.1.0",
+    "css-select@5>domutils": "^4.1.0",
+    "css-select@6>css-what": "^8.1.0",
+    "css-select@6>domutils": "^4.1.0",
+    "svgo>css-what": "^8.1.0",
+    "fork-ts-checker-webpack-plugin@9>minimatch": "^11.0.10",
+    "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
+  },
   "allowBuilds": {
     "@parcel/watcher": false,
     "@tailwindcss/oxide": true,
