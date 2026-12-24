@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 /**
  * i18n script.
  * @module scripts/i18n

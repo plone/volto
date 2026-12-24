@@ -25,6 +25,7 @@
   },
   "publicHoistPattern": [
     "*eslint*",
+    "*oxlint*",
     "*prettier*",
     "*stylelint*",
     "*cypress*",

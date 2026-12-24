@@ -1,4 +1,3 @@
-/* eslint no-console: ["error", { allow: ["error"] }] */
 import isEqual from 'lodash/isEqual';
 import React from 'react';
 import { useDispatch } from 'react-redux';
@@ -31,6 +30,7 @@ const PluginEditor = (props) => {
   const active = getActiveElement(editor);
 
   if (!active) {
+    // eslint-disable-next-line no-console
     console.error('Active element not found, this will crash');
   }
   const [elementNode] = active;

@@ -201,6 +201,7 @@ export const renderLinkElement = (tagName) => {
               }
               `}
             </style>
+            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <svg
               {...linkSVG.attributes}
               dangerouslySetInnerHTML={{ __html: linkSVG.content }}
