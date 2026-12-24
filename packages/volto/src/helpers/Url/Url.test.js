@@ -599,6 +599,17 @@ describe('Url', () => {
         expect(stripSubpathPrefix('/site')).toBe('');
       });
 
+      it('handles a querystring or a hash right after the subpath prefix', () => {
+        expect(stripSubpathPrefix('/site?expand=actions')).toBe(
+          '?expand=actions',
+        );
+        expect(stripSubpathPrefix('/site#main')).toBe('#main');
+      });
+
+      it('leaves URLs that only share the start with the prefix unchanged', () => {
+        expect(stripSubpathPrefix('/site-news')).toBe('/site-news');
+      });
+
       it('handles empty subpath prefix', () => {
         settings.subpathPrefix = '';
         expect(stripSubpathPrefix('/some-page')).toBe('/some-page');
