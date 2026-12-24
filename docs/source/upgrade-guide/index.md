@@ -64,6 +64,36 @@ If your add-ons import any of the following packages, or customize a Volto compo
 :   Volto didn't use them, and doesn't depend on them anymore.
     Add them to your add-on's dependencies if you use them.
 
+### `react-intl` 7
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses `react-intl` 7, instead of version 3.
+Components that use `injectIntl`, `useIntl`, `defineMessages`, and `FormattedMessage` keep working, and the translation files and the `i18n` command don't change.
+Check your add-ons for the following cases.
+
+-   `FormattedHTMLMessage` and `formatHTMLMessage` are gone.
+    Use `FormattedMessage` with a function for each tag instead.
+-   The function for a tag gets the content as a single array, instead of several arguments.
+
+    ```diff
+    -values={{ strong: (...chunks) => <strong>{chunks}</strong> }}
+    +values={{ strong: (chunks) => <strong>{chunks}</strong> }}
+    ```
+
+-   If a message has literal HTML tags that you don't want to replace, pass `ignoreTag`.
+    Otherwise `react-intl` logs an error, and a message with an unclosed tag isn't translated.
+
+    ```jsx
+    <FormattedMessage id="Paste the <iframe> code" defaultMessage="Paste the <iframe> code" ignoreTag />
+    ```
+
+    ```js
+    intl.formatMessage(messages.placeholder, undefined, { ignoreTag: true });
+    ```
+
+If your add-on declares `react-intl` in its {file}`package.json`, set the version to `7.1.14`, the same one as Volto, so that your project installs only one copy.
+
 ### Storybook 11
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
