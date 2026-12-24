@@ -14,8 +14,7 @@ Volto uses [Playwright](https://playwright.dev/) for browser-based acceptance te
 ```{deprecated} Volto 20
 Cypress is deprecated in favor of Playwright.
 Write new acceptance tests in Playwright.
-Some of Volto's own suites still use Cypress until they are migrated.
-See {ref}`acceptance-tests-cypress-label`.
+For the commands that Volto still provides for the Cypress tests of add-ons, see {ref}`acceptance-tests-cypress-label`.
 ```
 
 There are a number of tests available covering all the configuration use cases.
@@ -95,6 +94,19 @@ The tests read the following environment variables.
     The default is `http://127.0.0.1:55001/plone`.
 
 
+### Other test suites
+
+Some suites need their own configuration of the backend and frontend.
+Each suite is a project in {file}`packages/volto/playwright.config.ts`, with its tests in {file}`packages/volto/acceptance/tests`.
+
+-   `coresandbox` tests Volto using configuration and elements that are not present in vanilla Volto.
+-   `multilingual` tests the multilingual support of Volto.
+-   `working-copy` tests the working copy feature of Volto.
+
+There are convenience commands to start the servers and run the tests of each suite, such as `make multilingual-acceptance-test`.
+See {file}`Makefile` at the root of the repository for more information.
+
+
 ## Write new acceptance tests
 
 Go to the folder {file}`packages/volto/acceptance/tests/core` to see existing tests.
@@ -132,6 +144,21 @@ test('shows the page in the folder contents', async ({ page }) => {
 ```
 
 
+### Use the helpers in an add-on
+
+The acceptance tests of an add-on can import Volto's helpers from the checkout of Volto in its {file}`core` folder.
+
+```ts
+import { createContent } from '@plone/volto/acceptance/tests/content';
+import { login } from '@plone/volto/acceptance/tests/login';
+import { expect, test } from '@plone/volto/acceptance/tests/test';
+```
+
+The modules {file}`test.ts`, {file}`login.ts`, and {file}`content.ts`, and their exports `test`, `expect`, `login`, and `createContent`, are meant for add-ons and stay stable.
+Other helpers can change without notice.
+The release of `@plone/volto` on npm does not include them.
+
+
 ### Access history, Redux store, and settings
 
 In acceptance tests, Volto exposes the history as `window.appHistory`, the {term}`Redux` store as `window.store`, and the settings as `window.settings`.
@@ -156,21 +183,8 @@ In the tests of your add-on, set it with `page.addInitScript`.
 Cypress, and the commands in {file}`packages/volto/cypress/support/commands.js`, are deprecated.
 ```
 
-The following of Volto's test suites still use Cypress.
-
--   Core control panels and Volto Slate, in {file}`packages/volto/cypress/tests/core`
--   Multilingual (`multilingual` tests the multilingual support of Volto)
--   Working Copy (`workingCopy` tests the working copy feature of Volto)
--   Core Sandbox (`coresandbox` tests Volto using configuration and elements that are not present in vanilla Volto)
-
-Install Cypress with `make cypress-install`, then start it for the core suites with the following command.
-
-```shell
-make cypress-acceptance-test
-```
-
-There are convenience commands for the other suites.
-See `Makefile` at the root of the repository for more information.
+Volto's own tests no longer use Cypress, except those for Guillotina, which CI does not run.
+The commands stay in Volto 20, so that the existing Cypress tests of your add-ons keep running.
 
 
 ### Helper commands

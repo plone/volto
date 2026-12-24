@@ -69,10 +69,12 @@ for (const { type, id, fill } of contentTypes) {
     await page.locator(`#toolbar-add-${id}`).click();
     await fill(page);
     await page.locator('#toolbar-save').click();
-    await expect(page.locator('.documentFirstHeading')).toHaveText(
-      `Test ${type}`,
-    );
+    // The title in the editor has the same class, so look for it in the view.
+    // The event view has another copy for mobile, which is hidden here.
     await expect(page.locator('#toolbar-save')).toHaveCount(0);
+    await expect(
+      page.locator('#view .documentFirstHeading').filter({ visible: true }),
+    ).toHaveText(`Test ${type}`);
     await expectNoAccessibilityViolations(page);
   });
 }
