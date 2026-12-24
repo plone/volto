@@ -1,4 +1,4 @@
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 import https from 'https';
 import { execSync } from 'child_process';
 

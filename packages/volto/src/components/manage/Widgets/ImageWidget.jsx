@@ -287,6 +287,7 @@ const UnconnectedImageInput = (props) => {
   );
 
   return imageValue ? (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       className="image-upload-widget-image"
       onClick={onFocus}
@@ -316,6 +317,7 @@ const UnconnectedImageInput = (props) => {
       )}
     </div>
   ) : (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       className="image-upload-widget"
       onClick={onFocus}

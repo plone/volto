@@ -71,7 +71,7 @@ const defaultTimeDateOnly = {
   second: 0,
 };
 
-const DatetimeWidgetComponent = (props) => {
+export const DatetimeWidgetComponent = (props) => {
   const {
     id,
     resettable,
