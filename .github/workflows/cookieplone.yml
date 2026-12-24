@@ -17,6 +17,11 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.13"
+  # Use the templates and the version of Volto 20, which has no release yet.
+  # Remove both, and the step that uses the plugin of the checkout, once Volto 20
+  # is released: the version then comes from `packages/volto/package.json`.
+  COOKIEPLONE_REPOSITORY_TAG: volto20
+  VOLTO_VERSION: 20.0.0-alpha.0
 
 jobs:
   volto:
@@ -47,7 +52,33 @@ jobs:
       - name: Generate Cookieplone-based frontend addon
         run: |
           pipx install cookieplone
-          pipx run --no-cache cookieplone frontend_addon --no-input volto_version=${{ steps.vars.outputs.volto-version }}
+          pipx run --no-cache cookieplone frontend_addon --no-input volto_version=${{ env.VOLTO_VERSION }}
+
+      # There is no tag or `@plone/pnpm-plugin-volto` release for Volto 20 yet
+      - name: Use the unreleased Volto 20 in the generated package
+        working-directory: ${{env.project-directory}}
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+
+          const mrs = JSON.parse(fs.readFileSync('mrs.developer.json', 'utf8'));
+          delete mrs.core.tag;
+          mrs.core.branch = 'volto20';
+          fs.writeFileSync('mrs.developer.json', JSON.stringify(mrs, null, 2));
+
+          const workspace = fs
+            .readFileSync('pnpm-workspace.yaml', 'utf8')
+            .replace(/^configDependencies:\n(  .*\n)+/m, '')
+            .replace(/^minimumReleaseAgeExclude:\n(  .*\n?)+/m, '');
+          fs.writeFileSync(
+            'pnpm-workspace.yaml',
+            `${workspace}
+          pnpmfile:
+            - .pnpmfile.cjs
+            - core/packages/pnpm-plugin-volto/pnpmfile.cjs
+          `,
+          );
+          EOF
 
       - name: Install generated package
         working-directory: ${{env.project-directory}}

@@ -7,9 +7,8 @@ import VocabularyTermsWidget from './VocabularyTermsWidget';
 vi.mock('@plone/volto/helpers/Loadable/Loadable');
 vi.mock('@plone/volto/components/manage/Form');
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 });
 

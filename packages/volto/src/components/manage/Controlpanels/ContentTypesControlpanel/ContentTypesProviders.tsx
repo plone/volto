@@ -93,8 +93,7 @@ export default function ContentTypesProviders({
   const stateColors = useMemo(
     () =>
       config.settings.workflowStateColors as
-        | Record<string, StateColor>
-        | undefined,
+        Record<string, StateColor> | undefined,
     [],
   );
 

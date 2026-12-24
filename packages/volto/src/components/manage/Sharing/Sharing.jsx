@@ -23,7 +23,7 @@ import {
   Segment,
   Table,
 } from 'semantic-ui-react';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { FormattedMessage, defineMessages, injectIntl } from 'react-intl';
 
 import {

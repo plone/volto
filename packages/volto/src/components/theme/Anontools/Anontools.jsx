@@ -16,7 +16,6 @@ const Anontools = () => {
       <Menu pointing secondary floated="right">
         <Menu.Item>
           <Link
-            aria-label="login"
             to={`/login${
               content?.['@id']
                 ? `?return_url=${flattenToAppURL(content['@id'])}`
@@ -28,7 +27,7 @@ const Anontools = () => {
         </Menu.Item>
         {settings.showSelfRegistration && (
           <Menu.Item>
-            <Link aria-label="register" to="/register">
+            <Link to="/register">
               <FormattedMessage id="Register" defaultMessage="Register" />
             </Link>
           </Menu.Item>

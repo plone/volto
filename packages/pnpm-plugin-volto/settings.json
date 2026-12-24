@@ -3,7 +3,14 @@
     "@plone/components": "5.0.0-alpha.10",
     "@plone/quanta": "1.0.0-alpha.11",
     "@plone/registry": "4.0.0-alpha.13",
-    "@plone/types": "3.0.0-alpha.18"
+    "@plone/types": "3.0.0-alpha.18",
+    "css-select@5>css-what": "^8.1.0",
+    "css-select@5>domutils": "^4.1.0",
+    "css-select@6>css-what": "^8.1.0",
+    "css-select@6>domutils": "^4.1.0",
+    "svgo>css-what": "^8.1.0",
+    "fork-ts-checker-webpack-plugin@9>minimatch": "^11.0.10",
+    "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
   },
   "allowBuilds": {
     "@parcel/watcher": false,

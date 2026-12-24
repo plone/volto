@@ -5,7 +5,7 @@
 import { useEffect, type RefObject } from 'react';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { Link, useLocation } from 'react-router-dom';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import cx from 'classnames';
 import { useIntl, defineMessages } from 'react-intl';
 import type { AnyAction } from 'redux';

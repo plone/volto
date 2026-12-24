@@ -7,7 +7,7 @@ import React, { Component } from 'react';
 import { defineMessages, injectIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { connect } from 'react-redux';
 import { compose } from 'redux';
 import doesNodeContainClick from 'semantic-ui-react/dist/commonjs/lib/doesNodeContainClick';

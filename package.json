@@ -30,10 +30,10 @@
     "update:browserlist": "pnpm --filter @plone/volto add caniuse-lite && pnpm --filter @plone/volto remove caniuse-lite"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "husky": "^9.0.11",
-    "lint-staged": "^15.2.2",
-    "typescript": "^5.7.3"
+    "concurrently": "^10.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.30.1"
 }

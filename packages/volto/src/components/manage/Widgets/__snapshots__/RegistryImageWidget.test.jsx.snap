@@ -30,6 +30,7 @@ exports[`RegistryImageWidget > renders a file widget component with value 1`] = 
         >
           <div
             class="file-widget-dropzone"
+            role="button"
             tabindex="0"
           >
             <img
@@ -122,6 +123,7 @@ exports[`RegistryImageWidget > renders an empty file widget component 1`] = `
         >
           <div
             class="file-widget-dropzone"
+            role="button"
             tabindex="0"
           >
             <div

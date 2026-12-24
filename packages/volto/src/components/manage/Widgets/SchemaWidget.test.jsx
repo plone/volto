@@ -7,9 +7,8 @@ import SchemaWidget from './SchemaWidget';
 
 vi.mock('@plone/volto/helpers/Loadable/Loadable');
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 });
 
