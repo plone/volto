@@ -77,6 +77,20 @@ The following changes are the most likely to affect the tests of an add-on.
 
 For the other changes, see the [Vitest 5 migration guide](https://github.com/vitest-dev/vitest/blob/v5.1.2/docs/guide/migration/index.md).
 
+### Cypress is deprecated in favor of Playwright
+```{deprecated} Volto 20
+```
+
+Volto now uses [Playwright](https://playwright.dev/) for its acceptance tests.
+The Cypress commands that Volto provides in `@plone/volto/cypress` are deprecated, and a future major version will remove them.
+They still work in Volto 20, so your existing Cypress tests keep running, but write new acceptance tests in Playwright.
+
+If you work on Volto itself, `make acceptance-test`, `make ci-acceptance-test`, `make deployment-acceptance-test`, and `make subpath-acceptance-test` now run Playwright.
+
+```{seealso}
+{doc}`../contributing/acceptance-tests`
+```
+
 (volto-upgrade-guide-19.x.x)=
 
 ## Upgrading to Volto 19.x.x

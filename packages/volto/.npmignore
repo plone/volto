@@ -23,6 +23,11 @@ cypress/tests
 cypress/screenshots
 cypress/videos
 
+# Playwright
+acceptance
+playwright.config.ts
+playwright-report
+
 # Tests
 __tests__/
 *.snap

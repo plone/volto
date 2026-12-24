@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { existsSync } from 'fs';
 import path from 'path';
@@ -101,6 +101,8 @@ export default defineConfig({
         test: {
           name: 'volto',
           root: '.',
+          // The Playwright acceptance tests share the `*.test.ts` file name.
+          exclude: [...configDefaults.exclude, 'acceptance/**'],
           isolate: true,
           globals: true,
           environment: 'jsdom',
