@@ -64,6 +64,7 @@
   },
   "devDependencies": {
     "jsdom": "catalog:",
+    "vite": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {

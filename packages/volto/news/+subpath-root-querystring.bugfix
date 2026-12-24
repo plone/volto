@@ -1,0 +1,1 @@
+Strip the subpath prefix from API requests for the site root that carry a querystring. The server requested `/foo?expand=…` from the backend, got a 404, and rendered the root `/contents`, `/edit`, and similar views without their content. @sneridagh

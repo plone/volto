@@ -15,6 +15,7 @@ publicHoistPattern:
   - '*prettier*'
   - '*stylelint*'
   - '*cypress*'
+  - '*playwright*'
 
 # Security fixes for transitive dependencies of packages that haven't released
 # an update yet. Keep them in sync with `packages/pnpm-plugin-volto/settings.json`,
