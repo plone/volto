@@ -10,7 +10,6 @@ import {
   type ContentTypeTab,
   type ContentTypesDriver,
 } from '@plone/controlpanels';
-import '@plone/controlpanels/dist/controlpanels.css';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import { useClient } from '@plone/volto/hooks';

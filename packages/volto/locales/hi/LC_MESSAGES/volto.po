@@ -1050,7 +1050,6 @@ msgstr "तारीख (नवीनतम पहले)"
 #: components/manage/Contents/ContentsRenameModal
 #: components/manage/Contents/ContentsTagsModal
 #: components/manage/Contents/ContentsWorkflowModal
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/Preferences/ChangePassword
 #: components/manage/Preferences/PersonalPreferences
 #: components/manage/Widgets/BlockWidth
@@ -1487,7 +1486,6 @@ msgstr "एन्ट्रीज़"
 #: components/manage/Controlpanels/AddonsControlpanel
 #: components/manage/Controlpanels/ContentTypeSchema
 #: components/manage/Controlpanels/Controlpanel
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/Edit/Edit
 #: components/manage/Form/InlineForm
 #: components/manage/Toolbar/More
@@ -1603,11 +1601,6 @@ msgstr "दाएँ ओर विशेषताएं"
 #: config/Blocks
 msgid "Facets on top"
 msgstr "ऊपर विशेषताएं"
-
-#. Default: "Failed to undo transactions"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Failed To Undo Transactions"
-msgstr "लेन-देन को वापस लेने में विफल"
 
 #. Default: "Field"
 #: components/manage/Blocks/Search/schema
@@ -2540,21 +2533,6 @@ msgstr "समाचार आइटम देखें"
 msgid "No"
 msgstr "नहीं"
 
-#. Default: "No transactions found"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "No Transactions Found"
-msgstr "कोई लेन-देन नहीं मिला"
-
-#. Default: "No transactions selected"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "No Transactions Selected"
-msgstr "कोई लेन-देन चयनित नहीं है"
-
-#. Default: "No transactions selected to do undo"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "No Transactions Selected To Do Undo"
-msgstr "कोई लेन-देन चयनित नहीं है जिसे वापस किया जा सके"
-
 #. Default: "No Video selected"
 #: components/manage/Blocks/Video/VideoSidebar
 msgid "No Video selected"
@@ -2679,11 +2657,6 @@ msgstr "कोई नहीं"
 #: components/manage/Contents/ContentsItem
 msgid "Not available"
 msgstr "कोई नहीं"
-
-#. Default: "Note"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Note"
-msgstr "ध्यान दें"
 
 #. Default: "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 #: components/manage/Controlpanels/Users/UsersControlpanel
@@ -3687,11 +3660,6 @@ msgstr "कुछ संबंध टूटे हुए हैं। कृप�
 msgid "Sorry, something went wrong with your request"
 msgstr "क्षमा करें, आपकी अनुरोध में कुछ गलत हो गया है"
 
-#. Default: "Sort by"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Sort By"
-msgstr "क्रमबद्ध करें द्वारा"
-
 #. Default: "Sort by:"
 #: components/theme/Search/Search
 msgid "Sort By:"
@@ -3708,16 +3676,6 @@ msgstr "क्रमबद्ध करें द्वारा"
 #: components/manage/Blocks/Search/schema
 msgid "Sort on options"
 msgstr "क्रमबद्ध करें द्वारा विकल्प"
-
-#. Default: "Sort transactions by User-Name, Path or Date"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Sort transactions by User-Name, Path or Date"
-msgstr "उपयोगकर्ता-नाम, पथ या तिथि द्वारा लेन-देन क्रमबद्ध करें"
-
-#. Default: "Sorted"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Sorted"
-msgstr "क्रमबद्ध किया गया"
 
 #. Default: "Sorted on"
 #: components/manage/Blocks/Search/components/SortOn
@@ -3816,7 +3774,6 @@ msgstr ""
 #: components/manage/Controlpanels/Rules/ConfigureRule
 #: components/manage/Controlpanels/Rules/EditRule
 #: components/manage/Controlpanels/Rules/Rules
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/Multilingual/ManageTranslations
 #: components/manage/Preferences/ChangePassword
 #: components/manage/Preferences/PersonalPreferences
@@ -3825,11 +3782,6 @@ msgstr ""
 #: helpers/MessageLabels/MessageLabels
 msgid "Success"
 msgstr "सफलता"
-
-#. Default: "Successfully undone transactions"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Successfully Undone Transactions"
-msgstr "सफलतापूर्वक पूर्ववत किए गए लेन-देन"
 
 #. Default: "Summary"
 #: config/Blocks
@@ -4178,26 +4130,6 @@ msgstr "सभी कैश से स्मृति में कुल वस
 msgid "Total number of objects in the database"
 msgstr "डेटाबेस में कुल वस्तुओं की संख्या"
 
-#. Default: "Transactions"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Transactions"
-msgstr "लेन-देन"
-
-#. Default: "#"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Transactions Checkbox"
-msgstr "लेन-देन चेकबॉक्स"
-
-#. Default: "Transactions have been sorted"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Transactions Have Been Sorted"
-msgstr "लेन-देन क्रमबद्ध किए गए हैं"
-
-#. Default: "Transactions have been unsorted"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Transactions Have Been Unsorted"
-msgstr "लेन-देन क्रमबद्ध नहीं किए गए हैं"
-
 #. Default: "Translate to {lang}"
 #: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
@@ -4299,11 +4231,6 @@ msgstr "अनधिकृत"
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
-#. Default: "Undo Controlpanel"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Undo Controlpanel"
-msgstr "पूर्ववत कंट्रोल पैनल"
-
 #. Default: "Unfold"
 #: components/manage/BlockChooser/BlockChooser
 msgid "Unfold"
@@ -4335,11 +4262,6 @@ msgstr "अनुवाद को अलग करें"
 #: components/manage/Toolbar/Toolbar
 msgid "Unlock"
 msgstr "अनलॉक"
-
-#. Default: "Unsorted"
-#: components/manage/Controlpanels/UndoControlpanel
-msgid "Unsorted"
-msgstr "अक्रमण"
 
 #. Default: "Update"
 #: components/manage/Controlpanels/AddonsControlpanel
@@ -4604,13 +4526,11 @@ msgid "Weekly"
 msgstr "साप्ताहिक"
 
 #. Default: "What"
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/History/History
 msgid "What"
 msgstr "क्या"
 
 #. Default: "When"
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/History/History
 msgid "When"
 msgstr "कब"
@@ -4639,7 +4559,6 @@ msgid "Whether or not the rule is currently enabled"
 msgstr "क्या वर्तमान में नियम सक्षम है या नहीं"
 
 #. Default: "Who"
-#: components/manage/Controlpanels/UndoControlpanel
 #: components/manage/History/History
 msgid "Who"
 msgstr "कौन"
@@ -6150,6 +6069,196 @@ msgstr ""
 #. Default: "This site's backend doesn't tell which workflow a type uses yet."
 #: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
 msgid "controlpanels.contentTypes.workflowsUnavailable"
+msgstr ""
+
+#. Default: "Cancel"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.cancel"
+msgstr ""
+
+#. Default: "Clear filters"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.clearFilters"
+msgstr ""
+
+#. Default: "Clear selection"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.clearSelection"
+msgstr ""
+
+#. Default: "What"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.columnWhat"
+msgstr ""
+
+#. Default: "When"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.columnWhen"
+msgstr ""
+
+#. Default: "Who"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.columnWho"
+msgstr ""
+
+#. Default: "The changes saved in the selected transactions are reverted. The undo is saved as a new transaction, which can be undone in turn."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.confirmDescription"
+msgstr ""
+
+#. Default: "Some of them were made by Zope itself, such as the creation of the site. Undoing them can break the site."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.confirmSystem"
+msgstr ""
+
+#. Default: "Undo this transaction?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.confirmTitle"
+msgstr ""
+
+#. Default: "Undo {count} transactions?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.confirmTitleMany"
+msgstr ""
+
+#. Default: "Date"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.date"
+msgstr ""
+
+#. Default: "Revert the changes saved in the site's transactions. A transaction is undone as a whole, and undoing it can fail when a later transaction changed the same content."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.description"
+msgstr ""
+
+#. Default: "No transactions found."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.empty"
+msgstr ""
+
+#. Default: "User or path"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.filter"
+msgstr ""
+
+#. Default: "For example, admin or /news"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.filterPlaceholder"
+msgstr ""
+
+#. Default: "Filters"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.filters"
+msgstr ""
+
+#. Default: "The transactions couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.loadError"
+msgstr ""
+
+#. Default: "Loading transactions…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.loading"
+msgstr ""
+
+#. Default: "Next page"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.nextPage"
+msgstr ""
+
+#. Default: "No description"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.noDescription"
+msgstr ""
+
+#. Default: "No transactions match the filters."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.noMatches"
+msgstr ""
+
+#. Default: "Page"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.page"
+msgstr ""
+
+#. Default: "Transaction pages"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.pages"
+msgstr ""
+
+#. Default: "Previous page"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.previousPage"
+msgstr ""
+
+#. Default: "Try again"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.retry"
+msgstr ""
+
+#. Default: "Select transactions to undo them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.selectHint"
+msgstr ""
+
+#. Default: "{count} selected"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.selected"
+msgstr ""
+
+#. Default: "Selection"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.selection"
+msgstr ""
+
+#. Default: "{first}–{last} of {total}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.shown"
+msgstr ""
+
+#. Default: "Site setup"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.siteSetup"
+msgstr ""
+
+#. Default: "Undo"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.title"
+msgstr ""
+
+#. Default: "Transactions"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.transactions"
+msgstr ""
+
+#. Default: "Undo"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undo"
+msgstr ""
+
+#. Default: "Undo"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undoBadge"
+msgstr ""
+
+#. Default: "The transactions couldn't be undone"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undoError"
+msgstr ""
+
+#. Default: "Undo selected"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undoSelected"
+msgstr ""
+
+#. Default: "Transaction undone"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undone"
+msgstr ""
+
+#. Default: "{count} transactions undone"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.undo.undoneMany"
 msgstr ""
 
 #. Default: "{countofrelation} broken {countofrelation, plural, one {relation} other {relations}} of type {typeofrelation}"
