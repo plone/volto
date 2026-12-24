@@ -13,6 +13,8 @@ window.matchMedia =
       matches: query === '(min-width: 1024px)',
       addListener: function () {},
       removeListener: function () {},
+      addEventListener: function () {},
+      removeEventListener: function () {},
     };
   };
 

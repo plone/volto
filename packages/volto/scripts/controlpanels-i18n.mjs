@@ -51,8 +51,14 @@ const flatten = (node, prefix = '', result = {}) => {
   return result;
 };
 
-/** i18next `{{name}}` -> ICU `{name}`. */
-const toIcu = (text) => text.replace(/\{\{\s*(\w+)\s*\}\}/g, '{$1}');
+/**
+ * i18next `{{name}}` -> ICU `{name}`. Other braces are text, such as the
+ * `${title}` of the content rules, so they are quoted: `$'{title}'`.
+ */
+const toIcu = (text) =>
+  text.replace(/\{\{\s*(\w+)\s*\}\}|(\{[^{}]*\})/g, (_, name, literal) =>
+    name ? `{${name}}` : `'${literal}'`,
+  );
 
 const readCatalog = (language) => {
   const file = path.join(catalogsDir, language, 'common.json');

@@ -98,28 +98,62 @@ declare module '@plone/types' {
 
 To extend the type of any content item, use `ContentBase` instead of `Content`.
 
-### Content types and Undo control panels shared with Plone Aurora
+### Control panels shared with Plone Aurora
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
 
-The content types and Undo control panels now show the same screens as [Plone Aurora](https://github.com/plone/aurora), from the `@plone/controlpanels` package.
-If your project or add-ons don't customize these control panels, you don't need to do anything.
+These control panels now show the same screens as [Plone Aurora](https://github.com/plone/aurora), from the `@plone/controlpanels` package:
+
+-   content types
+-   content rules, and the rules of each folder
+-   users and groups
+-   Undo
+
+If your project or add-ons don't customize or extend these control panels, you don't need to do anything.
+
+The previous URLs redirect to the new ones.
+
+| Before | After |
+| --- | --- |
+| `/controlpanel/dexterity-types` | `/controlpanel/content-types` |
+| `/controlpanel/rules` | `/controlpanel/content-rules` |
+| `/controlpanel/users` | `/controlpanel/users-groups/users` |
+| `/controlpanel/groups` | `/controlpanel/users-groups/groups` |
+| `/controlpanel/usergroupmembership` | `/controlpanel/users-groups/memberships` |
+
+The schema and layout editors of the content types keep their URLs, and so do the Undo control panel and the rules of a folder, such as `/news/rules`.
+
+The site setup has one item for users and groups instead of three.
+If you set icons in `config.settings.controlPanelsIcons`, use the key `users-groups` instead of `users` and `groups`, and `content-rules` instead of `rules`.
+
+#### Update your customizations
 
 The Undo control panel is now {file}`components/manage/Controlpanels/UndoControlpanel.tsx`, which replaces {file}`UndoControlpanel.jsx`.
-If you shadow the previous file, Volto still uses your customization, because it matches files with the `.jsx` and `.tsx` extensions.
+The rules of a folder are now {file}`components/manage/Rules/Rules.tsx`, which replaces {file}`Rules.jsx`.
+If you shadow one of the previous files, Volto still uses your customization, because it matches files with the `.jsx` and `.tsx` extensions.
 Your site then keeps the previous screen.
 Remove the customization to get the new one, or update it from the new file.
 
-The new component doesn't use the Redux store.
-The `getTransactions` and `revertTransactions` actions, and the `transactions` reducer, are still available for your own code.
+Customizations of the following files in {file}`components/manage/Controlpanels` don't have an effect anymore.
+Remove them, or shadow the new file.
 
-The markup of the screen is also different.
-Update your styles and acceptance tests if they use the previous one, such as `.controlpanel-undo` or `#undo-button`.
+| Before | After |
+| --- | --- |
+| {file}`ContentTypes.jsx`, {file}`ContentType.jsx` | {file}`ContentTypesControlpanel/ContentTypesControlpanel.tsx` |
+| The files in {file}`Rules` | {file}`ContentRulesControlpanel/ContentRulesControlpanel.tsx` |
+| The files in {file}`Users` and {file}`Groups` | {file}`UsersGroupsControlpanel/UsersGroupsControlpanel.tsx` |
 
-The content types control panel moved from `/controlpanel/dexterity-types` to `/controlpanel/content-types`, and the previous URLs redirect to the new ones.
-The schema and layout editors keep their URLs.
-Volto's routes no longer use {file}`ContentTypes.jsx` and {file}`ContentType.jsx`, so customizations of these files don't change the control panel anymore.
-Shadow {file}`components/manage/Controlpanels/ContentTypesControlpanel/ContentTypesControlpanel.tsx` instead.
+`@plone/volto/components` doesn't export these components anymore.
+If your add-on uses one of them, copy it from Volto 19 to your add-on.
+
+-   `RulesControlpanel`, `AddRuleControlpanel`, `EditRuleControlpanel`, and `ConfigureRuleControlpanel`
+-   `UsersControlpanel`, `RenderUsers`, `GroupsControlpanel`, `RenderGroups`, and `UserGroupMembershipControlPanel`
+
+The new components don't use the Redux store.
+The actions and reducers for transactions, rules, users, and groups are still available for your own code.
+
+The markup of the screens is also different.
+Update your styles and acceptance tests if they use the previous one, such as `.controlpanel-undo`, `#undo-button`, or `.users-control-panel`.
 
 ### Node.js 22 requires version 22.15 or later
 ```{versionadded} Volto 20.0.0-alpha.0

@@ -42,23 +42,10 @@ msgstr "Ativação completa"
 msgid "Action"
 msgstr "Ação"
 
-#. Default: "Action changed"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Action changed"
-msgstr "Ação alterada"
-
-#. Default: "Action:"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Action: "
-msgstr "Ação: "
-
 #. Default: "Actions"
 #: components/manage/Actions/Actions
 #: components/manage/Contents/Contents
 #: components/manage/Controlpanels/ContentTypes
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
-#: components/manage/Controlpanels/Rules/Rules
-#: components/manage/Controlpanels/Users/UsersControlpanel
 msgid "Actions"
 msgstr "Ações"
 
@@ -72,21 +59,9 @@ msgstr ""
 msgid "Activate and deactivate"
 msgstr "Ativar e desativar"
 
-#. Default: "Active"
-#: components/manage/Rules/Rules
-msgid "Active"
-msgstr "Ativa"
-
-#. Default: "Active content rules in this Page"
-#: components/manage/Rules/Rules
-msgid "Active content rules in this Page"
-msgstr "Regras de conteúdo ativas nesta página"
-
 #. Default: "Add"
 #: components/manage/Aliases/Aliases
 #: components/manage/Controlpanels/ContentTypes
-#: components/manage/Controlpanels/Rules/ConfigureRule
-#: components/manage/Rules/Rules
 #: components/manage/Toolbar/Toolbar
 #: components/manage/Widgets/SchemaWidget
 #: helpers/MessageLabels/MessageLabels
@@ -113,16 +88,6 @@ msgstr "Adicionar URL alternativa"
 msgid "Add Content"
 msgstr "Adicionar conteúdo"
 
-#. Default: "Add Content Rule"
-#: components/manage/Controlpanels/Rules/AddRule
-msgid "Add Content Rule"
-msgstr "Adicionar regra de conteúdo"
-
-#. Default: "Add Rule"
-#: components/manage/Controlpanels/Rules/AddRule
-msgid "Add Rule"
-msgstr "Adicionar regra"
-
 #. Default: "Add Translation…"
 #: components/manage/Toolbar/Types
 msgid "Add Translation…"
@@ -143,11 +108,6 @@ msgstr "Adicionar uma descrição…"
 msgid "Add a new alternative url"
 msgstr "Adicionar nova URL alternativa"
 
-#. Default: "Action added"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Add action"
-msgstr "Adicionar ação"
-
 #. Default: "Add block"
 #: components/manage/BlockChooser/BlockChooserButton
 msgid "Add block"
@@ -162,16 +122,6 @@ msgstr "Adicionar bloco na posição {index}"
 #: helpers/MessageLabels/MessageLabels
 msgid "Add block…"
 msgstr "Adicionar bloco…"
-
-#. Default: "Condition added"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Add condition"
-msgstr "Adicionar condição"
-
-#. Default: "Add content rule"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Add content rule"
-msgstr "Adicionar regra de conteúdo"
 
 #. Default: "Add criteria"
 #: components/manage/Widgets/QueryWidget
@@ -258,11 +208,6 @@ msgstr "Complementos"
 #: components/manage/Controlpanels/AddonsControlpanel
 msgid "Add-ons Settings"
 msgstr "Configurações dos complementos"
-
-#. Default: "Added"
-#: components/manage/Rules/Rules
-msgid "Added"
-msgstr "Adicionada"
 
 #. Default: "Additional date"
 #: components/manage/Widgets/RecurrenceWidget/Occurences
@@ -402,21 +347,6 @@ msgstr "Caminho da URL alternativa → caminho da URL de destino (data e hora da
 msgid "Another person edited this content, and it's currently displayed. Do you want to replace it with your autosaved content?"
 msgstr "Outra pessoa editou este conteúdo e ele está sendo exibido atualmente. Você deseja substituir pelo seu conteúdo salvo automaticamente?"
 
-#. Default: "Applied to subfolders"
-#: components/manage/Rules/Rules
-msgid "Applied to subfolders"
-msgstr "Aplicada nas subpastas"
-
-#. Default: "Applies to subfolders?"
-#: components/manage/Rules/Rules
-msgid "Applies to subfolders?"
-msgstr "Aplicar nas subpastas?"
-
-#. Default: "Apply to subfolders"
-#: components/manage/Rules/Rules
-msgid "Apply to subfolders"
-msgstr "Aplicar nas subpastas"
-
 #. Default: "Apply working copy"
 #: components/manage/Toolbar/More
 msgid "Apply working copy"
@@ -443,11 +373,6 @@ msgstr "Ascendente"
 msgid "Assign the {role} role to {entry}"
 msgstr "Atribuir o papel de {role} à {entry}"
 
-#. Default: "Assignments"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Assignments"
-msgstr "Atribuições"
-
 #. Default: "Automatically"
 #: components/manage/Controlpanels/Aliases
 msgid "Automatically"
@@ -463,11 +388,6 @@ msgstr "Conteúdo salvo automaticamente encontrado"
 msgid "Available"
 msgstr "Disponível"
 
-#. Default: "Available content rules:"
-#: components/manage/Rules/Rules
-msgid "Available content rules:"
-msgstr "Regras de conteúdo disponíveis:"
-
 #. Default: "Back"
 #: components/manage/Add/Add
 #: components/manage/Aliases/Aliases
@@ -479,16 +399,11 @@ msgstr "Regras de conteúdo disponíveis:"
 #: components/manage/Controlpanels/ContentType
 #: components/manage/Controlpanels/ContentTypeLayout
 #: components/manage/Controlpanels/ContentTypes
-#: components/manage/Controlpanels/ContentTypesControlpanel/ContentTypesControlpanel
 #: components/manage/Controlpanels/Controlpanel
 #: components/manage/Controlpanels/Controlpanels
 #: components/manage/Controlpanels/DatabaseInformation
 #: components/manage/Controlpanels/ModerateComments
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/ConfigureRule
-#: components/manage/Controlpanels/Rules/EditRule
-#: components/manage/Controlpanels/Rules/Rules
-#: components/manage/Controlpanels/UndoControlpanel
+#: components/manage/Controlpanels/SharedControlpanels/ControlPanelToolbar
 #: components/manage/Controlpanels/UpgradeControlPanel
 #: components/manage/Diff/Diff
 #: components/manage/History/History
@@ -496,7 +411,6 @@ msgstr "Regras de conteúdo disponíveis:"
 #: components/manage/Multilingual/ManageTranslations
 #: components/manage/Preferences/ChangePassword
 #: components/manage/Preferences/PersonalPreferences
-#: components/manage/Rules/Rules
 #: components/manage/Sharing/Sharing
 #: components/manage/Sidebar/ObjectBrowserBody
 #: components/manage/Toolbar/PersonalTools/PersonalTools
@@ -602,8 +516,6 @@ msgstr "Não é possível editar layout para o tipo de conteúdo <strong>{type}<
 #: components/manage/Controlpanels/ContentTypeLayout
 #: components/manage/Controlpanels/ContentTypeSchema
 #: components/manage/Controlpanels/Controlpanel
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
 #: components/manage/Delete/Delete
 #: components/manage/Edit/Edit
 #: components/manage/Form/ModalForm
@@ -790,35 +702,10 @@ msgstr "Comentários"
 msgid "Compare"
 msgstr "Comparar"
 
-#. Default: "Condition changed"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Condition changed"
-msgstr "Condição alterada"
-
-#. Default: "Condition:"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Condition: "
-msgstr "Condição: "
-
 #. Default: "Configuration Versions"
 #: components/manage/Controlpanels/UpgradeControlPanel
 msgid "Configuration Versions"
 msgstr "Versões da configuração"
-
-#. Default: "Configure Content Rule"
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Configure Content Rule"
-msgstr "Configurar regra de conteúdo"
-
-#. Default: "Configure Content Rule: {title}"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Configure Content Rule: {title}"
-msgstr "Configurar regra de conteúdo: {title}"
-
-#. Default: "Configure content rule"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Configure content rule"
-msgstr "Configurar regra de conteúdo"
 
 #. Default: "Confirm password"
 #: components/manage/Preferences/ChangePassword
@@ -851,26 +738,11 @@ msgstr "Configurações de contêineres"
 msgid "Content"
 msgstr "Conteúdo"
 
-#. Default: "Content Rule"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Content Rule"
-msgstr "Regra de conteúdo"
-
 #. Default: "Content Rules"
+#: components/manage/Controlpanels/ContentRulesControlpanel/ContentRulesControlpanel
 #: components/manage/Controlpanels/Controlpanels
-#: components/manage/Controlpanels/Rules/Rules
 msgid "Content Rules"
 msgstr "Regras de conteúdo"
-
-#. Default: "Content rules for {title}"
-#: components/manage/Rules/Rules
-msgid "Content rules for {title}"
-msgstr "Regras de conteúdo para {title}"
-
-#. Default: "Content rules from parent folders"
-#: components/manage/Rules/Rules
-msgid "Content rules from parent folders"
-msgstr "Regras de conteúdo de pastas pai"
 
 #. Default: "Content that links to or references {title}"
 #: components/manage/LinksToItem/LinksToItem
@@ -1079,9 +951,7 @@ msgstr "Visão padrão"
 #: components/manage/Contents/ContentsDeleteModal
 #: components/manage/Contents/ContentsItem
 #: components/manage/Controlpanels/ContentTypesActions
-#: components/manage/Controlpanels/Groups/RenderGroups
 #: components/manage/Controlpanels/ModerateComments
-#: components/manage/Controlpanels/Users/RenderUsers
 #: components/manage/Delete/Delete
 #: components/manage/Widgets/FormFieldWrapper
 #: components/manage/Widgets/ObjectBrowserWidget
@@ -1104,11 +974,6 @@ msgstr "Excluir Tipo"
 msgid "Delete User"
 msgstr "Excluir Usuário"
 
-#. Default: "Action deleted"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Delete action"
-msgstr "Remover ação"
-
 #. Default: "Delete blocks"
 #: helpers/MessageLabels/MessageLabels
 msgid "Delete blocks"
@@ -1118,11 +983,6 @@ msgstr "Excluir blocos"
 #: config/Blocks
 msgid "Delete col"
 msgstr "Excluir coluna"
-
-#. Default: "Condition deleted"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Delete condition"
-msgstr "Remover condição"
 
 #. Default: "Delete row"
 #: config/Blocks
@@ -1138,11 +998,6 @@ msgstr "Excluir os itens selecionados?"
 #: components/manage/Contents/ContentsDeleteModal
 msgid "Delete this item?"
 msgstr "Apagar este item?"
-
-#. Default: "Deleted"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Deleted"
-msgstr "Removida"
 
 #. Default: "Deleting this item will break {brokenReferences} {variation}."
 #: components/manage/Contents/ContentsDeleteModal
@@ -1175,26 +1030,6 @@ msgstr "Diferenças"
 msgid "Difference between revision {one} and {two} of {title}"
 msgstr "Diferenças entre as revisões {one} e {two} de {title}"
 
-#. Default: "Disable"
-#: components/manage/Rules/Rules
-msgid "Disable"
-msgstr "Desativar"
-
-#. Default: "Disable apply to subfolders"
-#: components/manage/Rules/Rules
-msgid "Disable apply to subfolders"
-msgstr "Desabilitar a aplicação a subpastas"
-
-#. Default: "Disabled"
-#: components/manage/Rules/Rules
-msgid "Disabled"
-msgstr "Desativada"
-
-#. Default: "Disabled apply to subfolders"
-#: components/manage/Rules/Rules
-msgid "Disabled apply to subfolders"
-msgstr "Desativada a aplicação em subpastas"
-
 #. Default: "Distributed under the {license}."
 #: components/theme/Footer/Footer
 msgid "Distributed under the {license}."
@@ -1205,20 +1040,10 @@ msgstr "Distribuído sob a licença {license}."
 msgid "Divide each row into separate cells"
 msgstr "Dividir cada linha em células separadas"
 
-#. Default: "Do you really want to delete the group {groupname}?"
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
-msgid "Do you really want to delete the group {groupname}?"
-msgstr "Você realmente quer  excluir o grupo {groupname}?"
-
 #. Default: "Do you really want to delete type {typename}?"
 #: components/manage/Controlpanels/ContentTypes
 msgid "Do you really want to delete the type {typename}?"
 msgstr "Você realmente quer excluir o tipo {typename}?"
-
-#. Default: "Do you really want to delete the user {username}?"
-#: components/manage/Controlpanels/Users/UsersControlpanel
-msgid "Do you really want to delete the user {username}?"
-msgstr "Você realmente quer excluir o usuário {username}?"
 
 #. Default: "Do you really want to delete this item?"
 #: components/manage/Delete/Delete
@@ -1308,8 +1133,6 @@ msgstr "Os endereços de e-mail não coincidem."
 #: components/manage/Contents/ContentsItem
 #: components/manage/Controlpanels/ContentTypesActions
 #: components/manage/Controlpanels/ModerateComments
-#: components/manage/Controlpanels/Rules/EditRule
-#: components/manage/Controlpanels/Users/RenderUsers
 #: components/manage/Toolbar/Toolbar
 #: components/manage/Widgets/FormFieldWrapper
 #: components/manage/Widgets/ObjectBrowserWidget
@@ -1322,11 +1145,6 @@ msgstr "Editar"
 #: components/manage/Controlpanels/Aliases
 msgid "Edit Alternative URL"
 msgstr "Editar URL alternativa"
-
-#. Default: "Edit Rule"
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Edit Rule"
-msgstr "Editar Regra"
 
 #. Default: "Edit comment"
 #: components/theme/Comments/CommentEditModal
@@ -1384,30 +1202,10 @@ msgstr ""
 msgid "Empty object list"
 msgstr "Lista de objetos vazia"
 
-#. Default: "Enable"
-#: components/manage/Rules/Rules
-msgid "Enable"
-msgstr "Ativar"
-
 #. Default: "Enable editable Blocks"
 #: components/manage/Controlpanels/ContentTypeLayout
 msgid "Enable editable Blocks"
 msgstr "Habilitar blocos editáveis"
-
-#. Default: "Enabled"
-#: components/manage/Rules/Rules
-msgid "Enabled"
-msgstr "Ativada"
-
-#. Default: "Enabled here?"
-#: components/manage/Rules/Rules
-msgid "Enabled here?"
-msgstr "Ativada aqui?"
-
-#. Default: "Enabled?"
-#: components/manage/Rules/Rules
-msgid "Enabled?"
-msgstr "Ativada?"
 
 #. Default: "End Date"
 #: components/manage/Blocks/Search/components/DateRangeFacet
@@ -1496,11 +1294,6 @@ msgstr "Entradas"
 #: helpers/MessageLabels/MessageLabels
 msgid "Error"
 msgstr "Erro"
-
-#. Default: "Event"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Event"
-msgstr "Evento"
 
 #. Default: "Event end date must be on or after {startDateValueOrStartFieldName}"
 #: helpers/MessageLabels/MessageLabels
@@ -1656,11 +1449,6 @@ msgstr "Preenche o valor do campo do formulário com o valor fornecido por um pa
 msgid "Filter"
 msgstr "Filtrar"
 
-#. Default: "Filter Rules:"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Filter Rules:"
-msgstr "Filtrar regras:"
-
 #. Default: "Filter by path"
 #: components/manage/Controlpanels/Aliases
 msgid "Filter by prefix"
@@ -1785,22 +1573,14 @@ msgid "Group roles updated"
 msgstr "Papéis do grupo atualizados"
 
 #. Default: "Groupname"
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
 #: helpers/MessageLabels/MessageLabels
 msgid "Groupname"
 msgstr "Nome do grupo"
 
 #. Default: "Groups"
-#: components/manage/Controlpanels/Controlpanels
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
 #: helpers/MessageLabels/MessageLabels
 msgid "Groups"
 msgstr "Grupos"
-
-#. Default: "Groups are logical collections of users, such as departments and business units. Groups are not directly related to permissions on a global level, you normally use Roles for that - and let certain Groups have a particular role. The symbol{plone_svg}indicates a role inherited from membership in another group."
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
-msgid "Groups are logical collections of users, such as departments and business units. Groups are not directly related to permissions on a global level, you normally use Roles for that - and let certain Groups have a particular role. The symbol{plone_svg}indicates a role inherited from membership in another group."
-msgstr "Grupos são coleções lógicas de usuários, como departamentos e unidades de negócios. Os grupos não estão diretamente relacionados com permissões em nível global, você normalmente usa Funções para isso - e permite que certos Grupos tenham um papel particular. O símbolo{plone_svg}dica um papel herdado da adesão a outro grupo."
 
 #. Default: "Header cell"
 #: config/Blocks
@@ -1880,11 +1660,6 @@ msgstr "ID"
 msgid "Icon View"
 msgstr "Visualização de ícone"
 
-#. Default: "If all of the following conditions are met:"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "If all of the following conditions are met:"
-msgstr "Se todas as condições a seguir forem satisfeitas:"
-
 #. Default: "If selected, this item will not appear in the navigation tree"
 #: components/manage/Contents/ContentsPropertiesModal
 msgid "If selected, this item will not appear in the navigation tree"
@@ -1944,11 +1719,6 @@ msgstr "Inclua esta ocorrência"
 #: components/manage/Controlpanels/Controlpanel
 msgid "Info"
 msgstr "Informação"
-
-#. Default: "You have selected the option 'many users' or 'many groups'. Thus this control panel asks for input to show users and groups. If you want to see users and groups instantaneous, head over to user group settings. See the button on the left."
-#: components/manage/Controlpanels/Users/UserGroupMembershipControlPanel
-msgid "InfoUserGroupSettings"
-msgstr "Você selecionou a opção ‘muitos usuários’ ou ‘muitos grupos’. Por isto, este painel necessita de um filtro para exibir usuários e grupos. Caso queira ver os usuários e grupos imediatamente, vá até configurações de usuários e grupos."
 
 #. Default: "Inherit permissions from higher levels"
 #: components/manage/Sharing/Sharing
@@ -2245,8 +2015,6 @@ msgid "Load more"
 msgstr "Carregar mais"
 
 #. Default: "Loading."
-#: components/manage/Controlpanels/Groups/GroupsControlpanel
-#: components/manage/Controlpanels/Users/UsersControlpanel
 #: components/manage/Form/ModalForm
 #: components/manage/Toolbar/More
 msgid "Loading"
@@ -2448,7 +2216,6 @@ msgid "Mosaic layout"
 msgstr "Layout Mosaic"
 
 #. Default: "Move down"
-#: components/manage/Controlpanels/Rules/ConfigureRule
 #: components/manage/Widgets/ObjectListWidget
 msgid "Move down"
 msgstr "Mover para baixo"
@@ -2464,7 +2231,6 @@ msgid "Move to top of folder"
 msgstr "Mover para o topo da pasta"
 
 #. Default: "Move up"
-#: components/manage/Controlpanels/Rules/ConfigureRule
 #: components/manage/Widgets/ObjectListWidget
 msgid "Move up"
 msgstr "Mover para cima"
@@ -2658,11 +2424,6 @@ msgstr "Nenhum"
 msgid "Not available"
 msgstr "Nenhum"
 
-#. Default: "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
-#: components/manage/Controlpanels/Users/UsersControlpanel
-msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
-msgstr "Observe que as funções definidas aqui se aplicam diretamente a um usuário. O símbolo{plone_svg}dica um papel herdado da adesão a um grupo."
-
 #. Default: "Notifications (Alt+T)"
 #: components/theme/App/App
 msgid "Notifications (Alt+T)"
@@ -2790,11 +2551,6 @@ msgstr "Colar blocos"
 msgid "Path"
 msgstr "Caminho"
 
-#. Default: "Perform the following actions:"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Perform the following actions:"
-msgstr "Realizar as seguintes ações:"
-
 #. Default: "Permissions have been updated successfully"
 #: components/manage/Sharing/Sharing
 msgid "Permissions have been updated successfully"
@@ -2867,11 +2623,6 @@ msgstr "Preencha o formulário abaixo para definir sua senha."
 msgid "Please search for users or use the filters on the side."
 msgstr "Procure por usuários ou use os filtros na lateral."
 
-#. Default: "Please upgrade to plone.restapi >= 8.24.0."
-#: components/manage/Controlpanels/Users/UserGroupMembershipControlPanel
-msgid "Please upgrade to plone.restapi >= 8.24.0."
-msgstr "Por favor, atualize para plone.restapi >= 8.24.0."
-
 #. Default: "Please upgrade to plone.restapi >= 8.39.0."
 #: components/manage/Controlpanels/Relations/Relations
 msgid "Please upgrade to plone.restapi >= 8.39.0."
@@ -2896,11 +2647,6 @@ msgstr "Janela flutuante fechada."
 #: components/manage/Form/ModalForm
 msgid "Pop-up opened: {title}"
 msgstr "Janela flutuante aberta: {title}"
-
-#. Default: "Position changed"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Position changed"
-msgstr "Posição alterada"
 
 #. Default: "Possible values (Enter allowed choices one per line)."
 #: components/manage/Widgets/SchemaWidget
@@ -3257,26 +3003,11 @@ msgstr "Papéis"
 msgid "Root"
 msgstr "Raiz"
 
-#. Default: "Rule added"
-#: components/manage/Controlpanels/Rules/AddRule
-msgid "Rule added"
-msgstr "Regra adicionada"
-
-#. Default: "Rule enable changed"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Rule enable changed"
-msgstr "Regra alterada"
-
 #. Default: "Rules"
 #: components/manage/Rules/Rules
 #: components/manage/Toolbar/More
 msgid "Rules"
 msgstr "Regras"
-
-#. Default: "Rules execute when a triggering event occurs. Rule actions will only be invoked if all the rule's conditions are met. You can add new actions and conditions using the buttons below."
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "Rules execute when a triggering event occurs. Rule actions will only be invoked if all the rule's conditions are met. You can add new actions and conditions using the buttons below."
-msgstr "As regras são realizadas quando ocorre um evento de disparo. As ações da regra só serão invocadas se todas as condições da regra forem atendidas. Você pode adicionar novas ações e condições usando os botões abaixo."
 
 #. Default: "Save"
 #: components/manage/Add/Add
@@ -3284,8 +3015,6 @@ msgstr "As regras são realizadas quando ocorre um evento de disparo. As ações
 #: components/manage/Controlpanels/ContentTypeLayout
 #: components/manage/Controlpanels/ContentTypeSchema
 #: components/manage/Controlpanels/Controlpanel
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
 #: components/manage/Edit/Edit
 #: components/manage/Form/ModalForm
 #: components/manage/Sharing/Sharing
@@ -3416,7 +3145,6 @@ msgstr "Título da Seção"
 
 #. Default: "Select"
 #: components/manage/Controlpanels/Aliases
-#: components/manage/Rules/Rules
 #: components/manage/Sidebar/ObjectBrowserNav
 #: helpers/MessageLabels/MessageLabels
 msgid "Select"
@@ -3441,11 +3169,6 @@ msgstr "Selecione uma opção"
 #: helpers/MessageLabels/MessageLabels
 msgid "Select relation"
 msgstr "Selecione um relacionamento"
-
-#. Default: "Select rule"
-#: components/manage/Rules/Rules
-msgid "Select rule"
-msgstr "Selecione uma regra"
 
 #. Default: "Select the transition to be used for modifying the items state."
 #: components/manage/Contents/ContentsWorkflowModal
@@ -3727,11 +3450,6 @@ msgstr "Redefinir senha"
 msgid "State"
 msgstr "Estado"
 
-#. Default: "Status"
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Status"
-msgstr "Situação"
-
 #. Default: "Sticky"
 #: components/manage/Blocks/ToC/Schema
 msgid "Sticky"
@@ -3775,14 +3493,9 @@ msgstr "Enviar"
 #: components/manage/Controlpanels/Aliases
 #: components/manage/Controlpanels/ContentTypes
 #: components/manage/Controlpanels/ContentTypeSchema
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/ConfigureRule
-#: components/manage/Controlpanels/Rules/EditRule
-#: components/manage/Controlpanels/Rules/Rules
 #: components/manage/Multilingual/ManageTranslations
 #: components/manage/Preferences/ChangePassword
 #: components/manage/Preferences/PersonalPreferences
-#: components/manage/Rules/Rules
 #: components/theme/ContactForm/ContactForm
 #: helpers/MessageLabels/MessageLabels
 msgid "Success"
@@ -3910,11 +3623,6 @@ msgstr ""
 msgid "The file you uploaded exceeded the maximum allowed size of {size} bytes"
 msgstr "O arquivo que você enviou excedeu o tamanho máximo permitido de {size} bytes"
 
-#. Default: "The following content rules are active in this Page. Use the content rules control panel to create new rules or delete or modify existing ones."
-#: components/manage/Rules/Rules
-msgid "The following content rules are active in this Page. Use the content rules control panel to create new rules or delete or modify existing ones."
-msgstr "As seguintes regras de conteúdo estão ativas nesta Página. Use o painel de controle de regras de conteúdo para criar novas regras ou excluir ou modificar as existentes."
-
 #. Default: "The following list shows which upgrade steps are going to be run. Upgrading sometimes performs a catalog/security update, which may take a long time on large sites. Be patient."
 #: components/manage/Controlpanels/UpgradeControlPanel
 msgid "The following list shows which upgrade steps are going to be run. Upgrading sometimes performs a catalog/security update, which may take a long time on large sites. Be patient."
@@ -3965,6 +3673,11 @@ msgstr "O idioma padrão escolhido deve estar na lista do campo 'Idiomas dispon�
 #: components/manage/Controlpanels/UpgradeControlPanel
 msgid "The site configuration is outdated and needs to be upgraded."
 msgstr "A configuração do site está desatualizada e precisa ser atualizada."
+
+#. Default: "The users and groups could not be loaded."
+#: components/manage/Controlpanels/UsersGroupsControlpanel/UsersGroupsControlpanel
+msgid "The users and groups could not be loaded."
+msgstr "Não foi possível carregar os usuários e grupos."
 
 #. Default: "The value does not match the pattern {pattern}"
 #: helpers/MessageLabels/MessageLabels
@@ -4068,11 +3781,6 @@ msgstr "Este nome será exibido na URL."
 msgid "This page does not seem to exist…"
 msgstr "Esta página parece não existir…"
 
-#. Default: "This rule is assigned to the following locations:"
-#: components/manage/Controlpanels/Rules/ConfigureRule
-msgid "This rule is assigned to the following locations:"
-msgstr "Essa regra é atribuída aos seguintes locais:"
-
 #. Default: "Time"
 #: components/manage/Widgets/DatetimeWidget
 #: components/manage/Widgets/TimeWidget
@@ -4092,12 +3800,6 @@ msgstr "Hora"
 #: helpers/MessageLabels/MessageLabels
 msgid "Title"
 msgstr "Título"
-
-#. Default: "Title field error. Value not provided or already existing."
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Title field error. Value not provided or already existing."
-msgstr "Erro de título. Valor não fornecido ou já existente."
 
 #. Default: "Toggle option"
 #: components/manage/Blocks/Search/components/ToggleFacet
@@ -4150,12 +3852,6 @@ msgstr "Tradução vinculada"
 #: components/manage/Multilingual/ManageTranslations
 msgid "Translation linking removed"
 msgstr "Vínculo de tradução removido"
-
-#. Default: "Triggering event field error. Please select a value"
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Triggering event field error. Please select a value"
-msgstr "Erro no campo de gatilho. Selecione um valor"
 
 #. Default: "Type"
 #: components/manage/Controlpanels/ContentTypes
@@ -4212,16 +3908,6 @@ msgstr "URL é inválida"
 #: components/manage/Widgets/UrlWidget
 msgid "URL is missing"
 msgstr "URL ausente"
-
-#. Default: "Unassign"
-#: components/manage/Rules/Rules
-msgid "Unassign"
-msgstr "Cancelar atribuição"
-
-#. Default: "Unassigned"
-#: components/manage/Rules/Rules
-msgid "Unassigned"
-msgstr "Não atribuído"
 
 #. Default: "Unauthorized"
 #: components/manage/Toolbar/More
@@ -4338,17 +4024,6 @@ msgstr "Enviar arquivos"
 msgid "Uploading image"
 msgstr "Enviando imagem"
 
-#. Default: "Use the form below to define the new content rule"
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Use the form below to define the new content rule"
-msgstr "Use o formulário abaixo para definir a nova regra de conteúdo"
-
-#. Default: "Use the form below to define, change or remove content rules. Rules will automatically perform actions on content when certain triggers take place. After defining rules, you may want to go to a folder to assign them, using the 'rules' item in the actions menu."
-#: components/manage/Controlpanels/Rules/Rules
-msgid "Use the form below to define, change or remove content rules. Rules will automatically perform actions on content when certain triggers take place. After defining rules, you may want to go to a folder to assign them, using the 'rules' item in the actions menu."
-msgstr "Use o formulário abaixo para definir, alterar ou remover regras de conteúdo. As regras executarão automaticamente ações no conteúdo quando determinados gatilhos ocorrerem. Depois de definir regras, você pode querer ir para uma pasta para atribuí-las, usando o item 'regras' no menu de ações."
-
 #. Default: "Used for programmatic access to the fieldset."
 #: components/manage/Widgets/SchemaWidget
 #: components/manage/Widgets/SelectWidget
@@ -4361,7 +4036,6 @@ msgid "User"
 msgstr "Usuário"
 
 #. Default: "User Group Membership"
-#: components/manage/Controlpanels/Controlpanels
 #: helpers/MessageLabels/MessageLabels
 msgid "User Group Membership"
 msgstr "Participação de usuário em grupos"
@@ -4381,11 +4055,6 @@ msgstr "Usuário criado"
 msgid "User deleted"
 msgstr "Usuário excluído"
 
-#. Default: "User name"
-#: components/manage/Controlpanels/Users/UsersControlpanel
-msgid "User name"
-msgstr "Nome de usuário"
-
 #. Default: "User roles updated"
 #: helpers/MessageLabels/MessageLabels
 msgid "User roles updated"
@@ -4403,13 +4072,13 @@ msgstr "Nome de usuário"
 
 #. Default: "Users"
 #: components/manage/Controlpanels/Controlpanels
-#: components/manage/Controlpanels/Users/UsersControlpanel
 #: helpers/MessageLabels/MessageLabels
 msgid "Users"
 msgstr "Usuários"
 
 #. Default: "Users and Groups"
 #: components/manage/Controlpanels/Controlpanels
+#: components/manage/Controlpanels/UsersGroupsControlpanel/UsersGroupsControlpanel
 msgid "Users and Groups"
 msgstr "Usuários e Grupos"
 
@@ -4544,24 +4213,6 @@ msgstr "Quando"
 #: components/manage/Contents/ContentsPropertiesModal
 msgid "When this date is reached, the content will nolonger be visible in listings and searches."
 msgstr "Quando chegar a esta data, o conteúdo deixará de ficar visível nas listagens e nas pesquisas."
-
-#. Default: "Whether or not execution of further rules should stop after this rule is executed"
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Whether or not execution of further rules should stop after this rule is executed"
-msgstr "Se a execução de outras regras deve ou não parar depois que essa regra for executada"
-
-#. Default: "Whether or not other rules should be triggered by the actions launched by this rule. Activate this only if you are sure this won't create infinite loops"
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Whether or not other rules should be triggered by the actions launched by this rule. Activate this only if you are sure this won't create infinite loops"
-msgstr "Se outras regras devem ou não ser acionadas pelas ações lançadas por esta regra. Ative somente se tiver certeza de que isso não criará loops infinitos"
-
-#. Default: "Whether or not the rule is currently enabled"
-#: components/manage/Controlpanels/Rules/AddRule
-#: components/manage/Controlpanels/Rules/EditRule
-msgid "Whether or not the rule is currently enabled"
-msgstr "Se a regra está ou não habilitada no momento"
 
 #. Default: "Who"
 #: components/manage/History/History
@@ -4765,6 +4416,661 @@ msgstr "Comparar com"
 #: components/manage/Controlpanels/BlockType
 msgid "controlpanel_block_type"
 msgstr "Bloco: {title}"
+
+#. Default: "Actions for {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.actionsFor"
+msgstr "Ações para {title}"
+
+#. Default: "Active here"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.activeHere"
+msgstr "Ativa aqui"
+
+#. Default: "{title}: active here"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.activeIn"
+msgstr "{title}: ativa aqui"
+
+#. Default: "Add"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.add"
+msgstr "Adicionar"
+
+#. Default: "Add action"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addAction"
+msgstr "Adicionar ação"
+
+#. Default: "Add condition"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addCondition"
+msgstr "Adicionar condição"
+
+#. Default: "Add an existing rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addExisting"
+msgstr "Adicionar uma regra existente"
+
+#. Default: "Next, you choose what the rule does. It stays off until you turn it on."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addHelp"
+msgstr "Em seguida, você escolhe o que a regra faz. Ela fica desativada até você ativá-la."
+
+#. Default: "Add a place"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addPlace"
+msgstr "Adicionar um local"
+
+#. Default: "Add rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addRule"
+msgstr "Adicionar regra"
+
+#. Default: "Add rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addTitle"
+msgstr "Adicionar regra"
+
+#. Default: "Type to find, then choose"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addValue"
+msgstr "Digite para buscar e escolha"
+
+#. Default: "Add the whole site"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.addWholeSite"
+msgstr "Adicionar o site inteiro"
+
+#. Default: "All content rules"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.allRules"
+msgstr "Todas as regras de conteúdo"
+
+#. Default: "Content rules"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.back"
+msgstr "Regras de conteúdo"
+
+#. Default: "Cancel"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.cancel"
+msgstr "Cancelar"
+
+#. Default: "Let its actions start other rules"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.cascading"
+msgstr "Permitir que suas ações iniciem outras regras"
+
+#. Default: "For example, a rule for moved content also runs when this rule moves it. Two rules can keep starting each other."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.cascadingHelp"
+msgstr "Por exemplo, uma regra para conteúdo movido também é executada quando esta regra o move. Duas regras podem iniciar uma à outra sem parar."
+
+#. Default: "Choose what starts the rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.chooseEvent"
+msgstr "Escolha o que inicia a regra"
+
+#. Default: "Choose…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.chooseValue"
+msgstr "Escolher…"
+
+#. Default: "Actions"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.columnActions"
+msgstr "Ações"
+
+#. Default: "On"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.columnOn"
+msgstr "Ativa"
+
+#. Default: "Rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.columnRule"
+msgstr "Regra"
+
+#. Default: "What it does"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.columnWhat"
+msgstr "O que faz"
+
+#. Default: "Where"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.columnWhere"
+msgstr "Onde"
+
+#. Default: "Create rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.create"
+msgstr "Criar regra"
+
+#. Default: "{title} created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.created"
+msgstr "Regra {title} criada"
+
+#. Default: "Delete"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.delete"
+msgstr "Excluir"
+
+#. Default: "Delete rule"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.deleteConfirm"
+msgstr "Excluir regra"
+
+#. Default: "It stops running everywhere, and it can't be restored."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.deleteHelp"
+msgstr "Ela deixa de ser executada em todos os lugares e não pode ser restaurada."
+
+#. Default: "Delete {title}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.deleteTitle"
+msgstr "Excluir {title}?"
+
+#. Default: "{title} deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.deleted"
+msgstr "Regra {title} excluída"
+
+#. Default: "Rules do something for you when content changes: send an email, move a page, publish it."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.description"
+msgstr "As regras fazem algo por você quando o conteúdo muda: enviar um e-mail, mover uma página, publicá-la."
+
+#. Default: "Edit"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.edit"
+msgstr "Editar"
+
+#. Default: "Edit name and description"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.editDetails"
+msgstr "Editar nome e descrição"
+
+#. Default: "Edit {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.editElement"
+msgstr "Editar {title}"
+
+#. Default: "{title} added"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.elementAdded"
+msgstr "{title} adicionado"
+
+#. Default: "The settings couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.elementLoadError"
+msgstr "Não foi possível carregar as configurações."
+
+#. Default: "{title} removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.elementRemoved"
+msgstr "{title} removido"
+
+#. Default: "There are no rules yet."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.empty"
+msgstr "Ainda não há regras."
+
+#. Default: "Content is added"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventAdded"
+msgstr "Conteúdo é adicionado"
+
+#. Default: "A comment is added"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventCommentAdded"
+msgstr "Um comentário é adicionado"
+
+#. Default: "A comment is removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventCommentRemoved"
+msgstr "Um comentário é removido"
+
+#. Default: "Content is copied"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventCopied"
+msgstr "Conteúdo é copiado"
+
+#. Default: "Content is changed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventModified"
+msgstr "Conteúdo é modificado"
+
+#. Default: "Content is removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventRemoved"
+msgstr "Conteúdo é removido"
+
+#. Default: "A reply to a comment is added"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventReplyAdded"
+msgstr "Uma resposta a um comentário é adicionada"
+
+#. Default: "A reply to a comment is removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventReplyRemoved"
+msgstr "Uma resposta a um comentário é removida"
+
+#. Default: "A user is created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventUserCreated"
+msgstr "Um usuário é criado"
+
+#. Default: "A user logs in"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventUserLoggedIn"
+msgstr "Um usuário entra"
+
+#. Default: "A user logs out"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventUserLoggedOut"
+msgstr "Um usuário sai"
+
+#. Default: "A user is removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventUserRemoved"
+msgstr "Um usuário é removido"
+
+#. Default: "The workflow state changes"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.eventWorkflow"
+msgstr "O estado do workflow muda"
+
+#. Default: "This is required."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.fieldRequired"
+msgstr "É obrigatório."
+
+#. Default: "Filter rules"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.filter"
+msgstr "Filtrar regras"
+
+#. Default: "Name, action or place"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.filterPlaceholder"
+msgstr "Nome, ação ou local"
+
+#. Default: "Search for a folder"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.folderPlaceholder"
+msgstr "Buscar uma pasta"
+
+#. Default: "Comments"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.groupComments"
+msgstr "Comentários"
+
+#. Default: "Content"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.groupContent"
+msgstr "Conteúdo"
+
+#. Default: "Other"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.groupOther"
+msgstr "Outros"
+
+#. Default: "Users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.groupUsers"
+msgstr "Usuários"
+
+#. Default: "If"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.if"
+msgstr "Se"
+
+#. Default: "All of these must be true. Without conditions, the rule always runs."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ifHelp"
+msgstr "Todas devem ser verdadeiras. Sem condições, a regra é sempre executada."
+
+#. Default: "If {conditions}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ifSummary"
+msgstr "Se {conditions}"
+
+#. Default: "Include subfolders"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.includeSubfolders"
+msgstr "Incluir subpastas"
+
+#. Default: "From folders above"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.inherited"
+msgstr "De pastas acima"
+
+#. Default: "From {place}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.inheritedFrom"
+msgstr "De: {place}"
+
+#. Default: "The rules couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.loadError"
+msgstr "Não foi possível carregar as regras."
+
+#. Default: "Loading…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.loading"
+msgstr "Carregando…"
+
+#. Default: "You can use values of the item, such as $'{title}', $'{absolute_url}', $'{review_state_title}' or $'{user_fullname}'."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.mailVariables"
+msgstr "Você pode usar valores do conteúdo, como $'{title}', $'{absolute_url}', $'{review_state_title}' ou $'{user_fullname}'."
+
+#. Default: "and {count} more"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.morePlaces"
+msgstr "e mais {count}"
+
+#. Default: "Move {title} down"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.moveDown"
+msgstr "Mover {title} para baixo"
+
+#. Default: "Move {title} up"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.moveUp"
+msgstr "Mover {title} para cima"
+
+#. Default: "Name"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.name"
+msgstr "Nome"
+
+#. Default: "Tell the press team about news"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.namePlaceholder"
+msgstr "Avisar a equipe de imprensa sobre notícias"
+
+#. Default: "New rule here"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.newRuleHere"
+msgstr "Nova regra aqui"
+
+#. Default: "No actions yet. A rule needs at least one."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.noActions"
+msgstr "Ainda não há ações. Uma regra precisa de pelo menos uma."
+
+#. Default: "No conditions: it always runs."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.noConditions"
+msgstr "Sem condições: é sempre executada."
+
+#. Default: "No rules match."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.noMatches"
+msgstr "Nenhuma regra corresponde."
+
+#. Default: "No places yet. The rule can't run until it has one."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.noPlaces"
+msgstr "Ainda não há locais. A regra só pode ser executada quando tiver um."
+
+#. Default: "No rules are set here."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.noRulesHere"
+msgstr "Nenhuma regra definida aqui."
+
+#. Default: "This rule couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.notFound"
+msgstr "Não foi possível carregar esta regra."
+
+#. Default: "Options"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.options"
+msgstr "Opções"
+
+#. Default: "Now in {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placeAdded"
+msgstr "Agora em {title}"
+
+#. Default: "These rules run for content in this place."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placeDescription"
+msgstr "Estas regras são executadas para o conteúdo deste local."
+
+#. Default: "No longer in {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placeRemoved"
+msgstr "Não está mais em {title}"
+
+#. Default: "Rules in {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placeTitle"
+msgstr "Regras em {title}"
+
+#. Default: "Rules on the whole site"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placeTitleSite"
+msgstr "Regras do site inteiro"
+
+#. Default: "The places couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.placesError"
+msgstr "Não foi possível carregar os locais."
+
+#. Default: "Remove {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.removeElement"
+msgstr "Remover {title}"
+
+#. Default: "Remove {title}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.removePlace"
+msgstr "Remover {title}"
+
+#. Default: "Try again"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.retry"
+msgstr "Tentar novamente"
+
+#. Default: "Description"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ruleDescription"
+msgstr "Descrição"
+
+#. Default: "The rule itself is off, so it runs nowhere."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ruleIsOff"
+msgstr "A própria regra está desativada, então não é executada em lugar nenhum."
+
+#. Default: "{title}: on"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ruleOn"
+msgstr "{title}: ativa"
+
+#. Default: "Rule is on"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.ruleSwitch"
+msgstr "Regra ativa"
+
+#. Default: "Set here"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.rulesHere"
+msgstr "Definidas aqui"
+
+#. Default: "Save"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.save"
+msgstr "Salvar"
+
+#. Default: "The change couldn't be saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.saveError"
+msgstr "Não foi possível salvar a alteração"
+
+#. Default: "Changes saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.saved"
+msgstr "Alterações salvas"
+
+#. Default: "Show"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.show"
+msgstr "Exibir"
+
+#. Default: "All {count}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.showAll"
+msgstr "Todas {count}"
+
+#. Default: "Need attention {count}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.showAttention"
+msgstr "Precisam de atenção {count}"
+
+#. Default: "Off {count}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.showOff"
+msgstr "Desativadas {count}"
+
+#. Default: "Events about users happen on the whole site."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.siteEventHelp"
+msgstr "Eventos de usuários acontecem no site inteiro."
+
+#. Default: "Site setup"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.siteSetup"
+msgstr "Configuração do site"
+
+#. Default: "Run content rules on this site"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.siteSwitch"
+msgstr "Executar regras de conteúdo neste site"
+
+#. Default: "When off, no rule runs, whatever its own switch says."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.siteSwitchHelp"
+msgstr "Quando desativado, nenhuma regra é executada, seja qual for a sua própria chave."
+
+#. Default: "No actions"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusNoActions"
+msgstr "Sem ações"
+
+#. Default: "This rule is on, but it does nothing: add an action."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusNoActionsHelp"
+msgstr "Esta regra está ativa, mas não faz nada: adicione uma ação."
+
+#. Default: "No place"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusNoPlace"
+msgstr "Sem local"
+
+#. Default: "This rule is on, but it can't run: add the place where it applies."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusNoPlaceHelp"
+msgstr "Esta regra está ativa, mas não pode ser executada: adicione o local onde ela se aplica."
+
+#. Default: "Off"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusOff"
+msgstr "Desativada"
+
+#. Default: "This rule is off, so it does nothing yet. Turn it on when it is ready."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusOffHelp"
+msgstr "Esta regra está desativada, então ainda não faz nada. Ative-a quando estiver pronta."
+
+#. Default: "Paused"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusPaused"
+msgstr "Pausada"
+
+#. Default: "This rule is on, but it isn't active in any of its places."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusPausedHelp"
+msgstr "Esta regra está ativa, mas não em nenhum dos seus locais."
+
+#. Default: "Running"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusRunning"
+msgstr "Em execução"
+
+#. Default: "This rule runs in: {places}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.statusRunningHelp"
+msgstr "Esta regra é executada em: {places}."
+
+#. Default: "Stop other rules after this one"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.stop"
+msgstr "Parar outras regras depois desta"
+
+#. Default: "No other rule runs for the same event once this one has run."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.stopHelp"
+msgstr "Depois desta, nenhuma outra regra é executada para o mesmo evento."
+
+#. Default: "{title}: include subfolders"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.subfoldersOf"
+msgstr "{title}: incluir subpastas"
+
+#. Default: "Then"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.then"
+msgstr "Então"
+
+#. Default: "These run in order."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.thenHelp"
+msgstr "São executadas em ordem."
+
+#. Default: "Then {actions}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.thenSummary"
+msgstr "Então {actions}"
+
+#. Default: "Content rules"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.title"
+msgstr "Regras de conteúdo"
+
+#. Default: "When"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.when"
+msgstr "Quando"
+
+#. Default: "This can't be changed later."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.whenHelp"
+msgstr "Isso não pode ser alterado depois."
+
+#. Default: "Where"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.where"
+msgstr "Onde"
+
+#. Default: "The rule runs for content in these places."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.whereHelp"
+msgstr "A regra é executada para o conteúdo destes locais."
+
+#. Default: "Events about users only reach rules on the whole site."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.whereSiteHelp"
+msgstr "Eventos de usuários só alcançam regras do site inteiro."
+
+#. Default: "Whole site"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.contentRules.wholeSite"
+msgstr "Site inteiro"
 
 #. Default: "Actions for {title}"
 #: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
@@ -6266,6 +6572,2341 @@ msgstr "Transação desfeita"
 msgid "controlpanels.undo.undoneMany"
 msgstr "{count} transações desfeitas"
 
+#. Default: "Assign role"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.addRole"
+msgstr "Atribuir papel"
+
+#. Default: "Add to group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.addToGroup"
+msgstr "Adicionar ao grupo"
+
+#. Default: "and {number} more"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.andMore"
+msgstr "e mais {number}"
+
+#. Default: "Clear"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.clear"
+msgstr "Limpar"
+
+#. Default: "Assign to {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmAddRole"
+msgstr "Atribuir a {number} usuários"
+
+#. Default: "Assign to {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmAddRoleOne"
+msgstr "Atribuir a {number} usuário"
+
+#. Default: "Add {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmAddToGroup"
+msgstr "Adicionar {number} usuários"
+
+#. Default: "Add {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmAddToGroupOne"
+msgstr "Adicionar {number} usuário"
+
+#. Default: "Delete {number} groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmDeleteGroups"
+msgstr "Excluir {number} grupos"
+
+#. Default: "Delete {number} group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmDeleteGroupsOne"
+msgstr "Excluir {number} grupo"
+
+#. Default: "Delete {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmDeleteUsers"
+msgstr "Excluir {number} usuários"
+
+#. Default: "Delete {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmDeleteUsersOne"
+msgstr "Excluir {number} usuário"
+
+#. Default: "Remove {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmRemoveFromGroup"
+msgstr "Remover {number} usuários"
+
+#. Default: "Remove {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmRemoveFromGroupOne"
+msgstr "Remover {number} usuário"
+
+#. Default: "Remove from {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmRemoveRole"
+msgstr "Remover de {number} usuários"
+
+#. Default: "Remove from {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmRemoveRoleOne"
+msgstr "Remover de {number} usuário"
+
+#. Default: "Send to {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmResetPassword"
+msgstr "Enviar para {number} usuários"
+
+#. Default: "Send to {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.confirmResetPasswordOne"
+msgstr "Enviar para {number} usuário"
+
+#. Default: "Error details copied"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.copied"
+msgstr "Detalhes dos erros copiados"
+
+#. Default: "Copy error details"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.copy"
+msgstr "Copiar detalhes dos erros"
+
+#. Default: "The error details couldn't be copied"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.copyError"
+msgstr "Não foi possível copiar os detalhes dos erros"
+
+#. Default: "Delete groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.deleteGroups"
+msgstr "Excluir grupos"
+
+#. Default: "Their members aren't deleted, but they lose the roles these groups give them. This can't be undone."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.deleteGroupsExplanation"
+msgstr "Os membros não são excluídos, mas perdem os papéis que estes grupos lhes dão. Esta ação não pode ser desfeita."
+
+#. Default: "Delete users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.deleteUsers"
+msgstr "Excluir usuários"
+
+#. Default: "Their accounts and group memberships are removed. The content they created is kept. This can't be undone."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.deleteUsersExplanation"
+msgstr "As contas e as participações em grupos são removidas. O conteúdo que eles criaram é mantido. Esta ação não pode ser desfeita."
+
+#. Default: "Dismiss"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.dismiss"
+msgstr "Dispensar"
+
+#. Default: "{target} assigned to {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneAddRole"
+msgstr "{target} atribuído a {number} usuários"
+
+#. Default: "{target} assigned to {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneAddRoleOne"
+msgstr "{target} atribuído a {number} usuário"
+
+#. Default: "{number} users added to {target}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneAddToGroup"
+msgstr "{number} usuários adicionados a {target}"
+
+#. Default: "{number} user added to {target}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneAddToGroupOne"
+msgstr "{number} usuário adicionado a {target}"
+
+#. Default: "{number} groups deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneDeleteGroups"
+msgstr "{number} grupos excluídos"
+
+#. Default: "{number} group deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneDeleteGroupsOne"
+msgstr "{number} grupo excluído"
+
+#. Default: "{number} users deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneDeleteUsers"
+msgstr "{number} usuários excluídos"
+
+#. Default: "{number} user deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneDeleteUsersOne"
+msgstr "{number} usuário excluído"
+
+#. Default: "{number} users removed from {target}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneRemoveFromGroup"
+msgstr "{number} usuários removidos de {target}"
+
+#. Default: "{number} user removed from {target}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneRemoveFromGroupOne"
+msgstr "{number} usuário removido de {target}"
+
+#. Default: "{target} removed from {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneRemoveRole"
+msgstr "{target} removido de {number} usuários"
+
+#. Default: "{target} removed from {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneRemoveRoleOne"
+msgstr "{target} removido de {number} usuário"
+
+#. Default: "Password reset sent to {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneResetPassword"
+msgstr "Redefinição de senha enviada para {number} usuários"
+
+#. Default: "Password reset sent to {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.doneResetPasswordOne"
+msgstr "Redefinição de senha enviada para {number} usuário"
+
+#. Default: "failed. {reason}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.failedItem"
+msgstr "falhou. {reason}"
+
+#. Default: "Group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.group"
+msgstr "Grupo"
+
+#. Default: "Select groups to act on several at once."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.idleGroups"
+msgstr "Selecione grupos para agir sobre vários de uma vez."
+
+#. Default: "Select users to act on several at once."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.idleUsers"
+msgstr "Selecione usuários para agir sobre vários de uma vez."
+
+#. Default: "More…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.more"
+msgstr "Mais…"
+
+#. Default: "{name} ({id})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.nameWithId"
+msgstr "{name} ({id})"
+
+#. Default: "{number} can't be deleted:"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.notDeleted"
+msgstr "{number} não podem ser excluídos:"
+
+#. Default: "Not updated"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.notUpdated"
+msgstr "Não atualizados"
+
+#. Default: "{action}…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.open"
+msgstr "{action}…"
+
+#. Default: "{succeeded} updated, {skipped} skipped, {failed} failed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.outcome"
+msgstr "{succeeded} atualizados, {skipped} ignorados, {failed} com falha"
+
+#. Default: "{succeeded} deleted, {skipped} skipped, {failed} failed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.outcomeDeleted"
+msgstr "{succeeded} excluídos, {skipped} ignorados, {failed} com falha"
+
+#. Default: "{action}. The ones below were not changed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.outcomeHelp"
+msgstr "{action}. Os itens abaixo não foram alterados."
+
+#. Default: "{succeeded} sent, {skipped} skipped, {failed} failed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.outcomeSent"
+msgstr "{succeeded} enviados, {skipped} ignorados, {failed} com falha"
+
+#. Default: "{action}: {target}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.outcomeTarget"
+msgstr "{action}: {target}"
+
+#. Default: "{names}: you can't change them. Bulk actions skip them and report them as \"Skipped\"."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.protected"
+msgstr "{names}: você não pode alterá-los. As ações em massa os ignoram e os informam como “Ignorado”."
+
+#. Default: "Remove from group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.removeFromGroup"
+msgstr "Remover do grupo"
+
+#. Default: "Remove role"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.removeRole"
+msgstr "Remover papel"
+
+#. Default: "Each of them gets an email with a link to choose a new password."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.resetExplanation"
+msgstr "Cada um recebe um e-mail com um link para escolher uma nova senha."
+
+#. Default: "Send password reset"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.resetPassword"
+msgstr "Enviar redefinição de senha"
+
+#. Default: "Retry failed ({number})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.retry"
+msgstr "Tentar novamente os que falharam ({number})"
+
+#. Default: "Role"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.role"
+msgstr "Papel"
+
+#. Default: "Select {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.select"
+msgstr "Selecionar {name}"
+
+#. Default: "{number} selected"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.selected"
+msgstr "{number} selecionados"
+
+#. Default: "Selection"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.selection"
+msgstr "Seleção"
+
+#. Default: "{number} skipped:"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.skipped"
+msgstr "{number} ignorados:"
+
+#. Default: "skipped, not sent. {reason}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.skippedItem"
+msgstr "ignorado, não enviado. {reason}"
+
+#. Default: "Skipped"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.skippedMark"
+msgstr "Ignorado"
+
+#. Default: "Select"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.start"
+msgstr "Selecionar"
+
+#. Default: "Done"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.stop"
+msgstr "Concluído"
+
+#. Default: "Assign {target} to {number} users?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleAddRole"
+msgstr "Atribuir {target} a {number} usuários?"
+
+#. Default: "Assign {target} to {number} user?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleAddRoleOne"
+msgstr "Atribuir {target} a {number} usuário?"
+
+#. Default: "Add {number} users to {target}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleAddToGroup"
+msgstr "Adicionar {number} usuários a {target}?"
+
+#. Default: "Add {number} user to {target}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleAddToGroupOne"
+msgstr "Adicionar {number} usuário a {target}?"
+
+#. Default: "Delete {number} groups?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleDeleteGroups"
+msgstr "Excluir {number} grupos?"
+
+#. Default: "Delete {number} group?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleDeleteGroupsOne"
+msgstr "Excluir {number} grupo?"
+
+#. Default: "Delete {number} users?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleDeleteUsers"
+msgstr "Excluir {number} usuários?"
+
+#. Default: "Delete {number} user?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleDeleteUsersOne"
+msgstr "Excluir {number} usuário?"
+
+#. Default: "Remove {number} users from {target}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleRemoveFromGroup"
+msgstr "Remover {number} usuários de {target}?"
+
+#. Default: "Remove {number} user from {target}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleRemoveFromGroupOne"
+msgstr "Remover {number} usuário de {target}?"
+
+#. Default: "Remove {target} from {number} users?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleRemoveRole"
+msgstr "Remover {target} de {number} usuários?"
+
+#. Default: "Remove {target} from {number} user?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleRemoveRoleOne"
+msgstr "Remover {target} de {number} usuário?"
+
+#. Default: "Send a password reset to {number} users?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleResetPassword"
+msgstr "Enviar uma redefinição de senha para {number} usuários?"
+
+#. Default: "Send a password reset to {number} user?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.bulk.titleResetPasswordOne"
+msgstr "Enviar uma redefinição de senha para {number} usuário?"
+
+#. Default: "Rows ready: {ready}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.allReady"
+msgstr "Linhas prontas: {ready}"
+
+#. Default: "Back"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.back"
+msgstr "Voltar"
+
+#. Default: "The email address isn't valid"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.badEmail"
+msgstr "O endereço de e-mail não é válido"
+
+#. Default: "Error"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.blocked"
+msgstr "Erro"
+
+#. Default: "Check the rows"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.checkTitle"
+msgstr "Verifique as linhas"
+
+#. Default: "Checked here: required fields, email format, duplicates in the file, roles and groups you can assign."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.checked"
+msgstr "Verificado aqui: campos obrigatórios, formato do e-mail, duplicados no arquivo, papéis e grupos que você pode atribuir."
+
+#. Default: "Usernames already on the site are only found when importing."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.checkedMany"
+msgstr "Nomes de usuário que já existem no site só são detectados ao importar."
+
+#. Default: "Choose file…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.choose"
+msgstr "Escolher arquivo…"
+
+#. Default: "Choose another file"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.chooseOther"
+msgstr "Escolher outro arquivo"
+
+#. Default: "From an export? Roles and groups that users only get from their groups are left out: they come with the group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.cleaned"
+msgstr "Vem de uma exportação? Papéis e grupos que os usuários só recebem dos seus grupos são omitidos: eles vêm com o grupo."
+
+#. Default: "Close"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.close"
+msgstr "Fechar"
+
+#. Default: "Status"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.columnCheck"
+msgstr "Situação"
+
+#. Default: "Row"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.columnLine"
+msgstr "Linha"
+
+#. Default: "Create {number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.confirm"
+msgstr "Criar {number} usuários"
+
+#. Default: "Create {number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.confirmOne"
+msgstr "Criar {number} usuário"
+
+#. Default: "Download the rows not created (CSV)"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.downloadRest"
+msgstr "Baixar as linhas não criadas (CSV)"
+
+#. Default: "Drop a CSV file here"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.drop"
+msgstr "Solte um arquivo CSV aqui"
+
+#. Default: "The same user as in row {line}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.duplicate"
+msgstr "O mesmo usuário da linha {line}"
+
+#. Default: "The site already has this user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.exists"
+msgstr "O site já tem este usuário"
+
+#. Default: "Export CSV"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.export"
+msgstr "Exportar CSV"
+
+#. Default: "The users couldn't be exported."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.exportError"
+msgstr "Não foi possível exportar os usuários."
+
+#. Default: "The exported file has the roles and groups users really have, also through other groups, with at most 25 groups for each user."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.exportHelp"
+msgstr "O arquivo exportado traz os papéis e grupos que os usuários realmente têm, também por meio de outros grupos, com no máximo 25 grupos por usuário."
+
+#. Default: "These columns are ignored: {columns}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.ignoredColumns"
+msgstr "Estas colunas são ignoradas: {columns}."
+
+#. Default: "Import users…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.import"
+msgstr "Importar usuários…"
+
+#. Default: "The users couldn't be imported."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.importError"
+msgstr "Não foi possível importar os usuários."
+
+#. Default: "Import users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.importTitle"
+msgstr "Importar usuários"
+
+#. Default: "Importing the users. This can take a while."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.importing"
+msgstr "Importando os usuários. Isso pode demorar um pouco."
+
+#. Default: "Create many users at once from a CSV file. You'll check every row before anything is created."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.intro"
+msgstr "Crie muitos usuários de uma vez a partir de um arquivo CSV. Você verificará cada linha antes que algo seja criado."
+
+#. Default: "Some may have been created: look at the list before you try again."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.maybeImported"
+msgstr "Alguns podem ter sido criados: veja a lista antes de tentar novamente."
+
+#. Default: "The file has no column \"{column}\"."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.missingColumn"
+msgstr "O arquivo não tem a coluna “{column}”."
+
+#. Default: "Some of the created users weren't added to every group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.missingGroups"
+msgstr "Alguns dos usuários criados não foram adicionados a todos os grupos"
+
+#. Default: "Show more rows ({number})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.moreRows"
+msgstr "Mostrar mais linhas ({number})"
+
+#. Default: "No email address"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.noEmail"
+msgstr "Sem endereço de e-mail"
+
+#. Default: "The file has no users."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.noRows"
+msgstr "O arquivo não tem usuários."
+
+#. Default: "No username"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.noUsername"
+msgstr "Sem nome de usuário"
+
+#. Default: "not added to {groups}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.notAddedTo"
+msgstr "não adicionado a {groups}"
+
+#. Default: "It can also have: {columns}. Separate several roles or groups with commas."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.optional"
+msgstr "Também pode ter: {columns}. Separe vários papéis ou grupos com vírgulas."
+
+#. Default: "or"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.or"
+msgstr "ou"
+
+#. Default: "Users without a password in the file get an email with a link to choose one."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.passwordHelp"
+msgstr "Usuários sem senha no arquivo recebem um e-mail com um link para escolher uma."
+
+#. Default: "Rows with an error are not imported: fix them in the file and import them later. Rows with a warning are imported without the part named."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.previewHelp"
+msgstr "Linhas com erro não são importadas: corrija-as no arquivo e importe-as depois. Linhas com aviso são importadas sem a parte indicada."
+
+#. Default: "The file couldn't be read."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.readError"
+msgstr "Não foi possível ler o arquivo."
+
+#. Default: "Checking the file…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.reading"
+msgstr "Verificando o arquivo…"
+
+#. Default: "Ready"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.ready"
+msgstr "Pronta"
+
+#. Default: "Plone refused the file, and no user was created."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.refused"
+msgstr "O Plone recusou o arquivo e nenhum usuário foi criado."
+
+#. Default: "Without these groups, which you can't add users to: {names}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.refusedGroups"
+msgstr "Sem estes grupos, aos quais você não pode adicionar usuários: {names}"
+
+#. Default: "Without these roles, which you can't give to a new user: {names}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.refusedRoles"
+msgstr "Sem estes papéis, que você não pode dar a um novo usuário: {names}"
+
+#. Default: "Columns the file needs: {columns}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.required"
+msgstr "Colunas de que o arquivo precisa: {columns}."
+
+#. Default: "{created} created, {failed} failed, {waiting} not imported"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.result"
+msgstr "{created} criados, {failed} com falha, {waiting} não importados"
+
+#. Default: "{number} users created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.resultAll"
+msgstr "{number} usuários criados"
+
+#. Default: "{number} user created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.resultAllOne"
+msgstr "{number} usuário criado"
+
+#. Default: "Not every user was created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.resultPartial"
+msgstr "Nem todos os usuários foram criados"
+
+#. Default: "Retry remaining rows ({number})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.retry"
+msgstr "Tentar novamente as linhas restantes ({number})"
+
+#. Default: "{number} rows"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.rowCount"
+msgstr "{number} linhas"
+
+#. Default: "{number} row"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.rowCountOne"
+msgstr "{number} linha"
+
+#. Default: "Row {line} ({name})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.rowName"
+msgstr "Linha {line} ({name})"
+
+#. Default: "Rows to show"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.show"
+msgstr "Linhas a exibir"
+
+#. Default: "All {number}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.showAll"
+msgstr "Todas {number}"
+
+#. Default: "Show the {number} new users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.showNew"
+msgstr "Mostrar os {number} novos usuários"
+
+#. Default: "Show the new user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.showNewOne"
+msgstr "Mostrar o novo usuário"
+
+#. Default: "Problems {number}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.showProblems"
+msgstr "Problemas {number}"
+
+#. Default: "Rows ready: {ready}. Left out: {blocked}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.someReady"
+msgstr "Linhas prontas: {ready}. Omitidas: {blocked}"
+
+#. Default: "Step {step} of 3"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.step"
+msgstr "Etapa {step} de 3"
+
+#. Default: "The import stopped there. Rows not imported yet: {rows}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.stopped"
+msgstr "A importação parou ali. Linhas ainda não importadas: {rows}."
+
+#. Default: "Download a template CSV"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.template"
+msgstr "Baixar um modelo CSV"
+
+#. Default: "More cells than columns"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.tooManyCells"
+msgstr "Mais células do que colunas"
+
+#. Default: "Without these groups, which the site doesn't have: {names}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.unknownGroups"
+msgstr "Sem estes grupos, que não existem no site: {names}"
+
+#. Default: "Without these roles, which the site doesn't have: {names}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.unknownRoles"
+msgstr "Sem estes papéis, que não existem no site: {names}"
+
+#. Default: "Warning"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.csv.warning"
+msgstr "Aviso"
+
+#. Default: "Plone refused the change."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.badRequest"
+msgstr "O Plone recusou a alteração."
+
+#. Default: "Someone else changed it at the same time. Retry."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.conflict"
+msgstr "Outra pessoa fez uma alteração ao mesmo tempo. Tente novamente."
+
+#. Default: "You don't have permission to do this."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.forbidden"
+msgstr "Você não tem permissão para fazer isso."
+
+#. Default: "The site couldn't be reached. Check the connection and retry."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.network"
+msgstr "Não foi possível acessar o site. Verifique a conexão e tente novamente."
+
+#. Default: "Plone answered OK but didn't apply the change."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.notApplied"
+msgstr "O Plone respondeu OK, mas não aplicou a alteração."
+
+#. Default: "Not found: it may have been deleted."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.notFound"
+msgstr "Não encontrado: pode ter sido excluído."
+
+#. Default: "The change couldn't be made."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.other"
+msgstr "Não foi possível fazer a alteração."
+
+#. Default: "Some of its roles or groups were removed, but it wasn't deleted. Try again."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.partiallyCleared"
+msgstr "Alguns dos papéis ou grupos foram removidos, mas a exclusão não foi feita. Tente novamente."
+
+#. Default: "The site had a problem. Retry later."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.server"
+msgstr "O site teve um problema. Tente novamente mais tarde."
+
+#. Default: "Your session has expired. Log in again and retry."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.failure.unauthorized"
+msgstr "Sua sessão expirou. Entre novamente e tente de novo."
+
+#. Default: "Add group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.add"
+msgstr "Adicionar grupo"
+
+#. Default: "Members of a group get its roles everywhere on the site."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.addHelp"
+msgstr "Os membros de um grupo recebem os papéis dele em todo o site."
+
+#. Default: "Can't save: enter the group's email again."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.cantSaveEmail"
+msgstr "Não é possível salvar: informe novamente o e-mail do grupo."
+
+#. Default: "Can't save: enter the group's title."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.cantSaveTitle"
+msgstr "Não é possível salvar: informe o título do grupo."
+
+#. Default: "Create group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.create"
+msgstr "Criar grupo"
+
+#. Default: "The group couldn't be added."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.createError"
+msgstr "Não foi possível adicionar o grupo."
+
+#. Default: "{name} created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.created"
+msgstr "{name} criado"
+
+#. Default: "Delete group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.delete"
+msgstr "Excluir grupo"
+
+#. Default: "{name} couldn't be deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteError"
+msgstr "Não foi possível excluir {name}"
+
+#. Default: "Its members aren't deleted, but they lose the roles this group gives them. This can't be undone."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteExplanation"
+msgstr "Os membros não são excluídos, mas perdem os papéis que este grupo lhes dá. Esta ação não pode ser desfeita."
+
+#. Default: "Members keep their accounts but lose the roles they got from {name}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteHelp"
+msgstr "Os membros mantêm suas contas, mas perdem os papéis que recebiam de {name}."
+
+#. Default: "Only Managers can delete a group with Manager."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteManagerOnly"
+msgstr "Somente Administradores podem excluir um grupo com o papel Administrador."
+
+#. Default: "Delete group…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteOpen"
+msgstr "Excluir grupo…"
+
+#. Default: "Delete {name}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleteTitle"
+msgstr "Excluir {name}?"
+
+#. Default: "{name} deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.deleted"
+msgstr "{name} excluído"
+
+#. Default: "Description"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.description"
+msgstr "Descrição"
+
+#. Default: "Enter an email: a group's email can't be removed yet, only changed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.emailNeeded"
+msgstr "Informe um e-mail: o e-mail de um grupo ainda não pode ser removido, apenas alterado."
+
+#. Default: "Group id"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.id"
+msgstr "ID do grupo"
+
+#. Default: "Set when the group was created. Can't be changed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.idFixed"
+msgstr "Definido quando o grupo foi criado. Não pode ser alterado."
+
+#. Default: "Suggested from the title. Can't be changed later."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.idHelp"
+msgstr "Sugerido a partir do título. Não pode ser alterado depois."
+
+#. Default: "A group with this id already exists."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.idTaken"
+msgstr "Já existe um grupo com este ID."
+
+#. Default: "The group couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.loadError"
+msgstr "Não foi possível carregar o grupo."
+
+#. Default: "Loading the group…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.loading"
+msgstr "Carregando o grupo…"
+
+#. Default: "Add members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberAdd"
+msgstr "Adicionar membros"
+
+#. Default: "{name} couldn't be added."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberAddError"
+msgstr "Não foi possível adicionar {name}."
+
+#. Default: "{name} added to {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberAdded"
+msgstr "{name} adicionado a {group}"
+
+#. Default: "Group · {number} members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberCount"
+msgstr "Grupo · {number} membros"
+
+#. Default: "Group · {number} member"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberCountOne"
+msgstr "Grupo · {number} membro"
+
+#. Default: "Group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberGroup"
+msgstr "Grupo"
+
+#. Default: "Added"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberJustAdded"
+msgstr "Adicionado"
+
+#. Default: "Nobody found."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberNoMatches"
+msgstr "Ninguém encontrado."
+
+#. Default: "Remove"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberRemove"
+msgstr "Remover"
+
+#. Default: "{name} couldn't be removed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberRemoveError"
+msgstr "Não foi possível remover {name}."
+
+#. Default: "Remove {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberRemoveNamed"
+msgstr "Remover {name}"
+
+#. Default: "{name} removed from {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberRemoved"
+msgstr "{name} removido de {group}"
+
+#. Default: "Removing…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberRemoving"
+msgstr "Removendo…"
+
+#. Default: "Search users and groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberSearch"
+msgstr "Pesquisar usuários e grupos"
+
+#. Default: "The search didn't work. Try again."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberSearchError"
+msgstr "A pesquisa não funcionou. Tente novamente."
+
+#. Default: "Search users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberSearchUsers"
+msgstr "Pesquisar usuários"
+
+#. Default: "Searching…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.memberSearching"
+msgstr "Pesquisando…"
+
+#. Default: "Members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.members"
+msgstr "Membros"
+
+#. Default: "{number} members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersCount"
+msgstr "{number} membros"
+
+#. Default: "{number} member"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersCountOne"
+msgstr "{number} membro"
+
+#. Default: "Filter members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersFilter"
+msgstr "Filtrar membros"
+
+#. Default: "The filter only covers the members shown so far."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersFilterLoaded"
+msgstr "O filtro cobre apenas os membros exibidos até agora."
+
+#. Default: "No members match \"{search}\"."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersFilterNone"
+msgstr "Nenhum membro corresponde a “{search}”."
+
+#. Default: "Grants Manager: only Managers can change its members."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersManagerOnly"
+msgstr "Concede o papel Administrador: somente Administradores podem alterar os membros."
+
+#. Default: "Show more"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersMore"
+msgstr "Mostrar mais"
+
+#. Default: "Adding or removing members is saved right away, not with Save."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersNow"
+msgstr "Adicionar ou remover membros é salvo imediatamente, não com Salvar."
+
+#. Default: "Showing {shown} of {number}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.membersShown"
+msgstr "Exibindo {shown} de {number}"
+
+#. Default: "No members yet."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.noMembers"
+msgstr "Ainda não há membros."
+
+#. Default: "Plone didn't save these changes: {fields}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.notSaved"
+msgstr "O Plone não salvou estas alterações: {fields}."
+
+#. Default: "Groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.pickGroups"
+msgstr "Grupos"
+
+#. Default: "Users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.pickUsers"
+msgstr "Usuários"
+
+#. Default: "Properties"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.properties"
+msgstr "Propriedades"
+
+#. Default: "Every member of {name} gets these roles."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.rolesHelp"
+msgstr "Todos os membros de {name} recebem estes papéis."
+
+#. Default: "The group couldn't be saved."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.saveError"
+msgstr "Não foi possível salvar o grupo."
+
+#. Default: "{name} saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.saved"
+msgstr "{name} salvo"
+
+#. Default: "Title"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.group.title"
+msgstr "Título"
+
+#. Default: "Members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.columnMembers"
+msgstr "Membros"
+
+#. Default: "Title"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.columnTitle"
+msgstr "Título"
+
+#. Default: "Everyone who signs in"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.everyone"
+msgstr "Todos que entram no site"
+
+#. Default: "The groups couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.loadError"
+msgstr "Não foi possível carregar os grupos."
+
+#. Default: "Loading groups…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.loading"
+msgstr "Carregando grupos…"
+
+#. Default: "Logged-in users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.loggedIn"
+msgstr "Usuários autenticados"
+
+#. Default: "Manage members"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.manageMembers"
+msgstr "Gerenciar membros"
+
+#. Default: "No groups found."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.noMatches"
+msgstr "Nenhum grupo encontrado."
+
+#. Default: "No groups match \"{search}\" with these filters: {filters}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.noMatchesBoth"
+msgstr "Nenhum grupo corresponde a “{search}” com estes filtros: {filters}."
+
+#. Default: "No groups match these filters: {filters}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.noMatchesFilters"
+msgstr "Nenhum grupo corresponde a estes filtros: {filters}."
+
+#. Default: "No groups match \"{search}\"."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.noMatchesSearch"
+msgstr "Nenhum grupo corresponde a “{search}”."
+
+#. Default: "Not reported by Plone"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.rolesNotReported"
+msgstr "Não informado pelo Plone"
+
+#. Default: "Search"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.search"
+msgstr "Pesquisar"
+
+#. Default: "Search by group id"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.searchById"
+msgstr "Pesquisar por ID do grupo"
+
+#. Default: "Search to list groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.searchFirst"
+msgstr "Pesquise para listar os grupos"
+
+#. Default: "This site has many groups, so they aren't listed until you search. Type at least 2 characters of a group's id."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.searchFirstHint"
+msgstr "Este site tem muitos grupos, por isso eles só são listados quando você pesquisa. Digite pelo menos 2 caracteres do ID de um grupo."
+
+#. Default: "Group name or id"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.searchPlaceholder"
+msgstr "Nome ou ID do grupo"
+
+#. Default: "{number} groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.shown"
+msgstr "{number} grupos"
+
+#. Default: "Showing {number} of {total} groups."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.shownOf"
+msgstr "Exibindo {number} de {total} grupos."
+
+#. Default: "{number} group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.groups.shownOne"
+msgstr "{number} grupo"
+
+#. Default: "Add all listed users…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.addAll"
+msgstr "Adicionar todos os usuários listados…"
+
+#. Default: "{name} couldn't be added to {group}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.addError"
+msgstr "Não foi possível adicionar {name} a {group}."
+
+#. Default: "They will get these roles: {roles}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.addHelp"
+msgstr "Eles receberão estes papéis: {roles}."
+
+#. Default: "All users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.allUsers"
+msgstr "Todos os usuários"
+
+#. Default: "{row} · {column}:"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.cell"
+msgstr "{row} · {column}:"
+
+#. Default: "{row} in {column}: not a member, locked."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.cellLocked"
+msgstr "{row} em {column}: não é membro, bloqueado."
+
+#. Default: "{row} in {column}: member, locked."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.cellLockedMember"
+msgstr "{row} em {column}: membro, bloqueado."
+
+#. Default: "Choose another user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.chooseOther"
+msgstr "Escolher outro usuário"
+
+#. Default: "Choose a user to see their groups and roles."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.chooseUser"
+msgstr "Escolha um usuário para ver os grupos e papéis dele."
+
+#. Default: "{group} · {number} users listed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.columnListed"
+msgstr "{group} · {number} usuários listados"
+
+#. Default: "{number} changes weren't saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.failed"
+msgstr "{number} alterações não foram salvas"
+
+#. Default: "These are back as they were."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.failedHelp"
+msgstr "Estas voltaram ao que eram."
+
+#. Default: "{number} change wasn't saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.failedOne"
+msgstr "{number} alteração não foi salva"
+
+#. Default: "Filter users by group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.filterByGroup"
+msgstr "Filtrar usuários por grupo"
+
+#. Default: "Search users or choose a group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.filterFirst"
+msgstr "Pesquise usuários ou escolha um grupo"
+
+#. Default: "This site has many users or groups, so memberships aren't listed until you search. Type at least 2 characters of a name, username or email, or choose a group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.filterFirstHint"
+msgstr "Este site tem muitos usuários ou grupos, por isso as participações só são listadas quando você pesquisa. Digite pelo menos 2 caracteres de um nome, nome de usuário ou e-mail, ou escolha um grupo."
+
+#. Default: "Arrows move · Space toggles · Changes save right away"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.keys"
+msgstr "Setas movem · Espaço alterna · Alterações são salvas imediatamente"
+
+#. Default: "Legend"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legend"
+msgstr "Legenda"
+
+#. Default: "Direct"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendDirect"
+msgstr "Direto"
+
+#. Default: "Not saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendFailed"
+msgstr "Não salvo"
+
+#. Default: "Inherited from a group (maybe also direct)"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendInherited"
+msgstr "Herdado de um grupo (talvez também direto)"
+
+#. Default: "Locked, reason below the table"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendLocked"
+msgstr "Bloqueado, motivo abaixo da tabela"
+
+#. Default: "Member"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendMember"
+msgstr "Membro"
+
+#. Default: "Member through another group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendNested"
+msgstr "Membro por meio de outro grupo"
+
+#. Default: "Not assigned"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendNotAssigned"
+msgstr "Não atribuído"
+
+#. Default: "Not a member"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendNotMember"
+msgstr "Não é membro"
+
+#. Default: "Saving"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.legendSaving"
+msgstr "Salvando"
+
+#. Default: "Only the groups of the listed users are shown. Search groups to see others."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.manyGroups"
+msgstr "Somente os grupos dos usuários listados são exibidos. Pesquise grupos para ver outros."
+
+#. Default: "Show"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.mode"
+msgstr "Mostrar"
+
+#. Default: "Membership"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.modeGroups"
+msgstr "Participação"
+
+#. Default: "Roles"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.modeRoles"
+msgstr "Papéis"
+
+#. Default: "Show more groups ({number})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.moreGroups"
+msgstr "Mostrar mais grupos ({number})"
+
+#. Default: "Show more users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.moreUsers"
+msgstr "Mostrar mais usuários"
+
+#. Default: "No groups to show"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.noGroups"
+msgstr "Nenhum grupo para mostrar"
+
+#. Default: "Show groups of listed users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.onlyTheirs"
+msgstr "Mostrar grupos dos usuários listados"
+
+#. Default: "Open group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.openGroup"
+msgstr "Abrir grupo"
+
+#. Default: "Remove all listed users…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.removeAll"
+msgstr "Remover todos os usuários listados…"
+
+#. Default: "{name} couldn't be removed from {group}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.removeError"
+msgstr "Não foi possível remover {name} de {group}."
+
+#. Default: "They lose these roles unless they have them another way: {roles}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.removeHelp"
+msgstr "Eles perdem estes papéis, a menos que os tenham de outra forma: {roles}."
+
+#. Default: "{name} removed from {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.removed"
+msgstr "{name} removido de {group}"
+
+#. Default: "Assigned to the user."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.roleDirect"
+msgstr "Atribuído ao usuário."
+
+#. Default: "They have this role, assigned or from a group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.roleUnresolved"
+msgstr "Tem este papel, atribuído ou vindo de um grupo."
+
+#. Default: "This site can't yet tell a role given directly from the same role coming from a group, so changing roles in bulk could remove access by mistake. Change a user's roles in their sheet."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.rolesHelp"
+msgstr "Este site ainda não consegue distinguir um papel dado diretamente do mesmo papel vindo de um grupo, então alterar papéis em massa poderia remover acessos por engano. Altere os papéis de um usuário na ficha dele."
+
+#. Default: "Not assigned."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.rolesReadOnly"
+msgstr "Não atribuído."
+
+#. Default: "Roles are read-only here for now"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.rolesTitle"
+msgstr "Por enquanto, os papéis são somente leitura aqui"
+
+#. Default: "Saving…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.saving"
+msgstr "Salvando…"
+
+#. Default: "Search groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.searchGroups"
+msgstr "Pesquisar grupos"
+
+#. Default: "Group name"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.searchGroupsPlaceholder"
+msgstr "Nome do grupo"
+
+#. Default: "Search users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.searchUsers"
+msgstr "Pesquisar usuários"
+
+#. Default: "Name or email"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.searchUsersPlaceholder"
+msgstr "Nome ou e-mail"
+
+#. Default: "{users} users × {groups} groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.size"
+msgstr "{users} usuários × {groups} grupos"
+
+#. Default: "{users} users × {roles} roles · read-only"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.sizeRoles"
+msgstr "{users} usuários × {roles} papéis · somente leitura"
+
+#. Default: "Type to find a group: there are too many to list."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.typeToFind"
+msgstr "Digite para encontrar um grupo: há muitos para listar."
+
+#. Default: "Member through {group}: remove them from there."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.matrix.via"
+msgstr "Membro por meio de {group}: remova o usuário por lá."
+
+#. Default: "Details"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.notice.details"
+msgstr "Detalhes"
+
+#. Default: "Manage who can sign in, what they can do and which groups they belong to."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.panel.description"
+msgstr "Gerencie quem pode entrar, o que pode fazer e a quais grupos pertence."
+
+#. Default: "Sections"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.panel.sections"
+msgstr "Seções"
+
+#. Default: "Change the settings"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.panel.settings"
+msgstr "Alterar as configurações"
+
+#. Default: "Users and groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.panel.title"
+msgstr "Usuários e grupos"
+
+#. Default: "The email can't be removed yet, only changed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.emailNotRemovable"
+msgstr "O e-mail ainda não pode ser removido, apenas alterado."
+
+#. Default: "This group gives the Manager role. Only Managers can add members to it."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.grantsManager"
+msgstr "Este grupo dá o papel Administrador. Somente Administradores podem adicionar membros a ele."
+
+#. Default: "Inherited from {groups}. It may also be assigned directly: Plone can't tell yet, so it stays as it is when you save."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.inheritedRole"
+msgstr "Herdado de {groups}. Também pode estar atribuído diretamente: o Plone ainda não consegue distinguir, então permanece como está quando você salva."
+
+#. Default: "The site would have no Manager left."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.lastManager"
+msgstr "O site ficaria sem nenhum Administrador."
+
+#. Default: "This would put the group inside itself."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.loop"
+msgstr "Isso colocaria o grupo dentro de si mesmo."
+
+#. Default: "Only Managers can assign the Manager role."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.managerOnly"
+msgstr "Somente Administradores podem atribuir o papel Administrador."
+
+#. Default: "You need the Manager or Site Administrator role."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.noAccess"
+msgstr "Você precisa do papel Administrador ou Administrador do Site."
+
+#. Default: "This would remove your own access to Site setup."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.ownAccess"
+msgstr "Isso removeria seu próprio acesso à configuração do site."
+
+#. Default: "This group gives the Manager role. Only Managers can change its roles and members, or delete it."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.protectedGroup"
+msgstr "Este grupo dá o papel Administrador. Somente Administradores podem alterar seus papéis e membros, ou excluí-lo."
+
+#. Default: "This user is a Manager. Only Managers can change them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.protectedUser"
+msgstr "Este usuário é Administrador. Somente Administradores podem alterá-lo."
+
+#. Default: "You don't hold them, and Plone doesn't accept them when creating a user. Add them in the user's sheet afterwards."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.roleNotHeld"
+msgstr "Você não os possui, e o Plone não os aceita ao criar um usuário. Adicione-os depois na ficha do usuário."
+
+#. Default: "Plone doesn't report the roles of this group, so they can't be changed here."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.rolesNotReported"
+msgstr "O Plone não informa os papéis deste grupo, então eles não podem ser alterados aqui."
+
+#. Default: "You can't delete your own account."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.self"
+msgstr "Você não pode excluir sua própria conta."
+
+#. Default: "Inherited, but Plone doesn't report where from, so it can't be changed here."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.sourceNotReported"
+msgstr "Herdado, mas o Plone não informa de onde, então não pode ser alterado aqui."
+
+#. Default: "Plone manages this group: every logged-in user is in it."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.specialGroup"
+msgstr "O Plone gerencia este grupo: todos os usuários autenticados fazem parte dele."
+
+#. Default: "Inherited from a group, and maybe also assigned directly. It can't be changed here until Plone tells the two apart."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.uncertainRole"
+msgstr "Herdado de um grupo, e talvez também atribuído diretamente. Não pode ser alterado aqui até que o Plone distinga os dois casos."
+
+#. Default: "This group's details aren't loaded yet."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.reason.unknownGroup"
+msgstr "Os detalhes deste grupo ainda não foram carregados."
+
+#. Default: "Contributor"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.contributor"
+msgstr "Colaborador"
+
+#. Default: "Editor"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.editor"
+msgstr "Editor"
+
+#. Default: "Manager"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.manager"
+msgstr "Administrador"
+
+#. Default: "Member"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.member"
+msgstr "Membro"
+
+#. Default: "Reader"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.reader"
+msgstr "Leitor"
+
+#. Default: "Reviewer"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.reviewer"
+msgstr "Revisor"
+
+#. Default: "Site Administrator"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.role.siteAdministrator"
+msgstr "Administrador do Site"
+
+#. Default: "Inherited from {groups}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.roleBadge.inheritedFrom"
+msgstr "Herdado de {groups}"
+
+#. Default: "inherited, source not reported"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.roleBadge.noSource"
+msgstr "herdado, origem não informada"
+
+#. Default: "Inherited, source not reported"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.roleBadge.sourceNotReported"
+msgstr "Herdado, origem não informada"
+
+#. Default: "via {groups}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.roleBadge.via"
+msgstr "via {groups}"
+
+#. Default: "Groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.section.groups"
+msgstr "Grupos"
+
+#. Default: "Memberships"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.section.memberships"
+msgstr "Participações"
+
+#. Default: "Users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.section.users"
+msgstr "Usuários"
+
+#. Default: "It comes from another group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.inherited"
+msgstr "Vem de outro grupo."
+
+#. Default: "The last Manager on this site."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.lastManager"
+msgstr "O último Administrador deste site."
+
+#. Default: "No email address."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.noEmail"
+msgstr "Sem endereço de e-mail."
+
+#. Default: "You would lose your own access."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.ownAccess"
+msgstr "Você perderia seu próprio acesso."
+
+#. Default: "Only Managers can change them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.protected"
+msgstr "Somente Administradores podem alterá-los."
+
+#. Default: "It's you."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.self"
+msgstr "É você."
+
+#. Default: "Nothing to change."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.skip.unchanged"
+msgstr "Nada a alterar."
+
+#. Default: "Account"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.account"
+msgstr "Conta"
+
+#. Default: "Add user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.add"
+msgstr "Adicionar usuário"
+
+#. Default: "The new user can sign in as soon as the account exists."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.addHelp"
+msgstr "O novo usuário pode entrar assim que a conta existir."
+
+#. Default: "Cancel"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.cancel"
+msgstr "Cancelar"
+
+#. Default: "{field}: {value}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.change"
+msgstr "{field}: {value}"
+
+#. Default: "Added to group: {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.changeGroupAdded"
+msgstr "Adicionado ao grupo: {group}"
+
+#. Default: "Removed from group: {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.changeGroupRemoved"
+msgstr "Removido do grupo: {group}"
+
+#. Default: "{field}: removed"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.changeRemoved"
+msgstr "{field}: removido"
+
+#. Default: "Role added: {role}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.changeRoleAdded"
+msgstr "Papel adicionado: {role}"
+
+#. Default: "Role removed: {role}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.changeRoleRemoved"
+msgstr "Papel removido: {role}"
+
+#. Default: "Close"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.close"
+msgstr "Fechar"
+
+#. Default: "Create user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.create"
+msgstr "Criar usuário"
+
+#. Default: "The user couldn't be added."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.createError"
+msgstr "Não foi possível adicionar o usuário."
+
+#. Default: "{name} created"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.created"
+msgstr "{name} criado"
+
+#. Default: "{name} was created, but Plone didn't add them to these groups. Try again in their sheet, or ask a Manager."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.createdGroupsError"
+msgstr "{name} foi criado, mas o Plone não o adicionou a estes grupos. Tente novamente na ficha do usuário, ou peça a um Administrador."
+
+#. Default: "User created. Not added to: {groups}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.createdGroupsTitle"
+msgstr "Usuário criado. Não adicionado a: {groups}"
+
+#. Default: "Open {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.createdOpen"
+msgstr "Abrir {name}"
+
+#. Default: "Delete user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.delete"
+msgstr "Excluir usuário"
+
+#. Default: "{name} couldn't be deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteError"
+msgstr "Não foi possível excluir {name}"
+
+#. Default: "The account and its group memberships are removed. The content they created is kept. This can't be undone."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteExplanation"
+msgstr "A conta e suas participações em grupos são removidas. O conteúdo criado é mantido. Esta ação não pode ser desfeita."
+
+#. Default: "Also delete their personal folder and its content"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteFolder"
+msgstr "Excluir também a pasta pessoal e seu conteúdo"
+
+#. Default: "Removes the account and its group memberships. The content they created is kept."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteHelp"
+msgstr "Remove a conta e suas participações em grupos. O conteúdo criado é mantido."
+
+#. Default: "Also remove their local roles"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteLocalRoles"
+msgstr "Remover também os papéis locais"
+
+#. Default: "So a future user with the same id doesn't get them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteLocalRolesHelp"
+msgstr "Assim, um futuro usuário com o mesmo ID não os recebe."
+
+#. Default: "Only Managers can delete a Manager."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteManagerOnly"
+msgstr "Somente Administradores podem excluir um Administrador."
+
+#. Default: "Delete user…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteOpen"
+msgstr "Excluir usuário…"
+
+#. Default: "Delete {name}?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleteTitle"
+msgstr "Excluir {name}?"
+
+#. Default: "{name} deleted"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.deleted"
+msgstr "{name} excluído"
+
+#. Default: "Discard"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.discard"
+msgstr "Descartar"
+
+#. Default: "Discard changes"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.discardChanges"
+msgstr "Descartar alterações"
+
+#. Default: "Email"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.email"
+msgstr "E-mail"
+
+#. Default: "Used to sign in."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.emailLogin"
+msgstr "Usado para entrar."
+
+#. Default: "Full name"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.fullname"
+msgstr "Nome completo"
+
+#. Default: "Add to group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupAdd"
+msgstr "Adicionar ao grupo"
+
+#. Default: "{group} · new"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupNew"
+msgstr "{group} · novo"
+
+#. Default: "Find a group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupSearch"
+msgstr "Encontrar um grupo"
+
+#. Default: "Removed when you save"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupToRemove"
+msgstr "Removido quando você salvar"
+
+#. Default: "Undo"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupUndo"
+msgstr "Desfazer"
+
+#. Default: "Undo the change to {group}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupUndoNamed"
+msgstr "Desfazer a alteração em {group}"
+
+#. Default: "Groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groups"
+msgstr "Grupos"
+
+#. Default: "They will also get the roles of these groups: {roles}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupsGiveRoles"
+msgstr "O usuário também receberá os papéis destes grupos: {roles}."
+
+#. Default: "Only the first {number} groups are listed. Type to find others."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.groupsLimited"
+msgstr "Somente os primeiros {number} grupos são listados. Digite para encontrar outros."
+
+#. Default: "Keep editing"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.keepEditing"
+msgstr "Continuar editando"
+
+#. Default: "You changed {name} but didn't save. If you leave now, these changes are lost:"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.leaveDescription"
+msgstr "Você alterou {name}, mas não salvou. Se sair agora, estas alterações serão perdidas:"
+
+#. Default: "Discard unsaved changes?"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.leaveTitle"
+msgstr "Descartar alterações não salvas?"
+
+#. Default: "The user couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.loadError"
+msgstr "Não foi possível carregar o usuário."
+
+#. Default: "Loading the user…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.loading"
+msgstr "Carregando o usuário…"
+
+#. Default: "More profile fields"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.moreFields"
+msgstr "Mais campos do perfil"
+
+#. Default: "Through other groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.nestedGroups"
+msgstr "Por meio de outros grupos"
+
+#. Default: "Change these in the groups themselves."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.nestedGroupsHelp"
+msgstr "Altere-os nos próprios grupos."
+
+#. Default: "Not in any group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.noGroups"
+msgstr "Não está em nenhum grupo."
+
+#. Default: "This is your account"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.ownAccount"
+msgstr "Esta é sua conta"
+
+#. Default: "Changes that would lock you out of Site setup are blocked. Another Manager can make them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.ownAccountHelp"
+msgstr "Alterações que tirariam seu acesso à configuração do site são bloqueadas. Outro Administrador pode fazê-las."
+
+#. Default: "Password"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.password"
+msgstr "Senha"
+
+#. Default: "Sent right away, not with Save."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordAtOnce"
+msgstr "Enviado imediatamente, não com Salvar."
+
+#. Default: "Confirm password"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordConfirm"
+msgstr "Confirmar senha"
+
+#. Default: "The link couldn't be sent to {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordError"
+msgstr "Não foi possível enviar o link para {name}"
+
+#. Default: "Sends an email with a link to choose a new password. The current password keeps working until then."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordHelp"
+msgstr "Envia um e-mail com um link para escolher uma nova senha. A senha atual continua funcionando até lá."
+
+#. Default: "At least {number} characters."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordLength"
+msgstr "Pelo menos {number} caracteres."
+
+#. Default: "Send a link to set the password"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordLink"
+msgstr "Enviar um link para definir a senha"
+
+#. Default: "They get an email and choose their own password. Recommended."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordLinkHelp"
+msgstr "O usuário recebe um e-mail e escolhe a própria senha. Recomendado."
+
+#. Default: "Only Managers can send a password reset to a Manager."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordManagerOnly"
+msgstr "Somente Administradores podem enviar uma redefinição de senha para um Administrador."
+
+#. Default: "The passwords don't match."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordMismatch"
+msgstr "As senhas não coincidem."
+
+#. Default: "This user has no email address to send a link to."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordNoEmail"
+msgstr "Este usuário não tem um endereço de e-mail para receber o link."
+
+#. Default: "Set the password now"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordNow"
+msgstr "Definir a senha agora"
+
+#. Default: "You choose it and share it with them yourself."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordNowHelp"
+msgstr "Você a escolhe e a informa pessoalmente ao usuário."
+
+#. Default: "Send password reset link"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordSend"
+msgstr "Enviar link de redefinição de senha"
+
+#. Default: "Password reset link sent to {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.passwordSent"
+msgstr "Link de redefinição de senha enviado para {name}"
+
+#. Default: "Profile"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.profile"
+msgstr "Perfil"
+
+#. Default: "Read-only for you"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.readOnly"
+msgstr "Somente leitura para você"
+
+#. Default: "{name} has the Manager role. As a Site Administrator you can view this account, but not change it, reset its password or delete it. Ask a Manager if something needs to change."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.readOnlyManager"
+msgstr "{name} tem o papel Administrador. Como Administrador do Site, você pode ver esta conta, mas não alterá-la, redefinir a senha nem excluí-la. Peça a um Administrador se algo precisar mudar."
+
+#. Default: "This field is required."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.required"
+msgstr "Este campo é obrigatório."
+
+#. Default: "Required"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.requiredMark"
+msgstr "Obrigatório"
+
+#. Default: "{role} (from {group})"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.roleFromGroup"
+msgstr "{role} (de {group})"
+
+#. Default: "Roles"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.roles"
+msgstr "Papéis"
+
+#. Default: "At creation Plone accepts only the roles you hold, plus Member."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.rolesAtCreation"
+msgstr "Na criação, o Plone aceita apenas os papéis que você possui, além de Membro."
+
+#. Default: "Save"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.save"
+msgstr "Salvar"
+
+#. Default: "Some groups couldn't be changed: {groups}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.saveErrorGroups"
+msgstr "Não foi possível alterar alguns grupos: {groups}."
+
+#. Default: "The profile and roles couldn't be saved."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.saveErrorProfile"
+msgstr "Não foi possível salvar o perfil e os papéis."
+
+#. Default: "{name} saved"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.saved"
+msgstr "{name} salvo"
+
+#. Default: "Unsaved changes in {sections}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.unsaved"
+msgstr "Alterações não salvas em {sections}"
+
+#. Default: "Unsaved changes"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.unsavedMark"
+msgstr "Alterações não salvas"
+
+#. Default: "These fields can't be edited here yet: {fields}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.unsupportedFields"
+msgstr "Estes campos ainda não podem ser editados aqui: {fields}."
+
+#. Default: "Username"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.username"
+msgstr "Nome de usuário"
+
+#. Default: "Usernames can't be changed."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.usernameFixed"
+msgstr "Nomes de usuário não podem ser alterados."
+
+#. Default: "It can't be changed later."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.usernameHelp"
+msgstr "Não pode ser alterado depois."
+
+#. Default: "This username is already taken."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.usernameTaken"
+msgstr "Este nome de usuário já está em uso."
+
+#. Default: "You"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.user.you"
+msgstr "Você"
+
+#. Default: "Actions for {name}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.actionsFor"
+msgstr "Ações para {name}"
+
+#. Default: "Any group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.allGroups"
+msgstr "Qualquer grupo"
+
+#. Default: "Any role"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.allRoles"
+msgstr "Qualquer papel"
+
+#. Default: "Change this in Settings"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.changeInSettings"
+msgstr "Altere isto em Configurações"
+
+#. Default: "Clear filters"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.clearFilters"
+msgstr "Limpar filtros"
+
+#. Default: "Clear search"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.clearSearch"
+msgstr "Limpar pesquisa"
+
+#. Default: "Actions"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.columnActions"
+msgstr "Ações"
+
+#. Default: "Email"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.columnEmail"
+msgstr "E-mail"
+
+#. Default: "Groups"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.columnGroups"
+msgstr "Grupos"
+
+#. Default: "Name"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.columnName"
+msgstr "Nome"
+
+#. Default: "Roles"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.columnRoles"
+msgstr "Papéis"
+
+#. Default: "Delete…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.delete"
+msgstr "Excluir…"
+
+#. Default: "Edit"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.edit"
+msgstr "Editar"
+
+#. Default: "Group"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.filterGroup"
+msgstr "Grupo"
+
+#. Default: "Role"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.filterRole"
+msgstr "Papel"
+
+#. Default: "Filters"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.filters"
+msgstr "Filtros"
+
+#. Default: "Filters · {number}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.filtersCount"
+msgstr "Filtros · {number}"
+
+#. Default: "Show results"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.filtersShow"
+msgstr "Mostrar resultados"
+
+#. Default: "The users couldn't be loaded."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.loadError"
+msgstr "Não foi possível carregar os usuários."
+
+#. Default: "Load more"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.loadMore"
+msgstr "Carregar mais"
+
+#. Default: "Loading users…"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.loading"
+msgstr "Carregando usuários…"
+
+#. Default: "Showing the first {number} users. Sorting only covers these: refine the search to narrow them down."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.mayHaveMore"
+msgstr "Exibindo os primeiros {number} usuários. A ordenação cobre apenas estes: refine a pesquisa para reduzi-los."
+
+#. Default: "+{number}"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.moreGroups"
+msgstr "+{number}"
+
+#. Default: "New"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.new"
+msgstr "Novo"
+
+#. Default: "No users match."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.noMatches"
+msgstr "Nenhum usuário corresponde."
+
+#. Default: "No users match \"{search}\" with these filters: {filters}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.noMatchesBoth"
+msgstr "Nenhum usuário corresponde a “{search}” com estes filtros: {filters}."
+
+#. Default: "No users match these filters: {filters}."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.noMatchesFilters"
+msgstr "Nenhum usuário corresponde a estes filtros: {filters}."
+
+#. Default: "None of the first {number} users match these filters: {filters}. There are more: load them, or refine the search."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.noMatchesLoaded"
+msgstr "Nenhum dos primeiros {number} usuários corresponde a estes filtros: {filters}. Há mais: carregue-os ou refine a pesquisa."
+
+#. Default: "No users match \"{search}\"."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.noMatchesSearch"
+msgstr "Nenhum usuário corresponde a “{search}”."
+
+#. Default: "Protected"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.protected"
+msgstr "Protegido"
+
+#. Default: "Try again"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.retry"
+msgstr "Tentar novamente"
+
+#. Default: "Only the first {total} users were checked for this role. Found: {number}. Load more, or refine the search."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.roleMayHaveMore"
+msgstr "Somente os primeiros {total} usuários foram verificados para este papel. Encontrados: {number}. Carregue mais ou refine a pesquisa."
+
+#. Default: "This site has many groups, so this list doesn't tell which roles come from a group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.rolesUnresolved"
+msgstr "Este site tem muitos grupos, por isso esta lista não informa quais papéis vêm de um grupo."
+
+#. Default: "Search"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.search"
+msgstr "Pesquisar"
+
+#. Default: "Search to list users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.searchFirst"
+msgstr "Pesquise para listar os usuários"
+
+#. Default: "This site has many users, so they aren't listed until you search. Type at least 2 characters of a name, username or email, or choose a group."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.searchFirstHint"
+msgstr "Este site tem muitos usuários, por isso eles só são listados quando você pesquisa. Digite pelo menos 2 caracteres de um nome, nome de usuário ou e-mail, ou escolha um grupo."
+
+#. Default: "Name, username or email"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.searchPlaceholder"
+msgstr "Nome, nome de usuário ou e-mail"
+
+#. Default: "{number} users"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.shown"
+msgstr "{number} usuários"
+
+#. Default: "Showing {number} of {total} users."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.shownOf"
+msgstr "Exibindo {number} de {total} usuários."
+
+#. Default: "{number} user"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.shownOne"
+msgstr "{number} usuário"
+
+#. Default: "View"
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.users.view"
+msgstr "Visualizar"
+
+#. Default: "The user was created, but couldn't be read again. Reload to see them."
+#: components/manage/Controlpanels/ContentTypesControlpanel/controlpanelsMessages
+msgid "controlpanels.usersGroups.warning.notReread"
+msgstr "O usuário foi criado, mas não pôde ser lido novamente. Recarregue a página para vê-lo."
+
 #. Default: "{countofrelation} broken {countofrelation, plural, one {relation} other {relations}} of type {typeofrelation}"
 #: components/manage/Controlpanels/Relations/BrokenRelations
 msgid "countBrokenRelations"
@@ -6492,6 +9133,7 @@ msgstr "Listagem"
 #: components/manage/Controlpanels/BlockType
 #: components/manage/Controlpanels/BlockTypes
 #: components/manage/Controlpanels/ContentTypesControlpanel/ContentTypesControlpanel
+#: components/manage/Controlpanels/UsersGroupsControlpanel/UsersGroupsControlpanel
 msgid "loading"
 msgstr "Carregando"
 

@@ -1,7 +1,7 @@
 {
   "@internationalized/date": "^3.12.4",
-  "@plone/components": "5.0.0-alpha.10",
-  "@plone/quanta": "1.0.0-alpha.11",
+  "@plone/components": "5.0.0-alpha.11",
+  "@plone/quanta": "1.0.0-alpha.12",
   "@plone/registry": "4.0.0-alpha.13",
   "@plone/types": "3.0.0-alpha.18",
   "@react-aria/utils": "^3.34.1",

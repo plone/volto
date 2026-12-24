@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { defineMessages, useIntl } from 'react-intl';
 import { Link, Redirect, useParams } from 'react-router-dom';
 import {
@@ -10,19 +9,13 @@ import {
   type ContentTypeTab,
   type ContentTypesDriver,
 } from '@plone/controlpanels';
-import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
-import { useClient } from '@plone/volto/hooks';
-import backSVG from '@plone/volto/icons/back.svg';
 import schemaSVG from '@plone/volto/icons/folder.svg';
+import ControlPanelToolbar from '../SharedControlpanels/ControlPanelToolbar';
 import ContentTypesProviders from './ContentTypesProviders';
 import { loadRestApiDriver } from './restApiDriver';
 
 const messages = defineMessages({
-  back: {
-    id: 'Back',
-    defaultMessage: 'Back',
-  },
   schema: {
     id: 'Schema',
     defaultMessage: 'Schema',
@@ -52,7 +45,6 @@ const TABS: ContentTypeTab[] = [
  */
 export default function ContentTypesControlpanel() {
   const intl = useIntl();
-  const isClient = useClient();
   const { type, tab } = useParams<{ type?: string; tab?: string }>();
   const [driver, setDriver] = useState<ContentTypesDriver>();
   const [error, setError] = useState(false);
@@ -93,47 +85,27 @@ export default function ContentTypesControlpanel() {
           )}
         </ContentTypesProviders>
       )}
-      {isClient &&
-        createPortal(
-          <Toolbar
-            pathname={
-              type
-                ? `${CONTENT_TYPES_BASE_PATH}/${type}`
-                : CONTENT_TYPES_BASE_PATH
-            }
-            hideDefaultViewButtons
-            inner={
-              <>
-                <Link
-                  to={type ? CONTENT_TYPES_BASE_PATH : '/controlpanel'}
-                  className="item"
-                >
-                  <Icon
-                    name={backSVG}
-                    className="contents circled"
-                    size="30px"
-                    title={intl.formatMessage(messages.back)}
-                  />
-                </Link>
-                {/* The Fields tab can't edit a field's options yet, such as
-                    the values of a choice, so the schema editor stays. */}
-                {type && tab === 'fields' && (
-                  <Link
-                    to={`/controlpanel/dexterity-types/${encodeURIComponent(type)}/schema`}
-                    className="item"
-                  >
-                    <Icon
-                      name={schemaSVG}
-                      size="30px"
-                      title={intl.formatMessage(messages.schema)}
-                    />
-                  </Link>
-                )}
-              </>
-            }
-          />,
-          document.getElementById('toolbar') as HTMLElement,
+      <ControlPanelToolbar
+        pathname={
+          type ? `${CONTENT_TYPES_BASE_PATH}/${type}` : CONTENT_TYPES_BASE_PATH
+        }
+        backHref={type ? CONTENT_TYPES_BASE_PATH : '/controlpanel'}
+      >
+        {/* The Fields tab can't edit a field's options yet, such as the values
+            of a choice, so the schema editor stays. */}
+        {type && tab === 'fields' && (
+          <Link
+            to={`/controlpanel/dexterity-types/${encodeURIComponent(type)}/schema`}
+            className="item"
+          >
+            <Icon
+              name={schemaSVG}
+              size="30px"
+              title={intl.formatMessage(messages.schema)}
+            />
+          </Link>
         )}
+      </ControlPanelToolbar>
     </div>
   );
 }

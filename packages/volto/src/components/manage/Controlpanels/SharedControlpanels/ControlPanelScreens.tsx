@@ -9,6 +9,7 @@ import {
   ControlPanelsScope,
   translationFromIntl,
   type Notify,
+  type TranslateFunction,
   type UseBlocker,
 } from '@plone/controlpanels';
 import '@plone/controlpanels/dist/controlpanels.css';
@@ -51,6 +52,15 @@ const useHistoryBlocker: UseBlocker = (shouldBlock) => {
 };
 
 /**
+ * Quotes the braces that aren't a `{{placeholder}}`, such as the `${title}` of
+ * the content rules: they're text, and react-intl would look for a value.
+ */
+const quoteBraces = (text: string) =>
+  text.replace(/\{\{\s*\w+\s*\}\}|\{[^{}]*\}/g, (braces) =>
+    braces.startsWith('{{') ? braces : `'${braces}'`,
+  );
+
+/**
  * Connects the screens of `@plone/controlpanels` to Volto: its router,
  * react-intl and its toasts. Each control panel adds its driver inside. The
  * screens' styles are scoped to `ControlPanelsScope`, and their dates follow
@@ -67,7 +77,15 @@ export default function ControlPanelScreens({
 
   // The package's messages are in Volto's catalogs, under their own ids
   // (`controlpanels.…`, see `controlpanelsMessages.ts`).
-  const t = useMemo(() => translationFromIntl(intl), [intl]);
+  const t = useMemo<TranslateFunction>(() => {
+    const translate = translationFromIntl(intl);
+    return (key, options) =>
+      translate(key, {
+        ...options,
+        defaultValue:
+          options?.defaultValue && quoteBraces(options.defaultValue),
+      });
+  }, [intl]);
 
   const notify = useCallback<Notify>(({ title, description, variant }) => {
     const show = variant === 'error' ? toast.error : toast.success;
