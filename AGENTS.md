@@ -20,6 +20,7 @@ Main areas:
 ## Monorepo Rules
 
 - `@plone/types`, `@plone/registry`, `@plone/components` and `@plone/quanta` are developed in https://github.com/plone/aurora, and installed from npm. Their versions are in `catalog.json`. Change them there, not here.
+- Use the components of `@plone/quanta` only in the editing interface (CMSUI), never in the public site, such as block or content type views. They are unstyled in Volto unless the package that uses them ships its own compiled CSS, as `@plone/controlpanels` does. In the public site, use `@plone/components`, or `react-aria-components` with your own styles.
 - Use `pnpm --filter <package>` for package-scoped work.
 - Keep changes package-local unless a cross-package change is required by design.
 - Before adding a dependency, check whether the same dependency already exists in the workspace root or a sibling package.

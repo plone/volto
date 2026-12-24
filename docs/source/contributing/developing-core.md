@@ -366,6 +366,21 @@ To change one of them, open a pull request in the Plone Aurora repository.
 To use a new release in Volto, update its version in both {file}`catalog.json` and {file}`packages/pnpm-plugin-volto/settings.json`, then run `pnpm install`.
 Both files must have the same version, and a test checks it.
 
+(quanta-only-in-cmsui-label)=
+
+#### Use `@plone/quanta` only in the editing interface
+
+As in Plone Aurora, use the components of `@plone/quanta` only in the editing interface, also known as the CMSUI, such as control panels, forms, and toolbars.
+Don't use them in the public site, including the views of blocks and content types.
+There, use `@plone/components`, or `react-aria-components` with your own styles.
+
+The components use Tailwind CSS classes, and Volto doesn't include Tailwind CSS.
+They are unstyled in Volto, unless the package that uses them ships its own compiled CSS, as `@plone/controlpanels` does.
+Limit that CSS to the package's own markup, so it doesn't change the rest of the site.
+
+The only exception is the file {file}`colors.css` of `@plone/quanta`.
+Volto loads it everywhere, because its theme and add-ons use the `--quanta-*` CSS custom properties.
+
 ### Volto project generator
 
 ```{deprecated} 18.0.0-alpha.43

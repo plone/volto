@@ -43,7 +43,7 @@ It is usually better and quicker to move your items into new locations and copy 
 Volto shares these packages with [Plone Aurora](https://github.com/plone/aurora), and each had its own copy of them.
 They are now developed and released in the Plone Aurora repository, and Volto installs them from npm.
 Volto 20 uses `@plone/components` 5, `@plone/registry` 4, and `@plone/types` 3.
-It also adds `@plone/quanta`, the components of the Quanta design system.
+It also adds `@plone/quanta`, the components of the Quanta design system, only for the editing interface.
 
 The packages are no longer in the {file}`core/packages` folder of your project.
 
@@ -63,7 +63,10 @@ You can then clean up your project:
 
 `@plone/components` 5 only has `Breadcrumbs`, `Button`, `Checkbox`, `Container`, `Link`, `Menu`, `Pagination`, `RadioGroup`, `Spinner`, `Table`, and `Toast`, with their related components.
 If your add-on uses another one, such as `Modal`, `TextField`, `Select`, or `Tooltip`, use the component of the same name from `react-aria-components`, and style it yourself.
-`@plone/quanta` also has most of them, but it styles them with Tailwind CSS, which Volto doesn't include.
+
+`@plone/quanta` also has most of them, but use it only for the editing interface, and never for the public site.
+Its components are unstyled in Volto, unless your add-on ships its own compiled CSS.
+See {ref}`quanta-only-in-cmsui-label`.
 
 The icons moved to `@plone/icons`.
 
