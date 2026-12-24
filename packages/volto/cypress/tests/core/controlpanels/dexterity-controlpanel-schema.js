@@ -7,23 +7,22 @@ describe('ControlPanel: Dexterity Content-Types Schema', () => {
     // and edit it's initial layout
     cy.visit('/');
     cy.autologin();
-    cy.visit('/controlpanel/dexterity-types');
+    cy.visit('/controlpanel/content-types');
     cy.wait('@content');
   });
 
   it('Add Bike content-type with custom schema', () => {
     // Add Bike content-type
-    cy.get('#toolbar-add').click();
-    cy.get('input[id="field-title"]').clear().type('Bike');
-    cy.get('input[id="field-description"]').type('Bike content-type');
-    cy.get('[title=Save]').click();
-
-    cy.get(
-      `a[href="${subpathPrefix}/controlpanel/dexterity-types/bike"]`,
-    ).should('have.text', 'Bike');
+    cy.contains('button', 'Add content type').click();
+    cy.get('[role="dialog"] input').first().type('Bike');
+    cy.get('[role="dialog"] textarea').type('Bike content-type');
+    cy.contains('button', 'Create and add fields').click();
+    cy.url().should('include', '/controlpanel/content-types/bike/fields');
 
     // Go to schema
-    cy.visit('/controlpanel/dexterity-types/bike/schema');
+    cy.get(
+      `.toolbar a[href="${subpathPrefix}/controlpanel/dexterity-types/bike/schema"]`,
+    ).click();
     cy.get('#page-controlpanel-schema').contains('Bike Schema');
 
     // Add field

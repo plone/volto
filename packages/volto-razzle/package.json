@@ -35,7 +35,7 @@
     "deepmerge": "^4.3.1",
     "dotenv": "^8.6.0",
     "dotenv-expand": "^5.1.0",
-    "esbuild": "0.25.12",
+    "esbuild": "catalog:",
     "file-loader": "^6.2.0",
     "fs-extra": "^11.4.1",
     "mri": "^1.2.0",
@@ -64,6 +64,7 @@
   },
   "devDependencies": {
     "jsdom": "catalog:",
+    "svgo": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
   },
