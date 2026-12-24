@@ -10,7 +10,7 @@ import {
   Progress,
 } from 'semantic-ui-react';
 import cx from 'classnames';
-import filesize from 'filesize';
+import { filesize } from 'filesize';
 import { readAsDataURL } from 'promise-file-reader';
 
 import { createContent } from '@plone/volto/actions/content/content';
@@ -278,7 +278,13 @@ const DropZoneContent = (props) => {
                         <FormattedRelativeDate date={file.lastModifiedDate} />
                       )}
                     </Table.Cell>
-                    <Table.Cell>{filesize(file.size, { round: 0 })}</Table.Cell>
+                    <Table.Cell>
+                      {filesize(file.size, {
+                        base: 2,
+                        standard: 'jedec',
+                        round: 0,
+                      })}
+                    </Table.Cell>
                     <Table.Cell>
                       {file.type.split('/')[0] === 'image' && (
                         <Image

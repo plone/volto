@@ -107,10 +107,10 @@
   },
   "dependencies": {
     "auto-config-loader": "^1.7.8",
-    "crypto-random-string": "3.3.1",
+    "crypto-random-string": "6.0.0",
     "debug": "4.4.3",
     "deepmerge": "^4.3.1",
-    "dependency-graph": "0.10.0",
+    "dependency-graph": "1.0.0",
     "glob": "catalog:",
     "tmp": "0.2.7"
   },

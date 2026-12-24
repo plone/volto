@@ -1,0 +1,1 @@
+Upgrade dependencies, including `glob` 15 and `crypto-random-string` 6. @sneridagh

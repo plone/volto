@@ -327,7 +327,7 @@ export const getFieldURL = (data) => {
  * @returns {boolean} URL with the protocol
  */
 export function normalizeUrl(url) {
-  return prependHttp(url);
+  return prependHttp(url, { https: false });
 }
 
 /**
