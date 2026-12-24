@@ -17,7 +17,6 @@
     "@tailwindcss/oxide": true,
     "core-js": true,
     "core-js-pure": true,
-    "cypress": true,
     "es5-ext": true,
     "esbuild": true,
     "lightningcss-cli": true,
@@ -28,7 +27,6 @@
     "*oxlint*",
     "*prettier*",
     "*stylelint*",
-    "*cypress*",
     "babel-plugin-react-intl",
     "*babel-preset-razzle"
   ]

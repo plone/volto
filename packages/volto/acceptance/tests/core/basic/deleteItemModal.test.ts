@@ -59,7 +59,7 @@ test.describe('Different forms of linking content in the deletion modal', () => 
       page,
     }) => {
       const referrer = await createBlockRelation(page, form);
-      // The Cypress override scenario deletes the teaser target, not its image.
+      // The override scenario deletes the teaser target, not its image.
       const target = form === 'image' ? imageTarget : documentTarget;
       await expectDeletionWarning(page, target, referrer);
     });

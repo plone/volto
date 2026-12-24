@@ -59,8 +59,6 @@ output.xml
 report.html
 selenium-screenshot-*.png
 /selenium/
-cypress/videos/
-cypress/screenshots
 playwright-report/
 /styles/Microsoft
 

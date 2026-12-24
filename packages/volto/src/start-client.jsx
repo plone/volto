@@ -54,9 +54,9 @@ export default function client() {
   persistAuthToken(store);
 
   // In acceptance tests we expose the history, the store and the settings,
-  // so the tests can read and manipulate them. The Playwright tests set
-  // `__VOLTO_ACCEPTANCE__` before the page loads. Cypress is deprecated.
-  if (window.__VOLTO_ACCEPTANCE__ || window.Cypress) {
+  // so the tests can read and manipulate them. The tests set
+  // `__VOLTO_ACCEPTANCE__` before the page loads.
+  if (window.__VOLTO_ACCEPTANCE__) {
     window.appHistory = history;
     window.store = store;
     window.settings = config.settings;

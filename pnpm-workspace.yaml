@@ -17,7 +17,6 @@ publicHoistPattern:
   - '*oxlint*'
   - '*prettier*'
   - '*stylelint*'
-  - '*cypress*'
   - '*playwright*'
 
 # Security fixes for transitive dependencies of packages that haven't released
@@ -38,7 +37,6 @@ allowBuilds:
   '@tailwindcss/oxide': true
   core-js: true
   core-js-pure: true
-  cypress: true
   es5-ext: true
   esbuild: true
   lightningcss-cli: true

@@ -394,7 +394,6 @@
       "files": [
         "**/*.test.{js,jsx,ts,tsx}",
         "**/__mocks__/**",
-        "**/cypress/**/*.{js,ts}",
         "**/acceptance/**/*.{js,ts}"
       ],
       "plugins": ["jest"],
@@ -404,8 +403,6 @@
         "vitest": true
       },
       "globals": {
-        "cy": "readonly",
-        "Cypress": "readonly",
         "expect": "readonly",
         "assert": "readonly"
       },

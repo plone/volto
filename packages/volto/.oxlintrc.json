@@ -8,7 +8,6 @@
     "build/**",
     "coverage/**",
     "types/**",
-    "cypress/fixtures/**",
     "__tests__/fixtures/**"
   ],
   "rules": {
