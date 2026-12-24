@@ -10,8 +10,7 @@
     "**/coverage/**",
     "**/dist/**",
     "**/lib/**",
-    "**/storybook-static/**",
-    "packages/registry/docs/**"
+    "**/storybook-static/**"
   ],
   "rules": {
     "react/forbid-elements": "off",

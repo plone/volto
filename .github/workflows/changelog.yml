@@ -32,10 +32,6 @@ jobs:
           filters: |
             volto:
               - 'packages/volto/**'
-            registry:
-              - 'packages/registry/**'
-            types:
-              - 'packages/types/**'
             scripts:
               - 'packages/scripts/**'
             voltoRazzle:
@@ -53,22 +49,6 @@ jobs:
           # Source: https://github.com/actions/checkout/#fetch-all-branches.
           git fetch --no-tags origin main
           towncrier check --compare-with origin/main --dir packages/volto
-        env:
-          BASE_BRANCH: ${{ github.base_ref }}
-
-      - name: Registry changelog check
-        if: steps.filter.outputs.registry == 'true'
-        run: |
-          git fetch --no-tags origin main
-          towncrier check --compare-with origin/main --dir packages/registry
-        env:
-          BASE_BRANCH: ${{ github.base_ref }}
-
-      - name: Types changelog check
-        if: steps.filter.outputs.types == 'true'
-        run: |
-          git fetch --no-tags origin main
-          towncrier check --compare-with origin/main --dir packages/types
         env:
           BASE_BRANCH: ${{ github.base_ref }}
 
