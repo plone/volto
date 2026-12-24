@@ -35,14 +35,20 @@ export async function selectText(page: Page, editor: Locator, text: string) {
       timeout: 1000,
     });
   }).toPass();
+  await waitForSlateSelection(page);
 }
 
 /** Puts the cursor right before `text`. */
 export async function setCursorBefore(editor: Locator, text: string) {
   await editor.click();
   await setDOMSelection(editor, text, 'before');
-  // Slate syncs the DOM selection to its own on a throttled event.
-  await editor.page().waitForTimeout(300);
+  await waitForSlateSelection(editor.page());
+}
+
+// The editor saves the selection for its toolbar on a debounced event, which
+// leaves nothing in the DOM to wait for.
+async function waitForSlateSelection(page: Page) {
+  await page.waitForTimeout(300);
 }
 
 async function setDOMSelection(
@@ -77,11 +83,9 @@ export async function clickSlateButton(page: Page, title: string) {
 }
 
 export async function addTextLink(page: Page, editor: Locator, href: string) {
-  await page.clock.install();
   await editor.click();
   await editor.pressSequentially('Colorless green ideas sleep furiously.');
   await selectText(page, editor, 'furiously');
-  await page.clock.runFor(200);
   await clickSlateButton(page, 'Add link');
   const input = page.locator('.slate-toolbar .link-form-container input');
   await input.pressSequentially(href);

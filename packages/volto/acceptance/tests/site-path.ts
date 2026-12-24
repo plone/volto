@@ -9,5 +9,5 @@ export const subpathPrefix = new URL(
  * the prefix of a site that is served from a subpath.
  */
 export function sitePath(path: string) {
-  return `${subpathPrefix}${path === '/' && subpathPrefix ? '' : path}`;
+  return `${subpathPrefix}${path}`;
 }

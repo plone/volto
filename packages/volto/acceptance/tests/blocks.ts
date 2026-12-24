@@ -40,5 +40,11 @@ export async function save(page: Page) {
   );
   await page.locator('#toolbar-save').click();
   expect((await saved).ok()).toBeTruthy();
-  await expect(page).toHaveURL(contentURL.toString());
+  // The site root can have a trailing slash.
+  await expect(page).toHaveURL(
+    (url) =>
+      !url.search &&
+      url.pathname.replace(/\/$/, '') ===
+        contentURL.pathname.replace(/\/$/, ''),
+  );
 }

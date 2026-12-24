@@ -177,7 +177,7 @@ test.describe('Add content through the editor', () => {
     await expect(page).toHaveURL(/\/my-link$/);
     await expect(page.locator('main')).toContainText('My Link');
     await expect(page.locator('main')).toContainText('/link-target');
-    await page.locator('main a[href="/link-target"]').click();
+    await page.locator(`main a[href="${sitePath('/link-target')}"]`).click();
     await expect(page).toHaveURL(/\/link-target$/);
     await expect(page.locator('main')).toContainText('Link Target');
   });

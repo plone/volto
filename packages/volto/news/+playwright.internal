@@ -1,0 +1,1 @@
+Migrate the core basic, blocks, listing, and content acceptance tests from Cypress to Playwright. @sneridagh

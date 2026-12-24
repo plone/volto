@@ -118,17 +118,21 @@ for (const action of ['copy', 'cut'] as const) {
     await editor.pressSequentially(text);
     await editor.press('Enter');
     await expect(page.locator('.block-editor-slate')).toHaveCount(2);
+    // The new block takes the focus once it is ready.
+    await expect(editor.last()).toBeFocused();
 
     const block = page.locator('.block-editor-slate').first();
     await block.click();
+    // Shift+click extends the selection from the selected block.
+    await expect(block.locator('.block.slate.selected')).toBeVisible();
     await block.click({ modifiers: ['Shift'] });
     await page.locator(`#toolbar-${action}-blocks`).click();
 
-    const last = page
-      .locator('.block-editor-slate')
-      .last()
-      .locator('[contenteditable=true]');
-    await last.click();
+    // A text block that is not selected can be read-only, so select it first.
+    const lastBlock = page.locator('.block-editor-slate').last();
+    await lastBlock.click();
+    const last = lastBlock.locator('[contenteditable=true]');
+    await expect(last).toBeFocused();
     await last.pressSequentially('/grid');
     await expect(
       page.locator('.power-user-menu .item.active.gridBlock'),
