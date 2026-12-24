@@ -1081,4 +1081,159 @@ export default defineMessages({
     defaultMessage:
       "This site's backend doesn't tell which workflow a type uses yet.",
   },
+  'controlpanels.undo.cancel': {
+    id: 'controlpanels.undo.cancel',
+    defaultMessage: 'Cancel',
+  },
+  'controlpanels.undo.clearFilters': {
+    id: 'controlpanels.undo.clearFilters',
+    defaultMessage: 'Clear filters',
+  },
+  'controlpanels.undo.clearSelection': {
+    id: 'controlpanels.undo.clearSelection',
+    defaultMessage: 'Clear selection',
+  },
+  'controlpanels.undo.columnWhat': {
+    id: 'controlpanels.undo.columnWhat',
+    defaultMessage: 'What',
+  },
+  'controlpanels.undo.columnWhen': {
+    id: 'controlpanels.undo.columnWhen',
+    defaultMessage: 'When',
+  },
+  'controlpanels.undo.columnWho': {
+    id: 'controlpanels.undo.columnWho',
+    defaultMessage: 'Who',
+  },
+  'controlpanels.undo.confirmDescription': {
+    id: 'controlpanels.undo.confirmDescription',
+    defaultMessage:
+      'The changes saved in the selected transactions are reverted. The undo is saved as a new transaction, which can be undone in turn.',
+  },
+  'controlpanels.undo.confirmSystem': {
+    id: 'controlpanels.undo.confirmSystem',
+    defaultMessage:
+      'Some of them were made by Zope itself, such as the creation of the site. Undoing them can break the site.',
+  },
+  'controlpanels.undo.confirmTitle': {
+    id: 'controlpanels.undo.confirmTitle',
+    defaultMessage: 'Undo this transaction?',
+  },
+  'controlpanels.undo.confirmTitleMany': {
+    id: 'controlpanels.undo.confirmTitleMany',
+    defaultMessage: 'Undo {count} transactions?',
+  },
+  'controlpanels.undo.date': {
+    id: 'controlpanels.undo.date',
+    defaultMessage: 'Date',
+  },
+  'controlpanels.undo.description': {
+    id: 'controlpanels.undo.description',
+    defaultMessage:
+      "Revert the changes saved in the site's transactions. A transaction is undone as a whole, and undoing it can fail when a later transaction changed the same content.",
+  },
+  'controlpanels.undo.empty': {
+    id: 'controlpanels.undo.empty',
+    defaultMessage: 'No transactions found.',
+  },
+  'controlpanels.undo.filter': {
+    id: 'controlpanels.undo.filter',
+    defaultMessage: 'User or path',
+  },
+  'controlpanels.undo.filterPlaceholder': {
+    id: 'controlpanels.undo.filterPlaceholder',
+    defaultMessage: 'For example, admin or /news',
+  },
+  'controlpanels.undo.filters': {
+    id: 'controlpanels.undo.filters',
+    defaultMessage: 'Filters',
+  },
+  'controlpanels.undo.loadError': {
+    id: 'controlpanels.undo.loadError',
+    defaultMessage: "The transactions couldn't be loaded.",
+  },
+  'controlpanels.undo.loading': {
+    id: 'controlpanels.undo.loading',
+    defaultMessage: 'Loading transactions…',
+  },
+  'controlpanels.undo.nextPage': {
+    id: 'controlpanels.undo.nextPage',
+    defaultMessage: 'Next page',
+  },
+  'controlpanels.undo.noDescription': {
+    id: 'controlpanels.undo.noDescription',
+    defaultMessage: 'No description',
+  },
+  'controlpanels.undo.noMatches': {
+    id: 'controlpanels.undo.noMatches',
+    defaultMessage: 'No transactions match the filters.',
+  },
+  'controlpanels.undo.page': {
+    id: 'controlpanels.undo.page',
+    defaultMessage: 'Page',
+  },
+  'controlpanels.undo.pages': {
+    id: 'controlpanels.undo.pages',
+    defaultMessage: 'Transaction pages',
+  },
+  'controlpanels.undo.previousPage': {
+    id: 'controlpanels.undo.previousPage',
+    defaultMessage: 'Previous page',
+  },
+  'controlpanels.undo.retry': {
+    id: 'controlpanels.undo.retry',
+    defaultMessage: 'Try again',
+  },
+  'controlpanels.undo.selectHint': {
+    id: 'controlpanels.undo.selectHint',
+    defaultMessage: 'Select transactions to undo them.',
+  },
+  'controlpanels.undo.selected': {
+    id: 'controlpanels.undo.selected',
+    defaultMessage: '{count} selected',
+  },
+  'controlpanels.undo.selection': {
+    id: 'controlpanels.undo.selection',
+    defaultMessage: 'Selection',
+  },
+  'controlpanels.undo.shown': {
+    id: 'controlpanels.undo.shown',
+    defaultMessage: '{first}–{last} of {total}',
+  },
+  'controlpanels.undo.siteSetup': {
+    id: 'controlpanels.undo.siteSetup',
+    defaultMessage: 'Site setup',
+  },
+  'controlpanels.undo.title': {
+    id: 'controlpanels.undo.title',
+    defaultMessage: 'Undo',
+  },
+  'controlpanels.undo.transactions': {
+    id: 'controlpanels.undo.transactions',
+    defaultMessage: 'Transactions',
+  },
+  'controlpanels.undo.undo': {
+    id: 'controlpanels.undo.undo',
+    defaultMessage: 'Undo',
+  },
+  'controlpanels.undo.undoBadge': {
+    id: 'controlpanels.undo.undoBadge',
+    defaultMessage: 'Undo',
+  },
+  'controlpanels.undo.undoError': {
+    id: 'controlpanels.undo.undoError',
+    defaultMessage: "The transactions couldn't be undone",
+  },
+  'controlpanels.undo.undoSelected': {
+    id: 'controlpanels.undo.undoSelected',
+    defaultMessage: 'Undo selected',
+  },
+  'controlpanels.undo.undone': {
+    id: 'controlpanels.undo.undone',
+    defaultMessage: 'Transaction undone',
+  },
+  'controlpanels.undo.undoneMany': {
+    id: 'controlpanels.undo.undoneMany',
+    defaultMessage: '{count} transactions undone',
+  },
 });
