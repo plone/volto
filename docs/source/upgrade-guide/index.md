@@ -85,6 +85,26 @@ If your project has its own Storybook configuration, make the following changes.
     babelRule.exclude = (input) =>
     ```
 
+-   Remove the assignment to `resultConfig.module.rules[13].include`.
+    The rule has no `include` anymore, so it already covers your add-ons.
+-   Resolve the addons in {file}`.storybook/main.js` from Volto, as follows.
+    Storybook now looks for them from the {file}`.storybook` folder of your project, where they aren't installed, and skips the ones that it doesn't find without an error.
+
+    ```js
+    const resolveFromVolto = (name) =>
+      path.dirname(
+        require.resolve(`${name}/package.json`, { paths: [projectRootPath] }),
+      );
+
+    module.exports = {
+      addons: [
+        resolveFromVolto('@storybook/addon-links'),
+        resolveFromVolto('@storybook/addon-docs'),
+        resolveFromVolto('@storybook/addon-webpack5-compiler-babel'),
+      ],
+    };
+    ```
+
 ### Prettier 3.10
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
