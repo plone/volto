@@ -2664,6 +2664,11 @@ msgstr "Aucun"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "Attention que les rôles sont appliqués directement aux utilisateurs. Le symbole{plone_svg} indique qu'un rôle est hérité d'un groupe dont l'utilisateur est membre"
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"

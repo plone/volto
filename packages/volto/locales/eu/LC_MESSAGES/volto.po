@@ -2664,6 +2664,11 @@ msgstr "Bat ere ez"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "Oharra: hemen adierazitako rolak erabiltzaileari aplikatzen zaizkio. {plone_svg} ikurrak rola talde baten kide izateagatik lortu dela adierazten du."
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"

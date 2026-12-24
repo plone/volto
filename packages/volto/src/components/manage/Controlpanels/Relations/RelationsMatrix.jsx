@@ -495,6 +495,8 @@ const RelationsMatrix = (props) => {
                   dangerouslySetInnerHTML={{
                     __html: intl.formatMessage(
                       messages.flushAndRebuildRelationsHints,
+                      undefined,
+                      { ignoreTag: true },
                     ),
                   }}
                 />

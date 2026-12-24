@@ -21,6 +21,7 @@ import { readAsDataURL } from 'promise-file-reader';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 import FormattedRelativeDate from '@plone/volto/components/theme/FormattedDate/FormattedRelativeDate';
 import { createContent } from '@plone/volto/actions/content/content';
+import { getDropzoneAccept } from '@plone/volto/helpers/Dropzone/Dropzone';
 import { validateFileUploadSize } from '@plone/volto/helpers/FormValidation/FormValidation';
 import { usePrevious } from '@plone/volto/helpers/Utils/usePrevious';
 import Image from '@plone/volto/components/theme/Image/Image';
@@ -149,7 +150,7 @@ const ContentsUploadModal = (props) => {
     multiple,
     minSize,
     maxSize,
-    accept,
+    accept: getDropzoneAccept(accept),
     disabled,
   };
 
@@ -184,7 +185,7 @@ const ContentsUploadModal = (props) => {
             {...dropzoneOptions}
           >
             {({ getRootProps, getInputProps }) => (
-              <div {...getRootProps({ className: 'dashed' })}>
+              <div {...getRootProps({ className: 'dashed', role: 'button' })}>
                 <Segment>
                   <Table basic="very">
                     <Table.Body>

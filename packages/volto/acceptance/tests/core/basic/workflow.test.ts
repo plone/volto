@@ -16,7 +16,7 @@ test('change workflow state recursively', async ({ page }) => {
   await selectContent(page, '/my-page');
   await page.getByRole('button', { name: 'State', exact: true }).click();
   const modal = page.locator('.modal.active');
-  const state = modal.getByRole('textbox', { name: 'Change State' });
+  const state = modal.getByRole('combobox', { name: 'Change State' });
   await state.fill('Publish');
   await state.press('Enter');
   await modal.getByRole('button', { name: 'Save', exact: true }).click();

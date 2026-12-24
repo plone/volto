@@ -15,6 +15,7 @@ import UniversalLink from '@plone/volto/components/manage/UniversalLink/Universa
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
 import Image from '@plone/volto/components/theme/Image/Image';
 import loadable from '@loadable/component';
+import { getDropzoneAccept } from '@plone/volto/helpers/Dropzone/Dropzone';
 import { validateFileUploadSize } from '@plone/volto/helpers/FormValidation/FormValidation';
 import { defineMessages, useIntl } from 'react-intl';
 import { toast } from 'react-toastify';
@@ -204,15 +205,14 @@ const FileWidget = (props) => {
       <Dropzone
         onDrop={onDrop}
         {...(props.size ? { maxSize: props.size } : {})}
-        {...(props.accept ? { accept: props.accept } : {})}
+        {...(props.accept ? { accept: getDropzoneAccept(props.accept) } : {})}
       >
         {({ getRootProps, getInputProps, isDragActive }) => (
           <div
             className="file-widget-dropzone"
-            role="button"
             aria-labelledby={`fieldset-${fieldSet}-field-label-${id}`}
             aria-describedby={`field-${id}-status`}
-            {...getRootProps()}
+            {...getRootProps({ role: 'button' })}
           >
             {isDragActive && <Dimmer active></Dimmer>}
             {fileType ? (

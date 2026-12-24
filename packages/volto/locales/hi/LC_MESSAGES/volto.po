@@ -2663,6 +2663,11 @@ msgstr "कोई नहीं"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "ध्यान दें कि यहां सेट किए गए भूमिकाएँ सीधे उपयोगकर्ता पर लागू होती हैं। प्रतीक {plone_svg} किसी समूह में सदस्यता से विरासत में मिली भूमिका को दर्शाता है।"
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"

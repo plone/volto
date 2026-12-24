@@ -65,7 +65,6 @@ const LockingToastsFactory = (props) => {
               toastId: 'lockinginfo',
               autoClose: false,
               closeButton: false,
-              transition: null,
             },
           );
         }

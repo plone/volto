@@ -125,8 +125,8 @@ test.describe('Folder contents', () => {
     await selectContent(page, documentPath);
     await page.getByRole('button', { name: 'State', exact: true }).click();
     const modal = page.locator('.modal.active');
-    await modal.getByRole('textbox', { name: 'Change State' }).fill('Publish');
-    await modal.getByRole('textbox', { name: 'Change State' }).press('Enter');
+    await modal.getByRole('combobox', { name: 'Change State' }).fill('Publish');
+    await modal.getByRole('combobox', { name: 'Change State' }).press('Enter');
     await modal
       .getByText('Change workflow state recursively', { exact: true })
       .click();

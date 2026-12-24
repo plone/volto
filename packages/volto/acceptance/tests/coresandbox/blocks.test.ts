@@ -147,9 +147,10 @@ test.describe('Listing block variations', () => {
 
       // A criterion makes the block request its items.
       const criteria = page.locator('.querystring-widget .fields').first();
+      // The input of the select covers its text.
       await page
-        .locator('.querystring-widget .fields')
-        .getByText('Add criteria')
+        .locator('.querystring-widget .fields .react-select__control')
+        .filter({ hasText: 'Add criteria' })
         .click();
       await page
         .locator('.react-select__option')

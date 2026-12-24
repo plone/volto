@@ -2663,6 +2663,11 @@ msgstr "Non dispoñible"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "Ten en conta que os roles definidos aquí aplícanse directamente a un usuario. O símbolo {plone_svg} indica un rol herdado da pertenza a un grupo."
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"
