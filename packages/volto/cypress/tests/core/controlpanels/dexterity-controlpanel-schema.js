@@ -48,7 +48,7 @@ describe('ControlPanel: Dexterity Content-Types Schema', () => {
 
     // Edit field
     cy.get(
-      '[data-rbd-draggable-id="color"] .toolbar button[aria-label="Edit"]',
+      '[data-drag-item="color"] .toolbar button[aria-label="Edit"]',
     ).click();
     cy.get('.modal .react-select-container')
       .click()
@@ -58,7 +58,7 @@ describe('ControlPanel: Dexterity Content-Types Schema', () => {
     );
     cy.get('.modal label[for="field-required"]').click();
     cy.get('.modal .actions button[aria-label="Save"]').click();
-    cy.get('[data-rbd-draggable-id="Specifications"]').click();
+    cy.get('[data-drag-item="specifications"]').click();
     cy.get('.react-select-container[id="field-color"]')
       .click()
       .type('Red{enter}');
