@@ -160,8 +160,7 @@ const DatabaseInformation = () => {
               </Table.Row>
             </Table.Header>
             {databaseInformation.cache_detail_length.map((item) => (
-              // eslint-disable-next-line react/jsx-key
-              <Table.Row>
+              <Table.Row key={item.connection}>
                 <Table.Cell>{item.connection}</Table.Cell>
                 <Table.Cell>{item.ngsize}</Table.Cell>
                 <Table.Cell>{item.size}</Table.Cell>

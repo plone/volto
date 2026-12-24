@@ -1,4 +1,4 @@
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 import { globSync as glob } from 'glob';
 import path from 'path';
 import fs from 'fs';

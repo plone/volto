@@ -174,8 +174,7 @@ class Html extends Component {
                   }}
                 ></script>
                 {extractor.getStyleElements().map((elem) => (
-                  // eslint-disable-next-line react/jsx-key
-                  <noscript>
+                  <noscript key={elem.key}>
                     {React.cloneElement(elem, {
                       rel: 'stylesheet',
                       crossOrigin:

@@ -100,7 +100,7 @@ When a dependency needs a fix, for example a security override, Volto adds it to
 :   The packages that Volto needs, which may run build scripts, such as `esbuild` or `cypress`, and the ones that may not.
 
 `publicHoistPattern`
-:   Packages hoisted to the root {file}`node_modules`, so that tools such as ESLint, Prettier, and Stylelint find their plugins.
+:   Packages hoisted to the root {file}`node_modules`, so that tools such as Oxlint, Prettier, and Stylelint find their plugins.
 
 See the plugin's {file}`settings.json` for the full list.
 
