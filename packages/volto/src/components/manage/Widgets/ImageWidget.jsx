@@ -324,7 +324,7 @@ const UnconnectedImageInput = (props) => {
     >
       <Dropzone
         noClick
-        accept="image/*"
+        accept={{ 'image/*': [] }}
         onDrop={(acceptedFiles) => {
           setDragging(false);
           if (acceptedFiles.length > 0) {
@@ -344,7 +344,7 @@ const UnconnectedImageInput = (props) => {
         className="dropzone"
       >
         {({ getRootProps, getInputProps }) => (
-          <div {...getRootProps()}>
+          <div {...getRootProps({ role: 'button' })}>
             <Message>
               {dragging && <Dimmer active />}
               {uploading && (

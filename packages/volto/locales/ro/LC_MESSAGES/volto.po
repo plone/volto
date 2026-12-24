@@ -2689,6 +2689,11 @@ msgstr "Notă"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "Rețineți că rolurile setate aici se aplică direct unui utilizator. Simbolul{plone_svg}indică un rol moștenit din apartenența la un grup."
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"

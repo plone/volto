@@ -2689,6 +2689,11 @@ msgstr "Примечание"
 msgid "Note that roles set here apply directly to a user. The symbol{plone_svg}indicates a role inherited from membership in a group."
 msgstr "Обратите внимание, что роли, установленные здесь, применяются непосредственно к пользователю. Символ {plone_svg} указывает на роль, унаследованную от членства в группе."
 
+#. Default: "Notifications (Alt+T)"
+#: components/theme/App/App
+msgid "Notifications (Alt+T)"
+msgstr ""
+
 #. Default: "Number of active objects"
 #: components/manage/Controlpanels/DatabaseInformation
 msgid "Number of active objects"

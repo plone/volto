@@ -94,6 +94,42 @@ Check your add-ons for the following cases.
 
 If your add-on declares `react-intl` in its {file}`package.json`, set the version to `7.1.14`, the same one as Volto, so that your project installs only one copy.
 
+### `react-select` 5, `react-toastify` 11, and `react-dropzone` 20
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+Volto uses new major versions of these packages.
+If your add-on declares any of them in its {file}`package.json`, set the same versions as Volto.
+
+`react-select` 5
+:   The text input has the role `combobox` instead of `textbox`, and the generated class names that start with `css-` changed.
+    Update the tests and snapshots that depend on them.
+    The class names that start with `react-select` didn't change, except that `react-select__input` is now on the `<input>` element itself.
+    See the [`react-select` upgrade guide](https://react-select.com/upgrade).
+
+`react-toastify` 11
+:   `toast.success()` and the other functions keep working.
+    -   Replace `toast.POSITION.BOTTOM_CENTER` with `"bottom-center"`, and the same for the other positions.
+    -   Remove `transition: null` from the options of a toast, to use the transition of Volto.
+    -   `react-toastify` adds its styles by itself.
+        Don't import {file}`ReactToastify.css` in your theme, because Less can't compile it.
+    -   The element `.Toastify__toast-body` no longer exists.
+        Volto's `Toast` component renders `.toast-content` instead.
+    -   To change the width of the toasts, set the CSS variable `--toastify-toast-width` in `.Toastify__toast-container`, instead of its width and margins.
+
+`react-dropzone` 20
+:   The `accept` prop must be an object.
+    Volto's file widget and `ContentsUploadModal` still take a string or a list of strings.
+    If your add-on uses `Dropzone` directly, change the prop, or convert it with `getDropzoneAccept` from `@plone/volto/helpers/Dropzone/Dropzone`.
+
+    ```diff
+    -<Dropzone accept="image/*">
+    +<Dropzone accept={{ 'image/*': [] }}>
+    ```
+
+    `getRootProps()` sets the role `presentation` instead of `button`.
+    Use `getRootProps({ role: 'button' })` to keep the previous one.
+
 ### Storybook 11
 ```{versionadded} Volto 20.0.0-alpha.0
 ```

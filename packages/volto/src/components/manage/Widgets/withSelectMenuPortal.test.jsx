@@ -33,7 +33,7 @@ describe.each([
         <button>Save</button>
       </div>,
     );
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     act(() => input.focus());
     fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: 40 });
     const menu = container.querySelector('.react-select__menu');
@@ -99,7 +99,7 @@ describe.each([
     });
     modal.scrollLeft = 7;
     modal.scrollTop = 5;
-    fireEvent.keyDown(screen.getByRole('textbox'), {
+    fireEvent.keyDown(screen.getByRole('combobox'), {
       key: 'ArrowDown',
       keyCode: 40,
     });
@@ -125,13 +125,13 @@ describe.each([
         </div>
       </div>,
     );
-    fireEvent.keyDown(screen.getByRole('textbox'), {
+    fireEvent.keyDown(screen.getByRole('combobox'), {
       key: 'ArrowDown',
       keyCode: 40,
     });
     fireEvent.click(screen.getByText('Published'));
     expect(onChange).toHaveBeenCalledWith(options[1], expect.any(Object));
-    fireEvent.keyDown(screen.getByRole('textbox'), {
+    fireEvent.keyDown(screen.getByRole('combobox'), {
       key: 'ArrowDown',
       keyCode: 40,
     });
@@ -150,7 +150,7 @@ test('leaves selects outside modals inline', () => {
       classNamePrefix="react-select"
     />,
   );
-  fireEvent.keyDown(screen.getByRole('textbox'), {
+  fireEvent.keyDown(screen.getByRole('combobox'), {
     key: 'ArrowDown',
     keyCode: 40,
   });
@@ -179,7 +179,7 @@ test('forwards the select instance to callback and object refs', () => {
   const { rerender, unmount } = render(<ModalSelect ref={objectRef} />);
   const instance = objectRef.current;
   act(() => instance.focus());
-  expect(document.activeElement).toBe(screen.getByRole('textbox'));
+  expect(document.activeElement).toBe(screen.getByRole('combobox'));
 
   rerender(<ModalSelect ref={callbackRef} />);
   expect(objectRef.current).toBeNull();

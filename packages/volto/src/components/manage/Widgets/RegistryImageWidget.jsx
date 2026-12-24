@@ -118,7 +118,10 @@ const RegistryImageWidget = (props) => {
     <FormFieldWrapper {...props}>
       <Dropzone onDrop={onDrop}>
         {({ getRootProps, getInputProps, isDragActive }) => (
-          <div className="file-widget-dropzone" {...getRootProps()}>
+          <div
+            className="file-widget-dropzone"
+            {...getRootProps({ role: 'button' })}
+          >
             {isDragActive && <Dimmer active></Dimmer>}
             {previewSrc ? (
               <Image

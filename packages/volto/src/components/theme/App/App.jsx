@@ -12,7 +12,7 @@ import { asyncConnect } from '@plone/volto/helpers/AsyncConnect';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
 import { Segment } from 'semantic-ui-react';
 import { renderRoutes } from 'react-router-config';
-import { Slide, ToastContainer, toast } from 'react-toastify';
+import { Slide, ToastContainer } from 'react-toastify';
 import split from 'lodash/split';
 import join from 'lodash/join';
 import trim from 'lodash/trim';
@@ -20,7 +20,7 @@ import cx from 'classnames';
 import config from '@plone/volto/registry';
 import { PluggablesProvider } from '@plone/volto/components/manage/Pluggable';
 import { visitBlocks } from '@plone/volto/helpers/Blocks/Blocks';
-import { injectIntl } from 'react-intl';
+import { defineMessages, injectIntl } from 'react-intl';
 
 import Error from '@plone/volto/error';
 
@@ -47,6 +47,13 @@ import LockingToastsFactory from '@plone/volto/components/manage/LockingToastsFa
 import BlocksClipboardSync from '@plone/volto/components/manage/BlocksClipboardSync/BlocksClipboardSync';
 import RouteAnnouncer from '@plone/volto/components/theme/RouteAnnouncer/RouteAnnouncer';
 import SlotRenderer from '@plone/volto/components/theme/SlotRenderer/SlotRenderer';
+
+const messages = defineMessages({
+  notifications: {
+    id: 'Notifications (Alt+T)',
+    defaultMessage: 'Notifications (Alt+T)',
+  },
+});
 
 /**
  * @export
@@ -202,10 +209,13 @@ export class App extends Component {
         <WorkingCopyToastsFactory content={this.props.content} />
         <BlocksClipboardSync />
         <ToastContainer
-          position={toast.POSITION.BOTTOM_CENTER}
+          position="bottom-center"
           hideProgressBar
           transition={Slide}
           autoClose={5000}
+          closeOnClick
+          icon={false}
+          aria-label={this.props.intl?.formatMessage(messages.notifications)}
           closeButton={
             <Icon
               className="toast-dismiss-action"

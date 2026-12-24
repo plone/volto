@@ -98,7 +98,6 @@ const WorkingCopyToastsFactory = (props) => {
             toastId: 'workingcopyinfo',
             autoClose: false,
             closeButton: false,
-            transition: null,
           },
         );
       }
