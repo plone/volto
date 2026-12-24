@@ -49,6 +49,9 @@ selenium-screenshot-*.png
 /selenium/
 cypress/videos/
 cypress/screenshots
+acceptance/results/
+playwright-report/
+blob-report/
 /styles/Microsoft
 
 # Local environment setup
