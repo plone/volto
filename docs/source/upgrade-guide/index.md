@@ -95,6 +95,19 @@ declare module '@plone/types' {
 
 To extend the type of any content item, use `ContentBase` instead of `Content`.
 
+### Cypress is deprecated in favor of Playwright
+```{deprecated} Volto 20
+```
+
+Volto now uses [Playwright](https://playwright.dev/) for its acceptance tests.
+The Cypress commands that Volto provides in `@plone/volto/cypress` are deprecated, and a future major version will remove them.
+They still work in Volto 20, so your existing Cypress tests keep running, but write new acceptance tests in Playwright.
+
+If you work on Volto itself, `make acceptance-test`, `make ci-acceptance-test`, `make deployment-acceptance-test`, and `make subpath-acceptance-test` now run Playwright.
+
+```{seealso}
+{doc}`../contributing/acceptance-tests`
+```
 
 (volto-upgrade-guide-19.x.x)=
 
