@@ -76,8 +76,8 @@ The icons moved to `@plone/icons`.
 ```
 
 The CSS files of the removed components, such as `@plone/components/src/styles/basic/TextField.css`, don't exist anymore.
-{file}`@plone/components/dist/basic.css` no longer has the `--quanta-*` CSS custom properties.
-In the editing interface, Volto now loads the colors from `@plone/quanta`, so you can still use them there, but `--quanta-lemmon` is now `--quanta-lemon`, and `--quanta-icon-size` is gone.
+{file}`@plone/components/dist/basic.css` no longer has the CSS custom properties of the Quanta colors, such as `--quanta-sapphire`.
+In the editing interface, Volto now loads the colors from `@plone/quanta`, so you can still use them there, but `--quanta-lemmon` is now `--quanta-lemon`.
 
 ```{seealso}
 The [`@plone/components` upgrade guide](https://plone-aurora.readthedocs.io/upgrade-guide/plone-components.html) lists all the changes.
