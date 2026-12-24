@@ -1,5 +1,4 @@
 describe('ControlPanel: Dexterity Content-Types Layout', () => {
-  const subpathPrefix = Cypress.env('subpathPrefix') || '';
   beforeEach(() => {
     cy.intercept('GET', `/**/*?expand*`).as('content');
     // given a logged in editor
@@ -7,19 +6,16 @@ describe('ControlPanel: Dexterity Content-Types Layout', () => {
     // and edit it's initial layout
     cy.visit('/');
     cy.autologin();
-    cy.visit('/controlpanel/dexterity-types');
+    cy.visit('/controlpanel/content-types');
     cy.wait('@content');
   });
 
   it('Edit Blocks Layout for Book', () => {
-    cy.get('#toolbar-add').click();
-    cy.get('input[id="field-title"]').clear().type('Book');
-    cy.get('input[id="field-description"]').type('A book content-type');
-    cy.get('[title=Save]').click();
-
-    cy.get(
-      `a[href="${subpathPrefix}/controlpanel/dexterity-types/book"]`,
-    ).should('have.text', 'Book');
+    cy.contains('button', 'Add content type').click();
+    cy.get('[role="dialog"] input').first().type('Book');
+    cy.get('[role="dialog"] textarea').type('A book content-type');
+    cy.contains('button', 'Create and add fields').click();
+    cy.url().should('include', '/controlpanel/content-types/book/fields');
 
     cy.navigate('/controlpanel/dexterity-types/book/layout');
     cy.get('#page-controlpanel-layout').contains(

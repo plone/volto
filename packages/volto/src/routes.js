@@ -39,10 +39,10 @@ import {
   GroupsControlpanel,
   AddonsControlpanel,
   AliasesControlpanel,
-  ContentType,
   ContentTypeLayout,
   ContentTypeSchema,
-  ContentTypes,
+  ContentTypesControlpanel,
+  DexterityTypesRedirect,
   Controlpanel,
   Controlpanels,
   DatabaseInformation,
@@ -163,6 +163,10 @@ export const defaultRoutes = [
     component: Controlpanels,
   },
   {
+    path: '/controlpanel/content-types/:type?/:tab?',
+    component: ContentTypesControlpanel,
+  },
+  {
     path: '/controlpanel/dexterity-types/:id/layout',
     component: ContentTypeLayout,
   },
@@ -171,12 +175,8 @@ export const defaultRoutes = [
     component: ContentTypeSchema,
   },
   {
-    path: '/controlpanel/dexterity-types/:id',
-    component: ContentType,
-  },
-  {
-    path: '/controlpanel/dexterity-types',
-    component: ContentTypes,
+    path: '/controlpanel/dexterity-types/:id?',
+    component: DexterityTypesRedirect,
   },
   {
     path: '/controlpanel/addons',

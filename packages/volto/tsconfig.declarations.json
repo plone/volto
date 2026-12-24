@@ -9,10 +9,24 @@
     "esModuleInterop": true,
     "jsx": "react-jsx",
     "preserveSymlinks": true,
+    "resolveJsonModule": true,
+    "strictNullChecks": true,
     "downlevelIteration": true,
     "types": ["vitest/globals"],
     "paths": {
       "@plone/volto/*": ["./src/*"],
+      "@plone/helpers": [
+        "../../node_modules/.pnpm/node_modules/@plone/helpers/dist/index.d.ts"
+      ],
+      "@plone/icons": [
+        "../../node_modules/.pnpm/node_modules/@plone/icons/dist/index.d.ts"
+      ],
+      "@plone/quanta": [
+        "../../node_modules/.pnpm/node_modules/@plone/quanta/dist/index.d.ts"
+      ],
+      "react-aria": [
+        "../../node_modules/.pnpm/node_modules/react-aria/dist/types/exports/index.d.ts"
+      ],
       "react": ["./node_modules/@types/react"],
       "react-dom": ["./node_modules/@types/react-dom"]
     }
