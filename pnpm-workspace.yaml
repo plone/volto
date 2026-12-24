@@ -9,6 +9,8 @@ packages:
 # (in minutes), to keep freshly published (possibly compromised) releases out
 # of the lockfile.
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - '@plone/*'
 
 publicHoistPattern:
   - '*eslint*'
