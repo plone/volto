@@ -1,5 +1,6 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'fs';
 import path from 'path';
 import { svgLoader } from './vite-plugins/svg.mjs';
 import { fileURLToPath } from 'url';
@@ -32,9 +33,8 @@ const sharedAliases = {
   'load-blocks-docs': blocksDocsLoaderPath,
 };
 
-// volto-slate specific aliases 
+// volto-slate specific aliases, added to the shared ones
 const voltoSlateAliases = {
-  ...sharedAliases,
   'react-test-renderer': require.resolve('react-test-renderer'),
   'redux': require.resolve('redux'), 
 };
@@ -60,15 +60,43 @@ const sharedPlugins = [
   }),
 ];
 
+const voltoSlateProject = {
+  extends: true,
+  test: {
+    name: 'volto-slate',
+    root: '../volto-slate',
+    isolate: true,
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: [
+      `${projectRoot}/test-setup-globals.js`,
+      `${projectRoot}/test-setup-config.jsx`,
+      `${projectRoot}/test-addons-loader.js`,
+    ],
+    globalSetup: `${projectRoot}/global-test-setup.js`,
+  },
+  resolve: {
+    alias: voltoSlateAliases,
+  },
+};
+
+// Add-ons load this config from their own folder, where the volto-slate folder
+// doesn't exist. Vitest 5 fails to start when the root of a project is missing.
+const hasVoltoSlate = existsSync(path.resolve(voltoSlateProject.test.root));
+
 export default defineConfig({
   plugins: sharedPlugins,
   resolve: {
     alias: sharedAliases,
   },
   test: {
+    // The projects inherit the plugins and aliases of the root config.
+    // `extends: true` is the default in Vitest 5. It's explicit for the add-ons
+    // that load this config with an earlier version of Vitest.
     projects: [
       // Volto main project
       {
+        extends: true,
         test: {
           name: 'volto',
           root: '.',
@@ -84,31 +112,8 @@ export default defineConfig({
           ],
           globalSetup: `${projectRoot}/global-test-setup.js`,
         },
-        resolve: {
-          alias: sharedAliases,
-        },
-        plugins: sharedPlugins,
       },
-      // volto-slate project
-      {
-        test: {
-          name: 'volto-slate',
-          root: '../volto-slate',
-          isolate: true,
-          globals: true,
-          environment: 'jsdom',
-          setupFiles: [
-            `${projectRoot}/test-setup-globals.js`,
-            `${projectRoot}/test-setup-config.jsx`,
-            `${projectRoot}/test-addons-loader.js`,
-          ],
-          globalSetup: `${projectRoot}/global-test-setup.js`,
-        },
-        resolve: {
-          alias: voltoSlateAliases,
-        },
-        plugins: sharedPlugins,
-      },
+      ...(hasVoltoSlate ? [voltoSlateProject] : []),
     ],
     snapshotFormat: { printBasicPrototype: false },
     coverage: {
@@ -125,6 +130,5 @@ export default defineConfig({
         '**/*.config.{js,ts}',
       ],
     },
-    css: true,
   },
 });

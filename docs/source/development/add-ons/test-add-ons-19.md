@@ -21,7 +21,12 @@ See the guide {doc}`test-add-ons-18` for how to migrate your add-on tests from J
 Upgraded to Vitest 4.
 ```
 
+```{versionchanged} 20.0.0
+Upgraded to Vitest 5.
+```
+
 Starting with Volto 19.9.0, Volto uses Vitest 4.
+Starting with Volto 20.0.0, Volto uses Vitest 5.
 Your add-on should use the same Vitest version as Volto, because it runs its tests with Volto's shared Vitest configuration and setup files.
 
 Add-ons generated with {term}`Cookieplone` take Vitest from Volto's centralized pnpm catalog.
@@ -34,3 +39,4 @@ In the {file}`package.json` of your add-on package, declare Vitest as follows.
 ```
 
 If your add-on declares a fixed Vitest version, such as `"vitest": "^3.1.2"`, see {ref}`upgrade-guide-vitest-4-label` for how and why to upgrade it.
+For the changes in Vitest 5, see {ref}`upgrade-guide-vitest-5-label`.
