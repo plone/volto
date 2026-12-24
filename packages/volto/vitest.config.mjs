@@ -33,9 +33,8 @@ const sharedAliases = {
   'load-blocks-docs': blocksDocsLoaderPath,
 };
 
-// volto-slate specific aliases 
+// volto-slate specific aliases, added to the shared ones
 const voltoSlateAliases = {
-  ...sharedAliases,
   'react-test-renderer': require.resolve('react-test-renderer'),
   'redux': require.resolve('redux'), 
 };
@@ -67,9 +66,13 @@ export default defineConfig({
     alias: sharedAliases,
   },
   test: {
+    // The projects inherit the plugins and aliases of the root config.
+    // `extends: true` is the default in Vitest 5. It's explicit for the add-ons
+    // that load this config with an earlier version of Vitest.
     projects: [
       // Volto main project
       {
+        extends: true,
         test: {
           name: 'volto',
           root: '.',
@@ -83,13 +86,10 @@ export default defineConfig({
           ],
           globalSetup: `${projectRoot}/global-test-setup.js`,
         },
-        resolve: {
-          alias: sharedAliases,
-        },
-        plugins: sharedPlugins,
       },
       // volto-slate project
       {
+        extends: true,
         test: {
           name: 'volto-slate',
           root: '../volto-slate',
@@ -106,7 +106,6 @@ export default defineConfig({
         resolve: {
           alias: voltoSlateAliases,
         },
-        plugins: sharedPlugins,
       },
     ],
     snapshotFormat: { printBasicPrototype: false },
@@ -124,6 +123,5 @@ export default defineConfig({
         '**/*.config.{js,ts}',
       ],
     },
-    css: true,
   },
 });

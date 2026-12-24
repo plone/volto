@@ -30,6 +30,53 @@ It is usually better and quicker to move your items into new locations and copy 
 ```
 ````
 
+(volto-upgrade-guide-20.x.x)=
+
+## Upgrading to Volto 20.x.x
+
+(upgrade-guide-vitest-5-label)=
+
+### Vitest has been upgraded to version 5
+```{versionchanged} Volto 20.0.0
+```
+
+Volto now uses {term}`Vitest` 5 for its unit tests, instead of Vitest 4.
+The Vitest packages in Volto's {ref}`centralized pnpm catalog <centralized-pnpm-catalog-label>`, {program}`vitest`, {program}`@vitest/ui`, and {program}`@vitest/coverage-v8`, were updated to Vitest 5.
+Vitest is a development dependency, so this change doesn't affect the code of the site that you build and deploy.
+
+If your add-on declares `"vitest": "catalog:"` in its {file}`package.json`, it gets Vitest 5 when you upgrade Volto.
+If it declares its own version instead, see {ref}`upgrade-guide-vitest-4-label` for how to take the version from Volto's catalog.
+
+Vitest 5 requires Vite 6.4 or later.
+Vite is now a peer dependency of Vitest, so the version that your add-on declares is the one that Vitest uses.
+Take it from Volto's catalog, too.
+
+```diff
+   "devDependencies": {
++    "vite": "catalog:",
+     "vitest": "catalog:"
+   }
+```
+
+After you upgrade, run your tests, and fix the ones that fail.
+The following changes are the most likely to affect the tests of an add-on.
+
+-   Projects in `test.projects` now inherit the root configuration.
+    If your {file}`vitest.config.mjs` repeats the same `plugins` or `setupFiles` in the root configuration and in a project, they apply twice.
+    Remove them from the project, or set `extends: false` in it.
+-   Mocks forget their calls before each test, because `clearMocks` is now `true` by default.
+    A test that checks calls made outside of itself, such as in a `beforeAll` hook, must make those calls in the test or in a `beforeEach` hook.
+-   `vi.mock()`, `vi.unmock()`, and `vi.hoisted()` throw an error when you call them inside of a function or a `describe` block.
+    Move them to the top level of the file.
+-   Assertions with `.resolves` and `.rejects` fail the test when you don't `await` them.
+-   You can no longer replace `global.document` in the `jsdom` environment.
+    Such a test fails with the error `TypeError: Cannot set property document of [object Window] which has only a getter`.
+    Use the `document` that the environment provides.
+-   Vitest no longer reads the types of custom matchers from Jest.
+    If TypeScript reports that a matcher such as `toBeInTheDocument` doesn't exist, use {program}`@testing-library/jest-dom` 8, which is the version in Volto's catalog, and import `@testing-library/jest-dom/vitest` instead of `@testing-library/jest-dom`.
+
+For the other changes, see the [Vitest 5 migration guide](https://github.com/vitest-dev/vitest/blob/v5.1.2/docs/guide/migration/index.md).
+
 (volto-upgrade-guide-19.x.x)=
 
 ## Upgrading to Volto 19.x.x

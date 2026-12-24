@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 global.__CLIENT__ = true;
 global.__DEVELOPMENT__ = false;
