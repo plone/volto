@@ -134,6 +134,45 @@ If your add-on declares any of them in its {file}`package.json`, set the same ve
     `getRootProps()` sets the role `presentation` instead of `button`.
     Use `getRootProps({ role: 'button' })` to keep the previous one.
 
+### Drag and drop with React Aria instead of `react-beautiful-dnd`
+```{versionadded} Volto 20.0.0-alpha.0
+```
+
+`react-beautiful-dnd` is archived and doesn't support React 19.
+Volto now uses [React Aria](https://react-aria.adobe.com/dnd) to reorder blocks, and the items of the object list, vocabulary terms, and schema widgets.
+
+If your add-on uses the `DragDropList` component, it keeps working, because its props and the ones that it passes to its children are the same.
+There are a few differences.
+
+-   `onMoveItem` isn't called when the item keeps its position.
+    Its argument has only `draggableId`, `source.index`, and `destination.index`.
+-   Put `draginfo.dragHandleProps` in a `<div>` or a `<span>`, because Firefox doesn't drag a `<button>`.
+-   With the keyboard, press {kbd}`Enter` or {kbd}`Space` on the handle, {kbd}`Tab` to choose the new place, and {kbd}`Enter` to drop the item there.
+    Update your acceptance tests, if they move items with {kbd}`Space` and the arrow keys.
+
+The `data-rbd-*` attributes are gone.
+Replace them in your styles and acceptance tests.
+
+| Before | After |
+| --- | --- |
+| `[data-rbd-droppable-id]` | `[data-drag-list]` |
+| `[data-rbd-draggable-context-id]` | `[data-drag-item]` |
+| `[data-rbd-draggable-id="ID"]` | `[data-drag-item="ID"]` |
+
+In the schema widget, the value for a fieldset is now its ID instead of its title.
+
+Volto doesn't install `react-beautiful-dnd` anymore, and the loadable library `reactBeautifulDnd` is gone.
+If your project shadows {file}`DragDropList.jsx`, {file}`SchemaWidget.jsx`, or {file}`SchemaWidgetFieldset.jsx`, remove the customization, or update it from the new version.
+If you use the library in your own code, add `react-beautiful-dnd` to the dependencies of your add-on, and register it in the configuration of your add-on.
+
+```js
+import loadable from '@loadable/component';
+
+config.settings.loadables.reactBeautifulDnd = loadable.lib(
+  () => import('react-beautiful-dnd'),
+);
+```
+
 ### Storybook 11
 ```{versionadded} Volto 20.0.0-alpha.0
 ```

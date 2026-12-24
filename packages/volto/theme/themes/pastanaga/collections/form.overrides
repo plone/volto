@@ -164,7 +164,7 @@
 }
 
 .block.form {
-  [data-rbd-draggable-context-id] {
+  [data-drag-item] {
     margin-bottom: 0;
   }
 

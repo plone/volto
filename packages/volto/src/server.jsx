@@ -10,7 +10,6 @@ import { createMemoryHistory } from 'history';
 import { detect } from 'detect-browser';
 import path from 'path';
 import { ChunkExtractor, ChunkExtractorManager } from '@loadable/server';
-import { resetServerContext } from 'react-beautiful-dnd';
 import { CookiesProvider } from 'react-cookie';
 import cookiesMiddleware from 'universal-cookie-express';
 import debug from 'debug';
@@ -307,7 +306,6 @@ server.get('/*', (req, res) => {
       }
 
       const context = {};
-      resetServerContext();
       const markup = renderToString(
         <ChunkExtractorManager extractor={extractor}>
           <CookiesProvider cookies={req.universalCookies}>

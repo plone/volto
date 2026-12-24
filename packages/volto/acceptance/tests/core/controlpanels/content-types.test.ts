@@ -78,7 +78,7 @@ test.describe('Content types control panel', () => {
 
     // Move the field to the fieldset, and give it values
     await page
-      .locator('[data-rbd-draggable-id="color"] .toolbar')
+      .locator('[data-drag-item="color"] .toolbar')
       .getByRole('button', { name: 'Edit' })
       .click();
     await modal.locator('.react-select__control').first().click();
