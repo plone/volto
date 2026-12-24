@@ -119,7 +119,7 @@ minimumReleaseAgeExclude:
   - '@plone/pnpm-plugin-volto'
 ```
 
-The `minimumReleaseAgeExclude` entry lets you get a new version of the plugin, such as one with a security fix, on the day it's released.
+This is an intentional trade-off: it allows security fixes to the plugin to be installed without delay, but also bypasses the minimumReleaseAge protection for all new versions of the plugin. If a release is compromised, it may be installed and execute immediately. Remove this entry if you prefer to retain the one-day delay for the plugin's releases.
 
 Because its name matches `@*/pnpm-plugin-*`, `pnpm` loads the plugin's {file}`pnpmfile.cjs` automatically.
 It has an `updateConfig` hook, which adds the shared settings to your project's settings before `pnpm` resolves the dependencies.

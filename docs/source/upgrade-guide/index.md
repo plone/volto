@@ -679,6 +679,8 @@ minimumReleaseAgeExclude:
   - '@plone/pnpm-plugin-volto'
 ```
 
+This is an intentional trade-off: it allows security fixes to the plugin to be installed without delay, but also bypasses the minimumReleaseAge protection for all new versions of the plugin. If a release is compromised, it may be installed and execute immediately. Remove this entry if you prefer to retain the one-day delay for the plugin's releases.
+
 If `pnpm add --config` fails with `ERR_PNPM_BAD_CONFIG_DEP`, the plugin was published less than a day ago.
 Add the `minimumReleaseAgeExclude` entry first, then run the command again.
 
