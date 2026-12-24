@@ -29,6 +29,8 @@ minimumReleaseAgeExclude:
   - '@plone/pnpm-plugin-volto'
 ```
 
+This is an intentional trade-off: it allows security fixes to the plugin to be installed without delay, but also bypasses the minimumReleaseAge protection for all new versions of the plugin. If a release is compromised, it may be installed and execute immediately. Remove this entry if you prefer to retain the one-day delay for the plugin's releases.
+
 pnpm loads the package's `pnpmfile.cjs` automatically, because its name matches `@*/pnpm-plugin-*`.
 Its `updateConfig` hook adds the shared settings to your project's settings before pnpm resolves the dependencies.
 
