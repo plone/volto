@@ -642,6 +642,9 @@ importers:
       '@plone/components':
         specifier: workspace:*
         version: link:../components
+      '@plone/controlpanels':
+        specifier: 1.0.0-alpha.6
+        version: 1.0.0-alpha.6(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@plone/registry@packages+registry)(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(tailwindcss@4.3.5)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       '@plone/registry':
         specifier: workspace:*
         version: link:../registry
@@ -3673,6 +3676,58 @@ packages:
     resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@plone/controlpanels@1.0.0-alpha.6':
+    resolution: {integrity: sha512-NIwo6O890p/1x9YL893mfL2FpLSki4ZRntKdPNRC+3pw5DvRR7AnwF4BDM0fcGyOvjAlFABLkiJZp6IiJC0Vxg==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      tailwindcss: ^4.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+      tailwindcss:
+        optional: true
+
+  '@plone/helpers@2.0.0-alpha.15':
+    resolution: {integrity: sha512-vOShMcihwbw0pvQHM23TMaZOyd7pdyugOYyXUFmIiycSC+xfM30uZHy1lEuJDK4Np6DhRukg8c8WH3SFPtB7NQ==}
+    peerDependencies:
+      '@plone/registry': ^3.0.0 || ^4.0.0-alpha.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+
+  '@plone/icons@1.0.0-alpha.7':
+    resolution: {integrity: sha512-CjknTBf0jQmBSb2tlQ3VNbHRTtS8h63i5vgGbruEkud2xlpaq/dUDdN0BRjuatyT0KkqMQ73yVy9jmZAyyCTTw==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+      vite:
+        optional: true
+
+  '@plone/quanta@1.0.0-alpha.10':
+    resolution: {integrity: sha512-5tP4NZrBUPyuXr42cPtq1rXKAmkM+aCsQ1H25e4jKlYUdV1VIJU+18G82VGSEbInIJsEv6cpXry+4soQFls8AA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+
+  '@plone/types@3.0.0-alpha.16':
+    resolution: {integrity: sha512-lfY7dTWDyMc6+Lj0VaVK4E3YD65Jq1mNuySYEhFq6tJ0/U1YeCy3O505AWYzdWU4S9DbXCDJbbjKE4JpcyILSA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
 
   '@pmmmwh/react-refresh-webpack-plugin@0.6.3':
     resolution: {integrity: sha512-k1EEmFS9K7685tqJM55DCA3sYlTNZb7aFj1M3HNFwMqH+fGgMEvemIQ5kurIzKc9wYRSmfKpSZN3WUyY/GHlvg==}
@@ -7418,6 +7473,12 @@ packages:
     resolution: {integrity: sha512-iUivApKYw5GpZmq2Sy6El99j7noo8QSUFZlyQtr3HCkosC/b5wKF6/Y3teiHIlaM8WI38sAT3P+51rB0lhAhJA==}
     engines: {node: '>= 20'}
 
+  jotai-optics@0.4.0:
+    resolution: {integrity: sha512-osbEt9AgS55hC4YTZDew2urXKZkaiLmLqkTS/wfW5/l0ib8bmmQ7kBXSFaosV6jDDWSp00IipITcJARFHdp42g==}
+    peerDependencies:
+      jotai: '>=2.0.0'
+      optics-ts: '>=2.0.0'
+
   jotai@2.20.3:
     resolution: {integrity: sha512-N8L9FUbeGDP+0qNJw1FebOxt+5hk+jTOwUA2LlRE4C081jUcY6F1T/FSETp4DT2/INMtiSRZyNm2D+yZdzrSgA==}
     engines: {node: '>=12.20.0'}
@@ -8289,6 +8350,9 @@ packages:
   opener@1.5.2:
     resolution: {integrity: sha512-ur5UIdyw5Y7yEj9wLzhqXiy6GZ3Mwx0yGI+5sMn2r0N0v3cKJvUmFH5yPP+WXh9e0xfyzyJX95D8l088DNFj7A==}
     hasBin: true
+
+  optics-ts@2.4.1:
+    resolution: {integrity: sha512-HaYzMHvC80r7U/LqAd4hQyopDezC60PO2qF5GuIwALut2cl5rK1VWHsqTp0oqoJJWjiv6uXKqsO+Q2OO0C3MmQ==}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -10461,6 +10525,12 @@ packages:
 
   use-trace-update@1.3.3:
     resolution: {integrity: sha512-LZx5ZhnzVaMpZG3YoaU4MJJ1edi9UN7574qA26tlFntIbI12Say5MgKvyc9Dph6V6nQr+Vlk40qsyTMm/Drhhw==}
+
+  usehooks-ts@3.1.1:
+    resolution: {integrity: sha512-I4diPp9Cq6ieSUH2wu+fDAVQO43xwtulo+fKEidHUwZPnYImbtkTjzIJYcDcJqxgmX31GVqNFURodvcgHcW0pA==}
+    engines: {node: '>=16.15.0'}
+    peerDependencies:
+      react: ^16.8.0  || ^17 || ^18 || ^19 || ^19.0.0-rc
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
@@ -12921,6 +12991,91 @@ snapshots:
   '@playwright/test@1.66.1':
     dependencies:
       playwright: 1.66.1
+
+  '@plone/controlpanels@1.0.0-alpha.6(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@plone/registry@packages+registry)(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(tailwindcss@4.3.5)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
+    dependencies:
+      '@plone/helpers': 2.0.0-alpha.15(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@plone/registry@packages+registry)(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+      '@plone/quanta': 1.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+      jotai: 2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1)
+      react: 18.3.1
+      react-aria: 3.54.0(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-aria-components: 1.23.0(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
+      tailwindcss: 4.3.5
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@babel/template'
+      - '@plone/registry'
+      - '@svgr/core'
+      - '@types/react'
+      - rollup
+      - supports-color
+      - typescript
+      - vite
+
+  '@plone/helpers@2.0.0-alpha.15(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@plone/registry@packages+registry)(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@plone/registry': link:packages/registry
+      jotai: 2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1)
+      jotai-optics: 0.4.0(jotai@2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1))(optics-ts@2.4.1)
+      optics-ts: 2.4.1
+      react: 18.3.1
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@babel/template'
+      - '@types/react'
+
+  '@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
+    dependencies:
+      '@plone/types': 3.0.0-alpha.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@react-aria/utils': 3.34.1(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@react-spectrum/utils': 3.13.1(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
+      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)
+      clsx: 2.1.1
+      react: 18.3.1
+      vite-plugin-svgr: 4.5.0(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
+      vite: 6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@svgr/core'
+      - '@types/react'
+      - rollup
+      - supports-color
+      - typescript
+
+  '@plone/quanta@1.0.0-alpha.10(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
+    dependencies:
+      '@internationalized/date': 3.12.4
+      '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+      clsx: 2.1.1
+      react: 18.3.1
+      react-aria-components: 1.23.0(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      tailwind-merge: 3.7.3
+      tailwind-variants: 3.3.1(tailwind-merge@3.7.3)(tailwindcss@4.3.5)
+      tailwindcss: 4.3.5
+      tailwindcss-animate: 1.0.7(tailwindcss@4.3.5)
+      usehooks-ts: 3.1.1(react@18.3.1)
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
+    transitivePeerDependencies:
+      - '@svgr/core'
+      - '@types/react'
+      - rollup
+      - supports-color
+      - typescript
+      - vite
+
+  '@plone/types@3.0.0-alpha.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
 
   '@pmmmwh/react-refresh-webpack-plugin@0.6.3(react-refresh@0.14.2)(type-fest@2.19.0)(webpack-dev-server@6.4.1(supports-color@8.1.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)))(webpack-hot-middleware@2.26.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0))':
     dependencies:
@@ -17192,6 +17347,11 @@ snapshots:
       '@hapi/topo': 6.0.2
       '@standard-schema/spec': 1.1.0
 
+  jotai-optics@0.4.0(jotai@2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1))(optics-ts@2.4.1):
+    dependencies:
+      jotai: 2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1)
+      optics-ts: 2.4.1
+
   jotai@2.20.3(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@types/react@18.3.33)(react@18.3.1):
     optionalDependencies:
       '@babel/core': 7.29.21(supports-color@8.1.1)
@@ -17972,6 +18132,8 @@ snapshots:
       is-wsl: 2.2.0
 
   opener@1.5.2: {}
+
+  optics-ts@2.4.1: {}
 
   optionator@0.9.4:
     dependencies:
@@ -20483,6 +20645,11 @@ snapshots:
       react: 18.3.1
 
   use-trace-update@1.3.3: {}
+
+  usehooks-ts@3.1.1(react@18.3.1):
+    dependencies:
+      lodash.debounce: 4.0.8
+      react: 18.3.1
 
   util-deprecate@1.0.2: {}
 

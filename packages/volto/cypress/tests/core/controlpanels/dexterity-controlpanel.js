@@ -1,5 +1,4 @@
-describe('Folder Contents Tests', () => {
-  const subpathPrefix = Cypress.env('subpathPrefix') || '';
+describe('ControlPanel: Content Types', () => {
   beforeEach(() => {
     cy.intercept('GET', `/**/*?expand*`).as('content');
     // given a logged in editor
@@ -12,19 +11,22 @@ describe('Folder Contents Tests', () => {
   });
 
   it('Changing name of the Page content type', () => {
-    cy.get(
-      `a[href="${subpathPrefix}/controlpanel/dexterity-types/Document"]`,
-    ).click();
-    cy.get('input[id="field-title"]').clear().type('Page1{enter}');
-    cy.get('textarea[id="field-description"]').type(
-      'This is Page Content Type{enter}',
-    );
-    cy.get('#field-filter_content_types').click().type('all{enter}');
-    cy.get('button[id="toolbar-save"]').click();
-    cy.visit('/controlpanel/dexterity-types');
+    // The old URL goes to the new control panel
+    cy.url().should('include', '/controlpanel/content-types');
+    cy.contains('[role="rowheader"]', 'Document').click();
+    cy.url().should('include', '/controlpanel/content-types/Document/settings');
 
-    cy.get(
-      `a[href="${subpathPrefix}/controlpanel/dexterity-types/Document"]`,
-    ).should('have.text', 'Page1');
+    cy.get('#page-content-types [role="tabpanel"] input[type="text"]')
+      .first()
+      .clear()
+      .type('Page1');
+    cy.get('#page-content-types [role="tabpanel"] textarea').type(
+      'This is Page Content Type',
+    );
+    cy.contains('#page-content-types button', 'Save').click();
+    cy.contains('Page1 saved');
+
+    cy.visit('/controlpanel/content-types');
+    cy.contains('[role="rowheader"]', 'Document').should('contain', 'Page1');
   });
 });
