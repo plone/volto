@@ -1,6 +1,6 @@
 import express from 'express';
 import { createIntl, createIntlCache } from 'react-intl';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 // The *.block.md files of core and the add-ons, collected at build time.
 // eslint-disable-next-line import/no-unresolved
 import blocksDocs from 'load-blocks-docs';

@@ -21,7 +21,6 @@ module.exports = {
                 params: {
                   overrides: {
                     convertPathData: false,
-                    removeViewBox: false,
                   },
                 },
               },

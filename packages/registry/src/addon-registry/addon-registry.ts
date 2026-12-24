@@ -744,67 +744,70 @@ class AddonRegistry {
       reg.forEach(({ customPath, name, sourcePath }) => {
         glob(
           `${customPath}/**/*.*(svg|png|jpg|jpeg|gif|ico|less|js|jsx|ts|tsx|cjs|mjs)`,
-        ).map((filename) => {
-          function changeFileExtension(filePath: string) {
-            // Extract the current file extension
-            const currentExtension = filePath.split('.').pop() || '';
+        )
+          // `glob` doesn't guarantee the order of the results
+          .sort()
+          .map((filename) => {
+            function changeFileExtension(filePath: string) {
+              // Extract the current file extension
+              const currentExtension = filePath.split('.').pop() || '';
 
-            // Define the mapping between file extensions
-            const extensionMapping: {
-              [key: string]: string;
-            } = {
-              jsx: 'tsx',
-              tsx: 'jsx',
-              js: 'ts',
-              ts: 'js',
-            };
+              // Define the mapping between file extensions
+              const extensionMapping: {
+                [key: string]: string;
+              } = {
+                jsx: 'tsx',
+                tsx: 'jsx',
+                js: 'ts',
+                ts: 'js',
+              };
 
-            // Check if the current extension is in the mapping
-            if (currentExtension in extensionMapping) {
-              // Replace the current extension with the corresponding one from the mapping
-              const newExtension = extensionMapping[currentExtension];
-              const newPath = filePath.replace(
-                `.${currentExtension}`,
-                `.${newExtension}`,
-              );
-              return newPath;
-            } else {
-              // If the current extension is not in the mapping, return the original path
-              return filePath;
+              // Check if the current extension is in the mapping
+              if (currentExtension in extensionMapping) {
+                // Replace the current extension with the corresponding one from the mapping
+                const newExtension = extensionMapping[currentExtension];
+                const newPath = filePath.replace(
+                  `.${currentExtension}`,
+                  `.${newExtension}`,
+                );
+                return newPath;
+              } else {
+                // If the current extension is not in the mapping, return the original path
+                return filePath;
+              }
             }
-          }
 
-          /**
-           *Covers the use case that the file was a jsx, but was created using .js extension
-           *
-           * @param {*} filePath
-           */
-          function simpleSwapFileExtension(filePath: string) {
-            // Extract the current file extension
-            const currentExtension = filePath.split('.').pop();
-            return filePath.replace(`.${currentExtension}`, '.jsx');
-          }
+            /**
+             *Covers the use case that the file was a jsx, but was created using .js extension
+             *
+             * @param {*} filePath
+             */
+            function simpleSwapFileExtension(filePath: string) {
+              // Extract the current file extension
+              const currentExtension = filePath.split('.').pop();
+              return filePath.replace(`.${currentExtension}`, '.jsx');
+            }
 
-          const targetPath = filename.replace(customPath, sourcePath);
-          // We try to find the source to shadow with the exact path
-          // and we try also with the extension changed in search for JS<->TS
-          // correspondence
-          if (
-            fs.existsSync(targetPath) ||
-            fs.existsSync(changeFileExtension(targetPath)) ||
-            fs.existsSync(simpleSwapFileExtension(targetPath))
-          ) {
-            aliases[
-              filename
-                .replace(customPath, name)
-                .replace(/\.(js|jsx|ts|tsx)$/, '')
-            ] = path.resolve(filename);
-          } else {
-            debugShadowing(
-              `The file ${filename} doesn't exist in the ${name} (${targetPath}), unable to customize.`,
-            );
-          }
-        });
+            const targetPath = filename.replace(customPath, sourcePath);
+            // We try to find the source to shadow with the exact path
+            // and we try also with the extension changed in search for JS<->TS
+            // correspondence
+            if (
+              fs.existsSync(targetPath) ||
+              fs.existsSync(changeFileExtension(targetPath)) ||
+              fs.existsSync(simpleSwapFileExtension(targetPath))
+            ) {
+              aliases[
+                filename
+                  .replace(customPath, name)
+                  .replace(/\.(js|jsx|ts|tsx)$/, '')
+              ] = path.resolve(filename);
+            } else {
+              debugShadowing(
+                `The file ${filename} doesn't exist in the ${name} (${targetPath}), unable to customize.`,
+              );
+            }
+          });
       });
     });
 

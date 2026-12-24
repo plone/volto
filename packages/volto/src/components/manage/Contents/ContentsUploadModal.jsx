@@ -16,7 +16,7 @@ import loadable from '@loadable/component';
 import concat from 'lodash/concat';
 import filter from 'lodash/filter';
 import map from 'lodash/map';
-import filesize from 'filesize';
+import { filesize } from 'filesize';
 import { readAsDataURL } from 'promise-file-reader';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 import FormattedRelativeDate from '@plone/volto/components/theme/FormattedDate/FormattedRelativeDate';
@@ -256,7 +256,13 @@ const ContentsUploadModal = (props) => {
                         <FormattedRelativeDate date={file.lastModifiedDate} />
                       )}
                     </Table.Cell>
-                    <Table.Cell>{filesize(file.size, { round: 0 })}</Table.Cell>
+                    <Table.Cell>
+                      {filesize(file.size, {
+                        base: 2,
+                        standard: 'jedec',
+                        round: 0,
+                      })}
+                    </Table.Cell>
                     <Table.Cell>
                       {file.type.split('/')[0] === 'image' && (
                         <Image

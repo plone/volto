@@ -12,7 +12,7 @@ import { listRoles } from '@plone/volto/actions/roles/roles';
 import { getControlpanel } from '@plone/volto/actions/controlpanels/controlpanels';
 import { authenticatedRole } from '@plone/volto/actions/authRole/authRole';
 import { getUser } from '@plone/volto/actions/users/users';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';

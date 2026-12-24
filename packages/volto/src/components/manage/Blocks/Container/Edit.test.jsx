@@ -64,9 +64,8 @@ const containerData = {
 };
 
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 
   config.blocks.blocksConfig.dummy = { id: 'dummy', edit: DummyEdit };

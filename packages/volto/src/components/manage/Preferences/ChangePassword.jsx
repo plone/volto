@@ -3,7 +3,7 @@ import { Link, useHistory, useLocation } from 'react-router-dom';
 import { defineMessages, useIntl } from 'react-intl';
 import { createPortal } from 'react-dom';
 import { Container } from 'semantic-ui-react';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { toast } from 'react-toastify';
 
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';

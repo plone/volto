@@ -23,7 +23,6 @@ const SVGLOADER = {
             params: {
               overrides: {
                 convertPathData: false,
-                removeViewBox: false,
               },
             },
           },
@@ -61,7 +60,7 @@ module.exports = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],
   addons: [
     '@storybook/addon-links',
-    '@storybook/addon-essentials',
+    '@storybook/addon-docs',
     '@storybook/addon-webpack5-compiler-babel',
   ],
   staticDirs: ['./static'],
@@ -146,7 +145,12 @@ module.exports = {
       fs.realpathSync(registry.packages[addon].modulePath),
     );
 
-    resultConfig.module.rules[13].exclude = (input) =>
+    const babelRule = resultConfig.module.rules.find((rule) =>
+      []
+        .concat(rule.use ?? [])
+        .some((use) => use.loader?.includes('babel-loader')),
+    );
+    babelRule.exclude = (input) =>
       // exclude every input from node_modules except from @plone/volto
       /node_modules\/(?!(@plone\/volto)\/)/.test(input) &&
       // Storybook default exclusions
