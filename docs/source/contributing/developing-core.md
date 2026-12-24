@@ -372,14 +372,14 @@ Both files must have the same version, and a test checks it.
 
 As in Plone Aurora, use the components of `@plone/quanta` only in the editing interface, also known as the CMSUI, such as control panels, forms, and toolbars.
 Don't use them in the public site, including the views of blocks and content types.
-There, use `@plone/components`, or `react-aria-components` with your own styles.
+There, use `@plone/components` or `react-aria-components`, with your own styles.
 
 The components use Tailwind CSS classes, and Volto doesn't include Tailwind CSS.
 They are unstyled in Volto, unless the package that uses them ships its own compiled CSS, as `@plone/controlpanels` does.
 Limit that CSS to the package's own markup, so it doesn't change the rest of the site.
 
-The only exception is the file {file}`colors.css` of `@plone/quanta`.
-Volto loads it everywhere, because its theme and add-ons use the `--quanta-*` CSS custom properties.
+Volto loads the basic styles of `@plone/components`, and the `--quanta-*` CSS custom properties of `@plone/quanta`, only in the editing interface.
+If your theme needs them in the public site, import them in your add-on.
 
 ### Volto project generator
 
