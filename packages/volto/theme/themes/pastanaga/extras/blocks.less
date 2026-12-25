@@ -40,6 +40,11 @@
   outline: none;
 }
 
+// The description color is too light to keep 4.5:1 once the placeholder is faded
+.block-editor-description [data-slate-placeholder='true'] {
+  color: @textColor;
+}
+
 .block .block.hovered::before,
 .block .block:hover::before {
   border-color: rgba(120, 192, 215, 0.375);
@@ -49,6 +54,18 @@
 .block .block.selected:hover::before {
   border-width: 1px;
   border-color: rgba(120, 192, 215, 0.75);
+}
+
+// Visible focus for the text block (WCAG 2.4.7 and 1.4.11). Inside a grid, the
+// ring goes around the focused cell, not around the whole grid.
+.block .block.slate:has([data-slate-editor]:focus-visible)::before,
+.cell-wrapper:has(
+    .text-slate-editor-inner [data-slate-editor]:focus-visible
+  )::before {
+  border-color: @blue;
+  box-shadow:
+    0 0 0 1px @innerFocusShadow,
+    0 0 0 3px @outerFocusOutline;
 }
 
 .block .block.multiSelected::before {

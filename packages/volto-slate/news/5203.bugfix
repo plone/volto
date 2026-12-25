@@ -1,0 +1,1 @@
+Ensure the Slate editor placeholder meets the WCAG AA minimum contrast ratio, and let a custom `renderPlaceholder` override it. @Humanaice
