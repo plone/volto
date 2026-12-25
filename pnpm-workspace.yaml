@@ -29,5 +29,4 @@ allowBuilds:
   unrs-resolver: true
 
 patchedDependencies:
-  http-proxy@1.18.1: patches/http-proxy@1.18.1.patch
   react-dev-utils@12.0.1: patches/react-dev-utils@12.0.1.patch

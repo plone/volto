@@ -850,6 +850,7 @@ module.exports = (
         //
         config.devServer = {
           allowedHosts: 'all',
+          allowedOrigins: 'all',
           client: {
             logging: 'none', // Enable gzip compression of generated files.
             overlay: false,
@@ -858,7 +859,6 @@ module.exports = (
           devMiddleware: {
             publicPath: clientPublicPath,
           },
-          headers: { 'Access-Control-Allow-Origin': '*' },
           historyApiFallback: {
             // Paths with dots should still use the history fallback.
             // See https://github.com/facebookincubator/create-react-app/issues/387.
@@ -872,7 +872,7 @@ module.exports = (
             // https://github.com/facebookincubator/create-react-app/issues/293
             watch: { ignored: /node_modules/ },
           },
-          setupMiddlewares: (middlewares, devServer) => {
+          setupMiddlewares: (middlewares) => {
             middlewares.unshift(errorOverlayMiddleware());
             return middlewares;
           },
@@ -885,6 +885,7 @@ module.exports = (
             ? new ReactRefreshWebpackPlugin({
                 overlay: {
                   entry: webpackDevClientEntry,
+                  sockIntegration: false,
                 },
               })
             : null,
