@@ -82,6 +82,7 @@ export const multilingualRoutes = [
   {
     path: `/(${config.settings?.supportedLanguages.join('|')})/change-password`,
     component: ChangePassword,
+    exact: true,
   },
   {
     path: `/(${config.settings?.supportedLanguages.join('|')})/register`,
