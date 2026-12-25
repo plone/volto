@@ -1,0 +1,1 @@
+Search page tags now come from the navigation root, so multilingual sites configured to show subjects used under the navigation root only show tags from the current language.
