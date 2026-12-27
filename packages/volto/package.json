@@ -134,7 +134,7 @@
     "@loadable/component": "5.16.7",
     "@loadable/server": "5.16.7",
     "@plone/components": "catalog:",
-    "@plone/controlpanels": "1.0.0-alpha.8",
+    "@plone/controlpanels": "catalog:",
     "@plone/quanta": "catalog:",
     "@plone/registry": "catalog:",
     "@plone/scripts": "workspace:*",
