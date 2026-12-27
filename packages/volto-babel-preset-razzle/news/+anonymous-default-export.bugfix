@@ -1,0 +1,1 @@
+Fix the build failing on an anonymous default export in an add-on, by going back to chalk 4. @sneridagh
