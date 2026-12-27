@@ -473,13 +473,24 @@ If your project uses it, you can't finish these steps for now.
 
 1.  Remove the `missdev` command from your {file}`Makefile`, if {file}`mrs.developer.json` only has the `core` entry.
 1.  Delete the {file}`core` folder, after you check that it has no work of yours.
-1.  Delete the `mrs-developer` dependency, and the `core` entry of {file}`mrs.developer.json`.
-    Projects that use `repoplone`, which have a {file}`repository.toml` file, keep the entry, because `repoplone` reads the version of Volto from it.
+1.  In {file}`mrs.developer.json`, delete the `core` entry.
+    If you no longer check out any add-on, delete the file and the `mrs-developer` dependency.
+1.  Projects that use `repoplone`, which have a {file}`repository.toml` file, keep the `core` entry instead, because `repoplone` reads the version of Volto from it.
+    Add `"develop": false` to it, so that `mrs-developer` doesn't check out Volto.
 
-```{warning}
-If you still use `mrs-developer` to check out add-ons, it also checks out Volto for a `core` entry, and your app then uses that checkout.
-These steps don't cover a project that needs both `repoplone` and `mrs-developer` yet.
-```
+    ```json
+    {
+      "core": {
+        "develop": false,
+        "package": "@plone/volto",
+        "url": "git@github.com:plone/volto.git",
+        "tag": "20.0.0"
+      }
+    }
+    ```
+
+    Keep the other settings of your entry.
+    To check out Volto, use `make core`, as described in {ref}`conceptual-guides-light-app-core-label`.
 
 #### Set the version of Volto
 
