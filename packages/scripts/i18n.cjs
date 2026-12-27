@@ -284,23 +284,27 @@ function main({ addonMode }) {
   console.log('Extracting messages from source files...');
   extractMessages();
   console.log('Synchronizing messages to pot file...');
-  // We only write the pot file if it's really different
-  const newPot = `${potHeader()}${messagesToPot(getMessages())}\n`.replace(
-    /"POT-Creation-Date:(.*)\\n"/,
-    '',
-  );
-  const oldPot = fs
-    .readFileSync('locales/volto.pot', 'utf8')
-    .replace(/"POT-Creation-Date:(.*)\\n"/, '');
-
-  if (newPot !== oldPot) {
-    fs.writeFileSync(
-      'locales/volto.pot',
-      `${potHeader()}${messagesToPot(getMessages())}\n`,
+  // An app that doesn't check out Volto has no messages of its own, and no pot
+  // file: it only compiles the language JSON files below
+  if (addonMode || fs.existsSync('locales/volto.pot')) {
+    // We only write the pot file if it's really different
+    const newPot = `${potHeader()}${messagesToPot(getMessages())}\n`.replace(
+      /"POT-Creation-Date:(.*)\\n"/,
+      '',
     );
+    const oldPot = fs
+      .readFileSync('locales/volto.pot', 'utf8')
+      .replace(/"POT-Creation-Date:(.*)\\n"/, '');
+
+    if (newPot !== oldPot) {
+      fs.writeFileSync(
+        'locales/volto.pot',
+        `${potHeader()}${messagesToPot(getMessages())}\n`,
+      );
+    }
+    console.log('Synchronizing messages to po files...');
+    syncPoByPot();
   }
-  console.log('Synchronizing messages to po files...');
-  syncPoByPot();
   if (!addonMode) {
     let AddonRegistry, AddonConfigurationRegistry, registry;
     try {

@@ -361,10 +361,23 @@ const defaultModify = ({
       addonsThemeLoaderMainPath;
   }
 
-  config.performance = {
-    maxAssetSize: 10000000,
-    maxEntrypointSize: 10000000,
-  };
+  // In an app that doesn't check out Volto, express is bundled in the server, and
+  // webpack warns about the `require` of its view engines, which Volto doesn't
+  // use. With `CI=true`, a warning fails the build.
+  config.ignoreWarnings = [
+    ...(config.ignoreWarnings || []),
+    { module: /express[\\/]lib[\\/]view\.js/, message: /Critical dependency/ },
+  ];
+
+  // Size limits matter for what browsers download, not for the server bundle,
+  // which is bigger in an app that doesn't check out Volto
+  config.performance =
+    target === 'node'
+      ? { hints: false }
+      : {
+          maxAssetSize: 10000000,
+          maxEntrypointSize: 10000000,
+        };
 
   let addonsAsExternals = [];
 

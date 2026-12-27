@@ -109,6 +109,9 @@ module.exports = {
 
 // 4. Install, build and test the app.
 run('pnpm', ['install', '--no-frozen-lockfile'], appDir);
+run('pnpm', ['exec', 'i18n'], appDir);
+// CI=true makes the build fail on warnings, as in the CI of a project
+process.env.CI = 'true';
 run('pnpm', ['build'], appDir);
 run('pnpm', ['test'], appDir);
 
