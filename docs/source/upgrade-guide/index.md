@@ -447,6 +447,226 @@ The following changes are the most likely to affect the tests of an add-on.
 
 For the other changes, see the [Vitest 5 migration guide](https://github.com/vitest-dev/vitest/blob/v5.1.2/docs/guide/migration/index.md).
 
+(upgrade-20-light-app-label)=
+
+### Run your project on the released Volto packages (draft)
+
+```{warning}
+This section is a draft for a proof of concept.
+Nothing described here is released yet.
+```
+
+A project can now install `@plone/volto` from npm, without checking out Volto in {file}`core`.
+We call this a _light app_.
+It's optional: you can keep the core checkout.
+{doc}`../conceptual-guides/light-app` explains how it works.
+
+Run all the commands in the {file}`frontend` folder of your project.
+Commit your work before you start.
+
+```{note}
+Volto Light Theme doesn't support Volto 20 yet.
+If your project uses it, you can't finish these steps for now.
+```
+
+#### Remove the core checkout
+
+1.  Delete the `core` entry of {file}`mrs.developer.json`.
+    Keep the entries of your add-ons.
+    If there are none left, delete the file, the `mrs-developer` dependency, and the `missdev` command in your {file}`Makefile`.
+1.  Delete the {file}`core` folder, after you check that it has no work of yours.
+
+#### Set the version of Volto
+
+In {file}`pnpm-workspace.yaml`, replace the `core/packages/*` entry, and update the plugin.
+Keep your other settings, such as your `overrides` and `allowBuilds`.
+
+```yaml
+packages:
+  - 'packages/*'
+  - 'packages/**/packages/*'
+  # A Volto checkout, if any: see .pnpmfile.cjs
+  - 'core/packages/*'
+  - '!core/packages/coresandbox'
+
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^20.0.0-alpha.0
+
+minimumReleaseAgeExclude:
+  - '@plone/*'
+```
+
+Replace your {file}`.pnpmfile.cjs`, which reads {file}`core/catalog.json`, with the following one.
+
+```js
+const fs = require('fs');
+const path = require('path');
+const volto = require('./node_modules/.pnpm-config/@plone/pnpm-plugin-volto/catalog.cjs');
+
+const coreDir = path.join(__dirname, 'core');
+const corePackagesDir = path.join(coreDir, 'packages');
+const hasCore = fs.existsSync(
+  path.join(corePackagesDir, 'volto', 'package.json'),
+);
+
+const readJSON = (file) => JSON.parse(fs.readFileSync(file, 'utf-8'));
+
+module.exports = {
+  hooks: {
+    updateConfig(config) {
+      if (!hasCore) return volto.hooks.updateConfig(config);
+      // Use the packages and versions of the checkout, and keep the lock file
+      // with the released ones.
+      config.lockfile = false;
+      config.catalogs ??= {};
+      config.catalogs.default = {
+        ...readJSON(path.join(coreDir, 'catalog.json')),
+        ...config.catalogs.default,
+      };
+      config.overrides ??= {};
+      for (const dir of fs.readdirSync(corePackagesDir)) {
+        const file = path.join(corePackagesDir, dir, 'package.json');
+        if (!fs.existsSync(file)) continue;
+        const pkg = readJSON(file);
+        if (!pkg.private) config.overrides[pkg.name] = 'workspace:*';
+      }
+      return volto.hooks.updateConfig(config);
+    },
+  },
+};
+```
+
+#### Make the {file}`frontend` folder the app
+
+In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volto`, and take the versions from the catalog.
+
+```json
+{
+  "scripts": {
+    "start": "razzle start",
+    "build": "razzle build --noninteractive",
+    "start:prod": "NODE_ENV=production node build/server.js"
+  },
+  "dependencies": {
+    "@plone/volto": "catalog:",
+    "@plone/registry": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "my-volto-addon": "workspace:*"
+  },
+  "devDependencies": {
+    "@plone/razzle": "catalog:",
+    "@plone/scripts": "catalog:"
+  }
+}
+```
+
+Also list the tools that you use, such as `typescript`, `vitest`, `oxlint`, `prettier`, `stylelint`, and `storybook`, as `catalog:` in `devDependencies`.
+
+Add the following files.
+
+```js
+// razzle.config.js
+module.exports = require('@plone/volto/razzle.config');
+```
+
+```js
+// babel.config.js
+module.exports = require('@plone/volto/babel');
+```
+
+```js
+// src/client.js
+import '@plone/volto/client';
+```
+
+```js
+// src/index.js
+import start from '@plone/volto/start-server';
+
+const reloadServer = start();
+if (module.hot) {
+  reloadServer();
+}
+```
+
+```js
+// src/theme.js
+import '@plone/volto/theme';
+```
+
+```js
+// src/routes.js
+export { default } from '@plone/volto/routes';
+```
+
+```js
+// src/reducers/index.js
+export { default } from '@plone/volto/reducers';
+```
+
+Keep your {file}`volto.config.js`.
+
+#### Update your add-ons
+
+-   In {file}`package.json`, replace `workspace:*` and `workspace:^` with `catalog:` for the packages of Volto, such as `@plone/registry`, `@plone/types`, and `@plone/scripts`.
+    Keep `workspace:*` for your own add-ons.
+-   In {file}`tsconfig.json`, delete the `paths` entries that point to {file}`core`.
+-   In {file}`vitest.config.mjs`, delete the alias of `@plone/volto` that points to {file}`core`.
+-   In {file}`.oxlintrc.json`, extend `./node_modules/@plone/volto/oxlint.base.json` instead of the file in {file}`core`.
+    See {ref}`upgrade-guide-oxlint-label`, if you still use ESLint.
+
+```{warning}
+The unit tests of an add-on don't run in a light app yet.
+The test configuration of `@plone/volto` needs packages that it doesn't install with it.
+```
+
+Declare in each add-on the packages that it imports.
+Volto still resolves its own dependencies for an add-on that doesn't, when it builds the app, but other tools might not.
+
+#### Update your Makefile, Docker image, and CI
+
+-   Add the targets to check out Volto, described in {ref}`conceptual-guides-light-app-core-label`.
+
+    ```make
+    CORE_REPOSITORY ?= https://github.com/plone/volto.git
+    CORE_BRANCH ?= volto20
+
+    .PHONY: core
+    core: ## Check out Volto in core/, and use it instead of the released packages
+    	test -d core || git clone --filter=blob:none --branch $(CORE_BRANCH) $(CORE_REPOSITORY) core
+    	pnpm install
+
+    .PHONY: remove-core
+    remove-core: ## Delete core/, and use the released packages again
+    	rm -rf core
+    	pnpm install
+    ```
+
+-   Add {file}`core` to {file}`.gitignore` and {file}`.dockerignore`.
+-   Replace anything that reads the version of Volto from {file}`mrs.developer.json`.
+    Makefiles and CI workflows often do.
+-   The `plone/frontend-builder` image contains a core checkout.
+    Build your image from a Node.js image instead, with `pnpm install --frozen-lockfile` and `pnpm build`.
+
+#### Install and check
+
+```shell
+rm -rf node_modules
+pnpm install
+pnpm build
+pnpm start
+```
+
+Commit the new {file}`pnpm-lock.yaml`.
+
+To upgrade Volto later, update the plugin, and install again.
+
+```shell
+pnpm add --config @plone/pnpm-plugin-volto@<version>
+pnpm install
+```
+
 (upgrade-20-cypress-label)=
 
 ### Cypress is removed in favor of Playwright
