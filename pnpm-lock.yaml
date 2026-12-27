@@ -210,6 +210,12 @@ catalogs:
     '@testing-library/react':
       specifier: ^16.3.3
       version: 16.3.3
+    '@types/react':
+      specifier: ^18.3.33
+      version: 18.3.33
+    '@types/react-dom':
+      specifier: ^18.3.7
+      version: 18.3.7
     '@vitest/ui':
       specifier: ^5.1.2
       version: 5.1.2
@@ -234,18 +240,27 @@ catalogs:
     postcss-loader:
       specifier: ^8.2.2
       version: 8.2.2
+    react:
+      specifier: 18.3.1
+      version: 18.3.1
     react-aria:
       specifier: ^3.54.0
       version: 3.54.0
     react-aria-components:
       specifier: ^1.23.0
       version: 1.23.0
+    react-dom:
+      specifier: 18.3.1
+      version: 18.3.1
     release-it:
       specifier: ^21.3.0
       version: 21.3.0
     svgo:
       specifier: ^4.1.0
       version: 4.1.0
+    typescript:
+      specifier: ^5.9.3
+      version: 5.9.3
     vite:
       specifier: ^6.4.6
       version: 6.4.6
@@ -292,6 +307,37 @@ importers:
         version: 17.7.1
       typescript:
         specifier: ^5.9.3
+        version: 5.9.3
+
+  apps/volto:
+    dependencies:
+      '@plone/registry':
+        specifier: 'catalog:'
+        version: 4.0.0-alpha.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@11.0.0)
+      '@plone/volto':
+        specifier: workspace:*
+        version: link:../../packages/volto
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@plone/razzle':
+        specifier: workspace:*
+        version: link:../../packages/volto-razzle
+      '@plone/volto-coresandbox':
+        specifier: workspace:*
+        version: link:../../packages/coresandbox
+      '@types/react':
+        specifier: 'catalog:'
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: 'catalog:'
         version: 5.9.3
 
   packages/coresandbox:

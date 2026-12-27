@@ -1,0 +1,29 @@
+{
+  "name": "@plone/volto-dev",
+  "description": "The app for developing Volto itself. It is never published: projects install @plone/volto.",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "start": "razzle start",
+    "build": "razzle build --noninteractive",
+    "start:prod": "NODE_ENV=production node build/server.js",
+    "analyze": "BUNDLE_ANALYZE=true razzle build"
+  },
+  "dependencies": {
+    "@plone/registry": "catalog:",
+    "@plone/volto": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@plone/razzle": "workspace:*",
+    "@plone/volto-coresandbox": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": "^24 || ^26"
+  }
+}

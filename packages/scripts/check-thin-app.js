@@ -68,7 +68,19 @@ run(
   pluginDir,
 );
 
-// 3. Copy the app.
+// 3. Copy the app, as git tracks it, and add what checks it: an add-on, the
+// configuration that loads it, and the test tools.
+const files = execFileSync('git', ['ls-files', 'apps/volto'], {
+  cwd: repoRoot,
+  encoding: 'utf-8',
+})
+  .split('\n')
+  .filter((file) => file && file !== 'apps/volto/public');
+for (const file of files) {
+  const target = path.join(appDir, path.relative('apps/volto', file));
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(repoRoot, file), target);
+}
 fs.cpSync(path.join(repoRoot, 'packages/scripts/thin-app'), appDir, {
   recursive: true,
 });
@@ -77,6 +89,30 @@ fs.cpSync(
   path.join(appDir, 'public'),
   { recursive: true },
 );
+
+// A project gets the packages from npm, so it uses `catalog:` for them
+const packageJsonPath = path.join(appDir, 'package.json');
+const packageJson = readJson(packageJsonPath);
+delete packageJson.devDependencies['@plone/volto-coresandbox'];
+for (const field of ['dependencies', 'devDependencies']) {
+  for (const name of Object.keys(packageJson[field])) {
+    packageJson[field][name] = 'catalog:';
+  }
+}
+packageJson.dependencies['thin-app-addon'] = 'workspace:*';
+for (const name of [
+  '@plone/scripts',
+  '@testing-library/jest-dom',
+  '@testing-library/react',
+  '@vitejs/plugin-react',
+  'jsdom',
+  'react-test-renderer',
+  'vitest',
+]) {
+  packageJson.devDependencies[name] = 'catalog:';
+}
+packageJson.scripts.test = 'pnpm --filter thin-app-addon test';
+fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
 
 // The packages depend on each other by version, and these versions may not be
 // on npm yet: resolve all of them to the tarballs.

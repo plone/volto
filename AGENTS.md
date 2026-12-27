@@ -10,6 +10,7 @@ It uses `pnpm` workspaces. Do not introduce `npm` or top-level `yarn` workflows.
 
 Main areas:
 
+- `apps/volto` - the private app (`@plone/volto-dev`) that runs Volto for core development; `pnpm start` runs it
 - `packages/volto` - the main Volto application package
 - `packages/volto-slate` - the Slate editor integration used by Volto
 - `packages/scripts` - Node.js tooling and release helpers

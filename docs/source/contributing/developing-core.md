@@ -36,16 +36,20 @@ This allows the code to be shared effectively, and unifies tracking of changes a
 
 This monorepo uses pnpm as a package manager, extensively using its {term}`workspace` feature.
 It's organized in two folders, depending on whether it's a library (package) or an app.
-The workspaces are located in the `packages` folder.
+The workspaces are located in the `packages` and `apps` folders.
 
 
 ### Folder layout
 
 Volto has the following folder structure.
 The package `volto` is the core code of Volto.
+The app `volto` in the `apps` folder is the app that you develop Volto with.
+It's named `@plone/volto-dev`, and is never published.
 
 ```text
 /
+├─ apps/
+│  └─ volto
 ├─ packages/
 │  ├─ components
 │  ├─ coresandbox
@@ -265,7 +269,7 @@ Browse to the frontend running at http://localhost:3000.
 ## Run commands for pnpm workspaces
 
 As mentioned in {ref}`developing-core-monorepo-structure-label`, pnpm has the concept of {term}`workspace`.
-Every package located in the {file}`packages` folder is declared as a pnpm workspace.
+Every package located in the {file}`packages` folder, and the app in {file}`apps/volto`, is declared as a pnpm workspace.
 
 When developing Volto, you can run pnpm commands from either the repository root or inside the package's workspace in {file}`packages/<package_name>`.
 
@@ -276,7 +280,7 @@ It also means when you run a pnpm command from inside a workspace, it will apply
 You can also use the pnpm `--filter` feature from the repository root to apply to only the specified workspaces, as shown in the following examples.
 
 ```shell
-pnpm --filter @plone/volto start
+pnpm --filter @plone/volto-dev start
 ```
 
 The above command when run from the repository root will start Volto.
@@ -300,12 +304,17 @@ The Volto core code is located in the `packages/volto` folder.
 Since December 2023, the Volto repository is now a monorepo.
 Volto is located now in the `packages/volto` folder.
 You can run all the usual commands from inside that folder, but replacing `yarn` with `pnpm`, since they have similar commands and features.
-For example, to start Volto:
+````
+
+To start Volto, run the following command from the repository root.
 
 ```shell
 pnpm start
 ```
-````
+
+It runs the app in {file}`apps/volto`.
+That app has the same files that the app of a project has, and uses `@plone/volto` through the workspace.
+Changes that you make in {file}`packages/volto` are reloaded as you work.
 
 You can also run commands for a specific workspace using the `--filter` feature as shown in the previous section, {ref}`developing-core-run-commands-for-pnpm-workspaces-label`.
 
