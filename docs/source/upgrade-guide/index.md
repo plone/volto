@@ -155,13 +155,15 @@ The actions and reducers for transactions, rules, users, and groups are still av
 The markup of the screens is also different.
 Update your styles and acceptance tests if they use the previous one, such as `.controlpanel-undo`, `#undo-button`, or `.users-control-panel`.
 
-### Node.js 22 requires version 22.15 or later
+### Volto requires Node.js 24 or 26
 ```{versionadded} Volto 20.0.0-alpha.0
 ```
 
-Several of the upgraded dependencies are published only as ES modules, or need Node.js 22.15 or later.
-Node.js 24 and 26 are still supported.
-Node.js 22 isn't tested in CI since Volto 19.7.0, see {ref}`nodejs-22-removed-label`.
+Volto 20 no longer runs on Node.js 22.
+Volto already stopped testing it in Volto 19.7.0, see {ref}`nodejs-22-removed-label`.
+The `engines` field of `@plone/volto` now allows only Node.js 24 and 26.
+
+If you still use Node.js 22, upgrade your machine, your CI workflows, and your Docker images to Node.js 24 or 26.
 
 ### Upgraded dependencies
 ```{versionadded} Volto 20.0.0-alpha.0

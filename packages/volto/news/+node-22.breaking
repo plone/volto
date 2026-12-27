@@ -1,0 +1,1 @@
+Remove support for Node.js 22. Volto 20 requires Node.js 24 or 26. @sneridagh
