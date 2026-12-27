@@ -471,10 +471,15 @@ If your project uses it, you can't finish these steps for now.
 
 #### Remove the core checkout
 
-1.  Delete the `core` entry of {file}`mrs.developer.json`.
-    Keep the entries of your add-ons.
-    If there are none left, delete the file, the `mrs-developer` dependency, and the `missdev` command in your {file}`Makefile`.
+1.  Remove the `missdev` command from your {file}`Makefile`, if {file}`mrs.developer.json` only has the `core` entry.
 1.  Delete the {file}`core` folder, after you check that it has no work of yours.
+1.  Delete the `mrs-developer` dependency, and the `core` entry of {file}`mrs.developer.json`.
+    Projects that use `repoplone`, which have a {file}`repository.toml` file, keep the entry, because `repoplone` reads the version of Volto from it.
+
+```{warning}
+If you still use `mrs-developer` to check out add-ons, it also checks out Volto for a `core` entry, and your app then uses that checkout.
+These steps don't cover a project that needs both `repoplone` and `mrs-developer` yet.
+```
 
 #### Set the version of Volto
 
@@ -494,6 +499,9 @@ configDependencies:
 
 minimumReleaseAgeExclude:
   - '@plone/*'
+
+publicHoistPattern:
+  - '*playwright*'
 ```
 
 Replace your {file}`.pnpmfile.cjs`, which reads {file}`core/catalog.json`, with the following one.
@@ -546,7 +554,7 @@ In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volt
     "start": "razzle start",
     "build": "razzle build --noninteractive",
     "start:prod": "NODE_ENV=production node build/server.js",
-    "i18n": "pnpm --filter my-volto-addon i18n",
+    "i18n": "pnpm --filter my-volto-addon i18n && i18n",
     "test": "pnpm --filter my-volto-addon exec vitest"
   },
   "dependencies": {
@@ -572,7 +580,7 @@ In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volt
 ```
 
 The test configuration of `@plone/volto` needs the testing packages in this list.
-Also list the other tools that you use, such as `typescript`, `oxlint`, `prettier`, `stylelint`, and `storybook`, as `catalog:` in `devDependencies`.
+Also list the other tools that you use, such as `typescript`, `vite`, `oxlint`, `prettier`, `stylelint`, and `storybook`, as `catalog:` in `devDependencies`.
 
 Add the following files.
 
@@ -617,6 +625,8 @@ export { default } from '@plone/volto/reducers';
 ```
 
 Keep your {file}`volto.config.js`.
+Copy the {file}`public` folder, and if you use Storybook, the {file}`.storybook` folder, from a project that you generate with Cookieplone for Volto 20.
+Run Storybook with `storybook dev -p 6006`, and build it with `storybook build`.
 
 #### Update your add-ons
 
@@ -660,10 +670,40 @@ Volto still resolves its own dependencies for an add-on that doesn't, when it bu
     ```
 
 -   Add {file}`core` to {file}`.gitignore` and {file}`.dockerignore`.
+    Add `**/node_modules` to {file}`.dockerignore`, too.
 -   Replace anything that reads the version of Volto from {file}`mrs.developer.json`.
     Makefiles and CI workflows often do.
 -   The `plone/frontend-builder` image contains a core checkout.
-    Build your image from a Node.js image instead, with `pnpm install --frozen-lockfile` and `pnpm build`.
+    Replace your {file}`Dockerfile` with one that builds from a Node.js image, such as the following one.
+    Use the `pnpm` version of the `packageManager` field of your {file}`package.json`.
+
+    ```dockerfile
+    # syntax=docker/dockerfile:1
+    ARG NODE_VERSION=26
+    FROM node:${NODE_VERSION}-slim AS builder
+
+    RUN npm install -g pnpm@<version>
+    WORKDIR /app
+    RUN chown node:node /app
+    USER node
+    COPY --chown=node . /app/
+
+    RUN <<EOT
+        set -e
+        export CI=true
+        pnpm install --frozen-lockfile
+        pnpm build
+        pnpm prune --prod
+    EOT
+
+    FROM node:${NODE_VERSION}-slim
+    COPY --from=builder --chown=node /app/ /app/
+    WORKDIR /app
+    USER node
+    ENV NODE_ENV=production
+    EXPOSE 3000
+    CMD ["node", "build/server.js"]
+    ```
 
 #### Install and check
 
@@ -679,7 +719,7 @@ Commit the new {file}`pnpm-lock.yaml`.
 To upgrade Volto later, update the plugin, and install again.
 
 ```shell
-pnpm add --config @plone/pnpm-plugin-volto@<version>
+pnpm add --config @plone/pnpm-plugin-volto@^<version>
 pnpm install
 ```
 
