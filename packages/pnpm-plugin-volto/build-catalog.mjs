@@ -26,14 +26,20 @@ export const VOLTO_TOOLS = [
   '@storybook/addon-webpack5-compiler-babel',
   '@storybook/react',
   '@storybook/react-webpack5',
+  '@testing-library/jest-dom',
+  '@testing-library/react',
+  '@vitejs/plugin-react',
+  'jsdom',
   'oxlint',
   'postcss-less',
   'postcss-scss',
   'prettier',
+  'react-test-renderer',
   'storybook',
   'stylelint',
   'stylelint-config-idiomatic-order',
   'stylelint-prettier',
+  'vitest',
 ];
 
 function readJson(file) {

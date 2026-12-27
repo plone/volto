@@ -1,0 +1,40 @@
+name: Thin app
+# Builds, tests and runs an app outside the monorepo, on the packed packages,
+# as a project that doesn't check out Volto gets them.
+on:
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  thin-app:
+    name: Thin app
+    runs-on: ubuntu-latest
+    services:
+      backend:
+        image: plone/server-acceptance:6.2.4
+        env:
+          APPLY_PROFILES: plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default
+        ports:
+          - 55001:55001
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Node.js environment
+        uses: ./.github/actions/node_env_setup
+        with:
+          node-version: 26.x
+
+      - name: Wait for the backend
+        run: timeout 180 sh -c 'until curl -sf -H "Accept:application/json" http://127.0.0.1:55001/plone >/dev/null; do sleep 3; done'
+
+      - name: Build, test and run the app
+        run: node packages/scripts/check-thin-app.js "$RUNNER_TEMP/thin-app"

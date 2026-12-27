@@ -34,6 +34,36 @@
   },
   "main": "src/index.js",
   "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json",
+    "./babel": "./babel.js",
+    "./babel.js": "./babel.js",
+    "./razzle.config": "./razzle.config.js",
+    "./razzle.config.js": "./razzle.config.js",
+    "./volto.config.js": "./volto.config.js",
+    "./vitest.config.mjs": "./vitest.config.mjs",
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./oxlint.base.json": "./oxlint.base.json",
+    "./locales/*": "./locales/*",
+    "./public/*": "./public/*",
+    "./scripts/*": "./scripts/*",
+    "./src/*": "./src/*",
+    "./theme/*": "./theme/*",
+    "./types/*": "./types/*",
+    "./vite-plugins/*": "./vite-plugins/*",
+    "./webpack-plugins/*": "./webpack-plugins/*",
+    "./*": {
+      "types": [
+        "./types/*.d.ts",
+        "./types/*/index.d.ts"
+      ],
+      "default": "./src/*"
+    }
+  },
   "scripts": {
     "analyze": "BUNDLE_ANALYZE=true razzle build",
     "start": "razzle start",
@@ -304,5 +334,33 @@
     "vite": "catalog:",
     "vitest": "catalog:",
     "wait-on": "catalog:"
+  },
+  "peerDependencies": {
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "catalog:",
+    "react-test-renderer": "18.3.1",
+    "vitest": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/jest-dom": {
+      "optional": true
+    },
+    "@testing-library/react": {
+      "optional": true
+    },
+    "@vitejs/plugin-react": {
+      "optional": true
+    },
+    "jsdom": {
+      "optional": true
+    },
+    "react-test-renderer": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "name": "thin-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "razzle start",
+    "build": "razzle build --noninteractive",
+    "start:prod": "NODE_ENV=production node build/server.js",
+    "test": "pnpm --filter thin-app-addon test"
+  },
+  "dependencies": {
+    "@plone/registry": "catalog:",
+    "@plone/volto": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "thin-app-addon": "workspace:*"
+  },
+  "devDependencies": {
+    "@plone/razzle": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "jsdom": "catalog:",
+    "react-test-renderer": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
