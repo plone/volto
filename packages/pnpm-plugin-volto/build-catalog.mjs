@@ -20,6 +20,8 @@ const repoRoot = path.resolve(packageDir, '../..');
 // Taken from the `package.json` of `@plone/volto`, when they are not in the
 // catalog of the repository.
 export const VOLTO_TOOLS = [
+  '@axe-core/playwright',
+  '@playwright/test',
   '@plone/controlpanels',
   '@storybook/addon-docs',
   '@storybook/addon-links',

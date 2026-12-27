@@ -101,6 +101,8 @@ for (const field of ['dependencies', 'devDependencies']) {
 }
 packageJson.dependencies['thin-app-addon'] = 'workspace:*';
 for (const name of [
+  '@axe-core/playwright',
+  '@playwright/test',
   '@plone/scripts',
   '@testing-library/jest-dom',
   '@testing-library/react',
@@ -152,6 +154,9 @@ run('pnpm', ['build'], appDir);
 run('pnpm', ['test'], appDir);
 // The types of Volto, without `paths` in the app's `tsconfig.json`
 run('pnpm', ['exec', 'tsc'], appDir);
+// The Playwright helpers of Volto load from the package. `--list` needs no
+// browser or backend.
+run('pnpm', ['exec', 'playwright', 'test', '--list', 'e2e'], appDir);
 
 // 5. Serve it, and render a page of the backend.
 const server = spawn('node', ['build/server.js'], {

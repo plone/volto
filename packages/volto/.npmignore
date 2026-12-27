@@ -17,8 +17,15 @@ styles/
 .vale.ini
 netlify.toml
 
-# Playwright
-acceptance
+# Playwright: publish the test helpers, compiled by prepack, and their
+# fixtures, not the specs
+/acceptance/*
+!/acceptance/fixtures/
+!/acceptance/tests/
+/acceptance/tests/*/
+/acceptance/tests/*.test.ts
+/acceptance/tests/*.ts
+!/acceptance/tests/*.d.ts
 playwright.config.ts
 playwright-report
 

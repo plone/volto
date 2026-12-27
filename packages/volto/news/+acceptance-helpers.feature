@@ -1,0 +1,1 @@
+The `@plone/volto` package has the Playwright helpers of `acceptance/tests` and their fixtures, compiled, so the tests of a project can import them without a checkout of Volto. They need `@playwright/test` and `@axe-core/playwright`, which are optional peer dependencies. @sneridagh

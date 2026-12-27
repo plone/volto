@@ -1,5 +1,5 @@
 {
   "extends": "@plone/volto/tsconfig.base.json",
-  "include": ["packages/*/src"],
+  "include": ["packages/*/src", "e2e"],
   "exclude": ["**/*.test.tsx"]
 }

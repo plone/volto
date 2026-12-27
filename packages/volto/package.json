@@ -71,7 +71,11 @@
     "release-major-alpha": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it major --preRelease=alpha",
     "release-alpha": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it --preRelease=alpha",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:acceptance": "tsc --project tsconfig.acceptance.json",
+    "clean:acceptance": "node -e \"const fs=require('fs');for(const f of fs.readdirSync('acceptance/tests'))if(f.endsWith('.js')||f.endsWith('.d.ts'))fs.rmSync('acceptance/tests/'+f)\"",
+    "prepack": "pnpm build:acceptance",
+    "postpack": "pnpm clean:acceptance"
   },
   "stylelint": {
     "extends": [
@@ -315,6 +319,8 @@
     "wait-on": "catalog:"
   },
   "peerDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@vitejs/plugin-react": "^4.7.0",
@@ -323,6 +329,12 @@
     "vitest": "catalog:"
   },
   "peerDependenciesMeta": {
+    "@axe-core/playwright": {
+      "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    },
     "@testing-library/jest-dom": {
       "optional": true
     },
