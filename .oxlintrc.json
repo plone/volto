@@ -18,18 +18,6 @@
   },
   "overrides": [
     {
-      "files": ["packages/{components,registry,types}/**"],
-      "rules": {
-        "array-callback-return": "off",
-        "eqeqeq": "off",
-        "no-redeclare": "off",
-        "no-useless-rename": "off",
-        "import/first": "off",
-        "jsx-a11y/no-autofocus": "off",
-        "react-hooks/rules-of-hooks": "off"
-      }
-    },
-    {
       "files": [
         "packages/volto-razzle*/**",
         "packages/volto-babel-preset-razzle/**"
