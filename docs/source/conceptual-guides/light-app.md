@@ -98,6 +98,11 @@ The setup follows [the one of Plone Aurora](https://github.com/plone/aurora/issu
 | Catalog | Loaded by {file}`.pnpmfile.cjs` | Loaded by {file}`.pnpmfile.cjs` |
 | Core checkout | Optional, {command}`make core` | Optional, {command}`make core` |
 | Build tool | React Router and Vite | Razzle and webpack |
+| App that core development runs | {file}`apps/aurora` | {file}`apps/volto` |
 | App files | {file}`app`, {file}`react-router.config.ts`, {file}`vite.config.ts` | {file}`src`, {file}`razzle.config.js`, {file}`babel.config.js` |
 | Build the core packages after checkout | {command}`make build-core` | Not needed |
 | Deploy to SaaS and edge platforms | A goal | Not a goal |
+
+In the Volto repository, {file}`apps/volto`, the private package `@plone/volto-dev`, is the reference app.
+It has only the files of a project's app, and `make start` runs it.
+Unlike in Plone Aurora, the unit tests, Storybook, and translations stay in {file}`packages/volto`, next to the code.
