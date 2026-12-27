@@ -34,34 +34,13 @@
   },
   "main": "src/index.js",
   "types": "types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./types/index.d.ts",
-      "default": "./src/index.js"
-    },
-    "./package.json": "./package.json",
-    "./babel": "./babel.js",
-    "./babel.js": "./babel.js",
-    "./razzle.config": "./razzle.config.js",
-    "./razzle.config.js": "./razzle.config.js",
-    "./volto.config.js": "./volto.config.js",
-    "./vitest.config.mjs": "./vitest.config.mjs",
-    "./tsconfig.base.json": "./tsconfig.base.json",
-    "./oxlint.base.json": "./oxlint.base.json",
-    "./locales/*": "./locales/*",
-    "./public/*": "./public/*",
-    "./scripts/*": "./scripts/*",
-    "./src/*": "./src/*",
-    "./theme/*": "./theme/*",
-    "./types/*": "./types/*",
-    "./vite-plugins/*": "./vite-plugins/*",
-    "./webpack-plugins/*": "./webpack-plugins/*",
-    "./*": {
-      "types": [
-        "./types/*.d.ts",
-        "./types/*/index.d.ts"
-      ],
-      "default": "./src/*"
+  "typesVersions": {
+    "*": {
+      "*": [
+        "types/*",
+        "types/*/index",
+        "*"
+      ]
     }
   },
   "scripts": {
