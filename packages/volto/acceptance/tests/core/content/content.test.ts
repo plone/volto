@@ -39,6 +39,29 @@ test.describe('Add content through the editor', () => {
     );
   });
 
+  test('logs no page errors when typing right after Enter in the title', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.locator('#toolbar-add').click();
+    await page.locator('#toolbar-add-document').click();
+    await page.locator('.block.title [contenteditable="true"]').click();
+    // `fill` changes the value only once. Type the keys, without waiting for
+    // the focus to move to the new block, to update the form in quick
+    // succession.
+    await page.keyboard.type('My Page');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('This is the text.');
+    await expect(page.locator('#page-add')).toContainText('text.');
+
+    await page.locator('#toolbar-save').click();
+    await expect(page).toHaveURL(/\/my-page[^/]*$/);
+    await expect(page.locator('#page-document')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('adds a page with a text block', async ({ page }) => {
     await page.locator('#toolbar-add').click();
     await page.locator('#toolbar-add-document').click();
