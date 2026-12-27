@@ -545,7 +545,9 @@ In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volt
   "scripts": {
     "start": "razzle start",
     "build": "razzle build --noninteractive",
-    "start:prod": "NODE_ENV=production node build/server.js"
+    "start:prod": "NODE_ENV=production node build/server.js",
+    "i18n": "pnpm --filter my-volto-addon i18n",
+    "test": "pnpm --filter my-volto-addon exec vitest"
   },
   "dependencies": {
     "@plone/volto": "catalog:",
@@ -556,12 +558,19 @@ In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volt
   },
   "devDependencies": {
     "@plone/razzle": "catalog:",
-    "@plone/scripts": "catalog:"
+    "@plone/scripts": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "jsdom": "catalog:",
+    "react-test-renderer": "catalog:",
+    "vitest": "catalog:"
   }
 }
 ```
 
-Also list the tools that you use, such as `typescript`, `vitest`, `oxlint`, `prettier`, `stylelint`, and `storybook`, as `catalog:` in `devDependencies`.
+The test configuration of `@plone/volto` needs the testing packages in this list.
+Also list the other tools that you use, such as `typescript`, `oxlint`, `prettier`, `stylelint`, and `storybook`, as `catalog:` in `devDependencies`.
 
 Add the following files.
 
@@ -612,14 +621,20 @@ Keep your {file}`volto.config.js`.
 -   In {file}`package.json`, replace `workspace:*` and `workspace:^` with `catalog:` for the packages of Volto, such as `@plone/registry`, `@plone/types`, and `@plone/scripts`.
     Keep `workspace:*` for your own add-ons.
 -   In {file}`tsconfig.json`, delete the `paths` entries that point to {file}`core`.
--   In {file}`vitest.config.mjs`, delete the alias of `@plone/volto` that points to {file}`core`.
+    You can extend `@plone/volto/tsconfig.base.json`.
+    Type checking without these `paths` isn't verified yet.
+-   Replace your {file}`vitest.config.mjs` with the following one, which needs no alias to {file}`core`.
+
+    ```js
+    import { defineConfig } from 'vitest/config';
+    import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
+
+    export default defineConfig(voltoVitestConfig);
+    ```
+
+    If yours has settings of its own, keep them, and delete only the alias of `@plone/volto`.
 -   In {file}`.oxlintrc.json`, extend `./node_modules/@plone/volto/oxlint.base.json` instead of the file in {file}`core`.
     See {ref}`upgrade-guide-oxlint-label`, if you still use ESLint.
-
-```{warning}
-The unit tests of an add-on don't run in a light app yet.
-The test configuration of `@plone/volto` needs packages that it doesn't install with it.
-```
 
 Declare in each add-on the packages that it imports.
 Volto still resolves its own dependencies for an add-on that doesn't, when it builds the app, but other tools might not.
