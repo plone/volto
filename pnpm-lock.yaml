@@ -192,6 +192,9 @@ catalogs:
     '@plone/components':
       specifier: 5.0.0-alpha.11
       version: 5.0.0-alpha.11
+    '@plone/controlpanels':
+      specifier: 1.0.0-alpha.8
+      version: 1.0.0-alpha.8
     '@plone/quanta':
       specifier: 1.0.0-alpha.12
       version: 1.0.0-alpha.12
@@ -407,7 +410,7 @@ importers:
         specifier: 'catalog:'
         version: 5.0.0-alpha.11(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       '@plone/controlpanels':
-        specifier: 1.0.0-alpha.8
+        specifier: 'catalog:'
         version: 1.0.0-alpha.8(@babel/core@7.29.21(supports-color@8.1.1))(@babel/template@7.29.17)(@plone/registry@4.0.0-alpha.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(tailwindcss@4.3.5)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       '@plone/quanta':
         specifier: 'catalog:'

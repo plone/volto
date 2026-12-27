@@ -161,6 +161,7 @@ Update your styles and acceptance tests if they use the previous one, such as `.
 
 Several of the upgraded dependencies are published only as ES modules, or need Node.js 22.15 or later.
 Node.js 24 and 26 are still supported.
+Node.js 22 isn't tested in CI since Volto 19.7.0, see {ref}`nodejs-22-removed-label`.
 
 ### Upgraded dependencies
 ```{versionadded} Volto 20.0.0-alpha.0

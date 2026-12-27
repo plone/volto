@@ -13,7 +13,6 @@ minimumReleaseAgeExclude:
   - '@plone/*'
 
 publicHoistPattern:
-  - '*eslint*'
   - '*oxlint*'
   - '*prettier*'
   - '*stylelint*'
