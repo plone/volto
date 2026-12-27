@@ -305,18 +305,30 @@ const defaultModify = ({
     new RootResolverPlugin(),
   ];
 
+  // Add-ons import Volto's dependencies without declaring them: resolve them where Volto does
+  config.resolve.modules = [
+    ...config.resolve.modules,
+    path.resolve(__dirname, 'node_modules'),
+    path.resolve(__dirname, '../..'),
+  ];
+
   config.resolve.alias = {
     ...registry.getAddonCustomizationPaths(),
     ...registry.getAddonsFromEnvVarCustomizationPaths(),
     ...registry.getProjectCustomizationPaths(),
     ...config.resolve.alias,
-    '../../theme.config$': `${projectRootPath}/theme/theme.config`,
+    '../../theme.config$': fs.existsSync(
+      `${projectRootPath}/theme/theme.config`,
+    )
+      ? `${projectRootPath}/theme/theme.config`
+      : `${registry.voltoPath}/theme/theme.config`,
     'volto-themes': `${registry.voltoPath}/theme/themes`,
     'load-volto-addons': addonsLoaderPath,
     'load-blocks-docs': blocksDocsLoaderPath,
     ...registry.getResolveAliases(),
     '@plone/volto': `${registry.voltoPath}/src`,
-    '@plone/volto-slate': `${registry.voltoPath}/../volto-slate/src`,
+    '@plone/volto-slate':
+      path.dirname(require.resolve('@plone/volto-slate/package.json')) + '/src',
     // to be able to reference path uncustomized by webpack
     '@plone/volto-original': `${registry.voltoPath}/src`,
     // be able to reference current package from customized package
@@ -326,6 +338,8 @@ const defaultModify = ({
     'redux-connect': `${registry.voltoPath}/src/helpers/AsyncConnect`,
     // avoids including lodash multiple times.
     // semantic-ui-react uses lodash-es, everything else uses lodash
+    // optional require of rc-time-picker's component-classes, now bundled in the server
+    indexof: 'component-indexof',
     'lodash-es': path.dirname(require.resolve('lodash')),
   };
 
