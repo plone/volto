@@ -561,6 +561,8 @@ In {file}`package.json`, replace the scripts that run `pnpm --filter @plone/volt
     "@plone/scripts": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "jsdom": "catalog:",
     "react-test-renderer": "catalog:",
@@ -622,7 +624,6 @@ Keep your {file}`volto.config.js`.
     Keep `workspace:*` for your own add-ons.
 -   In {file}`tsconfig.json`, delete the `paths` entries that point to {file}`core`.
     You can extend `@plone/volto/tsconfig.base.json`.
-    Type checking without these `paths` isn't verified yet.
 -   Replace your {file}`vitest.config.mjs` with the following one, which needs no alias to {file}`core`.
 
     ```js
