@@ -32,10 +32,14 @@
   "files": [
     "pnpmfile.cjs",
     "settings.json",
+    "catalog.cjs",
+    "catalog.json",
     "README.md",
     "CHANGELOG.md"
   ],
   "scripts": {
+    "build": "node build-catalog.mjs",
+    "prepack": "node build-catalog.mjs",
     "test": "node --test",
     "dry-release": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it --dry-run",
     "release": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it",

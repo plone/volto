@@ -175,16 +175,29 @@ function poToJson({ registry, addonMode }) {
     return result;
   };
 
-  map(glob('locales/**/*.po'), (filename) => {
-    let { items } = Pofile.parse(fs.readFileSync(filename, 'utf8'));
-    const projectLocalesItems = Pofile.parse(
-      fs.readFileSync(filename, 'utf8'),
-    ).items;
+  // A project that depends on @plone/volto gets its languages from it, so it
+  // only needs `locales` of its own to change a translation
+  const voltoPath = 'node_modules/@plone/volto';
+  const filenames = new Set([
+    ...glob('locales/**/*.po', { posix: true }),
+    ...(fs.existsSync(voltoPath)
+      ? glob('locales/**/*.po', { cwd: voltoPath, posix: true })
+      : []),
+  ]);
+  if (filenames.size) fs.mkdirSync('locales', { recursive: true });
+
+  map([...filenames].sort(), (filename) => {
+    const readItems = () =>
+      fs.existsSync(filename)
+        ? Pofile.parse(fs.readFileSync(filename, 'utf8')).items
+        : [];
+    let items = readItems();
+    const projectLocalesItems = readItems();
     const lang = filename.match(/locales\/(.*)\/LC_MESSAGES\//)[1];
     const result = {};
 
     // Merge volto core locales
-    const lib = `node_modules/@plone/volto/${filename}`;
+    const lib = `${voltoPath}/${filename}`;
     if (fs.existsSync(lib)) {
       const libItems = Pofile.parse(fs.readFileSync(lib, 'utf8')).items;
       items = [...libItems, ...items];
