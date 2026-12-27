@@ -107,13 +107,15 @@ module.exports = {
 `,
 );
 
-// 4. Install, build and test the app.
+// 4. Install, build, test and type check the app.
 run('pnpm', ['install', '--no-frozen-lockfile'], appDir);
 run('pnpm', ['exec', 'i18n'], appDir);
 // CI=true makes the build fail on warnings, as in the CI of a project
 process.env.CI = 'true';
 run('pnpm', ['build'], appDir);
 run('pnpm', ['test'], appDir);
+// The types of Volto, without `paths` in the app's `tsconfig.json`
+run('pnpm', ['exec', 'tsc'], appDir);
 
 // 5. Serve it, and render a page of the backend.
 const server = spawn('node', ['build/server.js'], {
