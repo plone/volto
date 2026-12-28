@@ -236,6 +236,7 @@ msgstr "用語を追加"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "{type} を追加"
 
@@ -1355,6 +1356,7 @@ msgstr "値を編集"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "{title} を編集"
 
@@ -4191,7 +4193,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr ""
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "{lang} に翻訳する"

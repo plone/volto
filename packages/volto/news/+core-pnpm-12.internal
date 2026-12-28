@@ -1,0 +1,1 @@
+Use pnpm 12 in the Volto repository, and move its pnpm settings from `package.json` and `.npmrc` to `pnpm-workspace.yaml`. @sneridagh

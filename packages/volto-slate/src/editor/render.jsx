@@ -180,11 +180,11 @@ export const renderLinkElement = (tagName) => {
     );
     const intl = useIntl();
     return !token || slate.useLinkedHeadings === false ? (
-      <Tag {...attributes} className={className} tabIndex={0}>
+      <Tag {...attributes} className={className} tabIndex={-1}>
         {children}
       </Tag>
     ) : (
-      <Tag {...attributes} className={className} tabIndex={0}>
+      <Tag {...attributes} className={className} tabIndex={-1}>
         {children}
         {mode === 'view' && slug && (
           <UniversalLink

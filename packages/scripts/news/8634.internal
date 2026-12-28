@@ -1,0 +1,1 @@
+Added `@plone/pnpm-plugin-volto` to the release plan of `prereleaser`, after `@plone/volto`, and made its release take the version of Volto. @sneridagh

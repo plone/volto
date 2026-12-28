@@ -15,7 +15,9 @@ it('renders an Image Block Sidebar component', () => {
       create: {},
       data: {},
     },
-    site: { data: { 'plone.image_scales': { preview: {}, listing: {} } } },
+    site: {
+      data: { 'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'] },
+    },
     intl: {
       locale: 'en',
       messages: {},

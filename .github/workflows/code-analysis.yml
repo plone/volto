@@ -1,12 +1,25 @@
 name: Code Analysis Check
-on: [push, pull_request]
+on:
+  # Pull requests run on the pull_request event only, so each check reports once
+  # per pull request, from this repository or a fork, and can be required.
+  push:
+    branches:
+      - main
+      - '[0-9]+.x.x'
+  pull_request:
+  workflow_dispatch:
+
+# Cancel the runs of a pull request that a newer push supersedes. Pushes to main
+# and the maintenance branches run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   node-version: 26.x
 
 jobs:
   prettier:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Prettier
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +42,6 @@ jobs:
         run: pnpm prettier
 
   eslint:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: ESlint
     runs-on: ubuntu-latest
     steps:
@@ -55,7 +67,6 @@ jobs:
         run: pnpm lint:volto
 
   stylelint:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Stylelint
     runs-on: ubuntu-latest
     steps:
@@ -81,7 +92,6 @@ jobs:
         run: pnpm --filter @plone/components stylelint
 
   i18n:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: i18n
     runs-on: ubuntu-latest
     steps:
@@ -104,7 +114,6 @@ jobs:
         run: pnpm i18n:ci
 
   build-types:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     name: Build Types
     runs-on: ubuntu-latest
     steps:

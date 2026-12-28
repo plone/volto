@@ -4,6 +4,11 @@ import {
   generateSitemapIndex,
   SITEMAP_BATCH_SIZE,
 } from '@plone/volto/helpers/Sitemap/Sitemap';
+import { setCacheControl } from '@plone/volto/express-middleware/cacheControl';
+
+// Seconds a sitemap may be cached: each one is a search of up to
+// SITEMAP_BATCH_SIZE items.
+export const SITEMAP_MAX_AGE = 3600;
 
 export const sitemap = function (req, res, next) {
   let start = 0;
@@ -24,6 +29,7 @@ export const sitemap = function (req, res, next) {
   }
   generateSitemap(req, start, size).then((sitemap) => {
     if (Buffer.isBuffer(sitemap)) {
+      setCacheControl(req, res, SITEMAP_MAX_AGE);
       res.set('Content-Type', 'application/x-gzip');
       res.set(
         'Content-Disposition',
@@ -41,6 +47,9 @@ export const sitemap = function (req, res, next) {
 
 export const sitemapIndex = function (req, res, next) {
   generateSitemapIndex(req).then((sitemapIndex) => {
+    if (typeof sitemapIndex === 'string') {
+      setCacheControl(req, res, SITEMAP_MAX_AGE);
+    }
     res.set('Content-Type', 'application/xml');
     res.set('Content-Disposition', 'attachment; filename="sitemap-index.xml"');
     res.send(sitemapIndex);
@@ -49,6 +58,9 @@ export const sitemapIndex = function (req, res, next) {
 
 export const sitemapIndexCompatibility = function (req, res, next) {
   generateSitemapIndex(req, true).then((sitemapIndex) => {
+    if (Buffer.isBuffer(sitemapIndex)) {
+      setCacheControl(req, res, SITEMAP_MAX_AGE);
+    }
     res.set('Content-Type', 'application/x-gzip');
     res.set('Content-Disposition', 'attachment; filename="sitemap.xml.gz"');
     res.send(sitemapIndex);

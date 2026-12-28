@@ -236,6 +236,7 @@ msgstr "Gehitu terminoa"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "Gehitu {type}"
 
@@ -1355,6 +1356,7 @@ msgstr "Editatu balioak"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "Editatu {title}"
 
@@ -4191,7 +4193,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr "Transakzioen ordenazioa bertan behera utzi da"
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "{lang} hizkuntzara itzuli"

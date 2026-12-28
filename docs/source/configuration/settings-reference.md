@@ -192,6 +192,8 @@ export const settings = {
 };
 ```
 
+To set the icon together with the other settings of a content type, use {ref}`set-content-type`.
+
 ### `contentMetadataTagsImageField`
 
 `contentMetadataTagsImageField` setting is the OpenGraph image that will represent this content item.
@@ -259,6 +261,13 @@ See {ref}`multilingual configuration in Volto <multilingual-volto-configuration-
 `errorHandlers` is a list of error handlers that will be called when there is an unhandled exception.
 Each error handler is a function that receives a single argument, the `error` object.
 
+(downloadableObjects)=
+### `downloadableObjects`
+
+`downloadableObjects` is the list of content types for which the direct download of the file is carried out, if the user is not authenticated.
+It defaults to `['File']`.
+To add or remove a content type, use the `downloadable` option of {ref}`set-content-type`, which also takes the type out of `viewableInBrowserObjects`.
+
 (excludeLinksAndReferencesMenuItem)=
 ### `excludeLinksAndReferencesMenuItem`
 
@@ -320,6 +329,20 @@ For Plone sites using a Volto version prior to 18.8.0, the `hasWorkingCopySuppor
 ```{seealso}
 See {doc}`workingcopy` for configuration.
 ```
+
+(initialBlocks)=
+### `initialBlocks`
+
+`initialBlocks` is the list of blocks that a new item of each content type starts with, keyed by content type.
+It takes block types, or block data with `@type`, as described in {doc}`../blocks/settings`.
+To set it together with the other settings of a content type, use the `initialBlocks` option of {ref}`set-content-type`.
+
+(initialBlocksFocus)=
+### `initialBlocksFocus`
+
+`initialBlocksFocus` is the block type that is selected when the form of a content type opens, keyed by content type.
+To set it together with the other settings of a content type, use the `initialBlocksFocus` option of {ref}`set-content-type`.
+Setting the whole `blocks.initialBlocksFocus` to `null`, so that no block is selected, is described in {doc}`volto-slate/configuration-settings`.
 
 ### `initialReducersBlacklist`
 
@@ -544,6 +567,13 @@ config.settings.styleClassNameExtenders = [
 
 `unwantedControlPanelsFields` is the control panel fields that are not used in Volto.
 It is used internally by the `filterControlPanelsSchema` function.
+
+(viewableInBrowserObjects)=
+### `viewableInBrowserObjects`
+
+`viewableInBrowserObjects` is the list of content types for which the file is displayed in the browser, instead of being downloaded, if the user is not authenticated.
+It defaults to an empty list.
+To add or remove a content type, use the `viewableInBrowser` option of {ref}`set-content-type`, which also takes the type out of `downloadableObjects`.
 
 ### `workflowMapping`
 

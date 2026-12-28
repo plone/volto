@@ -41,6 +41,8 @@ let socket = null;
  * @function addExpandersToPath
  * @param {string} path The url/path including the querystring
  * @param {*} type The action type
+ * @param {boolean} isAnonymous Whether the user is anonymous
+ * @param {boolean|undefined} isMultilingual Whether the site is multilingual, undefined when the site data is not loaded yet
  * @returns {string} The url/path with the configured expanders added to the query string
  */
 export function addExpandersToPath(path, type, isAnonymous, isMultilingual) {
@@ -59,11 +61,14 @@ export function addExpandersToPath(path, type, isAnonymous, isMultilingual) {
   const expandMerge = compact(
     union([expand, ...flatten(expandersFromConfig)]),
   ).filter(
-    // Remove types for anonymous, translations unless multilingual
+    // Remove types for anonymous, and translations on sites that are not
+    // multilingual.  When the site data is not loaded yet, isMultilingual is
+    // undefined: keep translations then, because on the server the site and
+    // the content are fetched at the same time.
     (item) =>
       !(
         (item === 'types' && isAnonymous) ||
-        (item === 'translations' && !isMultilingual)
+        (item === 'translations' && isMultilingual === false)
       ),
   );
 
@@ -274,6 +279,15 @@ const apiMiddlewareFactory =
             next({
               ...rest,
               type: RESET_APIERROR,
+            });
+          }
+          if (type === GET_CONTENT && !result?.['@id']) {
+            // The backend answered with something that is not content, like
+            // the HTML or XML of a browser view: show it as not found.
+            return next({
+              ...rest,
+              error: { status: 404, message: 'Not Found' },
+              type: `${type}_FAIL`,
             });
           }
           if (type === GET_CONTENT) {

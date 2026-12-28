@@ -235,6 +235,7 @@ msgstr "Lägg till vokabulärterm"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "Lägg till {typ}"
 
@@ -1354,6 +1355,7 @@ msgstr ""
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr ""
 
@@ -4190,7 +4192,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr ""
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr ""

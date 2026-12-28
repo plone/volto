@@ -30,6 +30,16 @@ const settings = {
       },
     },
     {
+      // The icons and the web app manifest only change with a deploy.
+      id: 'icons',
+      match:
+        /^\/(favicon\.ico|favicon-\d+x\d+\.png|icon\.svg|apple-touch-icon[^/]*\.png|android-chrome-[^/]*\.png|site\.webmanifest)$/,
+      headers: {
+        // 86400 seconds == 1 day
+        'Cache-Control': 'public, max-age=86400',
+      },
+    },
+    {
       id: 'all',
       match: /.*/,
       headers: {

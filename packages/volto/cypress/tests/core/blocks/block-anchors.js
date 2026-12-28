@@ -57,6 +57,45 @@ describe('Block Tests: Anchors', () => {
     cy.get('h2[id="title-2"]').scrollIntoView().should('be.visible');
   });
 
+  it('TOC link moves the focus to the heading, which is not in the Tab order', () => {
+    cy.clearSlateTitle();
+    cy.getSlateTitle().type('Slate Heading Focus');
+    cy.getSlate().click();
+
+    // Add TOC block
+    cy.get('.ui.basic.icon.button.block-add-button').first().click();
+    cy.get(".blocks-chooser .ui.form .field.searchbox input[type='text']").type(
+      'table of contents',
+    );
+    cy.get('.button.toc').click();
+
+    // Add a heading
+    cy.get('.ui.basic.icon.button.block-add-button').first().click();
+    cy.get(".blocks-chooser .ui.form .field.searchbox input[type='text']").type(
+      'text',
+    );
+    cy.get('.button.slate').click();
+    cy.get('.ui.drag.block.inner.slate').click().type('Title 1').click();
+    cy.get('.ui.drag.block.inner.slate span span span').setSelection('Title 1');
+    cy.get('.slate-inline-toolbar .button-wrapper a[title="Title"]').click({
+      force: true,
+    });
+
+    // Save page
+    cy.get('#toolbar-save').click();
+    cy.url().should('eq', Cypress.config().baseUrl + '/my-page');
+
+    // The heading can receive focus, but is not a Tab stop
+    cy.get('h2[id="title-1"]').should('have.attr', 'tabindex', '-1');
+
+    // react-router-hash-link only keeps the focus on the target of the link
+    // when it has a tabindex of its own
+    cy.get(
+      `.table-of-contents a[href="${subpathPrefix}/my-page#title-1"]`,
+    ).click();
+    cy.focused().should('have.attr', 'id', 'title-1');
+  });
+
   it('Add Block: add content to TOC with special characters', () => {
     // Change page title
     cy.clearSlateTitle();

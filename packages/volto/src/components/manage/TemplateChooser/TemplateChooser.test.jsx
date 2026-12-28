@@ -13,7 +13,9 @@ test('renders a TemplateChooser component', () => {
       locale: 'en',
       messages: { templateid: 'Template default translation' },
     },
-    site: { data: { 'plone.image_scales': { preview: {}, listing: {} } } },
+    site: {
+      data: { 'plone.allowed_sizes': ['preview 400:65536', 'listing 16:16'] },
+    },
   });
 
   const component = renderer.create(
