@@ -8,6 +8,16 @@
 
 <!-- towncrier release notes start -->
 
+## 3.3.0 (2026-12-21)
+
+### Feature
+
+- Add `config.setContentType` to configure a content type with one call: its view, icon, initial blocks, block focused when the form opens, and whether its links download the file or open it in the browser. @ericof [#8595](https://github.com/plone/volto/issues/8595)
+
+### Internal
+
+- Bump tmp from 0.2.6 to 0.2.7. [#8338](https://github.com/plone/volto/issues/8338)
+
 ## 3.2.1 (2026-12-07)
 
 ### Internal

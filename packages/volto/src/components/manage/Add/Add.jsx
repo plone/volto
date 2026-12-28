@@ -9,12 +9,10 @@ import { connect } from 'react-redux';
 import { compose } from 'redux';
 import find from 'lodash/find';
 import keys from 'lodash/keys';
-import isEmpty from 'lodash/isEmpty';
 import { defineMessages, injectIntl } from 'react-intl';
-import { Button, Grid, Menu } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { v4 as uuid } from 'uuid';
 import qs from 'query-string';
 import { toast } from 'react-toastify';
 
@@ -27,29 +25,18 @@ import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import Sidebar from '@plone/volto/components/manage/Sidebar/Sidebar';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
-import TranslationObject from '@plone/volto/components/manage/Multilingual/TranslationObject';
-import { Form } from '@plone/volto/components/manage/Form';
+import AddForm from '@plone/volto/components/manage/Add/AddForm';
+import TranslateForm from '@plone/volto/components/manage/Add/TranslateForm';
 import Forbidden from '@plone/volto/components/theme/Forbidden/Forbidden';
 import Unauthorized from '@plone/volto/components/theme/Unauthorized/Unauthorized';
 
 import { getBaseUrl, flattenToAppURL } from '@plone/volto/helpers/Url/Url';
-import {
-  hasBlocksData,
-  getBlocksFieldname,
-  getBlocksLayoutFieldname,
-} from '@plone/volto/helpers/Blocks/Blocks';
-import { getLanguageIndependentFields } from '@plone/volto/helpers/Content/Content';
-import langmap from '@plone/volto/helpers/LanguageMap/LanguageMap';
+import { hasBlocksData } from '@plone/volto/helpers/Blocks/Blocks';
 import { toGettextLang } from '@plone/volto/helpers/Utils/Utils';
-import {
-  getSimpleDefaultBlocks,
-  getDefaultBlocks,
-} from '@plone/volto/helpers/Blocks/defaultBlocks';
 import {
   tryParseJSON,
   extractInvariantErrors,
 } from '@plone/volto/helpers/FormValidation/FormValidation';
-import BodyClass from '@plone/volto/helpers/BodyClass/BodyClass';
 import Api from '@plone/volto/helpers/Api/Api';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
 
@@ -81,10 +68,6 @@ const messages = defineMessages({
   error: {
     id: 'Error',
     defaultMessage: 'Error',
-  },
-  translateTo: {
-    id: 'Translate to {lang}',
-    defaultMessage: 'Translate to {lang}',
   },
   someErrors: {
     id: 'There are some errors.',
@@ -153,7 +136,6 @@ class Add extends Component {
     this.state = {
       isClient: false,
       error: null,
-      formSelected: 'addForm',
       addable: null,
       typesErrorStatus: null,
     };
@@ -411,148 +393,41 @@ class Add extends Component {
 
     if (this.props.schemaRequest.loaded && this.state.addable) {
       const visual = hasBlocksData(this.props.schema.properties);
-      const blocksFieldname = getBlocksFieldname(this.props.schema.properties);
-      const blocksLayoutFieldname = getBlocksLayoutFieldname(
-        this.props.schema.properties,
-      );
       const translationObject = this.props.location?.state?.translationObject;
-      const translateTo = translationObject
-        ? langmap?.[this.props.location?.state?.language]?.nativeName ||
-          this.props.location?.state?.language
-        : null;
 
-      // Get initial blocks from local config, if any
-      let initialBlocks, initialBlocksLayout;
-      const initialContentTypeBlocks =
-        config.blocks?.initialBlocks[this.props.type];
-      if (initialContentTypeBlocks) {
-        if (typeof initialContentTypeBlocks?.[0] === 'string') {
-          // Simple (legacy) default blocks definition
-          [initialBlocks, initialBlocksLayout] = getSimpleDefaultBlocks(
-            initialContentTypeBlocks,
-          );
-        } else {
-          [initialBlocks, initialBlocksLayout] = getDefaultBlocks(
-            initialContentTypeBlocks,
-          );
-        }
-      }
+      // A form registered for the type replaces the default one.
+      const formName = translationObject ? 'TranslateForm' : 'AddForm';
+      const FormComponent =
+        config.getComponent({
+          name: formName,
+          dependencies: [this.props.type],
+        }).component || (translationObject ? TranslateForm : AddForm);
 
-      // Lookup initialBlocks and initialBlocksLayout within schema, if any
-      const schemaBlocks =
-        this.props.schema.properties[blocksFieldname]?.default;
-      const schemaBlocksLayout =
-        this.props.schema.properties[blocksLayoutFieldname]?.default?.items;
-
-      if (!isEmpty(schemaBlocksLayout) && !isEmpty(schemaBlocks)) {
-        initialBlocks = {};
-        initialBlocksLayout = [];
-        schemaBlocksLayout.forEach((value) => {
-          if (!isEmpty(schemaBlocks[value])) {
-            let newUid = uuid();
-            initialBlocksLayout.push(newUid);
-            initialBlocks[newUid] = schemaBlocks[value];
-            initialBlocks[newUid].block = newUid;
-
-            // Layout ID - keep a reference to the original block id within layout
-            initialBlocks[newUid]['@layout'] = value;
-          }
-        });
-      }
-
-      //copy blocks from translationObject
-      if (translationObject && blocksFieldname && blocksLayoutFieldname) {
-        initialBlocks = {};
-        initialBlocksLayout = [];
-        const originalBlocks = JSON.parse(
-          JSON.stringify(translationObject[blocksFieldname]),
-        );
-        const originalBlocksLayout =
-          translationObject[blocksLayoutFieldname].items;
-
-        originalBlocksLayout.forEach((value) => {
-          if (!isEmpty(originalBlocks[value])) {
-            let newUid = uuid();
-            initialBlocksLayout.push(newUid);
-            initialBlocks[newUid] = originalBlocks[value];
-            initialBlocks[newUid].block = newUid;
-
-            // Layout ID - keep a reference to the original block id within layout
-            initialBlocks[newUid]['@canonical'] = value;
-          }
-        });
-      }
-
-      const lifData = () => {
-        const data = {};
-        if (translationObject) {
-          getLanguageIndependentFields(this.props.schema).forEach(
-            (lif) => (data[lif] = translationObject[lif]),
-          );
-        }
-        return data;
-      };
-
-      const pageAdd = (
-        <div id="page-add">
+      return (
+        <>
           <Helmet
             title={this.props.intl.formatMessage(messages.add, {
               type: this.props?.schema?.title || this.props.type,
             })}
           />
-          <Form
-            ref={this.form}
-            key="translated-or-new-content-form"
-            navRoot={
-              this.props.content?.['@components']?.navroot?.navroot || {}
-            }
-            schema={this.props.schema}
+          <FormComponent
             type={this.props.type}
-            formData={
-              this.props.location?.state?.initialFormData || {
-                ...(blocksFieldname && {
-                  [blocksFieldname]:
-                    initialBlocks ||
-                    this.props.schema.properties[blocksFieldname]?.default,
-                }),
-                ...(blocksLayoutFieldname && {
-                  [blocksLayoutFieldname]: {
-                    items:
-                      initialBlocksLayout ||
-                      this.props.schema.properties[blocksLayoutFieldname]
-                        ?.default?.items,
-                  },
-                }),
-                // Copy the Language Independent Fields values from the to-be translated content
-                // into the default values of the translated content Add form.
-                ...lifData(),
-                parent: {
-                  '@id': this.props.content?.['@id'] || '',
-                },
-              }
-            }
-            requestError={this.state.error}
+            schema={this.props.schema}
+            content={this.props.content}
+            initialFormData={this.props.location?.state?.initialFormData}
+            formRef={this.form}
             onSubmit={this.onSubmit}
-            hideActions
+            requestError={this.state.error}
+            loading={this.props.createRequest.loading}
             pathname={this.props.pathname}
             visual={visual}
-            title={
-              this.props?.schema?.title
-                ? this.props.intl.formatMessage(messages.add, {
-                    type: this.props.schema.title,
-                  })
-                : null
-            }
-            loading={this.props.createRequest.loading}
-            isFormSelected={this.state.formSelected === 'addForm'}
-            onSelectForm={() => {
-              this.setState({ formSelected: 'addForm' });
-            }}
-            global
-            // Properties to pass to the BlocksForm to match the View ones
             history={this.props.history}
             location={this.props.location}
             token={this.props.token}
+            {...(translationObject && {
+              translationObject,
+              language: this.props.location.state.language,
+            })}
           />
           {this.state.isClient &&
             createPortal(
@@ -599,53 +474,7 @@ class Add extends Component {
           {visual &&
             this.state.isClient &&
             createPortal(<Sidebar />, document.getElementById('sidebar'))}
-        </div>
-      );
-
-      return translationObject ? (
-        <>
-          <BodyClass className="babel-view" />
-          <Grid
-            celled="internally"
-            stackable
-            columns={2}
-            id="page-add-translation"
-          >
-            <Grid.Column className="source-object">
-              <TranslationObject
-                translationObject={translationObject}
-                schema={this.props.schema}
-                pathname={this.props.pathname}
-                visual={visual}
-                isFormSelected={
-                  this.state.formSelected === 'translationObjectForm'
-                }
-                onSelectForm={() => {
-                  this.setState({
-                    formSelected: 'translationObjectForm',
-                  });
-                }}
-              />
-            </Grid.Column>
-            <Grid.Column>
-              <div className="new-translation">
-                <Menu pointing secondary attached tabular>
-                  <Menu.Item
-                    name={translateTo?.toUpperCase() || ''}
-                    active={true}
-                  >
-                    {`${this.props.intl.formatMessage(messages.translateTo, {
-                      lang: translateTo || '',
-                    })}`}
-                  </Menu.Item>
-                </Menu>
-                {pageAdd}
-              </div>
-            </Grid.Column>
-          </Grid>
         </>
-      ) : (
-        pageAdd
       );
     }
     return <div />;

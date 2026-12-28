@@ -235,6 +235,7 @@ msgstr "Aggiungi termine"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "Aggiungi {type}"
 
@@ -1354,6 +1355,7 @@ msgstr "Modifica i valori"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "Modifica {title}"
 
@@ -4190,7 +4192,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr "L'ordinamento è stato rimosso dalle transazioni"
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "Traduci in {lang}"

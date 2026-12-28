@@ -1,12 +1,41 @@
+// rc-time-picker renders `input#<id>` as a controlled input whose `onChange` is
+// a noop, so typing into it never updates the widget. The editable input lives
+// in the popup panel (`.rc-time-picker-panel-input`) and it is the only place
+// where the time can be set.
+//
+// Typing into the outer input silently kept the default times of the form
+// (start = current hour, end = start + 1h), so the number of occurrences
+// depended on the wall clock: between 23:00 and 23:59 UTC the end time wrapped
+// to the next day, `dtstart` landed after `until`, and only 12 occurrences were
+// rendered instead of 13.
+//
+// The occurrences are computed on the local wall clock but rendered in UTC, so
+// a date assertion only holds when the time is far enough from midnight not to
+// cross a day boundary in either direction (`offset <= hour < offset + 24`).
+// 2:00 PM keeps the date on the right day for UTC offsets from -9 to +14, so
+// the occurrence dates hold for UTC itself, the Americas, Europe, Asia and
+// Oceania. The panel input also parses strictly with moment's `h:mm A`, so the
+// value is typed there and then asserted on the outer input to make sure it
+// was committed.
+const setTime = (id) => {
+  // ArrowDown is what opens the panel from the outer input.
+  cy.get(`input#${id}`).type('{downarrow}');
+  cy.get('.rc-time-picker-panel-input').type('{selectall}2:00 PM');
+  cy.get(`input#${id}`).should('have.value', '2:00 PM');
+  // Close the panel: it overlays the fields used by the next commands.
+  cy.get('.rc-time-picker-panel-input').type('{esc}');
+  cy.get('.rc-time-picker-panel-input').should('not.exist');
+};
+
 const createEvent = () => {
   cy.get('#toolbar-add').click();
   cy.get('#toolbar-add-event').click();
   cy.get('#field-title').type('Test recurrence');
 
   cy.get('input#start-date').type('{selectall}05/04/2020{esc}'); //May,4 2020
-  cy.get('input#start-time').type('{selectall}01:00 AM{esc}');
+  setTime('start-time');
   cy.get('input#end-date').type('{selectall}05/16/2020{esc}'); //May,16 2020
-  cy.get('input#end-time').type('{selectall}01:00 AM{esc}');
+  setTime('end-time');
 };
 
 const openRecurrenceModal = () => {

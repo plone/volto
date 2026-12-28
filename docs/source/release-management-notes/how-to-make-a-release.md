@@ -144,6 +144,9 @@ Add-on packages (level 3)
 
 Application
  3. @plone/volto (packages/volto) - 5 news fragments
+
+pnpm plugin (same version as Volto)
+ 4. @plone/pnpm-plugin-volto (packages/pnpm-plugin-volto) - 0 news fragments
 ```
 
 The packages are released in dependency order, so each package is released after the packages it depends on.
@@ -153,9 +156,15 @@ The packages are released in dependency order, so each package is released after
 3.  Utilities packages: `@plone/babel-preset-razzle`, `@plone/scripts`, `@plone/razzle-dev-utils`, and `@plone/razzle`
 4.  Add-on packages: `@plone/volto-slate`
 5.  The application: `@plone/volto`
+6.  The `pnpm` plugin: `@plone/pnpm-plugin-volto`
 
 This order is defined in `RELEASE_GROUPS` in {file}`packages/scripts/preleaser.js`.
 If you add a new releasable package, add it to the right group in that list.
+
+`@plone/pnpm-plugin-volto` always has the same version as Volto.
+The plan includes it whenever it includes `@plone/volto`, or when their versions differ, even when it has no news fragments.
+Its release takes the version from {file}`packages/volto/package.json`, so it doesn't ask you for one, and it must come after the release of Volto.
+If you skip the release of Volto, the script skips the plugin too, unless their versions already differ.
 
 
 ### Run the releases
@@ -179,7 +188,7 @@ Release @plone/registry? [Y/n/q]
 For each package that you release, the script runs `pnpm --filter <package> release`.
 This starts `release-it` for that package, which does the following steps, asking for confirmation along the way.
 
-1.  Asks you for the new version number.
+1.  Asks you for the new version number, except for `@plone/pnpm-plugin-volto`, which takes the version of Volto.
 2.  Builds the change log of the package with `towncrier`, and removes the released news fragments.
 3.  Builds the package, for the packages that need a build step.
 4.  Commits the changes, and tags the release.

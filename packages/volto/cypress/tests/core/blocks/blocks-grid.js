@@ -119,7 +119,7 @@ context('Blocks Acceptance Tests', () => {
       cy.intercept('PATCH', '/**/document').as('edit');
 
       // GIVEN: a text block outside the grid
-      cy.getSlate().click().type('Copy me into the grid');
+      cy.getSlateEditorAndType('Copy me into the grid');
 
       // WHEN: shift+click the text block to multi-select it, then copy
       cy.get('.block-editor-slate').first().click();
@@ -152,7 +152,7 @@ context('Blocks Acceptance Tests', () => {
       cy.intercept('PATCH', '/**/document').as('edit');
 
       // GIVEN: a text block outside the grid
-      cy.getSlate().click().type('Copy me into the grid');
+      cy.getSlateEditorAndType('Copy me into the grid');
 
       // WHEN: shift+click the text block to multi-select it, then copy
       cy.get('.block-editor-slate').first().click();

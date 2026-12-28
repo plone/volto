@@ -1,0 +1,1 @@
+Replace the add, edit, and translate forms of a content type by registering an `AddForm`, `EditForm`, or `TranslateForm` component for it. The `Add` and `Edit` views render the default forms when none is registered. @ericof

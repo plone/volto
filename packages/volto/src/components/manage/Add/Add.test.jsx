@@ -33,6 +33,13 @@ vi.mock('@plone/volto/components/theme/Forbidden/Forbidden', () => ({
   default: vi.fn(() => <div className="Forbidden" />),
 }));
 
+vi.mock(
+  '@plone/volto/components/manage/Multilingual/TranslationObject',
+  () => ({
+    default: vi.fn(() => <div className="TranslationObject" />),
+  }),
+);
+
 const { mockApiGet } = vi.hoisted(() => ({ mockApiGet: vi.fn() }));
 
 vi.mock('@plone/volto/helpers/Api/Api', () => ({
@@ -52,12 +59,12 @@ const makeStore = ({ token = 'a-token', schemaState = {}, types } = {}) =>
     intl: { locale: 'en', messages: {} },
   });
 
-const renderAdd = (store, pathname = '/add') =>
+const renderAdd = (store, pathname = '/add', state) =>
   render(
     <Provider store={store}>
       <CookiesProvider>
         <MemoryRouter>
-          <Add location={{ pathname, search: '?type=Document' }} />
+          <Add location={{ pathname, search: '?type=Document', state }} />
         </MemoryRouter>
       </CookiesProvider>
     </Provider>,
@@ -296,5 +303,143 @@ describe('Add', () => {
     );
 
     expect(container).toMatchSnapshot();
+  });
+
+  describe('forms per content type', () => {
+    const translationState = {
+      translationOf: '/en/page',
+      language: 'de',
+      translationObject: {
+        '@id': '/en/page',
+        '@type': 'Document',
+        blocks: {},
+        blocks_layout: { items: [] },
+      },
+    };
+    let components;
+
+    beforeEach(() => {
+      components = config.components;
+      config.set('components', {});
+    });
+
+    afterEach(() => {
+      config.set('components', components);
+    });
+
+    const registerForm = (name, type) => {
+      const component = vi.fn(() => <div className={`Registered${name}`} />);
+      config.registerComponent({ name, dependencies: [type], component });
+      return component;
+    };
+
+    it('renders the default add form', async () => {
+      const { container } = renderAdd(makeStore());
+      await waitFor(() =>
+        expect(container.querySelector('#page-add .Form')).not.toBeNull(),
+      );
+      expect(container.querySelector('#page-add-translation')).toBeNull();
+    });
+
+    it('renders the add form registered for the type', async () => {
+      const AddForm = registerForm('AddForm', 'Document');
+      const { container } = renderAdd(makeStore(), '/folder/add');
+      await waitFor(() =>
+        expect(container.querySelector('.RegisteredAddForm')).not.toBeNull(),
+      );
+      expect(container.querySelector('.Form')).toBeNull();
+      const props = AddForm.mock.calls.at(-1)[0];
+      expect(props).toMatchObject({
+        type: 'Document',
+        schema,
+        content: {},
+        pathname: '/folder/add',
+        visual: false,
+        loading: false,
+        requestError: null,
+      });
+      expect(props.formRef).toHaveProperty('current');
+      expect(props).not.toHaveProperty('translationObject');
+    });
+
+    it('ignores an add form registered for another type', async () => {
+      const AddForm = registerForm('AddForm', 'Event');
+      const { container } = renderAdd(makeStore());
+      await waitFor(() =>
+        expect(container.querySelector('.Form')).not.toBeNull(),
+      );
+      expect(AddForm).not.toHaveBeenCalled();
+    });
+
+    it('saves what the registered form submits', async () => {
+      const AddForm = registerForm('AddForm', 'Document');
+      const store = makeStore();
+      renderAdd(store, '/folder/add');
+      await waitFor(() => expect(AddForm).toHaveBeenCalled());
+      AddForm.mock.calls.at(-1)[0].onSubmit({ title: 'New' });
+      expect(store.getActions().at(-1)).toMatchObject({
+        type: 'CREATE_CONTENT',
+        request: {
+          op: 'post',
+          path: '/folder',
+          data: { title: 'New', '@type': 'Document' },
+        },
+      });
+    });
+
+    it('passes the initialFormData of the location to the form', async () => {
+      const AddForm = registerForm('AddForm', 'Document');
+      renderAdd(makeStore(), '/add', { initialFormData: { title: 'Copy' } });
+      await waitFor(() => expect(AddForm).toHaveBeenCalled());
+      expect(AddForm.mock.calls.at(-1)[0].initialFormData).toEqual({
+        title: 'Copy',
+      });
+    });
+
+    it('renders the default translate form for a translation', async () => {
+      const AddForm = registerForm('AddForm', 'Document');
+      const { container } = renderAdd(makeStore(), '/de/add', translationState);
+      await waitFor(() =>
+        expect(
+          container.querySelector('#page-add-translation #page-add .Form'),
+        ).not.toBeNull(),
+      );
+      expect(container.querySelector('.TranslationObject')).not.toBeNull();
+      expect(AddForm).not.toHaveBeenCalled();
+    });
+
+    it('renders the translate form registered for the type', async () => {
+      const TranslateForm = registerForm('TranslateForm', 'Document');
+      const { container } = renderAdd(makeStore(), '/de/add', translationState);
+      await waitFor(() =>
+        expect(
+          container.querySelector('.RegisteredTranslateForm'),
+        ).not.toBeNull(),
+      );
+      expect(container.querySelector('#page-add-translation')).toBeNull();
+      expect(TranslateForm.mock.calls.at(-1)[0]).toMatchObject({
+        type: 'Document',
+        translationObject: translationState.translationObject,
+        language: 'de',
+      });
+    });
+
+    it('saves what the registered translate form submits as a translation', async () => {
+      const TranslateForm = registerForm('TranslateForm', 'Document');
+      const store = makeStore();
+      renderAdd(store, '/de/add', translationState);
+      await waitFor(() => expect(TranslateForm).toHaveBeenCalled());
+      TranslateForm.mock.calls.at(-1)[0].onSubmit({ title: 'Seite' });
+      expect(store.getActions().at(-1)).toMatchObject({
+        type: 'CREATE_CONTENT',
+        request: {
+          data: {
+            title: 'Seite',
+            translation_of: '/en/page',
+            language: 'de',
+          },
+        },
+      });
+    });
   });
 });

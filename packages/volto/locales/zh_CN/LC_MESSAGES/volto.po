@@ -236,6 +236,7 @@ msgstr "添加词汇"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "添加{type}"
 
@@ -1355,6 +1356,7 @@ msgstr "编辑值"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "编辑 {title}"
 
@@ -4191,7 +4193,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr ""
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr ""

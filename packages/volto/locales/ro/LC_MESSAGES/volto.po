@@ -235,6 +235,7 @@ msgstr "Adăugați un termen de vocabular"
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "Adăugare {type}"
 
@@ -1354,6 +1355,7 @@ msgstr "Editează valori"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "Editează {title}"
 
@@ -4190,7 +4192,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr "Tranzacțiile au fost nesortate"
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "Traduceți în {lang}"

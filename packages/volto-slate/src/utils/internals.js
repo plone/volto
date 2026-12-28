@@ -35,12 +35,17 @@ export const isRangeAtRoot = (range) => {
  * parent of the selection).
  *
  * @param {Editor} editor
- * @param {Range} range
+ * @param {Range} range Can be `null` or `undefined`, e.g. when the editor
+ * loses its selection (focus race, block removed, etc.). In that case there
+ * is nothing to split.
  *
  * @returns {boolean} true if the range (usually the selection) can be split
  * into two editors (usually Volto Slate Text blocks)
  */
 export const rangeIsInSplittableNode = (editor, range) => {
+  if (!range) {
+    return false;
+  }
   const [block] = Editor.parent(editor, range);
-  return range && (isRangeAtRoot(range) || editor.isInline(block));
+  return isRangeAtRoot(range) || editor.isInline(block);
 };

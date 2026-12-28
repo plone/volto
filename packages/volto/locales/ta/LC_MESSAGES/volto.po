@@ -235,6 +235,7 @@ msgstr "சொல்லகராதி காலத்தைச் சேர்�
 
 #. Default: "Add {type}"
 #: components/manage/Add/Add
+#: components/manage/Add/AddForm
 msgid "Add {type}"
 msgstr "{type} சேர்க்கவும்"
 
@@ -1354,6 +1355,7 @@ msgstr "மதிப்புகளைத் திருத்தவும்"
 
 #. Default: "Edit {title}"
 #: components/manage/Edit/Edit
+#: components/manage/Edit/EditForm
 msgid "Edit {title}"
 msgstr "திருத்து {title}"
 
@@ -4190,7 +4192,7 @@ msgid "Transactions Have Been Unsorted"
 msgstr "பரிவர்த்தனைகள் வரிசைப்படுத்தப்படவில்லை"
 
 #. Default: "Translate to {lang}"
-#: components/manage/Add/Add
+#: components/manage/Add/TranslateForm
 #: components/manage/Toolbar/Types
 msgid "Translate to {lang}"
 msgstr "{lang} க்கு மொழிபெயர்க்கவும்"

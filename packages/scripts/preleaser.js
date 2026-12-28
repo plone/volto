@@ -34,10 +34,25 @@ const RELEASE_GROUPS = [
     label: 'Application',
     packages: ['@plone/volto'],
   },
+  {
+    label: 'pnpm plugin (same version as Volto)',
+    packages: ['@plone/pnpm-plugin-volto'],
+  },
 ];
+
+// Packages that always have the same version as another package.
+// They're released after it, even if they don't have news fragments.
+// Their `.release-it.json` takes the version from the other package.
+const SAME_VERSION_AS = {
+  '@plone/pnpm-plugin-volto': '@plone/volto',
+};
 
 function readPackageJson(filename) {
   return JSON.parse(readFileSync(filename, 'utf8'));
+}
+
+function getVersion(packageDir) {
+  return readPackageJson(path.join(packageDir, 'package.json')).version;
 }
 
 function getPackageMetadata() {
@@ -82,6 +97,25 @@ function collectNewsFragments(packageMetadata) {
 
     packageInfo.fragments.push(filename);
     fragmentsByPackage.set(metadata.name, packageInfo);
+  });
+
+  Object.entries(SAME_VERSION_AS).forEach(([packageName, mainPackageName]) => {
+    if (fragmentsByPackage.has(packageName)) {
+      return;
+    }
+
+    const packageDir = packageMetadata.byName.get(packageName);
+    const mainPackageDir = packageMetadata.byName.get(mainPackageName);
+
+    if (
+      fragmentsByPackage.has(mainPackageName) ||
+      getVersion(packageDir) !== getVersion(mainPackageDir)
+    ) {
+      fragmentsByPackage.set(packageName, {
+        ...packageMetadata.byDir.get(packageDir),
+        fragments: [],
+      });
+    }
   });
 
   return fragmentsByPackage;
@@ -172,7 +206,7 @@ function runRelease(packageName) {
   }
 }
 
-async function promptAndRelease(plannedReleases) {
+async function promptAndRelease(plannedReleases, packageMetadata) {
   const packages = plannedReleases.flatMap((group) => group.packages);
 
   if (packages.length === 0) {
@@ -184,7 +218,26 @@ async function promptAndRelease(plannedReleases) {
 
   try {
     for (const pkg of packages) {
-      const answer = await rl.question(`\nRelease ${pkg.name}? [Y/n/q] `);
+      const mainPackageName = SAME_VERSION_AS[pkg.name];
+      let versionLabel = '';
+
+      if (mainPackageName) {
+        // Read it now, because the main package was just released.
+        const version = getVersion(packageMetadata.byName.get(mainPackageName));
+
+        if (getVersion(pkg.dir) === version) {
+          console.log(
+            `\nSkipped ${pkg.name}: it already has the version of ${mainPackageName}, ${version}.`,
+          );
+          continue;
+        }
+
+        versionLabel = ` ${version}`;
+      }
+
+      const answer = await rl.question(
+        `\nRelease ${pkg.name}${versionLabel}? [Y/n/q] `,
+      );
       const normalized = answer.trim().toLowerCase();
 
       if (normalized === 'q') {
@@ -251,7 +304,7 @@ async function main() {
   printSummary(plannedReleases, unplannedReleases);
 
   if (shouldRelease) {
-    await promptAndRelease(plannedReleases);
+    await promptAndRelease(plannedReleases, packageMetadata);
   }
 }
 

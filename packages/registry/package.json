@@ -9,7 +9,7 @@
   ],
   "funding": "https://github.com/sponsors/plone",
   "license": "MIT",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/plone/volto.git"
@@ -112,7 +112,7 @@
     "deepmerge": "^4.3.1",
     "dependency-graph": "0.10.0",
     "glob": "catalog:",
-    "tmp": "0.2.6"
+    "tmp": "0.2.7"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.16.4",
