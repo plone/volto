@@ -1,0 +1,1 @@
+Disabled the title input in the "Rename items" dialog of the Contents view for content types whose title is not editable, for example because it is generated automatically. @TimoBroeskamp

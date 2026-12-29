@@ -4109,6 +4109,11 @@ msgstr "Questa pagina non esiste…"
 msgid "This rule is assigned to the following locations:"
 msgstr "Questa regola è stata assegnata alle seguenti posizioni:"
 
+#. Default: "This title is generated automatically."
+#: components/manage/Contents/ContentsRenameModal
+msgid "This title is generated automatically."
+msgstr ""
+
 #. Default: "Time"
 #: components/manage/Widgets/DatetimeWidget
 #: components/manage/Widgets/TimeWidget
