@@ -53,9 +53,10 @@ export default function client() {
   const store = configureStore(window.__data, history, api);
   persistAuthToken(store);
 
-  // On Cypress we expose the history, the store and the settings
-  // so we can access from Cypress and manipulate them
-  if (window.Cypress) {
+  // In acceptance tests we expose the history, the store and the settings,
+  // so the tests can read and manipulate them. The tests set
+  // `__VOLTO_ACCEPTANCE__` before the page loads.
+  if (window.__VOLTO_ACCEPTANCE__) {
     window.appHistory = history;
     window.store = store;
     window.settings = config.settings;

@@ -20,7 +20,7 @@ const SearchDetails = ({ total, text, as = 'h4', data }) => {
               id="Searched for: <em>{searchedtext}</em>."
               defaultMessage="Searched for: <em>{searchedtext}</em>."
               values={{
-                em: (...chunks) => <em>{chunks}</em>,
+                em: (chunks) => <em>{chunks}</em>,
                 searchedtext: text,
               }}
             />

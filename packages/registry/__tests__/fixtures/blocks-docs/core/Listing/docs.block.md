@@ -1,5 +1,0 @@
----
-block: "listing"
----
-
-Listing docs.

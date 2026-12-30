@@ -1,4 +1,4 @@
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 import fs from 'fs';
 import { parse, stringify } from 'comment-json';
 
@@ -11,10 +11,6 @@ if (fs.existsSync('.vscode') && fs.existsSync('.vscode/settings.json')) {
   }
   fs.writeFileSync('.vscode/settings.json', '{}');
   vscodeSettingsJSON = parse(fs.readFileSync('.vscode/settings.json', 'utf8'));
-}
-
-if (!vscodeSettingsJSON['eslint.workingDirectories']) {
-  vscodeSettingsJSON['eslint.workingDirectories'] = [{ mode: 'auto' }];
 }
 
 if (!vscodeSettingsJSON['[markdown]']) {

@@ -6,7 +6,6 @@ webpack-assets.json
 webpack-stats.json
 npm-debug.log
 junit.xml
-eslint.xml
 yarn-error.log
 build
 .changelog.draft
@@ -47,8 +46,9 @@ output.xml
 report.html
 selenium-screenshot-*.png
 /selenium/
-cypress/videos/
-cypress/screenshots
+acceptance/results/
+playwright-report/
+blob-report/
 /styles/Microsoft
 
 # Local environment setup

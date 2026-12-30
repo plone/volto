@@ -10,9 +10,8 @@ const mockStore = configureStore();
 vi.mock('@plone/volto/components/manage/Widgets');
 vi.mock('@plone/volto/helpers/Loadable/Loadable');
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 });
 

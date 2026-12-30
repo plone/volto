@@ -342,20 +342,20 @@ exports[`Diff > renders a reordered block and a changed block 1`] = `
         <div
           class="top aligned six wide column"
         >
-          <span />
+          <span>
+            <p>
+              <span
+                class="deletion"
+              >
+                Alpha
+              </span>
+            </p>
+          </span>
         </div>
         <div
           class="top aligned six wide column"
         >
-          <span>
-            <p>
-              <span
-                class="addition"
-              >
-                Bravo
-              </span>
-            </p>
-          </span>
+          <span />
         </div>
       </div>
     </div>
@@ -369,20 +369,20 @@ exports[`Diff > renders a reordered block and a changed block 1`] = `
         <div
           class="top aligned six wide column"
         >
-          <span>
-            <p>
-              <span
-                class="deletion"
-              >
-                Bravo
-              </span>
-            </p>
-          </span>
+          <span />
         </div>
         <div
           class="top aligned six wide column"
         >
-          <span />
+          <span>
+            <p>
+              <span
+                class="addition"
+              >
+                Alpha
+              </span>
+            </p>
+          </span>
         </div>
       </div>
     </div>

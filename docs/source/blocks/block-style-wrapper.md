@@ -314,7 +314,7 @@ While injecting style wrapper classes, the engine also injects `data.align` as a
 Each block editor wrapper has `block-editor-<block_id> <block_align>`, for example:
 
 ```html
-<div data-rbd-draggable-context-id="0" data-rbd-draggable-id="9949a5fa-5d57-4e0c-a150-71149a31096c" class="block-editor-listing center">
+<div data-drag-item="9949a5fa-5d57-4e0c-a150-71149a31096c" class="block-editor-listing center">
   ...
 </div>
 ```

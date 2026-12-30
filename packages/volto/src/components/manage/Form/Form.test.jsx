@@ -1,5 +1,6 @@
 import React from 'react';
 import renderer from 'react-test-renderer';
+import { act, render } from '@testing-library/react';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-intl-redux';
 import { MemoryRouter } from 'react-router-dom';
@@ -43,6 +44,57 @@ describe('Form', () => {
         enabled: false,
       },
     };
+  });
+
+  it('updates the global form data once per field change', () => {
+    const setFormData = vi.fn();
+    const ref = React.createRef();
+    const store = mockStore({
+      intl: { locale: 'en', messages: {} },
+      content: { data: null, create: { loading: false, loaded: true } },
+    });
+    // The strict mode calls each `setState` updater twice, so an updater with
+    // side effects fails here.
+    render(
+      <React.StrictMode>
+        <Provider store={store}>
+          <MemoryRouter>
+            <FormComponent
+              ref={ref}
+              global
+              schema={{
+                fieldsets: [
+                  { id: 'default', title: 'Default', fields: ['title'] },
+                ],
+                properties: { title: { title: 'Title', type: 'string' } },
+                required: [],
+              }}
+              formData={{ title: 'Old' }}
+              onSubmit={vi.fn()}
+              onCancel={vi.fn()}
+              setFormData={setFormData}
+              setMetadataFieldsets={vi.fn()}
+              setUIState={vi.fn()}
+              checkSavedDraft={vi.fn()}
+              onSaveDraft={vi.fn()}
+              onCancelDraft={vi.fn()}
+              metadataFieldsets={[]}
+              metadataFieldFocus=""
+              uiState={{ selected: null, multiSelected: [] }}
+              intl={{ formatMessage: (message) => message.defaultMessage }}
+            />
+          </MemoryRouter>
+        </Provider>
+      </React.StrictMode>,
+    );
+    setFormData.mockClear();
+
+    act(() => ref.current.onChangeField('title', 'New'));
+
+    expect(setFormData).toHaveBeenCalledTimes(1);
+    expect(setFormData).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'New' }),
+    );
   });
 
   it('validates blocks with a blockSchema on submit when there is no content', () => {

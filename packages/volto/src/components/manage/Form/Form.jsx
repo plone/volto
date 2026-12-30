@@ -266,6 +266,7 @@ export class Form extends Component {
       inFocus: {},
       sidebarMetadataIsAvailable: false,
     };
+    this.syncGlobalFormData = this.syncGlobalFormData.bind(this);
     this.onChangeField = this.onChangeField.bind(this);
     this.onSelectBlock = this.onSelectBlock.bind(this);
     this.onSubmit = this.onSubmit.bind(this);
@@ -436,6 +437,20 @@ export class Form extends Component {
   }
 
   /**
+   * Copy the form data from the state to the global state.
+   * Use it as the callback of `setState`, and never dispatch inside its
+   * updater function: React can call the updater again on every render, and
+   * each dispatch triggers a new render, which ends in an endless loop.
+   * @method syncGlobalFormData
+   * @returns {undefined}
+   */
+  syncGlobalFormData() {
+    if (this.props.global) {
+      this.props.setFormData(this.state.formData);
+    }
+  }
+
+  /**
    * Change field handler
    * Remove errors for changed field
    * @method onChangeField
@@ -452,9 +467,6 @@ export class Form extends Component {
         [id]: value || (value !== undefined && isBoolean(value)) ? value : null,
       };
       delete errors[id];
-      if (this.props.global) {
-        this.props.setFormData(newFormData);
-      }
       return {
         errors,
         formData: newFormData,
@@ -466,7 +478,7 @@ export class Form extends Component {
         // Ensure field to be in focus after the change
         inFocus: { [id]: true },
       };
-    });
+    }, this.syncGlobalFormData);
   }
 
   /**
@@ -789,8 +801,8 @@ export class Form extends Component {
     const ButtonComponent = buttonComponent || Button;
 
     return this.props.visual ? (
-      // Removing this from SSR is important, since react-beautiful-dnd supports SSR,
-      // but draftJS don't like it much and the hydration gets messed up
+      // Removing this from SSR is important, because the editors don't support SSR,
+      // and the hydration gets messed up
       this.state.isClient && (
         <>
           <SlotRenderer

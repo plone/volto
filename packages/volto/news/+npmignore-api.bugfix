@@ -1,0 +1,1 @@
+Fix the published package missing `src/helpers/Api` when packed on a case-insensitive file system. @sneridagh

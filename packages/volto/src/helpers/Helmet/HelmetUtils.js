@@ -1,4 +1,4 @@
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 import React from 'react';
 import objectAssign from 'object-assign';
 import {

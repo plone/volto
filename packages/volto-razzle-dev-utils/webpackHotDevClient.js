@@ -10,35 +10,51 @@
 // https://github.com/glenjamin/webpack-hot-middleware
 
 var stripAnsi = require('strip-ansi');
-var url = require('url');
 var launchEditorEndpoint = require('react-dev-utils/launchEditorEndpoint');
 var formatWebpackMessages = require('./formatWebpackMessages');
 var ErrorOverlay = require('react-error-overlay');
 
-// The single API changed to 2 APIs in v4, first you parse the URL, then you create the socket URL from the parsed data
-// These APIs are accessible from the `default` context
-var parseURL = require('webpack-dev-server/client').parseURL;
-var createSocketUrl = require('webpack-dev-server/client').createSocketURL;
-var socketUrl = createSocketUrl(parseURL());
+// Get the URL of the script being executed, which is served by the dev server.
+function getCurrentScriptSource() {
+  if (document.currentScript) {
+    return document.currentScript.getAttribute('src');
+  }
+  var scripts = Array.prototype.filter.call(
+    document.scripts || [],
+    function (element) {
+      return element.getAttribute('src');
+    },
+  );
+  if (scripts.length > 0) {
+    return scripts[scripts.length - 1].getAttribute('src');
+  }
+  throw new Error('Failed to get current script source.');
+}
 
-var parsedSocketUrl = url.parse(socketUrl);
+// The dev server runs in a different port than the app, so we have to derive its
+// origin from the script URL and not from the page's location.
+// `webpack-dev-server` 6 no longer exports the helpers to do this.
+var devServerUrl = new URL(getCurrentScriptSource(), window.location.href);
+if (devServerUrl.hostname === '0.0.0.0' || devServerUrl.hostname === '[::]') {
+  devServerUrl.hostname = window.location.hostname;
+}
+
+var socketUrl =
+  (devServerUrl.protocol === 'https:' ? 'wss://' : 'ws://') +
+  devServerUrl.host +
+  '/ws';
 
 ErrorOverlay.setEditorHandler(function editorHandler(errorLocation) {
   // Keep this sync with errorOverlayMiddleware.js
   fetch(
-    url.format({
-      protocol: parsedSocketUrl.protocol,
-      hostname: parsedSocketUrl.hostname,
-      port: parsedSocketUrl.port,
-      pathname: launchEditorEndpoint,
-      search:
-        '?fileName=' +
-        window.encodeURIComponent(errorLocation.fileName) +
-        '&lineNumber=' +
-        window.encodeURIComponent(errorLocation.lineNumber || 1) +
-        '&colNumber=' +
-        window.encodeURIComponent(errorLocation.colNumber || 1),
-    }),
+    devServerUrl.origin +
+      launchEditorEndpoint +
+      '?fileName=' +
+      window.encodeURIComponent(errorLocation.fileName) +
+      '&lineNumber=' +
+      window.encodeURIComponent(errorLocation.lineNumber || 1) +
+      '&colNumber=' +
+      window.encodeURIComponent(errorLocation.colNumber || 1),
     { mode: 'no-cors' },
   );
 });

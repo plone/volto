@@ -20,10 +20,10 @@ import move from 'lodash-move';
 import { Confirm, Form, Grid, Icon, Message, Segment } from 'semantic-ui-react';
 import { defineMessages, injectIntl } from 'react-intl';
 import config from '@plone/volto/registry';
-import { injectLazyLibs } from '@plone/volto/helpers/Loadable/Loadable';
 import { slugify } from '@plone/volto/helpers/Utils/Utils';
 import { getVocabulary } from '@plone/volto/actions/vocabularies/vocabularies';
 
+import DragDropList from '@plone/volto/components/manage/DragDropList/DragDropList';
 import SchemaWidgetFieldset from '@plone/volto/components/manage/Widgets/SchemaWidgetFieldset';
 import { Field, ModalForm } from '@plone/volto/components/manage/Form';
 
@@ -817,17 +817,6 @@ const getItemStyle = (isDragging, draggableStyle) => ({
   ...draggableStyle,
 });
 
-const getTabStyle = (isDraggingOver) => ({
-  background: isDraggingOver ? '#f4f4f4' : 'transparent',
-  display: 'flex',
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-});
-
-const getFieldStyle = (isDraggingOver) => ({
-  background: isDraggingOver ? '#f4f4f4' : 'transparent',
-});
-
 /**
  * will transform a string with new lines in an array for each item on a line
  * @param {string} textarea - has '\r\n' characters
@@ -975,7 +964,6 @@ class SchemaWidget extends Component {
     this.onOrderField = this.onOrderField.bind(this);
     this.onOrderFieldset = this.onOrderFieldset.bind(this);
     this.onCancel = this.onCancel.bind(this);
-    this.onDragEnd = this.onDragEnd.bind(this);
     this.state = {
       addField: null,
       addFieldset: null,
@@ -1511,35 +1499,12 @@ class SchemaWidget extends Component {
   }
 
   /**
-   * Set current fieldset handler
-   * @method onDragEnd
-   * @param {Number} index Index of fieldset
-   * @returns {undefined}
-   */
-  onDragEnd(result) {
-    if (
-      result.destination &&
-      result.destination.droppableId === 'fields-schema-edit'
-    ) {
-      this.onOrderField(result.source.index, result.destination.index);
-    }
-    if (
-      result.destination &&
-      result.destination.droppableId === 'tabs-schema-edit'
-    ) {
-      this.onOrderFieldset(result.source.index, result.destination.index);
-    }
-  }
-
-  /**
    * Render method.
    * @method render
    * @returns {string} Markup for the component.
    */
   render() {
-    const { additionalFactory, error, reactBeautifulDnd, filterFactory } =
-      this.props;
-    const { Draggable, DragDropContext, Droppable } = reactBeautifulDnd;
+    const { additionalFactory, error, filterFactory } = this.props;
     if (!this.props.value) {
       return '';
     }
@@ -1605,46 +1570,9 @@ class SchemaWidget extends Component {
           </div>
         ));
     // fields created by the user
-    const makeUserFields = () =>
-      this.props.value.fieldsets[this.state.currentFieldset].fields
-        .slice(userCreatedFieldsStartingIndex, lastUserCreatedFieldsIndex)
-        .map((field, index) => (
-          <Draggable
-            draggableId={field}
-            index={userCreatedFieldsStartingIndex + index}
-            key={`${field}-${this.state.currentFieldset}-${index}`}
-          >
-            {(provided, snapshot) => (
-              <div
-                ref={provided.innerRef}
-                {...provided.draggableProps}
-                {...provided.dragHandleProps}
-                style={getItemStyle(
-                  snapshot.isDragging,
-                  provided.draggableProps.style,
-                )}
-              >
-                <Field
-                  {...this.props.value.properties[field]}
-                  id={field}
-                  required={
-                    this.props.value.required &&
-                    this.props.value.required.indexOf(field) !== -1
-                  }
-                  widgets={this.props.widgets}
-                  onEdit={this.onShowEditField}
-                  draggable={true}
-                  isDisabled={false}
-                  order={index}
-                  onDelete={this.onShowDeleteField}
-                  onChange={this.onChangeDefaultValue}
-                  key={`${field}-${this.state.currentFieldset}-${index}`}
-                  value={this.props.value.properties[field].default}
-                />
-              </div>
-            )}
-          </Draggable>
-        ));
+    const userFields = this.props.value.fieldsets[
+      this.state.currentFieldset
+    ].fields.slice(userCreatedFieldsStartingIndex, lastUserCreatedFieldsIndex);
 
     const canAddFields =
       this.state.currentFieldset === 0 ||
@@ -1678,70 +1606,92 @@ class SchemaWidget extends Component {
                 content={err}
               />
             ))}
-          <DragDropContext onDragEnd={this.onDragEnd}>
-            <Droppable droppableId="tabs-schema-edit" direction="horizontal">
-              {(provided, snapshot) => (
-                <div
-                  role="tablist"
-                  className="ui pointing secondary attached tabular menu"
-                  ref={provided.innerRef}
-                  {...provided.draggableProps}
-                  style={getTabStyle(snapshot.isDraggingOver)}
+          <DragDropList
+            direction="horizontal"
+            role="tablist"
+            className="ui pointing secondary attached tabular menu"
+            style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}
+            childList={this.props.value.fieldsets.map((fieldset, index) => [
+              fieldset.id ?? fieldset.title ?? `fieldset-${index}`,
+              fieldset,
+            ])}
+            onMoveItem={({ source, destination }) =>
+              this.onOrderFieldset(source.index, destination.index)
+            }
+            footer={
+              <div className="item item-add">
+                <button
+                  aria-label={this.props.intl.formatMessage(messages.add)}
+                  className="item ui noborder button"
+                  onClick={this.onShowAddFieldset}
                 >
-                  {this.props.value.fieldsets.map((fieldset, index) => (
-                    <SchemaWidgetFieldset
-                      key={`${fieldset.id}-${this.state.currentFieldset}-${index}`}
-                      title={fieldset.title}
-                      order={index}
-                      active={index === this.state.currentFieldset}
-                      onClick={this.onSetCurrentFieldset}
-                      onShowEditFieldset={this.onShowEditFieldset}
-                      onShowDeleteFieldset={this.onShowDeleteFieldset}
-                      onOrderFieldset={this.onOrderFieldset}
-                      getItemStyle={getItemStyle}
-                      isDraggable={true}
-                      isDisabled={
-                        fieldset.behavior
-                          ? !fieldset.behavior.includes('generated')
-                          : false
-                      }
-                    />
-                  ))}
-                  <div className="item item-add">
-                    <button
-                      aria-label={this.props.intl.formatMessage(messages.add)}
-                      className="item ui noborder button"
-                      onClick={this.onShowAddFieldset}
-                    >
-                      <Icon name="plus" size="large" />
-                    </button>
-                  </div>
+                  <Icon name="plus" size="large" />
+                </button>
+              </div>
+            }
+          >
+            {({ child: fieldset, index, draginfo }) => (
+              <SchemaWidgetFieldset
+                title={fieldset.title}
+                order={index}
+                active={index === this.state.currentFieldset}
+                onClick={this.onSetCurrentFieldset}
+                onShowEditFieldset={this.onShowEditFieldset}
+                onShowDeleteFieldset={this.onShowDeleteFieldset}
+                onOrderFieldset={this.onOrderFieldset}
+                getItemStyle={getItemStyle}
+                isDraggable={true}
+                isDisabled={
+                  fieldset.behavior
+                    ? !fieldset.behavior.includes('generated')
+                    : false
+                }
+                draginfo={draginfo}
+              />
+            )}
+          </DragDropList>
 
-                  {provided.placeholder}
-                </div>
-              )}
-            </Droppable>
+          {makeNonUserFields()}
 
-            {makeNonUserFields()}
-
-            <Droppable
-              droppableId="fields-schema-edit"
-              direction="vertical"
-              type="fixed"
-            >
-              {(provided, snapshot) => (
-                <div
-                  ref={provided.innerRef}
-                  {...provided.draggableProps}
-                  style={getFieldStyle(snapshot.isDraggingOver)}
-                >
-                  {makeUserFields()}
-
-                  {provided.placeholder}
-                </div>
-              )}
-            </Droppable>
-          </DragDropContext>
+          <DragDropList
+            key={this.state.currentFieldset}
+            childList={userFields.map((field) => [field, field])}
+            onMoveItem={({ source, destination }) =>
+              this.onOrderField(
+                userCreatedFieldsStartingIndex + source.index,
+                userCreatedFieldsStartingIndex + destination.index,
+              )
+            }
+          >
+            {({ child: field, index, draginfo }) => (
+              <div
+                ref={draginfo.innerRef}
+                {...draginfo.draggableProps}
+                {...draginfo.dragHandleProps}
+                style={getItemStyle(
+                  draginfo.isDragging,
+                  draginfo.draggableProps.style,
+                )}
+              >
+                <Field
+                  {...this.props.value.properties[field]}
+                  id={field}
+                  required={
+                    this.props.value.required &&
+                    this.props.value.required.indexOf(field) !== -1
+                  }
+                  widgets={this.props.widgets}
+                  onEdit={this.onShowEditField}
+                  draggable={true}
+                  isDisabled={false}
+                  order={index}
+                  onDelete={this.onShowDeleteField}
+                  onChange={this.onChangeDefaultValue}
+                  value={this.props.value.properties[field].default}
+                />
+              </div>
+            )}
+          </DragDropList>
 
           {hasChangeNote ? (
             <div style={{ background: '#c7d5d859' }}>
@@ -1916,7 +1866,6 @@ class SchemaWidget extends Component {
 
 export default compose(
   injectIntl,
-  injectLazyLibs(['reactBeautifulDnd']),
   connect(
     (state, props) => ({
       value: isString(props.value) ? JSON.parse(props.value) : props.value,

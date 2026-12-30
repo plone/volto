@@ -10,9 +10,8 @@ config.experimental = { addBlockButton: { enabled: false } };
 vi.mock('@plone/volto/helpers/Loadable/Loadable');
 
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 });
 
@@ -22,22 +21,6 @@ vi.mock('uuid', () => {
     v4: vi.fn().mockImplementation(() => `id-${mockSerial++}`),
   };
 });
-
-vi.mock('react-beautiful-dnd', () => ({
-  DragDropContext: ({ children }) => <div>{children}</div>,
-  Droppable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      droppableProps: {},
-      placeholder: <div />,
-    }),
-  Draggable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      draggableProps: {},
-      dragHandleProps: {},
-    }),
-}));
 
 vi.mock('./Order/Order', () => ({
   default: () => <div>Order Component</div>,

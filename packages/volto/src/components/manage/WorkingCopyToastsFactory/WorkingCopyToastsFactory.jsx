@@ -24,6 +24,10 @@ const messages = defineMessages({
   },
 });
 
+// A click closes the toast. A click on its link goes to the content that gets the
+// next toast, which `react-toastify` ignores while the current one is closing.
+const keepToast = (event) => event.stopPropagation();
+
 const WorkingCopyToastsFactory = (props) => {
   const intl = useIntl();
   const pathname = useLocation().pathname;
@@ -44,7 +48,10 @@ const WorkingCopyToastsFactory = (props) => {
         // I'm a working copy
         toastMessage = messages.thisIsAWorkingCopyOf;
         toastTitle = (
-          <Link to={flattenToAppURL(content.working_copy_of['@id'])}>
+          <Link
+            to={flattenToAppURL(content.working_copy_of['@id'])}
+            onClick={keepToast}
+          >
             {content.working_copy_of?.title}
           </Link>
         );
@@ -52,7 +59,7 @@ const WorkingCopyToastsFactory = (props) => {
         // I'm a baseline
         toastMessage = messages.workingCopyIs;
         toastTitle = (
-          <Link to={flattenToAppURL(working_copy['@id'])}>
+          <Link to={flattenToAppURL(working_copy['@id'])} onClick={keepToast}>
             {working_copy?.title}
           </Link>
         );
@@ -98,7 +105,6 @@ const WorkingCopyToastsFactory = (props) => {
             toastId: 'workingcopyinfo',
             autoClose: false,
             closeButton: false,
-            transition: null,
           },
         );
       }

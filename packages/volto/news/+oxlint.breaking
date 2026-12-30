@@ -1,0 +1,1 @@
+Replace ESLint with Oxlint. Projects need to replace their ESLint configuration with an `.oxlintrc.json` file that extends Volto's `oxlint.base.json`. See the upgrade guide. @sneridagh

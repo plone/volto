@@ -2,7 +2,6 @@ import React from 'react';
 import renderer from 'react-test-renderer';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-intl-redux';
-import { JSDOM } from 'jsdom';
 
 import Edit from './Edit';
 
@@ -10,10 +9,8 @@ const mockStore = configureStore();
 
 describe('renders edit blocks', () => {
   beforeEach(() => {
-    const jsdom = new JSDOM();
-    global.window = jsdom.window;
-    global.document = jsdom.window.document;
-    global.Document = document.constructor;
+    // The component renders an empty div when `window.__SERVER__` is defined
+    vi.stubGlobal('__SERVER__', undefined);
   });
 
   test('renders an edit title block component', () => {

@@ -4,12 +4,6 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "postinstall": "node packages/scripts/vscodesettings.js",
-    "watch": "pnpm --filter @plone/registry --filter @plone/components --filter @plone/providers watch",
-    "build:deps": "pnpm --filter @plone/registry build",
-    "build:all": "pnpm --filter @plone/registry --filter @plone/components --filter @plone/providers --filter @plone/react-router build",
-    "build:all:force": "pnpm --filter @plone/registry --filter @plone/components --filter @plone/providers --filter @plone/react-router build:force",
-    "build:registry": "pnpm --filter @plone/registry run build",
-    "build:components": "pnpm --filter @plone/components run build",
     "build:providers": "pnpm --filter @plone/providers run build",
     "build:helpers": "pnpm --filter @plone/helpers run build",
     "build:react-router": "pnpm --filter @plone/react-router run build",
@@ -17,7 +11,7 @@
     "start": "pnpm --filter @plone/volto start",
     "start:prod": "pnpm --filter @plone/volto start:prod",
     "start:project": "pnpm --filter plone run start",
-    "lint": "make build-all-deps && eslint --max-warnings=0 'packages/**/*.{js,jsx,ts,tsx}'",
+    "lint": "oxlint --deny-warnings packages",
     "lint:volto": "pnpm --filter @plone/volto run lint",
     "test": "pnpm --filter @plone/volto run test",
     "test:ci": "pnpm --filter @plone/volto run test:ci",
@@ -36,10 +30,10 @@
     "update:browserlist": "pnpm --filter @plone/volto add caniuse-lite && pnpm --filter @plone/volto remove caniuse-lite"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "husky": "^9.0.11",
-    "lint-staged": "^15.2.2",
-    "typescript": "^5.7.3"
+    "concurrently": "^10.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.30.1"
 }

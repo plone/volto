@@ -227,7 +227,7 @@ const SearchSchema = ({ data = {}, intl }) => {
           'showSortOn',
           ...(data.showSortOn ? ['sortOnOptions'] : []),
           'showSearchInput',
-          ...(data.showSearchInput ?? true ? ['showSearchButton'] : []),
+          ...((data.showSearchInput ?? true) ? ['showSearchButton'] : []),
           // ...(data.showSearchInput ? ['searchInputPrompt'] : []),
           // ...(data.showSearchButton ? ['searchButtonLabel'] : []),
           'showTotalResults',

@@ -4,4 +4,4 @@ towncrier.toml
 node_modules/
 .turbo
 .release-it.json
-.eslintrc.js
+.oxlintrc.json

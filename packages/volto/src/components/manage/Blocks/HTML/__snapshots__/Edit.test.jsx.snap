@@ -4,23 +4,11 @@ exports[`renders an edit html block component 1`] = `
 <div>
   <div
     class="html-editor"
-    style="position: relative; text-align: left; white-space: pre-wrap; word-break: keep-all; box-sizing: border-box; padding: 0px;"
+    style="position: relative; text-align: left; box-sizing: border-box; padding: 0px; overflow: hidden;"
   >
-    <textarea
-      autocapitalize="off"
-      autocomplete="off"
-      autocorrect="off"
-      class="npm__react-simple-code-editor__textarea "
-      data-gramm="false"
-      placeholder="<p>Add some HTML here</p>"
-      spellcheck="false"
-      style="box-sizing: inherit; display: inherit; font-family: inherit; font-size: inherit; font-style: inherit; font-variant-ligatures: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; tab-size: inherit; text-indent: inherit; text-rendering: inherit; text-transform: inherit; white-space: inherit; word-break: inherit; position: absolute; top: 0px; left: 0px; height: 100%; width: 100%; margin: 0px; border: 0px; resize: none; background: none; overflow: hidden; color: inherit; -webkit-text-fill-color: transparent; padding: 8px;"
-    >
-      &lt;h1&gt;&lt;/h1&gt;
-    </textarea>
     <pre
       aria-hidden="true"
-      style="box-sizing: inherit; display: inherit; font-family: inherit; font-size: inherit; font-style: inherit; font-variant-ligatures: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; tab-size: inherit; text-indent: inherit; text-rendering: inherit; text-transform: inherit; white-space: inherit; word-break: inherit; position: relative; margin: 0px; border: 0px; pointer-events: none; padding: 8px;"
+      style="margin: 0px; border: 0px; background: none; box-sizing: inherit; display: inherit; font-family: inherit; font-size: inherit; font-style: inherit; font-variant-ligatures: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; tab-size: inherit; text-indent: inherit; text-rendering: inherit; text-transform: inherit; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; position: relative; pointer-events: none; padding: 8px;"
     >
       <span
         class="token tag"
@@ -62,9 +50,19 @@ exports[`renders an edit html block component 1`] = `
       </span>
       <br />
     </pre>
-    <style
-      type="text/css"
+    <textarea
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      class="npm__react-simple-code-editor__textarea"
+      data-gramm="false"
+      placeholder="<p>Add some HTML here</p>"
+      spellcheck="false"
+      style="margin: 0px; border: 0px; background: none; box-sizing: inherit; display: inherit; font-family: inherit; font-size: inherit; font-style: inherit; font-variant-ligatures: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; tab-size: inherit; text-indent: inherit; text-rendering: inherit; text-transform: inherit; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; position: absolute; top: 0px; left: 0px; height: 100%; width: 100%; resize: none; color: inherit; overflow: hidden; -webkit-text-fill-color: transparent; padding: 8px;"
     >
+      &lt;h1&gt;&lt;/h1&gt;
+    </textarea>
+    <style>
       
 /**
  * Reset the text fill color so that placeholder is visible
@@ -74,17 +72,22 @@ exports[`renders an edit html block component 1`] = `
 }
 
 /**
- * IE doesn't support '-webkit-text-fill-color'
- * So we use 'color: transparent' to make the text transparent on IE
- * Unlike other browsers, it doesn't affect caret color in IE
+ * Hack to apply on some CSS on IE10 and IE11
  */
-.npm__react-simple-code-editor__textarea-ie {
-  color: transparent !important;
-}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  /**
+    * IE doesn't support '-webkit-text-fill-color'
+    * So we use 'color: transparent' to make the text transparent on IE
+    * Unlike other browsers, it doesn't affect caret color in IE
+    */
+  .npm__react-simple-code-editor__textarea {
+    color: transparent !important;
+  }
 
-.npm__react-simple-code-editor__textarea-ie::selection {
-  background-color: #accef7 !important;
-  color: transparent !important;
+  .npm__react-simple-code-editor__textarea::selection {
+    background-color: #accef7 !important;
+    color: transparent !important;
+  }
 }
 
     </style>

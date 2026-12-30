@@ -30,9 +30,8 @@ const hasPostCssConfigTest = () => {
 
 const hasPostCssConfig = hasPostCssConfigTest();
 
-const webpackDevClientEntry = require.resolve(
-  '@plone/razzle-dev-utils/webpackHotDevClient',
-);
+const webpackDevClientEntry =
+  require.resolve('@plone/razzle-dev-utils/webpackHotDevClient');
 
 // This is the Webpack configuration factory. It's the juice!
 module.exports = (
@@ -459,6 +458,14 @@ module.exports = (
 
     // This is our base webpack config.
     let config = {
+      // The assets manifest is written on purpose outside of the client's
+      // `output.path`, since it must not be public.
+      ignoreWarnings: [
+        {
+          message:
+            /Asset "\.\.\/assets\.json" is written outside of output\.path/,
+        },
+      ],
       // Set webpack mode:
       mode: IS_DEV || IS_DEV_ENV ? 'development' : 'production',
       // Set webpack context to the current apps directory

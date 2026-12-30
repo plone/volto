@@ -1,0 +1,1 @@
+Volto installs `@plone/components` 5, `@plone/registry` 4, and `@plone/types` 3 from npm, instead of having its own copies. They are developed in the Plone Aurora repository. Add `@plone/quanta`. See the upgrade guide for the changes in projects and add-ons. @sneridagh

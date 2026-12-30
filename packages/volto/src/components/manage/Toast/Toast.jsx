@@ -56,14 +56,14 @@ const Toast = (props) => {
   const typeLabel = getTypeLabel(props);
 
   return (
-    <>
+    <div className="toast-content">
       <Icon name={getIcon(props)} size="18px" />
       <div className="toast-inner-content">
         {typeLabel && <span className="visually-hidden">{typeLabel}</span>}
         {title && <h4>{title}</h4>}
         <div>{content}</div>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -329,7 +329,7 @@ class ContentTypeLayout extends Component {
                 id="Can not edit Layout for <strong>{type}</strong> content-type as it doesn't have support for <strong>Volto Blocks</strong> enabled"
                 defaultMessage="Can not edit Layout for <strong>{type}</strong> content-type as it doesn't have support for <strong>Volto Blocks</strong> enabled"
                 values={{
-                  strong: (...chunks) => <strong>{chunks}</strong>,
+                  strong: (chunks) => <strong>{chunks}</strong>,
                   type: this.props?.controlpanel?.title || this.props.id,
                 }}
               />
@@ -382,7 +382,7 @@ class ContentTypeLayout extends Component {
                 id="Can not edit Layout for <strong>{type}</strong> content-type as the <strong>Blocks behavior</strong> is enabled and <strong>read-only</strong>"
                 defaultMessage="Can not edit Layout for <strong>{type}</strong> content-type as the <strong>Blocks behavior</strong> is enabled and <strong>read-only</strong>"
                 values={{
-                  strong: (...chunks) => <strong>{chunks}</strong>,
+                  strong: (chunks) => <strong>{chunks}</strong>,
                   type: this.props?.controlpanel?.title || this.props.id,
                 }}
               />

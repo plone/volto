@@ -98,13 +98,11 @@ exports[`renders an object list widget component 1`] = `
     </div>
     <div
       aria-labelledby="fieldset-my-field-set-field-label-my-widget"
-      data-rbd-droppable-context-id="0"
-      data-rbd-droppable-id="id-0"
+      data-drag-list=""
       style="box-shadow: 0 1px 1px rgba(0,0,0,0.15), 0 10px 0 -5px #eee, 0 10px 1px -4px rgba(0,0,0,0.15); position: relative;"
     >
       <div
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="a2653d85-602e-4ed1-8a18-a33bdc2f6e36"
+        data-drag-item="a2653d85-602e-4ed1-8a18-a33bdc2f6e36"
       >
         <div
           class="accordion ui fluid styled"
@@ -113,12 +111,9 @@ exports[`renders an object list widget component 1`] = `
             aria-label="Show item #1"
             class="title"
           >
-            <button
-              aria-describedby="rbd-hidden-text-0-hidden-text-0"
+            <div
+              aria-describedby="react-aria-description-0"
               class="drag handle"
-              data-rbd-drag-handle-context-id="0"
-              data-rbd-drag-handle-draggable-id="a2653d85-602e-4ed1-8a18-a33bdc2f6e36"
-              draggable="false"
               role="button"
               style="visibility: visible; display: inline-block;"
               tabindex="0"
@@ -134,7 +129,7 @@ exports[`renders an object list widget component 1`] = `
                   fill-rule="evenodd"
                 />
               </svg>
-            </button>
+            </div>
             <div
               class="accordion-title-wrapper"
             >
@@ -219,8 +214,7 @@ exports[`renders an object list widget component 1`] = `
         </div>
       </div>
       <div
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="a2653d85-602e-4ed1-8a18-a33bdc2f6e37"
+        data-drag-item="a2653d85-602e-4ed1-8a18-a33bdc2f6e37"
       >
         <div
           class="accordion ui fluid styled"
@@ -229,12 +223,9 @@ exports[`renders an object list widget component 1`] = `
             aria-label="Collapse item #2"
             class="active title"
           >
-            <button
-              aria-describedby="rbd-hidden-text-0-hidden-text-0"
+            <div
+              aria-describedby="react-aria-description-0"
               class="drag handle"
-              data-rbd-drag-handle-context-id="0"
-              data-rbd-drag-handle-draggable-id="a2653d85-602e-4ed1-8a18-a33bdc2f6e37"
-              draggable="false"
               role="button"
               style="visibility: visible; display: inline-block;"
               tabindex="0"
@@ -250,7 +241,7 @@ exports[`renders an object list widget component 1`] = `
                   fill-rule="evenodd"
                 />
               </svg>
-            </button>
+            </div>
             <div
               class="accordion-title-wrapper"
             >

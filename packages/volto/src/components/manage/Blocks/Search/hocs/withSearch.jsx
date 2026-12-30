@@ -358,7 +358,9 @@ const withSearch = (options) => (WrappedComponent) => {
         );
       }
     }, [
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       urlQuery,
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       configuredFacets,
       locationSearchData,
       multiFacets,

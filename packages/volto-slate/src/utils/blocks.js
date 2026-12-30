@@ -1,4 +1,3 @@
-/* eslint no-console: ["error", { allow: ["error", "warn"] }] */
 import { Editor, Transforms, Text } from 'slate'; // Range, RangeRef
 import config from '@plone/volto/registry';
 import {
@@ -270,6 +269,7 @@ export const toggleBlock = (editor, format, allowedChildren) => {
   } else if (isListItem && wantsList && isActive) {
     clearList(editor);
   } else {
+    // eslint-disable-next-line no-console
     console.warn('toggleBlock case not covered, please examine:', {
       wantsList,
       isActive,

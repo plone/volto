@@ -9,20 +9,19 @@ exports[`renders a schema widget component 1`] = `
     >
       <div
         class="ui pointing secondary attached tabular menu"
+        data-drag-list=""
         role="tablist"
-        style="background: transparent; display: flex; flex-direction: row; flex-wrap: wrap;"
+        style="display: flex; flex-direction: row; flex-wrap: wrap; position: relative;"
       >
         <div
           class="item active"
-          data-rbd-draggable-context-id="0"
+          data-drag-item="fieldset-0"
           style="user-select: none; background: transparent;"
         >
           <i
-            aria-describedby="rbd-hidden-text-0-hidden-text-0"
+            aria-describedby="react-aria-description-0"
             aria-hidden="true"
             class="grey bars icon drag handle"
-            data-rbd-drag-handle-context-id="0"
-            draggable="false"
             role="button"
             tabindex="0"
           />
@@ -58,7 +57,8 @@ exports[`renders a schema widget component 1`] = `
         </div>
       </div>
       <div
-        style="background: transparent;"
+        data-drag-list=""
+        style="position: relative;"
       />
       <div
         class="inline field addfield"

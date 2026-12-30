@@ -239,7 +239,9 @@ class Edit extends Component {
   render() {
     const placeholder =
       this.props.data.placeholder ||
-      this.props.intl.formatMessage(messages.placeholder);
+      this.props.intl.formatMessage(messages.placeholder, undefined, {
+        ignoreTag: true,
+      });
     const value = this.getValue();
     return (
       <>

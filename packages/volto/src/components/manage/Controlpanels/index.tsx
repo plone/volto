@@ -34,70 +34,35 @@ export const Controlpanel = loadable(
     ),
 );
 
-// RULES CONTROLPANELS
+// CONTENT RULES CONTROLPANEL
 
-export const RulesControlpanel = loadable(
+export const ContentRulesControlpanel = loadable(
   () =>
     import(
-      /* webpackChunkName: "RulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/Rules/Rules'
+      /* webpackChunkName: "ContentRulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/ContentRulesControlpanel/ContentRulesControlpanel'
     ),
 );
 
-export const AddRuleControlpanel = loadable(
+export const RulesRedirect = loadable(
   () =>
     import(
-      /* webpackChunkName: "RulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/Rules/AddRule'
+      /* webpackChunkName: "ContentRulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/ContentRulesControlpanel/RulesRedirect'
     ),
 );
 
-export const EditRuleControlpanel = loadable(
+// USERS AND GROUPS CONTROLPANEL
+
+export const UsersGroupsControlpanel = loadable(
   () =>
     import(
-      /* webpackChunkName: "RulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/Rules/EditRule'
+      /* webpackChunkName: "UsersGroupsControlpanel" */ '@plone/volto/components/manage/Controlpanels/UsersGroupsControlpanel/UsersGroupsControlpanel'
     ),
 );
 
-export const ConfigureRuleControlpanel = loadable(
+export const UsersGroupsRedirect = loadable(
   () =>
     import(
-      /* webpackChunkName: "RulesControlpanel" */ '@plone/volto/components/manage/Controlpanels/Rules/ConfigureRule'
-    ),
-);
-
-// USERS CONTROLPANELS
-
-export const UsersControlpanel = loadable(
-  () =>
-    import(
-      /* webpackChunkName: "UsersControlpanel" */ '@plone/volto/components/manage/Controlpanels/Users/UsersControlpanel'
-    ),
-);
-
-export const RenderUsers = loadable(
-  () =>
-    import(
-      /* webpackChunkName: "UsersControlpanel" */ '@plone/volto/components/manage/Controlpanels/Users/RenderUsers'
-    ),
-);
-
-export const UserGroupMembershipControlPanel = loadable(
-  () =>
-    import(
-      '@plone/volto/components/manage/Controlpanels/Users/UserGroupMembershipControlPanel'
-    ),
-);
-
-export const GroupsControlpanel = loadable(
-  () =>
-    import(
-      /* webpackChunkName: "GroupsControlpanel" */ '@plone/volto/components/manage/Controlpanels/Groups/GroupsControlpanel'
-    ),
-);
-
-export const RenderGroups = loadable(
-  () =>
-    import(
-      /* webpackChunkName: "GroupsControlpanel" */ '@plone/volto/components/manage/Controlpanels/Groups/RenderGroups'
+      /* webpackChunkName: "UsersGroupsControlpanel" */ '@plone/volto/components/manage/Controlpanels/UsersGroupsControlpanel/UsersGroupsRedirect'
     ),
 );
 
@@ -128,6 +93,20 @@ export const AddonsControlpanel = loadable(
 );
 
 // CONTENT TYPES CONTROLPANEL
+
+export const ContentTypesControlpanel = loadable(
+  () =>
+    import(
+      /* webpackChunkName: "ContentTypesControlpanel" */ '@plone/volto/components/manage/Controlpanels/ContentTypesControlpanel/ContentTypesControlpanel'
+    ),
+);
+
+export const DexterityTypesRedirect = loadable(
+  () =>
+    import(
+      /* webpackChunkName: "ContentTypesControlpanel" */ '@plone/volto/components/manage/Controlpanels/ContentTypesControlpanel/DexterityTypesRedirect'
+    ),
+);
 
 export const ContentType = loadable(
   () =>

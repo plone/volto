@@ -1,6 +1,6 @@
 import Cookies from 'universal-cookie';
 import jwt from 'jsonwebtoken';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { getAuthToken, persistAuthToken } from './AuthToken';
 
 vi.mock('universal-cookie', () => {

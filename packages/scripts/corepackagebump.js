@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 import fs from 'fs';
 
 if (process.argv.length < 3) {

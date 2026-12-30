@@ -3,7 +3,7 @@ towncrier.toml
 .changelog.draft
 node_modules/
 .release-it.json
-.eslintrc.cjs
+.oxlintrc.json
 
 # yarn 3
 .pnp.*

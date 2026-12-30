@@ -1,0 +1,1 @@
+Upgrade to Vitest 5 and `@testing-library/jest-dom` 8. Add-ons that take Vitest from the catalog of Volto run their tests with Vitest 5. See https://6.docs.plone.org/volto/upgrade-guide/index.html#upgrade-guide-vitest-5-label.

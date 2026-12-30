@@ -23,28 +23,15 @@ These packages are divided into three categories or types:
 - add-ons
 
 
-## `@plone/types`
+## Packages shared with Plone Aurora
 
-Plone types is a special development package.
-It contains the Plone typings for TypeScript.
-It's considered a core package, and it's the only package that the other core packages can rely on as a `devDependency` in your project configuration.
-
-This package contains `.d.ts` typing definitions, curated by hand.
-Due to the nature of this package, it does not need to be built nor bundled.
-It is published "as is", so you can import the type definitions from anywhere in your code.
-
-
-## Core packages
-
--   `@plone/components`
+-   `@plone/types`
 -   `@plone/registry`
+-   `@plone/components`
+-   `@plone/quanta`
 
-
-### Rules
-
-Core packages must not depend on any other `@plone/*` package, with only one exception, `@plone/types`.
-They must be published and bundled in a traditional (transpiled) way.
-The bundle of these packages must work on both CommonJS and ECMAScript Module (ESM) environments.
+Volto installs these packages from npm.
+They are developed and released in the [Plone Aurora repository](https://github.com/plone/aurora).
 
 
 ## Utilities packages

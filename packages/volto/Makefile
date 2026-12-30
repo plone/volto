@@ -62,22 +62,12 @@ clean: ## Clean development environment
 .PHONY: install
 install: ## Set up development environment
 	pnpm i
-	make build-deps
 
 ##### Build
 
-.PHONY: cypress-install
-cypress-install: ## Install Cypress for acceptance tests
-	$(NODEBIN)/cypress install
-
-../registry/dist: $(shell find ../registry/src -type f)
-	(cd ../../ && pnpm build:registry)
-
-../components/dist: $(shell find ../components/src -type f)
-	(cd ../../ && pnpm build:components)
-
-.PHONY: build-deps
-build-deps: ../registry/dist ../components/dist ## Build dependencies
+.PHONY: playwright-install
+playwright-install: ## Install the browser that Playwright uses for acceptance tests
+	$(NODEBIN)/playwright install --with-deps chromium
 
 .PHONY: i18n
 i18n: ## Extract and compile translations
@@ -91,7 +81,7 @@ storybook-start: ## Start Storybook server on port 6006
 	pnpm run storybook
 
 .PHONY: storybook-build
-storybook-build: build-deps ## Build Storybook
+storybook-build: ## Build Storybook
 	pnpm build-storybook -o ../../docs/_build/html/storybook
 
 ##### Release (it runs the one inside)
@@ -111,7 +101,7 @@ backend-docker-start: ## Starts a Docker-based backend for development
 frontend-docker-start: ## Starts a Docker-based frontend for development
 	docker run -it --rm --name=volto --link backend -p 3000:3000 -e RAZZLE_INTERNAL_API_PATH=http://backend:8080/Plone -e RAZZLE_DEV_PROXY_API_PATH=http://backend:8080/Plone plone/plone-frontend:latest
 
-##### Acceptance tests (Cypress)
+##### Acceptance tests (Playwright)
 ######### Dev mode Acceptance tests
 
 .PHONY: acceptance-frontend-dev-start
@@ -135,43 +125,43 @@ ci-acceptance-backend-start: ## Start backend acceptance server in headless mode
 	# docker run -i --rm -e ZSERVER_HOST=0.0.0.0 -e ZSERVER_PORT=55001 -p 55001:55001 -e ADDONS='$(KGS) $(TESTING_ADDONS)' -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default -e CONFIGURE_PACKAGES=plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors $(DOCKER_IMAGE) ./bin/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-frontend-prod-start
-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode
+acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 	pnpm build && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start:prod
 
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open
+acceptance-test: ## Start the core Playwright tests in interactive mode
+	$(NODEBIN)/playwright test --project=core --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/core/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-test: ## Run the core Playwright tests in headless mode for CI
+	$(NODEBIN)/playwright test --project=core
 
 .PHONY: ci-acceptance-test-run-all
-ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run Cypress tests in headless mode
+ci-acceptance-test-run-all: ## With a single command, start both the acceptance frontend and backend acceptance server, and run the core Playwright tests in headless mode
 	$(NODEBIN)/start-test "make ci-acceptance-backend-start" http-get://127.0.0.1:55001/plone "make acceptance-frontend-prod-start" http://127.0.0.1:3000 "make ci-acceptance-test"
 
 ######### Deployment Core Acceptance tests
 
 .PHONY: deployment-acceptance-frontend-prod-start
-deployment-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for deployment
+deployment-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for deployment
 	pnpm build && pnpm start:prod
 
 .PHONY: deployment-acceptance-test
-deployment-acceptance-test: ## Start Cypress in interactive mode for tests in deployment
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config baseUrl='http://localhost'
+deployment-acceptance-test: ## Start the core Playwright tests in interactive mode for tests in deployment
+	FRONTEND_URL=http://localhost $(NODEBIN)/playwright test --project=core --ui
 
 .PHONY: deployment-acceptance-web-server-start
 deployment-acceptance-web-server-start: ## Start the reverse proxy (Traefik) in port 80 for deployment
-	cd cypress/docker && docker compose -f seamless.yml up
+	cd acceptance/docker && docker compose -f seamless.yml up
 
 .PHONY: deployment-ci-acceptance-test-run-all
-deployment-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for deployment tests
+deployment-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the core Playwright tests in headless mode for CI for deployment tests
 	$(NODEBIN)/start-test "make acceptance-backend-start" http-get://127.0.0.1:55001/plone "make deployment-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make ci-acceptance-test"
 
 ######### Cookieplone Acceptance tests
 
 .PHONY: cookieplone-acceptance-frontend-prod-start
-cookieplone-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for cookieplone tests
+cookieplone-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for cookieplone tests
 	(cd ../../volto-add-on && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod)
 
 ######### Core Sandbox Acceptance tests
@@ -181,23 +171,23 @@ coresandbox-acceptance-backend-start: ## Start backend acceptance server for cor
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:default,plone.volto:coresandbox -e CONFIGURE_PACKAGES=plone.app.contenttypes,plone.restapi,plone.volto,plone.volto.cors,plone.volto.coresandbox $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: coresandbox-acceptance-frontend-prod-start
-coresandbox-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for core sandbox tests
+coresandbox-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for core sandbox tests
 	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: coresandbox-acceptance-frontend-dev-start
-coresandbox-acceptance-frontend-dev-start: build-deps ## Start acceptance frontend in development mode for core sandbox tests
+coresandbox-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode for core sandbox tests
 	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start
 
 .PHONY: coresandbox-acceptance-test
-coresandbox-acceptance-test: ## Start Cypress in interactive mode for core sandbox tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config specPattern='cypress/tests/coresandbox/**/*.{js,jsx,ts,tsx}'
+coresandbox-acceptance-test: ## Start Playwright in interactive mode for core sandbox tests
+	$(NODEBIN)/playwright test --project=coresandbox --ui
 
 .PHONY: coresandbox-ci-acceptance-test
-coresandbox-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for core sandbox tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/coresandbox/**/*.{js,jsx,ts,tsx}'
+coresandbox-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for core sandbox tests
+	$(NODEBIN)/playwright test --project=coresandbox
 
 .PHONY: coresandbox-ci-acceptance-test-run-all
-coresandbox-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for core sandbox tests
+coresandbox-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for core sandbox tests
 	$(NODEBIN)/start-test "make coresandbox-acceptance-backend-start" http-get://127.0.0.1:55001/plone "make coresandbox-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make coresandbox-ci-acceptance-test"
 
 ######### Multilingual Acceptance tests
@@ -207,19 +197,19 @@ multilingual-acceptance-backend-start: ## Start backend acceptance server for mu
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:multilingual $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: multilingual-acceptance-frontend-prod-start
-multilingual-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for multilingual tests
+multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for multilingual tests
 	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: multilingual-acceptance-test
-multilingual-acceptance-test: ## Start Cypress in interactive mode for multilingual tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config specPattern='cypress/tests/multilingual/**/*.{js,jsx,ts,tsx}'
+multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests
+	$(NODEBIN)/playwright test --project=multilingual --ui
 
 .PHONY: multilingual-ci-acceptance-test
-multilingual-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for multilingual tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/multilingual/**/*.{js,jsx,ts,tsx}'
+multilingual-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for multilingual tests
+	$(NODEBIN)/playwright test --project=multilingual
 
 .PHONY: multilingual-ci-acceptance-test-run-all
-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for multilingual tests
+multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for multilingual tests
 	$(NODEBIN)/start-test "make multilingual-acceptance-backend-start" http-get://127.0.0.1:55001/plone "make multilingual-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make multilingual-ci-acceptance-test"
 
 ######### Deployment Multilingual Acceptance tests
@@ -229,19 +219,19 @@ deployment-multilingual-acceptance-backend-start: ## Start backend acceptance se
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.volto:multilingual $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: deployment-multilingual-acceptance-frontend-prod-start
-deployment-multilingual-acceptance-frontend-prod-start: build-deps ##Start acceptance frontend in production mode for multilingual tests for deployment
+deployment-multilingual-acceptance-frontend-prod-start: ##Start acceptance frontend in production mode for multilingual tests for deployment
 	ADDONS=@plone/volto-coresandbox:multilingualFixture pnpm build && pnpm start:prod
 
 .PHONY: deployment-multilingual-acceptance-test
-deployment-multilingual-acceptance-test: ## Start Cypress in interactive mode for multilingual tests for deployment
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config baseUrl='http://localhost',specPattern='cypress/tests/multilingual/**/*.{js,jsx,ts,tsx}'
+deployment-multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests for deployment
+	FRONTEND_URL=http://localhost $(NODEBIN)/playwright test --project=multilingual --ui
 
 .PHONY: deployment-multilingual-ci-acceptance-test
-deployment-multilingual-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for multilingual tests for deployment
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/multilingual/**/*.{js,jsx,ts,tsx}'
+deployment-multilingual-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for multilingual tests for deployment
+	$(NODEBIN)/playwright test --project=multilingual
 
 .PHONY: deployment-multilingual-ci-acceptance-test-run-all
-deployment-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for multilingual tests for deployment
+deployment-multilingual-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for multilingual tests for deployment
 	$(NODEBIN)/start-test "make deployment-multilingual-acceptance-backend-start" http-get://127.0.0.1:55001/plone "make deployment-multilingual-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make deployment-multilingual-ci-acceptance-test"
 
 ######### Working Copy Acceptance tests
@@ -251,25 +241,25 @@ working-copy-acceptance-backend-start: ## Start backend acceptance server for wo
 	docker run -i --rm -p 55001:55001 -e APPLY_PROFILES=plone.app.contenttypes:plone-content,plone.restapi:default,plone.app.iterate:default,plone.volto:default $(DOCKER_IMAGE_ACCEPTANCE)
 
 .PHONY: working-copy-acceptance-frontend-prod-start
-working-copy-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for working copy tests
+working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for working copy tests
 	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: working-copy-acceptance-test
-working-copy-acceptance-test: ## Start Cypress in interactive mode for working copy tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config specPattern='cypress/tests/workingCopy/**/*.{js,jsx,ts,tsx}'
+working-copy-acceptance-test: ## Start Playwright in interactive mode for working copy tests
+	$(NODEBIN)/playwright test --project=working-copy --ui
 
 .PHONY: working-copy-ci-acceptance-test
-working-copy-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for working copy tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress run --config specPattern='cypress/tests/workingCopy/**/*.{js,jsx,ts,tsx}'
+working-copy-ci-acceptance-test: ## Run Playwright tests in headless mode for CI for working copy tests
+	$(NODEBIN)/playwright test --project=working-copy
 
 .PHONY: working-copy-ci-acceptance-test-run-all
-working-copy-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for working copy tests
+working-copy-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Playwright tests in headless mode for CI for working copy tests
 	$(NODEBIN)/start-test "make working-copy-acceptance-backend-start" http-get://127.0.0.1:55001/plone "make working-copy-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make working-copy-ci-acceptance-test"
 
 ######### Prefixed Core Acceptance tests
 
 .PHONY: subpath-acceptance-frontend-prod-start
-subpath-acceptance-frontend-prod-start: build-deps ## Start the prefixed Core Acceptance Frontend Fixture
+subpath-acceptance-frontend-prod-start: ## Start the prefixed Core Acceptance Frontend Fixture
 	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
 .PHONY: subpath-ci-acceptance-test-run-all
@@ -277,8 +267,8 @@ subpath-ci-acceptance-test-run-all: ## Runs prefixed Core Full Acceptance Testin
 	$(NODEBIN)/start-test "make ci-acceptance-backend-start" http-get://localhost:55001/plone "make subpath-acceptance-frontend-prod-start" http://localhost:3000 "make ci-acceptance-test"
 
 .PHONY: subpath-acceptance-test
-subpath-acceptance-test: ## Start Prefixed Cypress Acceptance Tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config baseUrl='http://localhost/foo' --env subpathPrefix="/foo"
+subpath-acceptance-test: ## Start the prefixed core Playwright tests in interactive mode
+	FRONTEND_URL=http://localhost/foo $(NODEBIN)/playwright test --project=core --ui
 
 .PHONY: subpath-acceptance-frontend-dev-start
 subpath-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
@@ -286,49 +276,27 @@ subpath-acceptance-frontend-dev-start: ## Start acceptance frontend in developme
 
 .PHONY: deployment-subpath-acceptance-web-server-start
 deployment-subpath-acceptance-web-server-start: ## Start the prefixed webserver
-	cd cypress/docker && docker compose -f prefixed.yml up
+	cd acceptance/docker && docker compose -f prefixed.yml up
 
 ######### Prefixed Multilingual Acceptance tests
 
 .PHONY: subpath-multilingual-acceptance-frontend-prod-start
-subpath-multilingual-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for prefixed multilingual tests
+subpath-multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed multilingual tests
 	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
 
 .PHONY: subpath-multilingual-acceptance-test
-subpath-multilingual-acceptance-test: ## Start Cypress in interactive mode for prefixed multilingual tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config specPattern='cypress/tests/multilingual/**/*.{js,jsx,ts,tsx}' baseUrl='http://localhost/foo' --env subpathPrefix="/foo"
+subpath-multilingual-acceptance-test: ## Start Playwright in interactive mode for prefixed multilingual tests
+	FRONTEND_URL=http://localhost/foo $(NODEBIN)/playwright test --project=multilingual --ui
 
 ######### Prefixed Working Copy Acceptance tests
 
 .PHONY: subpath-working-copy-acceptance-frontend-prod-start
-subpath-working-copy-acceptance-frontend-prod-start: build-deps ## Start acceptance frontend in production mode for prefixed working copy tests
+subpath-working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed working copy tests
 	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
 
 .PHONY: subpath-working-copy-acceptance-test
-subpath-working-copy-acceptance-test: ## Start Cypress in interactive mode for prefixed working copy tests
-	NODE_ENV=production CYPRESS_API=plone $(NODEBIN)/cypress open --config specPattern='cypress/tests/workingCopy/**/*.{js,jsx,ts,tsx}' --config baseUrl='http://localhost/foo' --env subpathPrefix='/foo'
-
-######### Guillotina Acceptance tests
-
-.PHONY: guillotina-acceptance-backend-start
-guillotina-acceptance-backend-start: ## Start backend acceptance server for Guillotina tests
-	docker-compose -f g-api/docker-compose.yml up > /dev/null
-
-.PHONY: guillotina-acceptance-frontend-prod-start
-guillotina-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for Guillotina tests
-	ADDONS=volto-guillotina RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:8081/db/web RAZZLE_LEGACY_TRAVERSE=true pnpm build && pnpm start:prod
-
-.PHONY: guillotina-acceptance-test
-guillotina-acceptance-test: ## Start Cypress in interactive mode for Guillotina tests
-	NODE_ENV=production CYPRESS_API=guillotina $(NODEBIN)/cypress open --config specPattern='cypress/tests/guillotina/**/*.{js,jsx,ts,tsx}'
-
-.PHONY: guillotina-ci-acceptance-test
-guillotina-ci-acceptance-test: ## Run Cypress tests in headless mode for CI for Guillotina tests
-	NODE_ENV=production CYPRESS_API=guillotina $(NODEBIN)/cypress run --config specPattern='cypress/tests/guillotina/**/*.{js,jsx,ts,tsx}'
-
-.PHONY: guillotina-ci-acceptance-test-run-all
-guillotina-ci-acceptance-test-run-all: ## With a single command, run the backend, frontend, and the Cypress tests in headless mode for CI for Guillotina tests
-	$(NODEBIN)/start-test "make guillotina-acceptance-backend-start" http-get://127.0.0.1:8081 "make guillotina-acceptance-frontend-prod-start" http://127.0.0.1:3000 "make guillotina-ci-acceptance-test"
+subpath-working-copy-acceptance-test: ## Start Playwright in interactive mode for prefixed working copy tests
+	FRONTEND_URL=http://localhost/foo $(NODEBIN)/playwright test --project=working-copy --ui
 
 ######### Plone 5 Acceptance tests
 

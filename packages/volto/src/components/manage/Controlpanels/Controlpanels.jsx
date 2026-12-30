@@ -63,14 +63,6 @@ const messages = defineMessages({
     id: 'Users',
     defaultMessage: 'Users',
   },
-  users: {
-    id: 'Users',
-    defaultMessage: 'Users',
-  },
-  groups: {
-    id: 'Groups',
-    defaultMessage: 'Groups',
-  },
   addons: {
     id: 'Add-Ons',
     defaultMessage: 'Add-Ons',
@@ -82,10 +74,6 @@ const messages = defineMessages({
   database: {
     id: 'Database',
     defaultMessage: 'Database',
-  },
-  usergroupmemberbership: {
-    id: 'User Group Membership',
-    defaultMessage: 'User Group Membership',
   },
   undo: {
     id: 'Undo',
@@ -170,7 +158,7 @@ export default function Controlpanels({ location }) {
         title: intl.formatMessage(messages.database),
       },
       {
-        '@id': '/rules',
+        '@id': '/content-rules',
         group: intl.formatMessage(messages.content),
         title: intl.formatMessage(messages.contentRules),
       },
@@ -200,19 +188,9 @@ export default function Controlpanels({ location }) {
           ]
         : []),
       {
-        '@id': '/users',
+        '@id': '/users-groups',
         group: intl.formatMessage(messages.usersControlPanelCategory),
-        title: intl.formatMessage(messages.users),
-      },
-      {
-        '@id': '/usergroupmembership',
-        group: intl.formatMessage(messages.usersControlPanelCategory),
-        title: intl.formatMessage(messages.usergroupmemberbership),
-      },
-      {
-        '@id': '/groups',
-        group: intl.formatMessage(messages.usersControlPanelCategory),
-        title: intl.formatMessage(messages.groups),
+        title: intl.formatMessage(messages.usersandgroups),
       },
     ]),
     (controlpanel) => ({

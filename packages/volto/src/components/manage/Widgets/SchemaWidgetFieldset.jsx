@@ -9,15 +9,12 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import { Icon } from 'semantic-ui-react';
 
-import { injectLazyLibs } from '@plone/volto/helpers/Loadable/Loadable';
-
 /**
  * Schema widget fieldset component.
  * @function SchemaWidgetFieldset
  * @returns {string} Markup of the component.
  */
 export const SchemaWidgetFieldsetComponent = ({
-  // isDragging,
   title,
   order,
   active,
@@ -27,53 +24,49 @@ export const SchemaWidgetFieldsetComponent = ({
   getItemStyle,
   isDraggable,
   isDisabled,
-  reactBeautifulDnd,
+  draginfo,
 }) => (
-  <reactBeautifulDnd.Draggable draggableId={title} index={order} key={title}>
-    {(provided, snapshot) => (
-      <div
-        className={`item${active ? ' active' : ''}`}
-        onClick={() => onClick(order)}
-        ref={provided.innerRef}
-        {...provided.draggableProps}
-        style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
-      >
-        {isDraggable && (
-          <i
-            aria-hidden="true"
-            className="grey bars icon drag handle"
-            {...provided.dragHandleProps}
-          />
-        )}
-        {title}
-        {!isDisabled && (
-          <button
-            className="item ui noborder button"
-            onClick={(event) => {
-              event.stopPropagation();
-              event.preventDefault();
-              onShowEditFieldset(order);
-            }}
-          >
-            <Icon name="write square" size="large" color="blue" />
-          </button>
-        )}
-
-        {!isDisabled && (
-          <button
-            className="item ui noborder button"
-            onClick={(event) => {
-              event.stopPropagation();
-              event.preventDefault();
-              onShowDeleteFieldset(order);
-            }}
-          >
-            <Icon name="close" size="large" color="red" />
-          </button>
-        )}
-      </div>
+  <div
+    className={`item${active ? ' active' : ''}`}
+    onClick={() => onClick(order)}
+    ref={draginfo.innerRef}
+    {...draginfo.draggableProps}
+    style={getItemStyle(draginfo.isDragging, draginfo.draggableProps.style)}
+  >
+    {isDraggable && (
+      <i
+        aria-hidden="true"
+        className="grey bars icon drag handle"
+        {...draginfo.dragHandleProps}
+      />
     )}
-  </reactBeautifulDnd.Draggable>
+    {title}
+    {!isDisabled && (
+      <button
+        className="item ui noborder button"
+        onClick={(event) => {
+          event.stopPropagation();
+          event.preventDefault();
+          onShowEditFieldset(order);
+        }}
+      >
+        <Icon name="write square" size="large" color="blue" />
+      </button>
+    )}
+
+    {!isDisabled && (
+      <button
+        className="item ui noborder button"
+        onClick={(event) => {
+          event.stopPropagation();
+          event.preventDefault();
+          onShowDeleteFieldset(order);
+        }}
+      >
+        <Icon name="close" size="large" color="red" />
+      </button>
+    )}
+  </div>
 );
 
 /**
@@ -91,8 +84,7 @@ SchemaWidgetFieldsetComponent.propTypes = {
   getItemStyle: PropTypes.func.isRequired,
   isDraggable: PropTypes.bool,
   isDisabled: PropTypes.bool,
+  draginfo: PropTypes.object.isRequired,
 };
 
-export default injectLazyLibs(['reactBeautifulDnd'])(
-  SchemaWidgetFieldsetComponent,
-);
+export default SchemaWidgetFieldsetComponent;

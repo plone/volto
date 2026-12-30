@@ -124,6 +124,7 @@
 @activeHoverBoxShadow: @activeBoxShadow;
 
 /* Loading */
+@loadingIconDuration: 2s;
 @loadingOpacity: 1;
 @loadingPointerEvents: auto;
 @loadingTransition:

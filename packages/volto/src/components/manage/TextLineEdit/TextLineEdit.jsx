@@ -172,7 +172,7 @@ export const TextLineEdit = (props) => {
         </RenderTag>
       );
     },
-    [renderClassName],
+    [RenderTag, renderClassName],
   );
 
   if (typeof window.__SERVER__ !== 'undefined') {

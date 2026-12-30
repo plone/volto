@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-intl-redux';
 import configureStore from 'redux-mock-store';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 import ConditionalLink from './ConditionalLink';
 

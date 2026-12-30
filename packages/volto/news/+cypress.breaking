@@ -1,0 +1,1 @@
+Remove Cypress, the commands in `@plone/volto/cypress`, and the acceptance tests for Guillotina. Projects and add-ons that still use Cypress must install it and set it up themselves. See the upgrade guide. @sneridagh

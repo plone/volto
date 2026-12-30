@@ -115,6 +115,7 @@ export {
 } from '@plone/volto/helpers/Utils/Utils';
 export { messages } from './MessageLabels/MessageLabels';
 export { formatMessageWithFallback } from './I18n/I18n';
+/* eslint-disable import/named -- Oxlint doesn't follow the `export *` in there */
 export {
   withBlockSchemaEnhancer,
   withVariationSchemaEnhancer,
@@ -125,6 +126,7 @@ export {
   addStyling,
   composeSchema,
 } from './Extensions';
+/* eslint-enable import/named */
 export { asyncConnect } from './AsyncConnect';
 export {
   userHasRoles,

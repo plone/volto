@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint no-console: 0 */
+/* eslint-disable no-console */
 /**
  * i18n script.
  * @module scripts/i18n
@@ -365,6 +365,8 @@ function main({ addonMode }) {
 // This is the equivalent of `if __name__ == '__main__'` in Python :)
 if (require.main === module) {
   program.option('-a, --addon', 'run i18n script for addons');
+  // Git hooks call the script with the staged files as arguments
+  program.allowExcessArguments();
   program.parse(process.argv);
   const options = program.opts();
   main({ addonMode: options.addon });

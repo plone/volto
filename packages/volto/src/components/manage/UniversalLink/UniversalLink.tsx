@@ -147,7 +147,7 @@ const UniversalLink = React.memo(
       let tag = (
         <Link
           to={flattenToAppURL(url)}
-          target={openLinkInNewTab ?? false ? '_blank' : undefined}
+          target={(openLinkInNewTab ?? false) ? '_blank' : undefined}
           title={title}
           className={className}
           onClick={onClick}

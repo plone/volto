@@ -13,7 +13,7 @@ myst:
 ```
 
 TypeScript support has been added to Volto core.
-ESlint has been configured in order to accept code base written both in JavaScript and in TypeScript.
+Oxlint has been configured in order to accept code base written both in JavaScript and in TypeScript.
 TypeScript in projects and add-ons has been supported since Volto 14.
 It is now supported in the project generator by default.
 

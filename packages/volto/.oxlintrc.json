@@ -1,0 +1,63 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["./oxlint.base.json"],
+  "categories": {
+    "correctness": "off"
+  },
+  "ignorePatterns": [
+    "build/**",
+    "coverage/**",
+    "types/**",
+    "__tests__/fixtures/**"
+  ],
+  "rules": {
+    "no-restricted-imports": [
+      "warn",
+      {
+        "paths": [
+          {
+            "name": "@plone/volto/components",
+            "message": "Importing from barrel files is not allowed. The usage of barrel files is discouraged and they will be removed in Plone 7. Please use direct imports of the modules instead."
+          },
+          {
+            "name": "@plone/volto/helpers",
+            "message": "Importing from barrel files is not allowed. The usage of barrel files is discouraged and they will be removed in Plone 7. Please use direct imports of the modules instead."
+          },
+          {
+            "name": "@plone/volto/actions",
+            "message": "Importing from barrel files is not allowed. The usage of barrel files is discouraged and they will be removed in Plone 7. Please use direct imports of the modules instead."
+          },
+          {
+            "name": "lodash",
+            "message": "Importing directly from `lodash` is not allowed. Please use `import <helper> from 'lodash/<helper>'` instead."
+          },
+          {
+            "name": "semantic-ui-react",
+            "importNames": ["Image"],
+            "message": "Don't import 'Image' from 'semantic-ui-react'. Please use @plone/volto/components/theme/Image/Image."
+          }
+        ]
+      }
+    ],
+    "react/jsx-filename-extension": [
+      "warn",
+      {
+        "extensions": [".tsx", ".jsx"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["test-setup-config.jsx"],
+      "rules": {
+        "react/forbid-elements": "off"
+      }
+    },
+    {
+      "files": [".storybook/**"],
+      "rules": {
+        "react/jsx-filename-extension": "off"
+      }
+    }
+  ]
+}

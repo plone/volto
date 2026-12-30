@@ -28,7 +28,7 @@ export function convertValueToVocabQuery(value) {
       tokens: value
         .map((v) =>
           isObject(v)
-            ? v.value ?? v.token
+            ? (v.value ?? v.token)
             : isString(v) || isBoolean(v)
               ? v
               : null,

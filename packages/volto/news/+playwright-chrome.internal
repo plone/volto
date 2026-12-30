@@ -1,0 +1,1 @@
+Install only the headless browser of Playwright in the acceptance test jobs, without system packages. @sneridagh

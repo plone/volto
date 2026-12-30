@@ -29,56 +29,61 @@ exports[`renders a select widget component 1`] = `
           class="eight wide column"
         >
           <div
-            class="react-select-container css-2b097c-container"
+            class="react-select-container css-b62m3t-container"
             id="field-my-field"
           >
+            <span
+              class="css-1f43avz-a11yText-A11yText"
+              id="react-select-2-live-region"
+            />
             <span
               aria-atomic="false"
               aria-live="polite"
               aria-relevant="additions text"
               class="css-1f43avz-a11yText-A11yText"
+              role="log"
             />
             <div
-              class="react-select__control css-1ard45z-control"
+              class="react-select__control css-14zk71i-control"
             >
               <div
-                class="react-select__value-container react-select__value-container--is-multi css-1dvrfad"
+                class="react-select__value-container react-select__value-container--is-multi css-hyro1j"
               >
                 <div
-                  class="react-select__placeholder css-1wa3eu0-placeholder"
+                  class="react-select__placeholder css-1jqq78o-placeholder"
+                  id="react-select-2-placeholder"
                 >
                   Select…
                 </div>
                 <div
-                  class="css-1g6gooi"
+                  class="react-select__input-container css-19bb58m"
+                  data-value=""
                 >
-                  <div
+                  <input
+                    aria-activedescendant=""
+                    aria-autocomplete="list"
+                    aria-describedby="react-select-2-placeholder"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
                     class="react-select__input"
-                    style="display: inline-block;"
-                  >
-                    <input
-                      aria-autocomplete="list"
-                      autocapitalize="none"
-                      autocomplete="off"
-                      autocorrect="off"
-                      id="react-select-2-input"
-                      spellcheck="false"
-                      style="box-sizing: content-box; width: 2px; background: 0px center; border: 0px; font-size: inherit; opacity: 1; outline: 0px; padding: 0px; color: inherit;"
-                      tabindex="0"
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      style="position: absolute; top: 0px; left: 0px; visibility: hidden; height: 0px; overflow: scroll; white-space: pre; font-size: inherit; letter-spacing: initial; text-transform: initial;"
-                    />
-                  </div>
+                    id="react-select-2-input"
+                    role="combobox"
+                    spellcheck="false"
+                    style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                    tabindex="0"
+                    type="text"
+                    value=""
+                  />
                 </div>
               </div>
               <div
                 class="react-select__indicators css-1wy0on6"
               >
                 <span
-                  class="react-select__indicator-separator css-6fp5c8-indicatorSeparator"
+                  class="react-select__indicator-separator css-1405zvp-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"

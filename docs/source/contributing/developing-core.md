@@ -282,10 +282,10 @@ pnpm --filter @plone/volto start
 The above command when run from the repository root will start Volto.
 
 ```shell
-pnpm --filter @plone/registry build
+pnpm --filter @plone/volto-slate test
 ```
 
-The above command when run from the repository root will build the Volto registry.
+The above command when run from the repository root will run the tests of the Slate support for Volto.
 
 ```{seealso}
 For more information about pnpm workspaces, read the [documentation of pnpm workspaces](https://pnpm.io/workspaces).
@@ -316,7 +316,7 @@ If a package is a dependency of another package in the monorepo, and it's declar
 
 ```json
 "dependencies": {
-  "@plone/types": "workspace:*"
+  "@plone/volto-slate": "workspace:*"
 }
 ```
 
@@ -337,22 +337,49 @@ By default, the use of TypeScript is required in Plone frontend libraries, Volto
 
 The monorepository consists of several core libraries.
 
-### Registry
-
-`@plone/registry` provides support for building an add-on registry and infrastructure for JavaScript and TypeScript-based apps.
-Used by Volto, you can also use it in other JavaScript frameworks and environments to help create an add-on driven extensiblility story.
-
 ### Scripts
 
 `@plone/scripts` is the placeholder of tools used by Volto and its add-ons, such as the `i18n` internationalization scripts.
 
-### Types
-
-`@plone/types` is the package that contains the TypeScript types in used in Plone.
-
 ### Slate support for Volto
 
 `@plone/volto-slate` is the glue package that provides support for the Slate library in Volto.
+
+### Packages shared with Plone Aurora
+
+Volto installs the following packages from npm.
+They are developed in the [Plone Aurora repository](https://github.com/plone/aurora), where a CI check runs the tests and the build of Volto with them.
+
+`@plone/components`
+:   A basic set of accessible components.
+
+`@plone/quanta`
+:   The components of the Quanta design system.
+
+`@plone/registry`
+:   The add-on and configuration registry.
+
+`@plone/types`
+:   The TypeScript types used in Plone.
+
+To change one of them, open a pull request in the Plone Aurora repository.
+To use a new release in Volto, update its version in both {file}`catalog.json` and {file}`packages/pnpm-plugin-volto/settings.json`, then run `pnpm install`.
+Both files must have the same version, and a test checks it.
+
+(quanta-only-in-cmsui-label)=
+
+#### Use `@plone/quanta` only in the editing interface
+
+As in Plone Aurora, use the components of `@plone/quanta` only in the editing interface, also known as the CMSUI, such as control panels, forms, and toolbars.
+Don't use them in the public site, including the views of blocks and content types.
+There, use `@plone/components` or `react-aria-components`, with your own styles.
+
+The components use Tailwind CSS classes, and Volto doesn't include Tailwind CSS.
+They are unstyled in Volto, unless the package that uses them ships its own compiled CSS, as `@plone/controlpanels` does.
+Limit that CSS to the package's own markup, so it doesn't change the rest of the site.
+
+Volto loads the basic styles of `@plone/components`, and the `--quanta-*` CSS custom properties of `@plone/quanta`, only in the editing interface.
+If your theme needs them in the public site, import them in your add-on.
 
 ### Volto project generator
 

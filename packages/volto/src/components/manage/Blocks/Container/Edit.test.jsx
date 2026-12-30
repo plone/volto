@@ -30,22 +30,6 @@ vi.mock('@plone/volto/helpers/Loadable/Loadable', async () => {
   return await import('@plone/volto/helpers/Loadable/__mocks__/Loadable.jsx');
 });
 
-vi.mock('react-beautiful-dnd', () => ({
-  DragDropContext: ({ children }) => <div>{children}</div>,
-  Droppable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      droppableProps: {},
-      placeholder: <div />,
-    }),
-  Draggable: ({ children }) =>
-    children({
-      innerRef: () => {},
-      draggableProps: {},
-      dragHandleProps: {},
-    }),
-}));
-
 let mockSerial = 0;
 vi.mock('uuid', () => ({
   v4: vi.fn().mockImplementation(() => `pasted-uuid-${mockSerial++}`),
@@ -64,9 +48,8 @@ const containerData = {
 };
 
 beforeAll(async () => {
-  const { __setLoadables } = await import(
-    '@plone/volto/helpers/Loadable/Loadable'
-  );
+  const { __setLoadables } =
+    await import('@plone/volto/helpers/Loadable/Loadable');
   await __setLoadables();
 
   config.blocks.blocksConfig.dummy = { id: 'dummy', edit: DummyEdit };

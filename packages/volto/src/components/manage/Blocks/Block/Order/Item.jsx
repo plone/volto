@@ -112,7 +112,6 @@ export const Item = forwardRef(
               {...handleProps}
               className={classNames('action', 'drag')}
               tabIndex={0}
-              data-cypress="draggable-handle"
             >
               <Icon name={dragSVG} size="16px" />
             </button>

@@ -150,6 +150,7 @@ const Edit = (props) => {
               <FormattedMessage
                 id="Please enter the Embed Code provided by Google Maps -> Share -> Embed map. It should contain the <iframe> code on it."
                 defaultMessage="Please enter the Embed Code provided by Google Maps -> Share -> Embed map. It should contain the <iframe> code on it."
+                ignoreTag
               />
               {error && (
                 <div style={{ color: 'red' }}>

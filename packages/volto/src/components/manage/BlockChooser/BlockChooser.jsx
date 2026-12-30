@@ -117,7 +117,9 @@ const BlockChooser = ({
     );
   }
 
-  const ButtonGroup = ({ block }) => {
+  // This is not a component, because React would mount it again in every render.
+  // Then a click is lost if there is a render between the press and the release.
+  const renderButtonGroup = (block) => {
     const variations = filterVariations(block);
     return (
       <Button.Group key={block.id}>
@@ -162,9 +164,9 @@ const BlockChooser = ({
       />
       {filterValue ? (
         <>
-          {map(blocksAvailableFilter(filteredBlocksConfig), (block) => (
-            <ButtonGroup block={block} key={block.id} />
-          ))}
+          {map(blocksAvailableFilter(filteredBlocksConfig), (block) =>
+            renderButtonGroup(block),
+          )}
           {blocksAvailableFilter(filteredBlocksConfig).length === 0 && (
             <h4 style={{ textAlign: 'center', lineHeight: '40px' }}>
               <FormattedMessage
@@ -213,9 +215,9 @@ const BlockChooser = ({
                   duration={500}
                   height={activeIndex === index ? 'auto' : 0}
                 >
-                  {map(blocksAvailable[groupName.id], (block) => (
-                    <ButtonGroup block={block} key={block.id} />
-                  ))}
+                  {map(blocksAvailable[groupName.id], (block) =>
+                    renderButtonGroup(block),
+                  )}
                 </AnimateHeight>
               </Accordion.Content>
             </React.Fragment>

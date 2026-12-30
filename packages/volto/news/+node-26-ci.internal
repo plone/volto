@@ -1,0 +1,1 @@
+Use Node.js 26 in the Read the Docs build and the Volto Light Theme workflow, so all of the CI uses it by default. @sneridagh

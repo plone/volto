@@ -12,7 +12,6 @@ import codeSVG from '@plone/volto/icons/code.svg';
 import discussionSVG from '@plone/volto/icons/discussion.svg';
 import securitySVG from '@plone/volto/icons/security.svg';
 import groupSVG from '@plone/volto/icons/group.svg';
-import userSVG from '@plone/volto/icons/user.svg';
 import addonSVG from '@plone/volto/icons/add-on.svg';
 import settingsSVG from '@plone/volto/icons/settings.svg';
 import rulesSVG from '@plone/volto/icons/content-existing.svg';
@@ -37,10 +36,9 @@ export const controlPanelsIcons = {
   markup: codeSVG,
   'moderate-comments': discussionSVG,
   security: securitySVG,
-  users: userSVG,
-  groups: groupSVG,
+  'users-groups': groupSVG,
   addons: addonSVG,
-  rules: rulesSVG,
+  'content-rules': rulesSVG,
   undo: undoControlPanelSVG,
   aliases: linkSVG,
   relations: relationsSVG,

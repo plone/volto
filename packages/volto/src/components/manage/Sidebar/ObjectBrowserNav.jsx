@@ -63,6 +63,7 @@ const ObjectBrowserNav = ({
                 onClick={(e) => handleClickOnItem(item)}
                 onDoubleClick={() => handleDoubleClickOnItem(item)}
                 className="image-preview"
+                // eslint-disable-next-line jsx-a11y/role-supports-aria-props
                 aria-label={
                   item.is_folderish && mode === 'image'
                     ? `${intl.formatMessage(messages.browse)} ${item.title}`
@@ -107,6 +108,7 @@ const ObjectBrowserNav = ({
           ) : (
             <li
               role="presentation"
+              // eslint-disable-next-line jsx-a11y/role-supports-aria-props
               aria-label={
                 item.is_folderish && mode === 'image'
                   ? `${intl.formatMessage(messages.browse)} ${item.title}`

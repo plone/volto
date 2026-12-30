@@ -1,0 +1,1 @@
+Support `webpack-dev-server` 6 in the hot dev client, which no longer uses the client helpers that it removed. @sneridagh
