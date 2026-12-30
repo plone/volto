@@ -1,5 +1,6 @@
 # requirements.txt
-linkify-it-py
+# linkify-it-py 3 breaks markdown-it-py: the object has no attribute "pretest".
+linkify-it-py<3
 myst-parser
 plone-sphinx-theme<2
 sphinx-autobuild
