@@ -1,0 +1,1 @@
+Added the setting `shadowByFile` in `volto.config.js`. With it, the file that an import leads to decides whether a shadow replaces it, and not the text of the import. Shadowing then also works for `index` and JSON files, and for installed packages that aren't add-ons. A shadow can import the original to wrap it, and Volto warns about shadows without effect. @sneridagh

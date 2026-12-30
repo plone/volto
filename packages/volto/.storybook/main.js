@@ -138,6 +138,13 @@ module.exports = {
           ...baseConfig.resolve.alias,
         },
       },
+      plugins: [
+        ...config.plugins,
+        // It applies the shadows, when `shadowByFile` is set
+        ...baseConfig.plugins.filter(
+          (plugin) => plugin.constructor.name === 'ShadowingPlugin',
+        ),
+      ],
     };
 
     // Addons have to be loaded with babel

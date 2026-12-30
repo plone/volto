@@ -33,6 +33,15 @@ const languages = require('./src/constants/Languages.cjs');
 const packageJson = require(path.join(projectRootPath, 'package.json'));
 const { registry } = AddonRegistry.init(projectRootPath);
 
+// With `shadowByFile` in `volto.config.js`, the file that an import leads to
+// decides whether a shadow replaces it, and not the text of the import.
+const { shadowByFile } = registry.voltoConfigJS;
+const shadowingPlugin = shadowByFile
+  ? new (require('@plone/registry/webpack-plugin').ShadowingPlugin)({
+      registry,
+    })
+  : null;
+
 const defaultModify = ({
   env: { target, dev },
   webpackConfig: config,
@@ -301,14 +310,22 @@ const defaultModify = ({
   );
 
   config.resolve.plugins = [
-    new RelativeResolverPlugin(registry),
+    // It makes the shadow aliases match relative imports.
+    ...(shadowingPlugin ? [] : [new RelativeResolverPlugin(registry)]),
     new RootResolverPlugin(),
   ];
+  if (shadowingPlugin) {
+    config.plugins.push(shadowingPlugin);
+  }
 
   config.resolve.alias = {
-    ...registry.getAddonCustomizationPaths(),
-    ...registry.getAddonsFromEnvVarCustomizationPaths(),
-    ...registry.getProjectCustomizationPaths(),
+    ...(shadowingPlugin
+      ? {}
+      : {
+          ...registry.getAddonCustomizationPaths(),
+          ...registry.getAddonsFromEnvVarCustomizationPaths(),
+          ...registry.getProjectCustomizationPaths(),
+        }),
     ...config.resolve.alias,
     '../../theme.config$': `${projectRootPath}/theme/theme.config`,
     'volto-themes': `${registry.voltoPath}/theme/themes`,
@@ -384,6 +401,13 @@ const defaultModify = ({
     addonsAsExternals = packagesNames.map((addon) => new RegExp(addon));
   }
 
+  // The shadows can be outside of the folders above
+  shadowingPlugin?.folders.forEach((folder) => {
+    if (include.indexOf(folder) === -1) {
+      include.push(folder);
+    }
+  });
+
   if (process.env.ADDONS) {
     addonsFromEnvVar.forEach((addon) => {
       const normalizedAddonName = addon.split(':')[0];
@@ -425,6 +449,10 @@ const defaultModify = ({
               /\.(css|scss|sass|sss|less)$/,
               // Add support for addons to include externals (ie. node_modules npm published packages)
               ...addonsAsExternals,
+              // Without this, Node.js would load the original of a shadow
+              ...(shadowingPlugin?.serverPackages ?? []).map(
+                (name) => new RegExp(`^${name.replace(/\./g, '\\.')}(\\/|$)`),
+              ),
               /^@plone\/volto/,
               /^@plone\/components/,
               /^@plone\/client/,
