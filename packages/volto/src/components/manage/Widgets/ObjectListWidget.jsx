@@ -606,7 +606,7 @@ const ObjectListWidget = (props) => {
                 {...draginfo.draggableProps}
                 key={childId}
               >
-                <Accordion key={index} fluid styled>
+                <Accordion fluid styled>
                   <Accordion.Title
                     active={activeObject === index}
                     index={index}
