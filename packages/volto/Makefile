@@ -33,6 +33,9 @@ YELLOW=`tput setaf 3`
 
 # Top-level targets
 
+# The app that runs Volto, in apps/volto
+APP = pnpm --filter @plone/volto-dev
+
 .PHONY: all
 all: help
 
@@ -45,11 +48,11 @@ help: ## This help message
 
 .PHONY: start
 start: ## Starts Volto, allowing reloading of the add-on during development
-	pnpm start
+	$(APP) start
 
 .PHONY: build
 build: ## Build a production bundle for distribution
-	pnpm i && pnpm build
+	pnpm i && $(APP) build
 
 .PHONY: test
 test: ## Run unit tests
@@ -106,7 +109,7 @@ frontend-docker-start: ## Starts a Docker-based frontend for development
 
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) start
 
 ######### Core Acceptance tests
 
@@ -126,7 +129,7 @@ ci-acceptance-backend-start: ## Start backend acceptance server in headless mode
 
 .PHONY: acceptance-frontend-prod-start
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	pnpm build && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start:prod
+	$(APP) build && RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) start:prod
 
 .PHONY: acceptance-test
 acceptance-test: ## Start the core Playwright tests in interactive mode
@@ -144,7 +147,7 @@ ci-acceptance-test-run-all: ## With a single command, start both the acceptance 
 
 .PHONY: deployment-acceptance-frontend-prod-start
 deployment-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for deployment
-	pnpm build && pnpm start:prod
+	$(APP) build && $(APP) start:prod
 
 .PHONY: deployment-acceptance-test
 deployment-acceptance-test: ## Start the core Playwright tests in interactive mode for tests in deployment
@@ -172,11 +175,11 @@ coresandbox-acceptance-backend-start: ## Start backend acceptance server for cor
 
 .PHONY: coresandbox-acceptance-frontend-prod-start
 coresandbox-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for core sandbox tests
-	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) build && $(APP) start:prod
 
 .PHONY: coresandbox-acceptance-frontend-dev-start
 coresandbox-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode for core sandbox tests
-	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	ADDONS=@plone/volto-coresandbox RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) start
 
 .PHONY: coresandbox-acceptance-test
 coresandbox-acceptance-test: ## Start Playwright in interactive mode for core sandbox tests
@@ -198,7 +201,7 @@ multilingual-acceptance-backend-start: ## Start backend acceptance server for mu
 
 .PHONY: multilingual-acceptance-frontend-prod-start
 multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for multilingual tests
-	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) build && $(APP) start:prod
 
 .PHONY: multilingual-acceptance-test
 multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests
@@ -220,7 +223,7 @@ deployment-multilingual-acceptance-backend-start: ## Start backend acceptance se
 
 .PHONY: deployment-multilingual-acceptance-frontend-prod-start
 deployment-multilingual-acceptance-frontend-prod-start: ##Start acceptance frontend in production mode for multilingual tests for deployment
-	ADDONS=@plone/volto-coresandbox:multilingualFixture pnpm build && pnpm start:prod
+	ADDONS=@plone/volto-coresandbox:multilingualFixture $(APP) build && $(APP) start:prod
 
 .PHONY: deployment-multilingual-acceptance-test
 deployment-multilingual-acceptance-test: ## Start Playwright in interactive mode for multilingual tests for deployment
@@ -242,7 +245,7 @@ working-copy-acceptance-backend-start: ## Start backend acceptance server for wo
 
 .PHONY: working-copy-acceptance-frontend-prod-start
 working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for working copy tests
-	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) build && $(APP) start:prod
 
 .PHONY: working-copy-acceptance-test
 working-copy-acceptance-test: ## Start Playwright in interactive mode for working copy tests
@@ -260,7 +263,7 @@ working-copy-ci-acceptance-test-run-all: ## With a single command, run the backe
 
 .PHONY: subpath-acceptance-frontend-prod-start
 subpath-acceptance-frontend-prod-start: ## Start the prefixed Core Acceptance Frontend Fixture
-	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) build && $(APP) start:prod
 
 .PHONY: subpath-ci-acceptance-test-run-all
 subpath-ci-acceptance-test-run-all: ## Runs prefixed Core Full Acceptance Testing in headless mode
@@ -272,7 +275,7 @@ subpath-acceptance-test: ## Start the prefixed core Playwright tests in interact
 
 .PHONY: subpath-acceptance-frontend-dev-start
 subpath-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone $(APP) start
 
 .PHONY: deployment-subpath-acceptance-web-server-start
 deployment-subpath-acceptance-web-server-start: ## Start the prefixed webserver
@@ -282,7 +285,7 @@ deployment-subpath-acceptance-web-server-start: ## Start the prefixed webserver
 
 .PHONY: subpath-multilingual-acceptance-frontend-prod-start
 subpath-multilingual-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed multilingual tests
-	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
+	ADDONS=@plone/volto-coresandbox:multilingualFixture RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo $(APP) build && $(APP) start:prod
 
 .PHONY: subpath-multilingual-acceptance-test
 subpath-multilingual-acceptance-test: ## Start Playwright in interactive mode for prefixed multilingual tests
@@ -292,7 +295,7 @@ subpath-multilingual-acceptance-test: ## Start Playwright in interactive mode fo
 
 .PHONY: subpath-working-copy-acceptance-frontend-prod-start
 subpath-working-copy-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode for prefixed working copy tests
-	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo pnpm build && pnpm start:prod
+	RAZZLE_SUBPATH_PREFIX=/foo RAZZLE_INTERNAL_API_PATH=http://localhost/foo $(APP) build && $(APP) start:prod
 
 .PHONY: subpath-working-copy-acceptance-test
 subpath-working-copy-acceptance-test: ## Start Playwright in interactive mode for prefixed working copy tests

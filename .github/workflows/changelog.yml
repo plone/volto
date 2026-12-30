@@ -32,6 +32,7 @@ jobs:
           filters: |
             volto:
               - 'packages/volto/**'
+              - 'apps/volto/**'
             scripts:
               - 'packages/scripts/**'
             voltoRazzle:

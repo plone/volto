@@ -1,0 +1,1 @@
+Developing Volto core now uses the app in `apps/volto` (`@plone/volto-dev`), which uses `@plone/volto` through the workspace, as projects do. `pnpm start` and the acceptance tests run it. @sneridagh

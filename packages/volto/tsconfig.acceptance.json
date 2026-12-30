@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "rootDir": "acceptance/tests",
+    "outDir": "acceptance/tests"
+  },
+  "include": [
+    "acceptance/tests/*.ts"
+  ],
+  "exclude": [
+    "acceptance/tests/*.test.ts",
+    "acceptance/tests/*.d.ts"
+  ]
+}

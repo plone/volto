@@ -210,6 +210,12 @@ catalogs:
     '@testing-library/react':
       specifier: ^16.3.3
       version: 16.3.3
+    '@types/react':
+      specifier: ^18.3.33
+      version: 18.3.33
+    '@types/react-dom':
+      specifier: ^18.3.7
+      version: 18.3.7
     '@vitest/ui':
       specifier: ^5.1.2
       version: 5.1.2
@@ -234,18 +240,27 @@ catalogs:
     postcss-loader:
       specifier: ^8.2.2
       version: 8.2.2
+    react:
+      specifier: 18.3.1
+      version: 18.3.1
     react-aria:
       specifier: ^3.54.0
       version: 3.54.0
     react-aria-components:
       specifier: ^1.23.0
       version: 1.23.0
+    react-dom:
+      specifier: 18.3.1
+      version: 18.3.1
     release-it:
       specifier: ^21.3.0
       version: 21.3.0
     svgo:
       specifier: ^4.1.0
       version: 4.1.0
+    typescript:
+      specifier: ^5.9.3
+      version: 5.9.3
     vite:
       specifier: ^6.4.6
       version: 6.4.6
@@ -292,6 +307,37 @@ importers:
         version: 17.7.1
       typescript:
         specifier: ^5.9.3
+        version: 5.9.3
+
+  apps/volto:
+    dependencies:
+      '@plone/registry':
+        specifier: 'catalog:'
+        version: 4.0.0-alpha.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@11.0.0)
+      '@plone/volto':
+        specifier: workspace:*
+        version: link:../../packages/volto
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@plone/razzle':
+        specifier: workspace:*
+        version: link:../../packages/volto-razzle
+      '@plone/volto-coresandbox':
+        specifier: workspace:*
+        version: link:../../packages/coresandbox
+      '@types/react':
+        specifier: 'catalog:'
+        version: 18.3.33
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 18.3.7(@types/react@18.3.33)
+      typescript:
+        specifier: 'catalog:'
         version: 5.9.3
 
   packages/coresandbox:
@@ -385,6 +431,15 @@ importers:
 
   packages/volto:
     dependencies:
+      '@babel/core':
+        specifier: ^7.29.21
+        version: 7.29.21(supports-color@8.1.1)
+      '@babel/plugin-proposal-export-default-from':
+        specifier: ^7.29.17
+        version: 7.29.17(@babel/core@7.29.21(supports-color@8.1.1))
+      '@babel/plugin-proposal-throw-expressions':
+        specifier: ^7.29.17
+        version: 7.29.17(@babel/core@7.29.21(supports-color@8.1.1))
       '@babel/runtime':
         specifier: ^7.29.20
         version: 7.29.20
@@ -400,12 +455,24 @@ importers:
       '@dnd-kit/utilities':
         specifier: 3.2.2
         version: 3.2.2(react@18.3.1)
+      '@fiverr/afterbuild-webpack-plugin':
+        specifier: ^1.0.0
+        version: 1.0.0
+      '@loadable/babel-plugin':
+        specifier: 5.16.1
+        version: 5.16.1(@babel/core@7.29.21(supports-color@8.1.1))
       '@loadable/component':
         specifier: 5.16.7
         version: 5.16.7(react@18.3.1)
       '@loadable/server':
         specifier: 5.16.7
         version: 5.16.7(@loadable/component@5.16.7(react@18.3.1))(react@18.3.1)
+      '@loadable/webpack-plugin':
+        specifier: 5.15.2
+        version: 5.15.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
+      '@plone/babel-preset-razzle':
+        specifier: workspace:^
+        version: link:../volto-babel-preset-razzle
       '@plone/components':
         specifier: 'catalog:'
         version: 5.0.0-alpha.11(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
@@ -415,24 +482,51 @@ importers:
       '@plone/quanta':
         specifier: 'catalog:'
         version: 1.0.0-alpha.12(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+      '@plone/razzle':
+        specifier: workspace:*
+        version: link:../volto-razzle
+      '@plone/razzle-dev-utils':
+        specifier: workspace:*
+        version: link:../volto-razzle-dev-utils
       '@plone/registry':
         specifier: 'catalog:'
         version: 4.0.0-alpha.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       '@plone/scripts':
         specifier: workspace:*
         version: link:../scripts
+      '@plone/types':
+        specifier: 'catalog:'
+        version: 3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@plone/volto-slate':
         specifier: workspace:*
         version: link:../volto-slate
       '@redux-devtools/extension':
         specifier: ^4.0.1
         version: 4.0.1(redux@4.2.1)
+      autoprefixer:
+        specifier: 10.7.1
+        version: 10.7.1(postcss@8.5.35)
+      babel-loader:
+        specifier: 10.1.1
+        version: 10.1.1(@babel/core@7.29.21(supports-color@8.1.1))(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
+      babel-plugin-lodash:
+        specifier: 3.3.4
+        version: 3.3.4(supports-color@8.1.1)
+      babel-plugin-react-intl:
+        specifier: 5.1.18
+        version: 5.1.18(supports-color@8.1.1)
+      circular-dependency-plugin:
+        specifier: 5.2.2
+        version: 5.2.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       classnames:
         specifier: 2.5.1
         version: 2.5.1
       connected-react-router:
         specifier: 6.9.3
         version: 6.9.3(history@4.10.1)(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react-router@5.3.4(react@18.3.1))(react@18.3.1)(redux@4.2.1)
+      css-loader:
+        specifier: 7.1.5
+        version: 7.1.5(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       debug:
         specifier: 4.4.3
         version: 4.4.3(supports-color@8.1.1)
@@ -463,6 +557,9 @@ importers:
       hoist-non-react-statics:
         specifier: 3.3.2
         version: 3.3.2
+      html-webpack-plugin:
+        specifier: 5.6.8
+        version: 5.6.8(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       http-proxy-middleware:
         specifier: 2.0.12
         version: 2.0.12(debug@4.4.3(supports-color@8.1.1))
@@ -481,6 +578,12 @@ importers:
       jwt-decode:
         specifier: 4.0.0
         version: 4.0.0
+      less:
+        specifier: 3.13.1
+        version: 3.13.1
+      less-loader:
+        specifier: 13.1.3
+        version: 13.1.3(less@3.13.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       locale:
         specifier: 0.1.0
         version: 0.1.0
@@ -490,12 +593,33 @@ importers:
       lodash-move:
         specifier: 1.1.1
         version: 1.1.1
+      lodash-webpack-plugin:
+        specifier: 0.11.6
+        version: 0.11.6(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
+      mini-css-extract-plugin:
+        specifier: 2.10.2
+        version: 2.10.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       moment:
         specifier: 2.31.0
         version: 2.31.0
+      moment-locales-webpack-plugin:
+        specifier: 1.2.0
+        version: 1.2.0(moment@2.31.0)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       object-assign:
         specifier: 4.1.1
         version: 4.1.1
+      postcss:
+        specifier: 'catalog:'
+        version: 8.5.35
+      postcss-flexbugs-fixes:
+        specifier: 5.0.2
+        version: 5.0.2(postcss@8.5.35)
+      postcss-load-config:
+        specifier: 'catalog:'
+        version: 6.0.1(jiti@2.7.0)(postcss@8.5.35)(yaml@2.9.1)
+      postcss-loader:
+        specifier: 'catalog:'
+        version: 8.2.2(postcss@8.5.35)(typescript@5.9.3)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       prepend-http:
         specifier: ^4.0.0
         version: 4.0.0
@@ -568,6 +692,9 @@ importers:
       react-intl-redux:
         specifier: 2.4.1
         version: 2.4.1(@babel/runtime@7.29.20)(prop-types@15.8.1)(react-intl@7.1.14(react@18.3.1)(typescript@5.9.3))(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)
+      react-is:
+        specifier: ^18.3.1
+        version: 18.3.1
       react-popper:
         specifier: ^2.3.0
         version: 2.3.0(@popperjs/core@2.11.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -622,9 +749,18 @@ importers:
       redux-thunk:
         specifier: 2.4.2
         version: 2.4.2(redux@4.2.1)
+      resolve-url-loader:
+        specifier: ^5.0.0
+        version: 5.0.0
       rrule:
         specifier: 2.8.1
         version: 2.8.1
+      sass:
+        specifier: 1.109.0
+        version: 1.109.0
+      sass-loader:
+        specifier: ^17.2.0
+        version: 17.2.0(sass@1.109.0)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       semantic-ui-less:
         specifier: 2.5.0
         version: 2.5.0
@@ -643,9 +779,24 @@ importers:
       slate-react:
         specifier: 0.117.4
         version: 0.117.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(slate-dom@0.118.1(slate@0.118.1))(slate@0.118.1)
+      style-loader:
+        specifier: 4.0.0
+        version: 4.0.0(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       superagent:
         specifier: 10.4.2
         version: 10.4.2(supports-color@8.1.1)
+      svg-loader:
+        specifier: 0.0.2
+        version: 0.0.2
+      svgo:
+        specifier: 'catalog:'
+        version: 4.1.0
+      svgo-loader:
+        specifier: 5.0.0
+        version: 5.0.0
+      terser-webpack-plugin:
+        specifier: 5.6.1
+        version: 5.6.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       tlds:
         specifier: 1.261.0
         version: 1.261.0
@@ -667,52 +818,31 @@ importers:
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
+      webpack:
+        specifier: 'catalog:'
+        version: 5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0)
+      webpack-bundle-analyzer:
+        specifier: 5.4.3
+        version: 5.4.3
+      webpack-dev-server:
+        specifier: 'catalog:'
+        version: 6.4.1(supports-color@8.1.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
+      webpack-node-externals:
+        specifier: 3.0.0
+        version: 3.0.0
     devDependencies:
       '@axe-core/playwright':
         specifier: 'catalog:'
         version: 4.14.1(playwright-core@1.66.1)
-      '@babel/core':
-        specifier: ^7.29.21
-        version: 7.29.21(supports-color@8.1.1)
-      '@babel/plugin-proposal-export-default-from':
-        specifier: ^7.29.17
-        version: 7.29.17(@babel/core@7.29.21(supports-color@8.1.1))
-      '@babel/plugin-proposal-throw-expressions':
-        specifier: ^7.29.17
-        version: 7.29.17(@babel/core@7.29.21(supports-color@8.1.1))
       '@babel/types':
         specifier: 7.29.20
         version: 7.29.20
-      '@fiverr/afterbuild-webpack-plugin':
-        specifier: ^1.0.0
-        version: 1.0.0
       '@formatjs/intl':
         specifier: 3.1.8
         version: 3.1.8(typescript@5.9.3)
-      '@loadable/babel-plugin':
-        specifier: 5.16.1
-        version: 5.16.1(@babel/core@7.29.21(supports-color@8.1.1))
-      '@loadable/webpack-plugin':
-        specifier: 5.15.2
-        version: 5.15.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.1
-      '@plone/babel-preset-razzle':
-        specifier: workspace:^
-        version: link:../volto-babel-preset-razzle
-      '@plone/razzle':
-        specifier: workspace:*
-        version: link:../volto-razzle
-      '@plone/razzle-dev-utils':
-        specifier: workspace:*
-        version: link:../volto-razzle-dev-utils
-      '@plone/types':
-        specifier: 'catalog:'
-        version: 3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@plone/volto-coresandbox':
-        specifier: workspace:*
-        version: link:../coresandbox
       '@sinonjs/fake-timers':
         specifier: ^6.0.1
         version: 6.0.1
@@ -776,39 +906,18 @@ importers:
       '@vitest/ui':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
-      autoprefixer:
-        specifier: 10.7.1
-        version: 10.7.1(postcss@8.5.35)
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
-      babel-loader:
-        specifier: 10.1.1
-        version: 10.1.1(@babel/core@7.29.21(supports-color@8.1.1))(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       babel-plugin-add-module-exports:
         specifier: 0.2.1
         version: 0.2.1
-      babel-plugin-lodash:
-        specifier: 3.3.4
-        version: 3.3.4(supports-color@8.1.1)
-      babel-plugin-react-intl:
-        specifier: 5.1.18
-        version: 5.1.18(supports-color@8.1.1)
-      circular-dependency-plugin:
-        specifier: 5.2.2
-        version: 5.2.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
-      css-loader:
-        specifier: 7.1.5
-        version: 7.1.5(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       deep-freeze:
         specifier: 0.0.1
         version: 0.0.1
       esbuild:
         specifier: 'catalog:'
         version: 0.25.12
-      html-webpack-plugin:
-        specifier: 5.6.8
-        version: 5.6.8(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       identity-obj-proxy:
         specifier: 3.0.0
         version: 3.0.0
@@ -821,48 +930,18 @@ importers:
       jsonwebtoken:
         specifier: 9.0.3
         version: 9.0.3
-      less:
-        specifier: 3.13.1
-        version: 3.13.1
-      less-loader:
-        specifier: 13.1.3
-        version: 13.1.3(less@3.13.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
-      lodash-webpack-plugin:
-        specifier: 0.11.6
-        version: 0.11.6(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
-      mini-css-extract-plugin:
-        specifier: 2.10.2
-        version: 2.10.2(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
-      moment-locales-webpack-plugin:
-        specifier: 1.2.0
-        version: 1.2.0(moment@2.31.0)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       oxlint:
         specifier: ^1.98.0
         version: 1.98.0
-      postcss:
-        specifier: 'catalog:'
-        version: 8.5.35
-      postcss-flexbugs-fixes:
-        specifier: 5.0.2
-        version: 5.0.2(postcss@8.5.35)
       postcss-less:
         specifier: 9.0.0
         version: 9.0.0(postcss@8.5.35)
-      postcss-load-config:
-        specifier: 'catalog:'
-        version: 6.0.1(jiti@2.7.0)(postcss@8.5.35)(yaml@2.9.1)
-      postcss-loader:
-        specifier: 'catalog:'
-        version: 8.2.2(postcss@8.5.35)(typescript@5.9.3)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       postcss-scss:
         specifier: 4.0.9
         version: 4.0.9(postcss@8.5.35)
       react-error-overlay:
         specifier: 6.0.9
         version: 6.0.9
-      react-is:
-        specifier: ^18.3.1
-        version: 18.3.1
       react-test-renderer:
         specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
@@ -872,15 +951,6 @@ importers:
       release-it:
         specifier: 'catalog:'
         version: 21.3.0(@types/node@24.19.5)(supports-color@8.1.1)
-      resolve-url-loader:
-        specifier: ^5.0.0
-        version: 5.0.0
-      sass:
-        specifier: 1.109.0
-        version: 1.109.0
-      sass-loader:
-        specifier: ^17.2.0
-        version: 17.2.0(sass@1.109.0)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       semver:
         specifier: ^7.8.6
         version: 7.8.6
@@ -890,9 +960,6 @@ importers:
       storybook:
         specifier: ^11.0.7
         version: 11.0.7(@types/react@18.3.33)(prettier@3.10.3)(react@18.3.1)
-      style-loader:
-        specifier: 4.0.0
-        version: 4.0.0(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       stylelint:
         specifier: ^16.26.1
         version: 16.26.1(supports-color@8.1.1)(typescript@5.9.3)
@@ -902,18 +969,6 @@ importers:
       stylelint-prettier:
         specifier: 5.1.0
         version: 5.1.0(prettier@3.10.3)(stylelint@16.26.1(supports-color@8.1.1)(typescript@5.9.3))
-      svg-loader:
-        specifier: 0.0.2
-        version: 0.0.2
-      svgo:
-        specifier: 'catalog:'
-        version: 4.1.0
-      svgo-loader:
-        specifier: 5.0.0
-        version: 5.0.0
-      terser-webpack-plugin:
-        specifier: 5.6.1
-        version: 5.6.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
       ts-loader:
         specifier: 10.0.0
         version: 10.0.0(loader-utils@3.3.1)(typescript@5.9.3)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
@@ -932,18 +987,6 @@ importers:
       wait-on:
         specifier: 'catalog:'
         version: 9.5.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
-      webpack:
-        specifier: 'catalog:'
-        version: 5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0)
-      webpack-bundle-analyzer:
-        specifier: 5.4.3
-        version: 5.4.3
-      webpack-dev-server:
-        specifier: 'catalog:'
-        version: 6.4.1(supports-color@8.1.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
-      webpack-node-externals:
-        specifier: 3.0.0
-        version: 3.0.0
 
   packages/volto-babel-preset-razzle:
     dependencies:
@@ -1083,9 +1126,6 @@ importers:
       react-refresh:
         specifier: 0.14.2
         version: 0.14.2
-      release-it:
-        specifier: 'catalog:'
-        version: 21.3.0(@types/node@24.19.5)(supports-color@8.1.1)
       resolve:
         specifier: ^1.22.14
         version: 1.22.14
@@ -1132,6 +1172,9 @@ importers:
       jsdom:
         specifier: 'catalog:'
         version: 28.1.0(@noble/hashes@1.8.2)(supports-color@8.1.1)
+      release-it:
+        specifier: 'catalog:'
+        version: 21.3.0(@types/node@24.19.5)(supports-color@8.1.1)
       svgo:
         specifier: 'catalog:'
         version: 4.1.0
@@ -1168,9 +1211,6 @@ importers:
       recursive-readdir:
         specifier: ^2.2.3
         version: 2.2.3
-      release-it:
-        specifier: 'catalog:'
-        version: 21.3.0(@types/node@24.19.5)(supports-color@8.1.1)
       resolve:
         specifier: ^1.22.14
         version: 1.22.14
@@ -1181,6 +1221,9 @@ importers:
         specifier: 'catalog:'
         version: 6.4.1(supports-color@8.1.1)(webpack@5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0))
     devDependencies:
+      release-it:
+        specifier: 'catalog:'
+        version: 21.3.0(@types/node@24.19.5)(supports-color@8.1.1)
       webpack:
         specifier: 'catalog:'
         version: 5.114.1(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.12)(html-minifier-terser@6.1.0)(postcss@8.5.35)(svgo@4.1.0)

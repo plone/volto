@@ -10,10 +10,10 @@ module.exports = {
       test: /icons\/.*\.svg$/,
       use: [
         {
-          loader: 'svg-loader',
+          loader: require.resolve('svg-loader'),
         },
         {
-          loader: 'svgo-loader',
+          loader: require.resolve('svgo-loader'),
           options: {
             plugins: [
               {

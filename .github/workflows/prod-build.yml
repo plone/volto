@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          pnpm --filter @plone/volto start:prod > /tmp/volto-prod.log 2>&1 &
+          pnpm --filter @plone/volto-dev start:prod > /tmp/volto-prod.log 2>&1 &
           VOLTO_PID=$!
 
           cleanup() {
@@ -82,8 +82,8 @@ jobs:
           trap cleanup EXIT
 
           ASSET_PATH="$(
-            find packages/volto/build/public/static/js -name 'runtime~client*.js' \
-              | sed 's#^packages/volto/build/public/static/js/##' \
+            find apps/volto/build/public/static/js -name 'runtime~client*.js' \
+              | sed 's#^apps/volto/build/public/static/js/##' \
               | head -n 1
           )"
           if [ -z "$ASSET_PATH" ]; then

@@ -1,6 +1,8 @@
 packages:
   # all packages in direct subdirs of packages/
   - 'packages/*'
+  # The app that develops Volto
+  - 'apps/volto'
   # exclude packages that are inside test directories
   - '!**/test/**'
   - '!packages/volto-guillotina'

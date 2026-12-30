@@ -1,0 +1,7 @@
+{
+  "extends": "@plone/volto/tsconfig.base.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "allowJs": false
+  }
+}

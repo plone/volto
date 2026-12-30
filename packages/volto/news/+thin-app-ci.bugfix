@@ -1,0 +1,1 @@
+With `CI=true`, the build of an app that does not check out Volto no longer fails on webpack warnings about the server bundle. @sneridagh

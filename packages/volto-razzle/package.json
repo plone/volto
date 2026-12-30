@@ -48,7 +48,6 @@
     "razzle-start-server-webpack-plugin": "4.2.18",
     "react-dev-utils": "^12.0.1",
     "react-refresh": "0.14.2",
-    "release-it": "catalog:",
     "resolve": "^1.22.14",
     "sade": "^1.8.1",
     "source-map-support": "^0.5.21",
@@ -64,6 +63,7 @@
   },
   "devDependencies": {
     "jsdom": "catalog:",
+    "release-it": "catalog:",
     "svgo": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
@@ -94,5 +94,8 @@
     "release-major-alpha": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it major --preRelease=alpha",
     "release-alpha": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it --preRelease=alpha",
     "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
