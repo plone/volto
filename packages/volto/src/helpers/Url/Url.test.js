@@ -20,6 +20,7 @@ import {
   normalizeTelephone,
   flattenScales,
   addSubpathPrefix,
+  resolveResourceUrl,
   stripSubpathPrefix,
 } from './Url';
 
@@ -555,6 +556,162 @@ describe('Url', () => {
     beforeEach(() => {
       settings.subpathPrefix = '/site';
     });
+    describe('resolveResourceUrl', () => {
+      it('adds subpath prefix to root-relative resource URLs (#8551)', () => {
+        expect(resolveResourceUrl('/content/image/@@images/image/large')).toBe(
+          '/site/content/image/@@images/image/large',
+        );
+      });
+
+      it('leaves protocol-relative resource URLs unchanged (#8551)', () => {
+        const url = '//cdn.example.org/image.jpg';
+
+        expect(resolveResourceUrl(url)).toBe(url);
+      });
+
+      it('adds subpath only at a prefix boundary (#8551)', () => {
+        expect(resolveResourceUrl('/site-other/content')).toBe(
+          '/site/site-other/content',
+        );
+      });
+
+      it('preserves relative resource paths (#8551)', () => {
+        expect(resolveResourceUrl('./image.jpg')).toBe('./image.jpg');
+      });
+
+      it('normalizes absolute API resource URLs (#8551)', () => {
+        const savedApiPath = settings.apiPath;
+        settings.apiPath = 'https://cms.example.org';
+
+        expect(
+          resolveResourceUrl(
+            'https://cms.example.org/content/image/@@images/image/large',
+          ),
+        ).toBe('/site/content/image/@@images/image/large');
+
+        settings.apiPath = savedApiPath;
+      });
+
+      it('normalizes absolute public-site resource URLs (#8551)', () => {
+        const savedPublicURL = settings.publicURL;
+        settings.publicURL = 'https://www.example.org';
+
+        expect(
+          resolveResourceUrl(
+            'https://www.example.org/content/image/@@images/image/large',
+          ),
+        ).toBe('/site/content/image/@@images/image/large');
+
+        settings.publicURL = savedPublicURL;
+      });
+
+      it('does not duplicate subpath in URLs with query and fragment (#8551)', () => {
+        const url = '/site/content/image.jpg?download=1#preview';
+
+        expect(resolveResourceUrl(url)).toBe(url);
+      });
+
+      it('preserves standalone fragments (#8551)', () => {
+        expect(resolveResourceUrl('#preview')).toBe('#preview');
+      });
+
+      it('does not modify resource URLs without a subpath deployment (#8551)', () => {
+        settings.subpathPrefix = '';
+
+        expect(resolveResourceUrl('/content/image.jpg')).toBe(
+          '/content/image.jpg',
+        );
+      });
+
+      it('does not prefix configured external routes (#8551)', () => {
+        settings.subpathPrefix = '/site';
+        const savedExternalRoutes = settings.externalRoutes;
+        settings.externalRoutes = ['/external'];
+
+        expect(resolveResourceUrl('/external/image.jpg')).toBe(
+          '/external/image.jpg',
+        );
+
+        settings.externalRoutes = savedExternalRoutes;
+      });
+
+      it('matches exact external routes without the query or fragment (#8551)', () => {
+        const savedExternalRoutes = settings.externalRoutes;
+        const resource = '/external/image.jpg?download=1#preview';
+        settings.externalRoutes = [
+          { match: { path: '/external/image.jpg', exact: true } },
+        ];
+
+        try {
+          expect(resolveResourceUrl(resource)).toBe(resource);
+          expect(
+            resolveResourceUrl('/external/other.jpg?download=1#preview'),
+          ).toBe('/site/external/other.jpg?download=1#preview');
+        } finally {
+          settings.externalRoutes = savedExternalRoutes;
+        }
+      });
+
+      it('does not flatten URLs that only share an api domain prefix (#8551)', () => {
+        settings.subpathPrefix = '/site';
+        const savedApiPath = settings.apiPath;
+        settings.apiPath = 'https://cms.example.org';
+
+        expect(
+          resolveResourceUrl('https://cms.example.org.cdn/image.jpg'),
+        ).toBe('https://cms.example.org.cdn/image.jpg');
+
+        settings.apiPath = savedApiPath;
+      });
+
+      it('leaves absolute external resource URLs unchanged (#8551)', () => {
+        const url = 'https://cdn.example.org/image.jpg';
+
+        expect(resolveResourceUrl(url)).toBe(url);
+      });
+
+      it('does not fail for missing resource URLs (#8551)', () => {
+        expect(resolveResourceUrl(undefined)).toBeUndefined();
+      });
+
+      it('normalizes absolute internal API resource URLs (#8551)', () => {
+        const savedInternalApiPath = settings.internalApiPath;
+        settings.internalApiPath = 'http://plone:8080/Plone';
+
+        expect(
+          resolveResourceUrl(
+            'http://plone:8080/Plone/content/image/@@images/image/large',
+          ),
+        ).toBe('/site/content/image/@@images/image/large');
+
+        settings.internalApiPath = savedInternalApiPath;
+      });
+
+      it('does not duplicate subpath when URL equals the prefix (#8551)', () => {
+        expect(resolveResourceUrl('/site')).toBe('/site');
+      });
+
+      it('does not duplicate subpath on a prefixed root path (#8551)', () => {
+        expect(resolveResourceUrl('/site/')).toBe('/site/');
+      });
+
+      it('does not fail for empty resource URLs (#8551)', () => {
+        expect(resolveResourceUrl('')).toBe('');
+      });
+
+      it('does not duplicate subpath in URL query at the prefix (#8551)', () => {
+        const url = '/site?download=1';
+
+        expect(resolveResourceUrl(url)).toBe(url);
+      });
+
+      it('does not duplicate subpath in URL fragment at the prefix (#8551)', () => {
+        const url = '/site#preview';
+
+        expect(resolveResourceUrl(url)).toBe(url);
+      });
+    });
+
     describe('addSubpathPrefix', () => {
       it('adds subpath prefix to internal URLs', () => {
         expect(addSubpathPrefix('/some-page')).toBe('/site/some-page');

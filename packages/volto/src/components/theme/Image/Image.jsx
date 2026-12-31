@@ -2,16 +2,15 @@ import PropTypes from 'prop-types';
 import cx from 'classnames';
 import { useSelector } from 'react-redux';
 import {
-  flattenToAppURL,
   flattenScales,
-  addSubpathPrefix,
+  resolveResourceUrl,
 } from '@plone/volto/helpers/Url/Url';
 
 /**
  * Image component
  * @param {object} item - Context item that has the image field (can also be a catalog brain or summary)
  * @param {string} imageField - Key of the image field inside the item, or inside the image_scales object of the item if it is a catalog brain or summary
- * @param {string} src - URL of the image to be used if the item field is not available
+ * @param {string} src - Image URL used when no item is provided. Absolute URLs keep their origin.
  * @param {string} alt - Alternative text for the image
  * @param {boolean} loading - (default: eager) set to `lazy` to lazy load the image
  * @param {boolean} responsive - (default: false) set to `true` to add the `responsive` class to the image
@@ -40,7 +39,7 @@ export default function Image({
   attrs.className = cx(className, { responsive }) || undefined;
 
   if (!item && src) {
-    attrs.src = addSubpathPrefix(src);
+    attrs.src = src.startsWith('/') ? resolveResourceUrl(src) : src;
   } else {
     const isFromRealObject = !item.image_scales;
     const imageFieldWithDefault = imageField || item.image_field || 'image';
@@ -56,9 +55,7 @@ export default function Image({
 
     const isSvg = image['content-type'] === 'image/svg+xml';
     // In case `base_path` is present (`preview_image_link`) use it as base path
-    const basePath = addSubpathPrefix(
-      flattenToAppURL(image.base_path || item['@id']),
-    );
+    const basePath = resolveResourceUrl(image.base_path || item['@id']);
     attrs.src = `${basePath}/${image.download}`;
 
     attrs.width = image.width;

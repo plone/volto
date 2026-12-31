@@ -4,9 +4,8 @@ import { FormattedMessage } from 'react-intl';
 import { Embed, Message } from 'semantic-ui-react';
 import cx from 'classnames';
 import {
-  addSubpathPrefix,
   isInternalURL,
-  flattenToAppURL,
+  resolveResourceUrl,
 } from '@plone/volto/helpers/Url/Url';
 import VideoEmbed from '@plone/volto/components/theme/VideoEmbed/VideoEmbed';
 import config from '@plone/volto/registry';
@@ -91,7 +90,7 @@ const getVideoIDAndPlaceholder = (url, peertubeInstances) => {
 const Body = ({ data, isEditMode }) => {
   let placeholder = data.preview_image
     ? isInternalURL(data.preview_image)
-      ? `${flattenToAppURL(data.preview_image)}/@@images/image`
+      ? resolveResourceUrl(`${data.preview_image}/@@images/image`)
       : data.preview_image
     : null;
   const peertubeInstances =
@@ -149,8 +148,8 @@ const Body = ({ data, isEditMode }) => {
                   src={
                     isInternalURL(data.url)
                       ? data.url.includes('@@download')
-                        ? addSubpathPrefix(flattenToAppURL(data.url))
-                        : `${addSubpathPrefix(flattenToAppURL(data.url))}/@@download/file`
+                        ? resolveResourceUrl(data.url)
+                        : `${resolveResourceUrl(data.url)}/@@download/file`
                       : data.url
                   }
                   controls

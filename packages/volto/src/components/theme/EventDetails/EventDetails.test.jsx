@@ -17,6 +17,34 @@ const store = mockStore({
 
 const { settings } = config;
 
+test('prefixes the calendar download URL on a subpath', () => {
+  const { subpathPrefix } = settings;
+  settings.subpathPrefix = '/site';
+
+  try {
+    const component = renderer.create(
+      <Provider store={store}>
+        <EventDetails
+          content={{
+            '@id': `${settings.apiPath}/my-event`,
+            title: 'My event',
+            attendees: [],
+            end: '2019-06-23T16:20:00+00:00',
+            start: '2019-06-23T15:20:00+00:00',
+            subjects: [],
+          }}
+        />
+      </Provider>,
+    );
+
+    expect(
+      component.root.findByProps({ className: 'ics-download' }).props.href,
+    ).toBe('/site/my-event/ics_view');
+  } finally {
+    settings.subpathPrefix = subpathPrefix;
+  }
+});
+
 test('renders event details component with all props', () => {
   const component = renderer.create(
     <Provider store={store}>

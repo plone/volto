@@ -13,6 +13,17 @@ import prependHttp from 'prepend-http';
 import config from '@plone/volto/registry';
 import { matchPath } from 'react-router';
 
+function hasUrlPrefix(url, prefix) {
+  return (
+    typeof url === 'string' &&
+    prefix &&
+    (url === prefix ||
+      url.startsWith(`${prefix}/`) ||
+      url.startsWith(`${prefix}?`) ||
+      url.startsWith(`${prefix}#`))
+  );
+}
+
 /**
  * Get base url.
  * @function getBaseUrl
@@ -99,13 +110,18 @@ export function getView(url) {
  */
 export function flattenToAppURL(url) {
   const { settings } = config;
-  return (
-    url &&
-    url
-      .replace(settings.internalApiPath, '')
-      .replace(settings.apiPath, '')
-      .replace(settings.publicURL, '')
-  );
+  if (!url) return url;
+
+  const removeConfiguredBase = (value, base) => {
+    if (hasUrlPrefix(value, base)) {
+      return value.slice(base.length);
+    }
+    return value;
+  };
+
+  let flattenedUrl = removeConfiguredBase(url, settings.internalApiPath);
+  flattenedUrl = removeConfiguredBase(flattenedUrl, settings.apiPath);
+  return removeConfiguredBase(flattenedUrl, settings.publicURL);
 }
 /**
  * Given a URL it remove the querystring from the URL.
@@ -233,30 +249,23 @@ export function expandToBackendURL(path) {
 export function isInternalURL(url) {
   const { settings } = config;
 
-  const isMatch = (config.settings.externalRoutes ?? []).find((route) => {
-    if (typeof route === 'object') {
-      return matchPath(flattenToAppURL(url), route.match);
-    }
-    return matchPath(flattenToAppURL(url), route);
-  });
-
-  const isExcluded = isMatch && Object.keys(isMatch)?.length > 0;
-
   const internalURL =
     url &&
-    (url.indexOf(settings.publicURL) !== -1 ||
-      (settings.internalApiPath &&
-        url.indexOf(settings.internalApiPath) !== -1) ||
-      url.indexOf(settings.apiPath) !== -1 ||
+    !url.startsWith('//') &&
+    (hasUrlPrefix(url, settings.publicURL) ||
+      hasUrlPrefix(url, settings.internalApiPath) ||
+      hasUrlPrefix(url, settings.apiPath) ||
       url.charAt(0) === '/' ||
       url.charAt(0) === '.' ||
       url.startsWith('#'));
 
-  if (internalURL && isExcluded) {
-    return false;
-  }
+  if (!internalURL) return internalURL;
 
-  return internalURL;
+  const appUrl = flattenToAppURL(url);
+  const pathname = appUrl.split(/[?#]/, 1)[0] || appUrl;
+  return !(settings.externalRoutes ?? []).some((route) =>
+    matchPath(pathname, typeof route === 'object' ? route.match : route),
+  );
 }
 
 /**
@@ -276,10 +285,13 @@ export function isUrl(url) {
  * @returns {string} prefixed subpath pathname
  */
 export function addSubpathPrefix(src) {
+  if (typeof src !== 'string') return src;
+
   let url = src;
   const { subpathPrefix } = config.settings;
-  if (isInternalURL(src) && subpathPrefix && !src.startsWith(subpathPrefix)) {
-    url = subpathPrefix + src; //add subpathPrefix to src if it's an internal url and not a static resource.
+  const alreadyHasSubpathPrefix = hasUrlPrefix(src, subpathPrefix);
+  if (isInternalURL(src) && subpathPrefix && !alreadyHasSubpathPrefix) {
+    url = subpathPrefix + src;
   }
   return url;
 }
@@ -297,6 +309,26 @@ export function stripSubpathPrefix(src) {
     url = src.slice(subpathPrefix.length);
   }
   return url;
+}
+
+/**
+ * Resolve a resource URL for direct browser use, outside the router.
+ * Convert configured API and public URLs to application paths and add the
+ * configured subpath when it is not already present. Preserve queries and
+ * fragments, and do not add the subpath to configured external routes.
+ *
+ * @method resolveResourceUrl
+ * @param {string} url Resource URL.
+ * @returns {string} Resolved URL, or the original external or relative URL.
+ */
+export function resolveResourceUrl(url) {
+  if (
+    typeof url === 'string' &&
+    (url.startsWith('./') || url.startsWith('../') || url.startsWith('#'))
+  ) {
+    return url;
+  }
+  return addSubpathPrefix(flattenToAppURL(url));
 }
 
 /**
@@ -407,28 +439,30 @@ export const URLUtils = {
 /**
  * Given an image info object, it does flatten all the scales information to
  * match the ones stored in the catalog
- * 'http://localhost:3000/{path}/@@images/{scalefile}' -> '@images/{scalefile}'
+ * 'http://localhost:3000/{path}/@@images/{scalefile}' -> '@@images/{scalefile}'
  * @function flattenScales
  * @param {string} path path of the content object
  * @param {object} image image information object
  * @returns {object} New object with the flattened scale URLs
  */
 export function flattenScales(path, image) {
-  function removeObjectIdFromURL(basePath, scale) {
-    return scale.replace(`${basePath}/`, '');
-  }
   if (!image) return;
 
-  const basePath = image.base_path || path;
+  const basePath = `${flattenToAppURL(image.base_path || path)}/`;
+  const flattenDownload = (download) => {
+    const url = flattenToAppURL(download);
+    return url.startsWith(basePath) ? url.slice(basePath.length) : url;
+  };
+
   const imageInfo = {
     ...image,
     scales: image.scales || {},
-    download: flattenToAppURL(removeObjectIdFromURL(basePath, image.download)),
+    download: flattenDownload(image.download),
   };
 
   Object.keys(imageInfo.scales).forEach((key) => {
-    imageInfo.scales[key].download = flattenToAppURL(
-      removeObjectIdFromURL(basePath, image.scales[key].download),
+    imageInfo.scales[key].download = flattenDownload(
+      image.scales[key].download,
     );
   });
 

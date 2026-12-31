@@ -2,6 +2,7 @@ import React from 'react';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-intl-redux';
 import { render, screen } from '@testing-library/react';
+import config from '@plone/volto/registry';
 
 import Image from './Image';
 
@@ -146,6 +147,51 @@ describe('Image', () => {
     );
   });
 
+  it('renders uploaded image scales under the configured subpath', () => {
+    const { settings } = config;
+    const { publicURL, subpathPrefix } = settings;
+    settings.publicURL = 'http://localhost/foo';
+    settings.subpathPrefix = '/foo';
+    const path = '/my-page/image.png';
+    const scalesPath = `${settings.publicURL}${path}/@@images`;
+
+    try {
+      renderImage({
+        item: {
+          '@id': path,
+          image_scales: {
+            image: [
+              {
+                download: `${scalesPath}/image-original.png`,
+                width: 800,
+                height: 600,
+                scales: {
+                  preview: {
+                    download: `${scalesPath}/image-preview.png`,
+                    width: 400,
+                  },
+                },
+              },
+            ],
+          },
+        },
+        alt: 'uploaded image',
+      });
+
+      const image = screen.getByAltText('uploaded image');
+      expect(image).toHaveAttribute(
+        'src',
+        '/foo/my-page/image.png/@@images/image-original.png',
+      );
+      expect(image).toHaveAttribute(
+        'srcset',
+        '/foo/my-page/image.png/@@images/image-preview.png 400w, /foo/my-page/image.png/@@images/image-original.png 800w',
+      );
+    } finally {
+      Object.assign(settings, { publicURL, subpathPrefix });
+    }
+  });
+
   it('renders an image component from a catalog brain using `preview_image_link`', () => {
     renderImage({
       item: previewImageLink,
@@ -245,18 +291,16 @@ describe('Image', () => {
     expect(img).toHaveClass('responsive');
   });
 
-  it('renders an image component from a string src', () => {
+  it('preserves the origin of an explicit absolute src', () => {
+    const src = 'http://localhost:3000/image/@@images/image/image.png';
     renderImage({
-      src: 'http://localhost:3000/image/@@images/image/image.png',
+      src,
       alt: 'alt text',
     });
 
     const img = screen.getByAltText('alt text');
 
-    expect(img).toHaveAttribute(
-      'src',
-      'http://localhost:3000/image/@@images/image/image.png',
-    );
+    expect(img).toHaveAttribute('src', src);
     expect(img).toHaveAttribute('fetchpriority', 'high');
   });
 

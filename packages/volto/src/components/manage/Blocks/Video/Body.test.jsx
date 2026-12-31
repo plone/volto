@@ -31,6 +31,32 @@ config.blocks.blocksConfig = {
 
 const mockStore = configureStore();
 
+test('prefixes an internal poster URL for a video on a subpath', () => {
+  const { settings } = config;
+  const { subpathPrefix } = settings;
+  settings.subpathPrefix = '/site';
+
+  try {
+    const store = mockStore({ intl: { locale: 'en', messages: {} } });
+    const component = renderer.create(
+      <Provider store={store}>
+        <Body
+          data={{
+            url: '/video.mp4',
+            preview_image: `${settings.apiPath}/poster`,
+          }}
+        />
+      </Provider>,
+    );
+
+    expect(component.root.findByType('video').props.poster).toBe(
+      '/site/poster/@@images/image',
+    );
+  } finally {
+    settings.subpathPrefix = subpathPrefix;
+  }
+});
+
 test('renders a youtube video component with "list" in its url', () => {
   const url =
     'https://www.youtube.com/watch?v=KwRSRRyuk-Q&list=PLGN9BI-OAQkQmEqf6O8jeyoFY1b2hD1uL&index=1';

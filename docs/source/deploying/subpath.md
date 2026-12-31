@@ -28,3 +28,22 @@ RAZZLE_SUBPATH_PREFIX=/subpath make build && pnpm prod:start
 ```
 
 In the above example, you would access the site at `http://localhost:3000/subpath` in your browser.
+
+## Resolve resource URLs in addons
+
+Use `resolveResourceUrl` for URLs that the browser requests directly, such as image sources, CSS masks, or download links.
+Import it directly from the URL helper module.
+Do not use it for links handled by the router, which already adds its base path.
+
+```js
+import { resolveResourceUrl } from '@plone/volto/helpers/Url/Url';
+
+// With RAZZLE_SUBPATH_PREFIX=/subpath:
+resolveResourceUrl('/content/image.jpg?download=1#preview');
+// '/subpath/content/image.jpg?download=1#preview'
+```
+
+The helper converts URLs under the configured API or public site base to application paths and preserves query strings and fragments.
+It adds the subpath to root-relative application paths only when configured and not already present.
+External URLs (including `//cdn.example.org/image.jpg`) and page-relative references such as `./image.jpg` or `#preview` are left alone.
+Paths that match `settings.externalRoutes` do not receive the subpath; the match ignores query strings and fragments.
