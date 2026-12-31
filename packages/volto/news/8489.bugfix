@@ -1,0 +1,1 @@
+Fixed Search block sending two conflicting `@querystring-search` requests per action, losing the selected `sort_on` on text search, and ignoring `sort_on`/`sort_order` URL parameters on load. @krish-mittal1

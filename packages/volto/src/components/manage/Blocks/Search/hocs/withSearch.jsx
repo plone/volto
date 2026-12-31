@@ -40,10 +40,14 @@ function getInitialState(
   const { types: facetWidgetTypes } =
     config.blocks.blocksConfig.search.extensions.facetWidgets;
   const facetSettings = data?.facets || [];
+  const configuredFacets = facetSettings.map((facet) => facet?.field?.value);
+  const baseQuery = (data.query?.query || []).filter(
+    (item) => !configuredFacets.includes(item.i),
+  );
 
   return {
     query: [
-      ...(data.query?.query || []),
+      ...baseQuery,
       ...(facetSettings || [])
         .map((facet) => {
           if (!facet?.field) return null;
@@ -366,25 +370,30 @@ const withSearch = (options) => (WrappedComponent) => {
       preventOverrideOfFacetState,
     ]);
 
-    const [sortOn, setSortOn] = React.useState(data?.query?.sort_on);
-    const [sortOrder, setSortOrder] = React.useState(data?.query?.sort_order);
+    const [sortOn, setSortOn] = React.useState(
+      locationSearchData.sort_on || data?.query?.sort_on,
+    );
+    const [sortOrder, setSortOrder] = React.useState(
+      locationSearchData.sort_order || data?.query?.sort_order,
+    );
 
     const [searchData, setSearchData] = React.useState(
-      getInitialState(data, facets, urlSearchText, id),
+      getInitialState(data, facets, urlSearchText, id, sortOn, sortOrder),
     );
 
     const deepFacets = JSON.stringify(facets);
     const deepData = JSON.stringify(data);
     React.useEffect(() => {
-      setSearchData(
-        getInitialState(
-          JSON.parse(deepData),
-          JSON.parse(deepFacets),
-          urlSearchText,
-          id,
-          sortOn,
-          sortOrder,
-        ),
+      const nextSearchData = getInitialState(
+        JSON.parse(deepData),
+        JSON.parse(deepFacets),
+        urlSearchText,
+        id,
+        sortOn,
+        sortOrder,
+      );
+      setSearchData((prev) =>
+        isEqual(prev, nextSearchData) ? prev : nextSearchData,
       );
     }, [deepData, deepFacets, urlSearchText, id, sortOn, sortOrder]);
 
@@ -407,14 +416,16 @@ const withSearch = (options) => (WrappedComponent) => {
               query: data.query || {},
               facets: toSearchFacets || facets,
               searchText: toSearchText ? toSearchText.trim() : '',
-              sortOn: toSortOn || undefined,
+              sortOn: toSortOn || sortOn,
               sortOrder: toSortOrder || sortOrder,
               facetSettings,
             });
             if (toSearchFacets) setFacets(toSearchFacets);
-            if (toSortOn) setSortOn(toSortOn || undefined);
+            if (toSortOn) setSortOn(toSortOn);
             if (toSortOrder) setSortOrder(toSortOrder);
-            setSearchData(newSearchData);
+            setSearchData((prev) =>
+              isEqual(prev, newSearchData) ? prev : newSearchData,
+            );
             setLocationSearchData(getSearchFields(newSearchData));
           },
           toSearchFacets ? inputDelay / 3 : inputDelay,
