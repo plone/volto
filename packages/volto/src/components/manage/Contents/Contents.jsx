@@ -1277,6 +1277,7 @@ class Contents extends Component {
                         url: item,
                         title: this.getFieldById(item, 'title'),
                         id: this.getFieldById(item, 'id'),
+                        type: this.getFieldById(item, '@type'),
                       }))}
                     />
                     <ContentsTagsModal
