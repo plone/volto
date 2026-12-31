@@ -925,6 +925,11 @@ msgstr "Urheberrecht"
 msgid "Copyright statement or other rights information on this item."
 msgstr "Informationen über die Urheber- und Nutzungsrechte an diesem Artikel."
 
+#. Default: "Could not unlock this page. Please try again."
+#: components/manage/Toolbar/Toolbar
+msgid "Could not unlock this page. Please try again."
+msgstr "Diese Seite konnte nicht entsperrt werden. Bitte versuchen Sie es erneut."
+
 #. Default: "Create or delete relations to target"
 #: helpers/MessageLabels/MessageLabels
 msgid "Create or delete relations to target"
@@ -1491,6 +1496,7 @@ msgstr "Einträge"
 #: components/manage/Edit/Edit
 #: components/manage/Form/InlineForm
 #: components/manage/Toolbar/More
+#: components/manage/Toolbar/Toolbar
 #: components/manage/Widgets/ImageWidget
 #: components/manage/Widgets/SchemaWidget
 #: components/theme/ContactForm/ContactForm

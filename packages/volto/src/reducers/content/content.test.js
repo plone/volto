@@ -525,12 +525,17 @@ describe('Content reducer', () => {
   });
 
   it('should handle LOCK_CONTENT_FAIL', () => {
+    const data = { title: 'Page' };
     expect(
-      content(undefined, {
-        type: `${LOCK_CONTENT}_FAIL`,
-        error: 'failed',
-      }),
+      content(
+        { data },
+        {
+          type: `${LOCK_CONTENT}_FAIL`,
+          error: 'failed',
+        },
+      ),
     ).toMatchObject({
+      data,
       lock: {
         loaded: false,
         loading: false,
@@ -568,12 +573,17 @@ describe('Content reducer', () => {
   });
 
   it('should handle UNLOCK_CONTENT_FAIL', () => {
+    const data = { title: 'Page' };
     expect(
-      content(undefined, {
-        type: `${UNLOCK_CONTENT}_FAIL`,
-        error: 'failed',
-      }),
+      content(
+        { data },
+        {
+          type: `${UNLOCK_CONTENT}_FAIL`,
+          error: 'failed',
+        },
+      ),
     ).toMatchObject({
+      data,
       unlock: {
         loaded: false,
         loading: false,

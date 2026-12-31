@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-16T20:44:15.630Z\n"
+"POT-Creation-Date: 2026-12-24T16:03:03.453Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -920,6 +920,11 @@ msgstr ""
 msgid "Copyright statement or other rights information on this item."
 msgstr ""
 
+#. Default: "Could not unlock this page. Please try again."
+#: components/manage/Toolbar/Toolbar
+msgid "Could not unlock this page. Please try again."
+msgstr ""
+
 #. Default: "Create or delete relations to target"
 #: helpers/MessageLabels/MessageLabels
 msgid "Create or delete relations to target"
@@ -1486,6 +1491,7 @@ msgstr ""
 #: components/manage/Edit/Edit
 #: components/manage/Form/InlineForm
 #: components/manage/Toolbar/More
+#: components/manage/Toolbar/Toolbar
 #: components/manage/Widgets/ImageWidget
 #: components/manage/Widgets/SchemaWidget
 #: components/theme/ContactForm/ContactForm

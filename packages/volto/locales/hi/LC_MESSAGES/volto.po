@@ -924,6 +924,11 @@ msgstr "कॉपीराइट"
 msgid "Copyright statement or other rights information on this item."
 msgstr "इस आइटम पर कॉपीराइट विवरण या अन्य अधिकार सूचना।"
 
+#. Default: "Could not unlock this page. Please try again."
+#: components/manage/Toolbar/Toolbar
+msgid "Could not unlock this page. Please try again."
+msgstr ""
+
 #. Default: "Create or delete relations to target"
 #: helpers/MessageLabels/MessageLabels
 msgid "Create or delete relations to target"
@@ -1490,6 +1495,7 @@ msgstr "एन्ट्रीज़"
 #: components/manage/Edit/Edit
 #: components/manage/Form/InlineForm
 #: components/manage/Toolbar/More
+#: components/manage/Toolbar/Toolbar
 #: components/manage/Widgets/ImageWidget
 #: components/manage/Widgets/SchemaWidget
 #: components/theme/ContactForm/ContactForm
