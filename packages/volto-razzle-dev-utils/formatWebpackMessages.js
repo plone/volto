@@ -9,7 +9,7 @@ function razzleFormatWebpackMessages(messages) {
           function (result, item) {
             result[item] = result[item].concat(
               messages[item].map(function (stat) {
-                return stat.message;
+                return typeof stat === 'string' ? stat : stat.message;
               }),
             );
             return result;
