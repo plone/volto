@@ -1288,6 +1288,7 @@ describe('Listing Block Tests', () => {
       path: 'my-page',
     });
     cy.navigate('/my-page');
+    cy.location('pathname').should('eq', `${subpathPrefix}/my-page`);
 
     // test SSR results first
     cy.isInHTML({

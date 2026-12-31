@@ -141,10 +141,15 @@ class View extends Component {
         this.props.listActions(getBaseUrl(nextProps.pathname));
       }
 
-      this.props.getContent(
-        getBaseUrl(nextProps.pathname),
-        this.props.versionId,
-      );
+      if (
+        flattenToAppURL(nextProps.content?.['@id']) !==
+        getBaseUrl(nextProps.pathname)
+      ) {
+        this.props.getContent(
+          getBaseUrl(nextProps.pathname),
+          this.props.versionId,
+        );
+      }
     }
 
     if (nextProps.actions.object_buttons) {
@@ -232,6 +237,13 @@ class View extends Component {
           <FoundView {...this.props} />
         </div>
       );
+    }
+    if (
+      this.props.content?.['@id'] &&
+      flattenToAppURL(this.props.content['@id']) !==
+        getBaseUrl(this.props.pathname)
+    ) {
+      return <span />;
     }
     if (!this.props.content) {
       return <span />;

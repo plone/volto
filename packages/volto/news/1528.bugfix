@@ -1,0 +1,1 @@
+Keep the current route and content visible until the requested page content has loaded, and ignore responses from superseded navigations. @wesleybl

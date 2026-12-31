@@ -71,6 +71,7 @@ describe('Working Copy Tests - Applying', () => {
     // and I navigate to the baseline and click on the more menu
     cy.navigate('/document');
     cy.wait('@content');
+    cy.url().should('eq', Cypress.config().baseUrl + '/document');
     cy.get('#toolbar-more').click();
 
     // Then the Apply menu should not be there

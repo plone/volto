@@ -165,7 +165,13 @@ const apiMiddlewareFactory =
       return action(dispatch, getState);
     }
 
-    const { request, type, mode = 'parallel', ...rest } = action;
+    const {
+      request,
+      type,
+      mode = 'parallel',
+      shouldApplyResponse,
+      ...rest
+    } = action;
     const { subrequest } = action; // We want subrequest remains in `...rest` above
 
     let actionPromise;
@@ -266,8 +272,15 @@ const apiMiddlewareFactory =
               attach: request.attach,
             },
           );
+      const applyIfCurrent = (handleResponse) =>
+        shouldApplyResponse
+          ? (response) => {
+              if (shouldApplyResponse()) return handleResponse(response);
+            }
+          : handleResponse;
+
       actionPromise.then(
-        (result) => {
+        applyIfCurrent((result) => {
           isHydrating = false;
           if (uploadedFiles !== 0) {
             dispatch(updateUploadedFiles(0));
@@ -355,8 +368,8 @@ const apiMiddlewareFactory =
             // so it doesn't fall through to express on the server.
             if (__CLIENT__) throw error;
           }
-        },
-        (error) => {
+        }),
+        applyIfCurrent((error) => {
           // Make sure an error during hydration
           // (for example when serving an archived page)
           // doesn't hide the SSR content. Only suppress GET_CONTENT failures;
@@ -440,7 +453,7 @@ const apiMiddlewareFactory =
             }
           }
           return next({ ...rest, error, type: `${type}_FAIL` });
-        },
+        }),
       );
     }
 
