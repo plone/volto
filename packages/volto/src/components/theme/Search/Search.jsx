@@ -31,6 +31,29 @@ const messages = defineMessages({
   },
 });
 
+/**
+ * Search options from the URL. On a multilingual site the results are limited
+ * to the language of the path (/en/search), or else the current language,
+ * unless the query string asks for a Language itself.
+ * @function searchOptions
+ * @param {Object} location Location with pathname and search.
+ * @param {Object} state Redux state with intl and site.
+ * @returns {Object} Search options.
+ */
+const searchOptions = ({ pathname, search }, { intl, site }) => {
+  const options = qs.parse(search);
+  if (site?.data?.features?.multilingual && !options.Language) {
+    const pathLanguage = pathname.split('/')[1];
+    const language = config.settings.supportedLanguages.includes(pathLanguage)
+      ? pathLanguage
+      : intl.locale;
+    if (language) {
+      options.Language = language;
+    }
+  }
+  return options;
+};
+
 const Search = (props) => {
   const intl = useIntl();
   const dispatch = useDispatch();
@@ -42,6 +65,8 @@ const Search = (props) => {
   const defaultPageSize = config.settings.defaultPageSize;
 
   const items = useSelector((state) => state.search.items);
+  const intlState = useSelector((state) => state.intl);
+  const site = useSelector((state) => state.site);
   const searchableText = qs.parse(location.search).SearchableText;
   const pathname = location.pathname;
 
@@ -50,7 +75,10 @@ const Search = (props) => {
   const handleQueryPaginationChange = useCallback(
     (e, { activePage }) => {
       window.scrollTo(0, 0);
-      const options = qs.parse(location.search);
+      const options = searchOptions(location, {
+        intl: intlState,
+        site,
+      });
       options['use_site_search_settings'] = 1;
 
       setCurrentPage(activePage);
@@ -62,7 +90,7 @@ const Search = (props) => {
         }),
       );
     },
-    [location.search, defaultPageSize, dispatch],
+    [location, intlState, site, defaultPageSize, dispatch],
   );
 
   const onSortChange = useCallback(
@@ -269,11 +297,11 @@ export const __test__ = Search;
 export default asyncConnect([
   {
     key: 'search',
-    promise: ({ location, store: { dispatch } }) =>
+    promise: ({ location, store: { dispatch, getState } }) =>
       dispatch(
         searchContent('', {
           b_size: config.settings.defaultPageSize,
-          ...qs.parse(location.search),
+          ...searchOptions(location, getState()),
           use_site_search_settings: 1,
         }),
       ),
