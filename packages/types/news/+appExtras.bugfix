@@ -1,0 +1,1 @@
+Updated the `config.settings.appExtras` type to match the documentation: `match` now also accepts a route object (`path`, `exact`, `strict`), added the optional `ignore` key, and made `props` optional. See https://6.docs.plone.org/volto/development/appextras.html. @jnptk
