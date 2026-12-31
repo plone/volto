@@ -1,0 +1,1 @@
+The tags on the search page now come from the navigation root, so with `plone.subjects_of_navigation_root` enabled a multilingual site only shows the tags of the current language. @jladage
