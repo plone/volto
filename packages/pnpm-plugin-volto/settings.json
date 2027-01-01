@@ -3,7 +3,7 @@
     "@plone/components": "5.0.0-alpha.11",
     "@plone/controlpanels": "1.0.0-alpha.8",
     "@plone/quanta": "1.0.0-alpha.12",
-    "@plone/registry": "4.0.0-alpha.13",
+    "@plone/registry": "4.0.0-alpha.14",
     "@plone/types": "3.0.0-alpha.18",
     "css-select@5>css-what": "^8.1.0",
     "css-select@5>domutils": "^4.1.0",
