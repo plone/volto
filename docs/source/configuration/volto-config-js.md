@@ -63,6 +63,18 @@ module.exports = {
 };
 ```
 
+## Shadow by file
+
+Set `shadowByFile` to `true` to let the file that an import leads to decide whether a shadow replaces it.
+See {ref}`shadow-by-file-label`.
+
+```js
+module.exports = {
+  addons: [],
+  shadowByFile: true,
+};
+```
+
 ## `VOLTOCONFIG` environment variable usage
 
 This environment variable allows you to specify a custom location for {file}`volto.config.js`.

@@ -70,6 +70,92 @@ customizations/
 ```
 
 
+(shadow-by-file-label)=
+
+## Shadow the file that an import leads to
+
+```{versionadded} Volto 20.0.0
+```
+
+By default, Volto compares the text of each import with a list of aliases.
+That leaves some files out, for example {file}`index` files and packages that aren't add-ons.
+
+Volto can instead let webpack find the file first, and then check whether that file has a shadow.
+It doesn't matter how the import is written.
+Plone Aurora works in this way too.
+
+To turn this on, set `shadowByFile` in the {file}`volto.config.js` file of your project.
+
+```js
+module.exports = {
+  addons: ['my-add-on'],
+  shadowByFile: true,
+};
+```
+
+Your existing {file}`customizations` folders keep working.
+You can then also shadow the following.
+
+-   {file}`index` files.
+-   JSON files.
+-   Files that are imported with their extension.
+-   Files of any installed package that is published as ES modules, not only of registered add-ons.
+    If your shadow imports from the package, add it to the `dependencies` of your add-on.
+    If the package has two builds, shadow the file of the one that `module` in its {file}`package.json` leads to.
+
+```{warning}
+Shadows that had no effect until now can start to work.
+Check the {file}`customizations` folders of your project and its add-ons before you turn this on.
+```
+
+
+### Wrap the original
+
+With `shadowByFile`, a shadow can import the file that it replaces.
+It then gets the original, so you can extend a component without copying it.
+
+```jsx
+// customizations/volto/components/theme/Logo/Logo.jsx
+import Original from '@plone/volto/components/theme/Logo/Logo';
+
+const Logo = (props) => (
+  <div className="framed">
+    <Original {...props} />
+  </div>
+);
+
+export default Logo;
+```
+
+Import the file itself, not an {file}`index` file that exports it, such as `@plone/volto/components`.
+That file leads to your shadow again.
+
+If several add-ons shadow the same file, the add-on that is loaded last wins.
+When that shadow imports the original, it gets the shadow of the add-on before it.
+To always get the file of Volto itself, import it from `@plone/volto-original`.
+
+
+### Limitations
+
+-   A file that a style sheet imports with a relative path can't be shadowed.
+-   Volto reads the shadows when it starts.
+    Restart it after you add or remove one.
+-   Unit tests don't use the shadows.
+
+
+### Shadows without effect
+
+With `shadowByFile`, Volto shows a warning when it starts, or builds, for each file in {file}`customizations` that has no effect.
+This happens in the following cases.
+
+-   The package isn't installed.
+-   The package has no such file.
+    It may have moved in a new version.
+-   The package is compiled, such as `@plone/components`.
+    Volto doesn't use its source files.
+-   The package is a CommonJS package that isn't an add-on.
+
+
 ## Debug shadowing
 
 You can enable an environment variable to help debug shadowing issues.
@@ -100,7 +186,7 @@ Failure to adapt your shadowed code to the new version may break your applicatio
 
 ## Clarification: only registered add-ons can be shadowed
 
-Shadowing only works with *registered add-ons* (see {doc}`./add-ons/install-an-add-on`) that are explicitly declared as such in {file}`registry.config.ts`.
+Unless you set `shadowByFile`, as described in {ref}`shadow-by-file-label`, shadowing only works with *registered add-ons* (see {doc}`./add-ons/install-an-add-on`) that are explicitly declared as such in {file}`registry.config.ts`.
 If you attempt to shadow a module from a package that is not registered as an add-on, the override will *not be resolved*, and your changes will be silently ignored.
 Always ensure the package you want to shadow is installed and registered in your application configuration.
 
@@ -109,5 +195,5 @@ Always ensure the package you want to shadow is installed and registered in your
 
 -   Component shadowing is safe and modular when done properly.
 -   The key is to mirror the original file path in the {file}`src/customizations` folder.
--   Only registered add-ons can be shadowed.
+-   Only registered add-ons can be shadowed, unless you set `shadowByFile`.
 -   Keep your shadowed components up to date with upstream changes.
