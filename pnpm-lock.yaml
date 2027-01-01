@@ -202,8 +202,8 @@ catalogs:
       specifier: 4.0.0-alpha.14
       version: 4.0.0-alpha.14
     '@plone/types':
-      specifier: 3.0.0-alpha.18
-      version: 3.0.0-alpha.18
+      specifier: 3.0.0-alpha.19
+      version: 3.0.0-alpha.19
     '@testing-library/jest-dom':
       specifier: ^8.0.0
       version: 8.0.0
@@ -317,7 +317,7 @@ importers:
         version: 4.0.0-alpha.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@11.0.0)
       '@plone/types':
         specifier: 'catalog:'
-        version: 3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 3.0.0-alpha.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/react':
         specifier: ^18.3.33
         version: 18.3.33
@@ -709,7 +709,7 @@ importers:
         version: link:../volto-razzle-dev-utils
       '@plone/types':
         specifier: 'catalog:'
-        version: 3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 3.0.0-alpha.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@plone/volto-coresandbox':
         specifier: workspace:*
         version: link:../coresandbox
@@ -3449,8 +3449,8 @@ packages:
       vite:
         optional: true
 
-  '@plone/types@3.0.0-alpha.18':
-    resolution: {integrity: sha512-lPQGuvTGkVAhzFJyU5qMQLDegWZ2uMzXtNuCsAP1H5kmZQFqQhPXa7p4g5uyNttw3j4T3nrLbfvNP/e96WzyxQ==}
+  '@plone/types@3.0.0-alpha.19':
+    resolution: {integrity: sha512-Wmslqlsu+fuNcGbadQrLXxhXBl4xuJi2qOpf8UAZ07Z3H4Hi5ia2zCwX1lq5KPlvzwUMnNN+VdiXfgns8uswQQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -11239,7 +11239,7 @@ snapshots:
 
   '@plone/icons@1.0.0-alpha.8(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@24.19.5)(jiti@2.7.0)(less@3.13.1)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      '@plone/types': 3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@plone/types': 3.0.0-alpha.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-aria/utils': 3.34.1(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-spectrum/utils': 3.13.1(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
@@ -11310,7 +11310,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@plone/types@3.0.0-alpha.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@plone/types@3.0.0-alpha.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
     optionalDependencies:

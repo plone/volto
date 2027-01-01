@@ -4,7 +4,7 @@
   "@plone/controlpanels": "1.0.0-alpha.8",
   "@plone/quanta": "1.0.0-alpha.12",
   "@plone/registry": "4.0.0-alpha.14",
-  "@plone/types": "3.0.0-alpha.18",
+  "@plone/types": "3.0.0-alpha.19",
   "@react-aria/utils": "^3.34.1",
   "@react-spectrum/utils": "^3.13.1",
   "@tailwindcss/vite": "^4.3.5",
