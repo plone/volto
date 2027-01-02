@@ -1,0 +1,1 @@
+Fixed an endless update loop in the form, logged as React error 185, when typing quickly after adding a block. @sneridagh
