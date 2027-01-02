@@ -2,9 +2,9 @@ import React from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
 import { useSelector } from 'react-redux';
 import {
-  addSubpathPrefix,
   flattenToAppURL,
   isInternalURL,
+  resolveResourceUrl,
   URLUtils,
 } from '@plone/volto/helpers/Url/Url';
 import config from '@plone/volto/registry';
@@ -184,7 +184,7 @@ const UniversalLink = React.memo(
       } else if (isDownload) {
         tag = (
           <a
-            href={addSubpathPrefix(flattenToAppURL(url))}
+            href={resolveResourceUrl(url)}
             download
             title={title}
             {...rest}
@@ -201,7 +201,7 @@ const UniversalLink = React.memo(
             target="_blank"
             rel="noopener noreferrer"
             {...rest}
-            href={addSubpathPrefix(flattenToAppURL(url))}
+            href={resolveResourceUrl(url)}
             className={className}
             ref={ref as React.Ref<HTMLAnchorElement>}
           >
