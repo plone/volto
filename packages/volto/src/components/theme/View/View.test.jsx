@@ -269,7 +269,7 @@ describe('View', () => {
       <Provider store={store}>
         <CookiesProvider>
           <>
-            <View location={{ pathname: '/test' }} />
+            <View location={{ pathname: '/a' }} />
             <div id="toolbar"></div>
           </>
         </CookiesProvider>
@@ -281,12 +281,58 @@ describe('View', () => {
       <Provider store={store}>
         <CookiesProvider>
           <>
-            <View location={{ pathname: '/test' }} />
+            <View location={{ pathname: '/b' }} />
             <div id="toolbar"></div>
           </>
         </CookiesProvider>
       </Provider>,
     );
     expect(instanceCount).toBe(2);
+  });
+
+  it('does not render stale content while the route content is loading for issue 1528', () => {
+    const store = mockStore({
+      actions: { actions },
+      content: {
+        data: { '@id': '/old', '@type': 'Document', title: 'Old page' },
+        get: { error: null },
+      },
+      userSession: { token: null },
+      apierror: {},
+      intl: {
+        locale: 'en',
+        messages: {},
+      },
+    });
+    const { container, rerender } = render(
+      <Provider store={store}>
+        <CookiesProvider>
+          <>
+            <View location={{ pathname: '/new' }} />
+            <div id="toolbar"></div>
+          </>
+        </CookiesProvider>
+      </Provider>,
+    );
+
+    expect(container.querySelector('#view')).toBeNull();
+
+    store.getState().content.data = {
+      '@id': '/new',
+      '@type': 'Document',
+      title: 'New page',
+    };
+    rerender(
+      <Provider store={store}>
+        <CookiesProvider>
+          <>
+            <View location={{ pathname: '/new' }} />
+            <div id="toolbar"></div>
+          </>
+        </CookiesProvider>
+      </Provider>,
+    );
+
+    expect(container.querySelector('#view')).not.toBeNull();
   });
 });

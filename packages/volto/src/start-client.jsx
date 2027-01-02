@@ -19,6 +19,13 @@ import configureStore from '@plone/volto/store';
 import Api from '@plone/volto/helpers/Api/Api';
 import { persistAuthToken } from '@plone/volto/helpers/AuthToken/AuthToken';
 import ScrollToTop from '@plone/volto/helpers/ScrollToTop/ScrollToTop';
+import { getContent } from '@plone/volto/actions/content/content';
+import {
+  flattenToAppURL,
+  getBaseUrl,
+  isInternalURL,
+  isCmsUi,
+} from '@plone/volto/helpers/Url/Url';
 
 function reactIntlErrorHandler(error) {
   debug('i18n')(error);
@@ -44,14 +51,52 @@ export default function client() {
   if (window.env.RAZZLE_SUBPATH_PREFIX) {
     config.settings.subpathPrefix = window.env.RAZZLE_SUBPATH_PREFIX;
   }
+  let pendingLocation;
+  let latestNavigation = 0;
   const history = createBrowserHistory({
     basename: config.settings.subpathPrefix
       ? config.settings.subpathPrefix
       : '/',
+    getUserConfirmation: (_message, callback) => {
+      const location = pendingLocation;
+      pendingLocation = null;
+      const navigation = ++latestNavigation;
+      const isCurrentNavigation = () => navigation === latestNavigation;
+      const confirmNavigation = () => callback(isCurrentNavigation());
+
+      if (
+        !location ||
+        isCmsUi(location.pathname) ||
+        !isInternalURL(location.pathname)
+      ) {
+        confirmNavigation();
+        return;
+      }
+
+      const pathname = getBaseUrl(location.pathname);
+      const contentPath = flattenToAppURL(
+        store.getState().content.data?.['@id'],
+      );
+      if (contentPath === pathname) {
+        confirmNavigation();
+        return;
+      }
+
+      store
+        .dispatch({
+          ...getContent(pathname),
+          shouldApplyResponse: isCurrentNavigation,
+        })
+        .then(confirmNavigation, confirmNavigation);
+    },
   });
 
   const store = configureStore(window.__data, history, api);
   persistAuthToken(store);
+  history.block((location) => {
+    pendingLocation = location;
+    return 'load-content';
+  });
 
   // On Cypress we expose the history, the store and the settings
   // so we can access from Cypress and manipulate them

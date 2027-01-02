@@ -86,6 +86,9 @@ Creating a "request action" potentially triggers some additional access.
 For example, even if we only declare the `GET_CONTENT` type of action, we can see that `GET_CONTENT_SUCCESS`, `GET_CONTENT_PENDING` and `GET_CONTENT_FAIL`, are also used in the `content` reducer.
 They are automatically created by the special API middleware, available in {file}`src/middleware/api.js`.
 
+For client-side content navigation, the middleware ignores HTTP responses from superseded navigations.
+It does not cancel the request or change the promise returned by `dispatch`.
+
 ## Customizing the Redux middleware
 
 It is possible to tweak Volto's {term}`Redux middleware`.
