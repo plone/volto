@@ -4109,6 +4109,11 @@ msgstr "यह पृष्ठ मौजूद नहीं होने की 
 msgid "This rule is assigned to the following locations:"
 msgstr "यह नियम निम्नलिखित स्थानों को सौंपा गया है:"
 
+#. Default: "This title is generated automatically."
+#: components/manage/Contents/ContentsRenameModal
+msgid "This title is generated automatically."
+msgstr ""
+
 #. Default: "Time"
 #: components/manage/Widgets/DatetimeWidget
 #: components/manage/Widgets/TimeWidget

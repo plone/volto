@@ -910,9 +910,32 @@ function createHtmlPasteEvent(htmlContent) {
   );
 }
 
+// slate-react copies the DOM selection into `editor.selection` asynchronously.
+// Typing before that has happened silently drops every keystroke: the slash
+// menu never opens and the text never shows up, which surfaced as an opaque
+// "Unable to find an element with the text: 2 columns" downstream. Wait for the
+// precondition instead of sleeping a fixed amount of time.
+function slateEditorIsReady($el) {
+  const el = $el[0];
+  const doc = el.ownerDocument;
+  const sel = doc.getSelection();
+
+  expect(doc.activeElement, 'editor is focused').to.equal(el);
+  expect(
+    !!sel &&
+      sel.rangeCount > 0 &&
+      el.contains(sel.getRangeAt(0).commonAncestorContainer),
+    'editor holds the DOM selection',
+  ).to.equal(true);
+}
+
 Cypress.Commands.add('addNewBlock', (blockName, createNewSlate = false) => {
   let block;
-  block = cy.getSlate(createNewSlate).click().type(`/${blockName}{enter}`);
+  block = cy
+    .getSlate(createNewSlate)
+    .click()
+    .should(slateEditorIsReady)
+    .type(`/${blockName}{enter}`);
   return block;
 });
 

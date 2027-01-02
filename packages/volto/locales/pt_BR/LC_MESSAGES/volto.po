@@ -65,7 +65,7 @@ msgstr "Ações"
 #. Default: "Actions for item"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Actions for item"
-msgstr ""
+msgstr "Ações para o item"
 
 #. Default: "Activate and deactivate add-ons in the lists below."
 #: components/manage/Controlpanels/AddonsControlpanel
@@ -1292,7 +1292,7 @@ msgstr "Simulação selecionada, transação abortada."
 #. Default: "Duplicate"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. Default: "E-mail"
 #: components/theme/Register/Register
@@ -1377,7 +1377,7 @@ msgstr "Erro de código Embed, siga as instruções e tente novamente."
 #. Default: "Embedded map"
 #: components/manage/Blocks/Maps/Body
 msgid "Embedded map"
-msgstr ""
+msgstr "Mapa incorporado"
 
 #. Default: "Empty object list"
 #: components/manage/Widgets/ObjectListWidget
@@ -2385,12 +2385,12 @@ msgstr "Participação atualizada"
 #. Default: "Menu closed"
 #: components/manage/Toolbar/Toolbar
 msgid "Menu closed"
-msgstr ""
+msgstr "Menu fechado"
 
 #. Default: "Menu opened"
 #: components/manage/Toolbar/Toolbar
 msgid "Menu opened"
-msgstr ""
+msgstr "Menu aberto"
 
 #. Default: "Message"
 #: components/theme/ContactForm/ContactForm
@@ -2723,7 +2723,7 @@ msgstr "Ok"
 #. Default: "One or more items have errors."
 #: helpers/FormValidation/FormValidation
 msgid "One or more items have errors."
-msgstr ""
+msgstr "Um ou mais itens possuem erros."
 
 #. Default: "Only 7-bit bytes characters are allowed. Cannot contain uppercase letters, special characters: <, >, &, #, /, ?, or others that are illegal in URLs. Cannot start with: _, aq_, @@, ++. Cannot end with __. Cannot be: request,contributors, ., .., \"\". Cannot contain new lines."
 #: components/manage/Widgets/IdWidget
@@ -3137,7 +3137,7 @@ msgstr "Remover o termo"
 #. Default: "Remove this item?"
 #: components/manage/Widgets/ObjectListWidget
 msgid "Remove this item?"
-msgstr ""
+msgstr "Remover este item?"
 
 #. Default: "Remove users from group"
 #: helpers/MessageLabels/MessageLabels
@@ -4109,6 +4109,11 @@ msgstr "Esta página parece não existir…"
 msgid "This rule is assigned to the following locations:"
 msgstr "Essa regra é atribuída aos seguintes locais:"
 
+#. Default: "This title is generated automatically."
+#: components/manage/Contents/ContentsRenameModal
+msgid "This title is generated automatically."
+msgstr "Este título é gerado automaticamente."
+
 #. Default: "Time"
 #: components/manage/Widgets/DatetimeWidget
 #: components/manage/Widgets/TimeWidget
@@ -5048,7 +5053,7 @@ msgstr "Adicione uma URL para a imagem."
 #. Default: "This page lists all content that links to this item, either with a hyperlink in its text or through a relation field such as related items. Check it before you delete this item to avoid breaking these links."
 #: components/manage/LinksToItem/LinksToItem
 msgid "linkstoitem.description"
-msgstr ""
+msgstr "Esta página lista todo o conteúdo que possui um link para este item, seja por um hiperlink no texto ou por um campo de relação, como itens relacionados. Verifique antes de excluir este item para evitar quebrar esses links."
 
 #. Default: "Listing"
 #: config/Blocks
