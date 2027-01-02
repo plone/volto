@@ -7,6 +7,7 @@ import { usePrevious } from '@plone/volto/helpers/Utils/usePrevious';
 import { isIMEComposing } from '@plone/volto/helpers/Utils/Utils';
 import config from '@plone/volto/registry';
 import { P } from '@plone/volto-slate/constants';
+import renderPlaceholder from '@plone/volto-slate/editor/renderPlaceholder';
 import cx from 'classnames';
 
 const messages = defineMessages({
@@ -184,6 +185,7 @@ export const TextLineEdit = (props) => {
         readOnly={!editable}
         onKeyDown={handleKeyDown}
         placeholder={resultantPlaceholder}
+        renderPlaceholder={renderPlaceholder}
         renderElement={renderElement}
         onFocus={handleFocus}
         aria-multiline="false"

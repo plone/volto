@@ -12,6 +12,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import config from '@plone/volto/registry';
 import { isIMEComposing } from '@plone/volto/helpers/Utils/Utils';
 import { P } from '@plone/volto-slate/constants';
+import renderPlaceholder from '@plone/volto-slate/editor/renderPlaceholder';
 
 const messages = defineMessages({
   title: {
@@ -165,6 +166,7 @@ export const TitleBlockEdit = (props) => {
         readOnly={!editable}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
+        renderPlaceholder={renderPlaceholder}
         renderElement={renderElement}
         onFocus={handleFocus}
         aria-multiline="false"

@@ -10,6 +10,7 @@ import config from '@plone/volto/registry';
 import { isIMEComposing } from '@plone/volto/helpers/Utils/Utils';
 
 import { Element, Leaf } from './render';
+import accessibleRenderPlaceholder from './renderPlaceholder';
 
 import withTestingFeatures from './extensions/withTestingFeatures';
 import { makeEditor } from '@plone/volto-slate/utils/editor';
@@ -264,6 +265,7 @@ class SlateEditor extends Component {
       id,
       selected,
       placeholder,
+      renderPlaceholder,
       onKeyDown,
       testingEditorRef,
       readOnly,
@@ -344,6 +346,9 @@ class SlateEditor extends Component {
               tabIndex={this.props.tabIndex || 0}
               readOnly={readOnly}
               placeholder={placeholder}
+              renderPlaceholder={
+                renderPlaceholder || accessibleRenderPlaceholder
+              }
               renderElement={(props) => <Element {...props} />}
               renderLeaf={(props) => <Leaf {...props} />}
               decorate={this.multiDecorator}
